@@ -28,6 +28,9 @@ def test_profit_is_revenue_minus_streaming_and_most_viewed_is_the_top_title(
             "title": f"Film {i}",
             "language": "ta",
             "genre": "drama",
+            "release_year": 2000 + i,
+            "synopsis": "a police inspector story",
+            "cast": "A B",
         }
         for i in range(5)
     ]
@@ -60,6 +63,33 @@ def test_profit_is_revenue_minus_streaming_and_most_viewed_is_the_top_title(
             for m, k in (("2026-11", 1), ("2026-12", 9))
         ],
     )
+    _write(
+        tmp_path / "trend_themes.csv",
+        [
+            {
+                "rank": "1",
+                "theme": "police",
+                "description": "Police stories",
+                "archive_genres": "drama",
+                "story_words": "police; inspector",
+                "actors": "",
+            }
+        ],
+    )
+    _write(
+        tmp_path / "topics.csv",
+        [
+            {"topic": "Topic A", "genre": "drama"},
+            {"topic": "Topic B", "genre": "action"},
+        ],
+    )
+    _write(
+        tmp_path / "top_trends.csv",
+        [
+            {"topic": "Topic A", "language": "ta", "trend_score": "60.0"},
+            {"topic": "Topic B", "language": "ta", "trend_score": "90.0"},
+        ],
+    )
     monkeypatch.setattr(channels_gen, "CHANNELS", channels_gen.CHANNELS[:1])
     channels_gen.main(tmp_path, 1)
     row = next(csv.DictReader((tmp_path / "channels.csv").open()))
@@ -68,6 +98,15 @@ def test_profit_is_revenue_minus_streaming_and_most_viewed_is_the_top_title(
         and row["most_viewed"] == "Film 4"
         and float(row["most_viewed_hours"]) == 5000
     )
+    assert (
+        row["latest_movie"] == "Film 4"
+        and row["latest_movie_year"] == "2004"
+        and float(row["latest_movie_hours"]) == 5000
+    )
+    assert row["most_viewed_theme"] == "police"  # genre drama +2, two story words +2
+    assert (
+        row["trending_topics"] == "Topic A (60.0)"
+    )  # Topic B is an action topic, not the channel's genre
     hours = 1000 * (1 + 2 + 3 + 4 + 5)
     revenue = hours * 10 * 0.5 * 200 / 1000
     assert float(row["revenue_usd"]) == revenue and float(row["cost_usd"]) == 30 * 100
