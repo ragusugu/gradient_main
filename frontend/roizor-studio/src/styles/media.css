@@ -805,3 +805,11 @@ button.rchart__row { cursor: pointer; }
 .mflow__legend { display: flex; gap: 16px; font-size: 13px; color: var(--page-muted); }
 .mflow__legend span { display: inline-flex; align-items: center; gap: 6px; }
 .mflow__legend i { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
+.mrep__onair { cursor: default; }
+.mrep__onair:hover { border-color: var(--page-line); }
+.mrep__onair-facts { display: grid; gap: 4px; margin: 6px 0 0; }
+.mrep__onair-facts div { display: flex; justify-content: space-between; gap: 10px; font-size: 13px; }
+.mrep__onair-facts dt { color: var(--page-muted); }
+.mrep__onair-facts dd { margin: 0; font-weight: 600; text-align: right; }
+.mrep__onair-facts dd[data-tone="up"] { color: var(--run-ok); }
+.mrep__onair-facts dd[data-tone="down"] { color: var(--run-err); }

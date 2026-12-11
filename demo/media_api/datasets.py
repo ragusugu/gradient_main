@@ -38,6 +38,8 @@ EXTENSIONS = (
     "rights_holders.csv",
     "contract_scope.csv",
     "title_rights_scope.csv",
+    "channels.csv",
+    "channel_titles.csv",
 )
 # Extra columns a team's generator may add; the pipeline ignores them
 OPTIONAL = {"titles": {"language"}}

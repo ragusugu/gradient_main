@@ -172,6 +172,7 @@ One page, `frontend/roizor-studio/src/components/studio/MediaReport.tsx`, takes 
 | Step | Where it is built | Data it reads |
 |---|---|---|
 | 1 Spot the trend: Go theme cards and the picked theme's last 10 days (records and views per day) | `MediaReport.tsx` | `output/trend_themes.csv`, `output/trends.csv` via `GET /api/media/runs/{id}/themes` |
+| 0 Channels already on air (five invented channels, last profit and most viewed worked out from `viewing_monthly.csv`) | `MediaReport.tsx` | `constant/channels.csv` via `GET /api/media/runs/{id}/channels-on-air` |
 | 2 to 7 Archive, rights, schedule, ad breaks, money, approve | `ThemeFlow.tsx` | `GET /api/media/runs/{id}/themes/{rank}/flow` = `demo/media_api/theme_flow.py` |
 
 `theme_flow.py` uses the same fixed formulas as `blocks/forecast_economics` and `blocks/schedule_channel` (24-hour loop rule,
@@ -193,6 +194,7 @@ make ui                                                                         
 .venv/bin/python data/regional.py --seed 42 --out data/out/constant/regional
 .venv/bin/python data/regional_canon.py --lists data/out/constant/regional --out data/out --seed 42
 .venv/bin/python data/dummy_themes.py     # adds the six invented themes; run it again after `make build-out`
+.venv/bin/python data/channels_gen.py     # five FAST channels already on air: constant/channels.csv and channel_titles.csv
 ```
 
 Then in the UI: Data tab, register the dataset (the fingerprint changes), press Test run, open the new run from the report history.
@@ -211,5 +213,4 @@ Then in the UI: Data tab, register the dataset (the fingerprint changes), press 
 
 **Ideas not built yet**
 
-- Five existing FAST channels as constant data (`channels.csv`: description, age group, last profit, most viewed), shown above step 1.
 - Theme-specific archive stories so Casteism, Politics and Family can reach 24 cleared hours.

@@ -139,6 +139,11 @@ export function MediaReport(p: MediaReportProps) {
   useEffect(() => {
     mediaApi<RunThemes>(`/runs/${p.runId}/themes`).then(setThemeData).catch(() => setThemeData(null));
   }, [p.runId]);
+  // The channels already on air (constant data): what they play, their last month's profit and their most viewed title
+  const [onAir, setOnAir] = useState<Record<string, string>[]>([]);
+  useEffect(() => {
+    mediaApi<Record<string, string>[]>(`/runs/${p.runId}/channels-on-air`).then(setOnAir).catch(() => setOnAir([]));
+  }, [p.runId]);
   const [pickedTheme, setPickedTheme] = useState("");
   const topThemes = useMemo(() => (themeData?.themes ?? []).filter((t) => t.description && t.go).sort((x, y) => Number(y.score) - Number(x.score)).slice(0, 10), [themeData]);
   // The picked theme's records from the run's data, counted per day over the 10 days up to the newest record
@@ -319,6 +324,27 @@ export function MediaReport(p: MediaReportProps) {
         )}
         <p className="mrep__print-meta">Generated __GENERATED__ · Roizor Studio · every figure comes from the saved run.</p>
       </header>
+
+      {onAir.length > 0 && (
+        <Section id="mrep-onair" icon={RocketIcon} title="Channels already on air" lead={`The FAST channels the streaming app runs today, with their profit and most viewed title for ${onAir[0].month}.`}>
+          <div className="mrep__trends">
+            {onAir.map((c) => (
+              <div key={c.channel_id} className="mrep__trend mrep__onair">
+                <span className="mrep__trend-tag">{`${c.age_group} · ${c.language.toUpperCase()} · ${c.genres.replaceAll("|", ", ")}`}</span>
+                <b>{c.name}</b>
+                <span className="mrep__trend-why">{c.description}</span>
+                <dl className="mrep__onair-facts">
+                  <div><dt>Last profit</dt><dd data-tone={Number(c.last_profit_usd) >= 0 ? "up" : "down"}>{usd(Number(c.last_profit_usd))}</dd></div>
+                  <div><dt>Most viewed</dt><dd>{`${c.most_viewed} (${Math.round(Number(c.most_viewed_hours)).toLocaleString("en-IN")} h)`}</dd></div>
+                  <div><dt>Viewing hours</dt><dd>{Math.round(Number(c.viewing_hours)).toLocaleString("en-IN")}</dd></div>
+                  <div><dt>Titles</dt><dd>{c.titles}</dd></div>
+                  <div><dt>On air since</dt><dd>{c.launched}</dd></div>
+                </dl>
+              </div>
+            ))}
+          </div>
+        </Section>
+      )}
 
       {/* Step 1, Spot the trend: the ten strongest trends whose channel is a Go, highest uplift first. Choosing one sets the channel the sections below show. */}
       <Section id="mrep-trends" icon={TrendingUpIcon} title="From a trend to a live TV channel, in 7 steps" lead="The agent notices what people want right now, finds matching old titles in the archive, checks we may show them, builds a week of TV, checks it will make money, and asks the boss before going live. Pick a trend to start.">

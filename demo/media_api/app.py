@@ -653,6 +653,17 @@ def create_app(state_dir: Path | None = None, launch_workers=True):
             raise HTTPException(404, "Theme not found in this run")
         return flow
 
+    @app.get("/api/media/runs/{ident}/channels-on-air")
+    def channels_on_air(ident: str, actor=Depends(session)):
+        """The FAST channels already on air (channels.csv of the run's dataset), or none if the dataset has no such file."""
+        job = owned("job", ident, actor)
+        dataset = repo.get("dataset", job["body"]["dataset_id"])
+        path = find(Path(dataset["body"]["path"]), "channels.csv") if dataset else None
+        if not path or not path.is_file():
+            return []
+        with path.open(encoding="utf-8", newline="") as stream:
+            return list(csv.DictReader(stream))
+
     @app.post("/api/media/datasets")
     def add_dataset(body: Dataset, actor=Depends(session)):
         try:
