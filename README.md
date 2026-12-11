@@ -194,7 +194,7 @@ make ui                                                                         
 .venv/bin/python data/regional.py --seed 42 --out data/out/constant/regional
 .venv/bin/python data/regional_canon.py --lists data/out/constant/regional --out data/out --seed 42
 .venv/bin/python data/dummy_themes.py     # adds the six invented themes; run it again after `make build-out`
-.venv/bin/python data/channels_gen.py     # FAST channels already on air (Tamil only for now): constant/channels.csv and channel_titles.csv
+.venv/bin/python data/channels_gen.py     # 20 FAST channels already on air (Tamil, Telugu, Malayalam, Kannada): constant/channels.csv and channel_titles.csv
 ```
 
 Then in the UI: Data tab, register the dataset (the fingerprint changes), press Test run, open the new run from the report history.
@@ -210,7 +210,7 @@ Then in the UI: Data tab, register the dataset (the fingerprint changes), press 
 - A theme's trend uplift is looked up from `trends_weekly.csv` by the theme's names; no match means 1.00x (the step says so).
 - `tests/test_regional_data.py` is sensitive to its seed (a small random sample must contain every contract case).
 - Registering a dataset fingerprints the file *names* only. Rewriting a file's contents (for example `channels.csv`) is not picked up if the names are unchanged: the old snapshot in `runs/media-studio/datasets/` is reused. Add or rename a file, or delete that snapshot and its dataset record, to force a new one.
-- `data/channels_gen.py` writes Tamil channels only (`LANGUAGES = ("ta",)`); add a code there to show other languages.
+- `data/channels_gen.py` writes 20 channels: five each for Tamil, Telugu, Malayalam and Kannada (`LANGUAGES`, `BRANDS`, `STYLES`), each with a language and a state. Hindi has none. Only Tamil topics are trending in the data, so other languages have an empty `trending_topics`.
 - Git hosting rules are in `AGENTS.md`.
 
 **Ideas not built yet**

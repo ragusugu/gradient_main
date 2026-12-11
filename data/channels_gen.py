@@ -31,16 +31,70 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from scout.theme_match import MIN_SCORE, score  # noqa: E402
 
-LANGUAGES = ("ta",)  # Tamil only for now; add a language code to show its channels too
+LANGUAGES = (
+    "ta",
+    "te",
+    "ml",
+    "kn",
+)  # Tamil, Telugu, Malayalam and Kannada; add a code (and its row in BRANDS) for another language
 
-# id, name, description, language, genres, age group, launched
+# code -> (language name, film-industry name used in channel names, the state each of its five channels serves)
+BRANDS = {
+    "ta": ("Tamil", "Kollywood", ["IN-TN"] * 5),
+    "te": ("Telugu", "Tollywood", ["IN-AP", "IN-TG", "IN-AP", "IN-TG", "IN-AP"]),
+    "ml": ("Malayalam", "Mollywood", ["IN-KL"] * 5),
+    "kn": ("Kannada", "Sandalwood", ["IN-KA"] * 5),
+}
+# channel name, what it plays, genres, age group (the same five styles in every language)
+STYLES = [
+    (
+        "Classics",
+        "{lang} films and family dramas from the 1990s and 2000s.",
+        ["drama", "family"],
+        "All ages",
+    ),
+    (
+        "Action Zone",
+        "Fast {lang} action and crime films, one gripping story after another.",
+        ["action", "crime"],
+        "16+",
+    ),
+    (
+        "Comedy Club",
+        "{lang} comedies of mistaken identity, weddings and village feuds.",
+        ["comedy"],
+        "12+",
+    ),
+    (
+        "Music Mela",
+        "Concert, folk and film-music stories in {lang}.",
+        ["music", "drama"],
+        "All ages",
+    ),
+    (
+        "Night Shift",
+        "{lang} horror and science-fiction films for late evenings.",
+        ["horror", "sci-fi"],
+        "18+",
+    ),
+]
+# id, name, description, language, state, genres, age group, launched
 CHANNELS = [
-    ("FC01", "Kollywood Classics", "Tamil films and dramas from the 1990s and 2000s, for the whole family.", "ta", ["drama", "family"], "All ages", "2024-03-15"),
-    ("FC02", "Telugu Action Zone", "Fast Telugu action and crime films, one gripping story after another.", "te", ["action", "crime"], "16+", "2024-08-01"),
-    ("FC03", "Family Time", "Gentle family stories and festival favourites in Hindi.", "hi", ["family", "comedy"], "All ages", "2023-11-20"),
-    ("FC04", "Laugh Track", "Comedies of mistaken identity, weddings and village feuds in Malayalam.", "ml", ["comedy"], "12+", "2025-01-10"),
-    ("FC05", "Music Mela", "Concert, folk and film-music stories in Kannada.", "kn", ["music", "drama"], "All ages", "2025-05-05"),
-]  # fmt: skip
+    (
+        f"FC{n:02d}",
+        f"{brand} {style}",
+        text.format(lang=name),
+        code,
+        states[i],
+        genres,
+        age,
+        f"{2023 + (n % 3)}-{1 + (n * 5) % 12:02d}-{1 + (n * 7) % 28:02d}",
+    )
+    for n, (code, (name, brand, states), i, (style, text, genres, age)) in enumerate(
+        ((c, b, i, st) for c, b in BRANDS.items() for i, st in enumerate(STYLES)),
+        start=1,
+    )
+]
 PICK_FILMS, PICK_SERIES = 28, 3
 
 
@@ -85,10 +139,16 @@ def main(out: Path, seed: int) -> None:
     trends = read(output / "top_trends.csv")
 
     channels, links = [], []
-    for cid, name, text, lang, genres, age, launched in CHANNELS:
+    for cid, name, text, lang, state, genres, age, launched in CHANNELS:
         if lang not in LANGUAGES:
             continue
-        pool = [t for t in titles if t["language"] == lang and t["genre"] in genres]
+        pool = [
+            t
+            for t in titles
+            if t["language"] == lang
+            and t["production_state"] == state
+            and t["genre"] in genres
+        ]
         films = sorted(
             (t for t in pool if t["kind"] == "film"), key=lambda t: t["title_id"]
         )
@@ -142,7 +202,7 @@ def main(out: Path, seed: int) -> None:
             key=lambda r: -float(r["trend_score"]),
         )[:3]
         channels.append({
-            "channel_id": cid, "name": name, "description": text, "language": lang, "genres": "|".join(genres), "age_group": age,
+            "channel_id": cid, "name": name, "description": text, "language": lang, "language_name": BRANDS[lang][0], "state": state, "genres": "|".join(genres), "age_group": age,
             "launched": launched, "titles": sum(len(m) for _, m in units.values()), "month": month, "viewing_hours": round(total, 1),
             "most_viewed": best[0], "most_viewed_hours": round(best[1], 1),
             "most_viewed_theme": top_theme[1] if top_theme[0] >= MIN_SCORE else "",

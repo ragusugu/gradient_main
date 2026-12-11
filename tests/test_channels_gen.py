@@ -27,6 +27,7 @@ def test_profit_is_revenue_minus_streaming_and_most_viewed_is_the_top_title(
             "series_id": "",
             "title": f"Film {i}",
             "language": "ta",
+            "production_state": "IN-TN",
             "genre": "drama",
             "release_year": 2000 + i,
             "synopsis": "a police inspector story",
@@ -111,6 +112,21 @@ def test_profit_is_revenue_minus_streaming_and_most_viewed_is_the_top_title(
     revenue = hours * 10 * 0.5 * 200 / 1000
     assert float(row["revenue_usd"]) == revenue and float(row["cost_usd"]) == 30 * 100
     assert float(row["last_profit_usd"]) == revenue - 3000
+    assert row["language_name"] == "Tamil" and row["state"] == "IN-TN"
     assert {
         r["title_id"] for r in csv.DictReader((tmp_path / "channel_titles.csv").open())
     } == {t["title_id"] for t in titles}
+
+
+def test_there_are_twenty_channels_five_for_each_of_four_languages_with_a_state() -> (
+    None
+):
+    assert (
+        len(channels_gen.CHANNELS) == 20
+        and len({c[0] for c in channels_gen.CHANNELS}) == 20
+    )
+    for code in channels_gen.LANGUAGES:
+        mine = [c for c in channels_gen.CHANNELS if c[3] == code]
+        assert len(mine) == 5 and all(
+            c[4] in channels_gen.BRANDS[code][2] for c in mine
+        )
