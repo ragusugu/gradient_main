@@ -168,7 +168,7 @@ export const kindOf = (id: KindId | null | undefined) => kinds.find((k) => k.id 
 /** read · aggregate · compare · check · ai · approval · deliver */
 export type SubjectBlockType = "read" | "aggregate" | "compare" | "check" | "ai" | "approval" | "deliver";
 
-export type SubjectBlock = { id: string; name: string; type: SubjectBlockType; description: string };
+export type SubjectBlock = { id: string; name: string; type: SubjectBlockType; description: string; /** Its own settings, when the type's default ones do not fit */ fields?: import("./studio-mock").FieldDef[] };
 
 export type SubjectArea = {
   id: string;
@@ -189,7 +189,7 @@ export type BusinessArea = {
   subjectAreas: SubjectArea[];
 };
 
-const sb = (id: string, name: string, type: SubjectBlockType, description: string): SubjectBlock => ({ id, name, type, description });
+const sb = (id: string, name: string, type: SubjectBlockType, description: string, fields?: SubjectBlock["fields"]): SubjectBlock => ({ id, name, type, description, ...(fields ? { fields } : {}) });
 
 export const industry = "Retail";
 
@@ -198,11 +198,38 @@ export const businessAreas: BusinessArea[] = [
     id: "media", name: "Media and Entertainment", icon: ChartColumnIcon,
     approverRole: "Programming head", breakdowns: ["territory", "genre", "launch week"],
     subjectAreas: [
-      { id:"media-archive", name:"Archive catalogue", icon:ChartColumnIcon, goldTables:["titles"], kpis:["Slot hours"], blocks:[sb("load_kpis","Load catalogue","read","Public archive inputs."),sb("infer_genre","Infer genre","aggregate","Correct noisy catalogue genres.")] },
-      { id:"media-rights", name:"Rights and contracts", icon:ChartColumnIcon, goldTables:["contracts","title_contracts","rights_queue","territories"], kpis:["Rights clearance"], blocks:[sb("decide_rights","Decide FAST rights","check","Territory-specific source-cited rights decisions.")] },
-      { id:"media-demand", name:"Audience demand", icon:ChartColumnIcon, goldTables:["viewing_monthly","topics","trends_weekly","events"], kpis:["Trend uplift"], blocks:[sb("spot_themes","Spot themes","aggregate","Demand and event-supported opportunities.")] },
-      { id:"media-economics", name:"Ad economics", icon:ChartColumnIcon, goldTables:["ad_demand_weekly","costs","viewing_monthly"], kpis:["Revenue","Cost","Margin"], blocks:[sb("forecast_economics","Forecast economics","compare","USD revenue versus cost.")] },
-      { id:"media-programming", name:"Channel programming and launch", icon:ChartColumnIcon, goldTables:["titles","rights_queue","costs"], kpis:["Slot hours"], blocks:[sb("schedule_channel","Build seven-day schedule","aggregate","Rights-cleared complete launch week."),sb("programming_head_approval","Programming-head approval","approval","Approve the exact local package.")] },
+      { id:"media-trends", name:"Trends", icon:ChartColumnIcon, goldTables:["trend_topics","trend_events","trend_videos","trend_interest","trend_snapshots"], kpis:["Trend uplift"], blocks:[
+        sb("load_prompts","Load the prompts","read","The agents' instructions (prompts/*.md), as one step: the texts go on to the blocks that ask an agent, and a run may use its own text."),
+        sb("trends_load_topics","Load the topics","read","The topics the saved collection found, for the chosen regions."),
+        sb("trends_load_news","Load the news","read","Articles that explain why a topic trends, and the events they belong to."),
+        sb("trends_load_searches","Load the Google searches","read","How much each region searched each topic on Google."),
+        sb("trends_load_videos","Load the YouTube videos","read","The videos the regions' topics bring up, with their views."),
+        sb("trends_load_trending","Load the trending lists","read","Google's trending-now lines for each region."),
+        sb("trends_build_records","Build the records","aggregate","One record for each thing searched, watched or read."),
+        sb("trends_tag_records","Tag the records","ai","A model gives each record a theme, a film and names; saved answers and the avoid list apply."),
+        sb("trends_check_records","Check the tags (agent)","check","An agent drops any theme or name the record's own text does not support."),
+        sb("trends_write","Write trends.csv","deliver","The only file the pipeline writes."),
+      ] },
+      { id:"media-fast", name:"FAST channels", icon:ChartColumnIcon, goldTables:["channels","telecast_history","trend_themes","events"], kpis:["Slot hours","Revenue"], blocks:[
+        sb("load_prompts","Load the prompts","read","The agents' instructions (prompts/*.md), as one step: the texts go on to the blocks that ask an agent, and a run may use its own text."),
+        sb("fast_filter_themes","Filter the themes","ai","Trend themes and festival themes go through the code filter and then the agent filter."),
+        sb("fast_split_movies","Split the movies","aggregate","Matches titles to the kept themes by genre, story words and people."),
+        sb("fast_time_slots","Find the time slots","aggregate","Which part of the day films and episodes are watched most on each channel."),
+        sb("fast_rights_split","Split by channel and rights","check","Which titles each channel may air, checked with the contract tool."),
+        sb("fast_title_status","Pause poor titles","check","A title that performs poorly rests, is tried again, and is retired if still poor."),
+        sb("fast_schedule_pool","Choose the themes","aggregate","The usable titles of each channel and the themes planned by the 20% rule."),
+        sb("fast_schedule_week","Plan the week","ai","The agent plans each day; code checks every rule."),
+        sb("fast_ad_plan","Plan the ads","ai","Ads, promos and the gold, silver and bronze mix of every break."),
+      ] },
+      { id:"media-predict", name:"Coming events", icon:ChartColumnIcon, goldTables:["events","channels"], kpis:["Trend uplift"], blocks:[
+        sb("load_prompts","Load the prompts","read","The agents' instructions (prompts/*.md), as one step: the texts go on to the blocks that ask an agent, and a run may use its own text."),
+        sb("predict_find_events","Find the coming events","read","The festivals, ceremonies and national days ahead for each channel's language and state."),
+        sb("predict_read_themes","Read the channel themes","read","The themes each channel holds, with their hours, and which it plans."),
+        sb("predict_match_rules","Match by the rules","aggregate","Which themes share words with each event (the checked baseline)."),
+        sb("predict_ask_agent","Ask the agent","ai","The agent says which themes fit each event; code checks every answer."),
+        sb("predict_decide","Decide the themes","check","The agent's checked answer, else the rule match, else none."),
+        sb("predict_write","Write the results","deliver","One file for each channel in the run's folder."),
+      ] },
     ],
   },
   {

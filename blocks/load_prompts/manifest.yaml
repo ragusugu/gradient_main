@@ -1,0 +1,41 @@
+name: load_prompts
+version: 1.0.0
+description: 'Connects the agent prompts (prompts/*.md) to a pipeline: the texts go on to the blocks that
+  ask an agent, and a run may use its own text.'
+use_when:
+- A pipeline has agents and their instructions should be one visible step.
+not_for:
+- Asking an agent.
+inputs: []
+outputs:
+- name: prompts
+  type: dict[str, str]
+  description: ''
+- name: placeholders
+  type: dict[str, list[str]]
+  description: ''
+- name: summary
+  type: str
+  description: ''
+data_needed:
+- what the blocks before it hand on
+writes: []
+needs_approval: false
+settings:
+  names:
+    default:
+    - theme_filter_agent
+    - schedule_day_agent
+    - ad_planner_agent
+    - event_theme_agent
+    - trends_tag_agent
+    - trends_check_agent
+    description: The prompt files to load, by name (prompts/<name>.md).
+    type: list
+  overrides:
+    default: {}
+    description: A prompt name and the text to use for it in this run, instead of its file. The file is
+      not changed.
+    type: text
+use_case_types:
+- decision_intelligence

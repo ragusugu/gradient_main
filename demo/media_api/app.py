@@ -1,7 +1,6 @@
 """Local Media API: persisted specs, isolated workers, evidence and digest-bound approvals."""
 # ruff: noqa: B008 -- FastAPI dependency markers intentionally use default calls.
 
-import csv
 import hashlib
 import json
 import math
@@ -11,7 +10,7 @@ import secrets
 import subprocess
 import sys
 import time
-from datetime import date, datetime, timedelta
+from datetime import date, timedelta
 from pathlib import Path
 from typing import Any, Literal
 
@@ -26,8 +25,9 @@ from demo.media_api.datasets import (
     fingerprint,
     register,
 )
+from demo.media_api import fast_routes
 from demo.media_api.repository import Repository
-from usecase.run import UseCase, load_block, run_usecase
+from usecase.run import UseCase, load_block
 
 
 class Body(BaseModel):
@@ -57,10 +57,9 @@ class MediaDefinition(Body):
     subjects: list[
         Literal[
             "media-archive",
-            "media-rights",
-            "media-demand",
-            "media-economics",
-            "media-programming",
+            "media-fast",
+            "media-predict",
+            "media-trends",
         ]
     ] = Field(default_factory=list, max_length=5)
     kpis: list[
@@ -90,45 +89,45 @@ class StartRun(Body):
     request_key: str = Field(min_length=8, max_length=100)
 
 
-class ProposalWrite(Body):
-    revision: int
-    channel_ids: list[str] = []
+PIPELINES = {"fast": "usecase/usecase.yaml", "predict": "usecase/predict.yaml", "trends": "usecase/trends.yaml"}
+STARTERS = {"fast": ("fast_filter_themes",), "predict": ("predict_find_events",)}  # the block that makes the run folder
+PIPELINE_OF_NAME = {"fast_channels": "fast", "fast_predict": "predict", "fast_trends": "trends"}
 
 
-class Decision(Body):
-    digest: str
-    approve: bool
-    reason: str = Field(default="", max_length=1000)
+def canonical(pipeline: str = "fast"):
+    return yaml.safe_load((ROOT / PIPELINES[pipeline]).read_text(encoding="utf-8"))
 
 
-def canonical():
-    return yaml.safe_load((ROOT / "usecase/usecase.yaml").read_text(encoding="utf-8"))
+def pipeline_of(workflow) -> str:
+    """Which pipeline a workflow is: by the name of its use case (the FAST channels, or the predict pipeline)."""
+    return PIPELINE_OF_NAME.get((workflow or {}).get("name", ""), "fast")
 
 
 def compile_workflow(value):
-    baseline = canonical()
+    """The FAST pipeline with the settings the draft carries. Steps, blocks and their order are fixed; a setting may change when
+    the block's settings model accepts it (type and bounds) and the shapes that need more than a type (mixes add up to 1) hold."""
+    from fastlib import settings_spec
+
+    baseline = canonical(pipeline_of(value))
     spec = UseCase.model_validate(value)
     if [s.id for s in spec.steps] != [s["id"] for s in baseline["steps"]]:
-        raise ValueError("Required Media stages/order cannot be removed or bypassed")
+        raise ValueError("Required FAST stages/order cannot be removed or bypassed")
+    steps = []
     for stage, expected in zip(spec.steps, baseline["steps"], strict=True):
         if (
             stage.block != expected.get("block")
             or stage.type != expected.get("type", "block")
             or stage.inputs != expected.get("inputs", {})
         ):
-            raise ValueError(
-                f"{stage.id}: protected block, dependencies or approval changed"
-            )
+            raise ValueError(f"{stage.id}: protected block or dependencies changed")
         if stage.block:
             block = load_block(ROOT / "blocks", stage.block)
             block.block.settings_model.model_validate(stage.settings)
-            if stage.settings != expected.get("settings", {}):
-                # Fixed judging/business rules remain protected in the first connected template.
-                raise ValueError(
-                    f"{stage.id}: canonical settings are fixed in this template"
-                )
-    if spec.results != baseline["results"] or spec.blocks_dir != "blocks":
-        raise ValueError("Canonical results and installed block directory are required")
+            settings_spec.validate(stage.settings)
+        steps.append({**expected, "settings": dict(stage.settings)} if stage.settings else dict(expected))
+    if spec.blocks_dir != "blocks":
+        raise ValueError("The installed block directory is required")
+    baseline["steps"] = steps
     baseline["description"] = value.get("description", baseline.get("description", ""))
     return baseline
 
@@ -144,45 +143,6 @@ def create_app(state_dir: Path | None = None, launch_workers=True):
     repo = Repository(state_dir)
     app = FastAPI(title="ROIzor Media Studio", version="1.0.0")
     app.state.repo = repo
-    # This local service uses one API process. Recover interrupted outbox publication on restart.
-    for interrupted in repo.list("emission"):
-        if interrupted["state"] != "writing":
-            continue
-        final = ROOT / "outbox/media" / interrupted["id"]
-        manifest = final / "manifest.json"
-        receipt = (
-            json.loads(manifest.read_text(encoding="utf-8"))
-            if manifest.is_file()
-            else None
-        )
-        if (
-            receipt
-            and receipt.get("digest") == interrupted["body"].get("digest")
-            and all(
-                (final / name).is_file()
-                and hashlib.sha256((final / name).read_bytes()).hexdigest() == sha
-                for name, sha in receipt.get("files", {}).items()
-            )
-        ):
-            repo.put(
-                "emission",
-                interrupted["id"],
-                interrupted["owner"],
-                "published",
-                receipt,
-            )
-        else:
-            repo.put(
-                "emission",
-                interrupted["id"],
-                interrupted["owner"],
-                "interrupted",
-                {
-                    "digest": interrupted["body"].get("digest"),
-                    "error": "API restarted before publication; explicit retry required",
-                },
-            )
-
     @app.middleware("http")
     async def local_origin(request: Request, call_next):
         origin = request.headers.get("origin")
@@ -235,35 +195,8 @@ def create_app(state_dir: Path | None = None, launch_workers=True):
                 )
             return job
 
-    def job_results(job):
-        if job["state"] != "complete":
-            raise HTTPException(409, "Run is not complete")
-        raw = (state_dir / "jobs" / job["id"] / "results.json").read_bytes()
-        if hashlib.sha256(raw).hexdigest() != job["body"].get("results_sha256"):
-            raise HTTPException(409, "Run artifacts changed; run again")
-        return json.loads(raw)
-
-    def current_proposal(proposal, db=None):
-        body = proposal["body"]
-        spec = repo.get("spec", body["spec_id"], db)
-        snapshot = body["snapshot"]
-        dataset = repo.get("dataset", snapshot["dataset_id"], db)
-        if time.time() >= body["expires"]:
-            raise HTTPException(409, "Proposal expired")
-        if (
-            not spec
-            or spec["revision"] != body["revision"]
-            or code_fingerprint() != snapshot["code_fingerprint"]
-            or fingerprint(Path(dataset["body"]["path"]))
-            != snapshot["dataset_fingerprint"]
-        ):
-            raise HTTPException(409, "Proposal stale: run the current revision again")
-        if digest(snapshot) != body["digest"]:
-            raise HTTPException(409, "Proposal digest mismatch")
-        return body
-
     def checked_layout(layout):
-        allowed = {s["id"] for s in canonical()["steps"]}
+        allowed = {s["id"] for p in PIPELINES for s in canonical(p)["steps"]}
         for ident, position in layout.items():
             if (
                 ident not in allowed
@@ -364,8 +297,8 @@ def create_app(state_dir: Path | None = None, launch_workers=True):
         return {"ok": True}
 
     @app.get("/api/media/catalog")
-    def catalog(actor=Depends(session)):
-        flow = canonical()
+    def catalog(pipeline: str = Query("fast", pattern="^(fast|predict|trends)$"), actor=Depends(session)):
+        flow = canonical(pipeline)
         blocks = []
         for stage in flow["steps"]:
             if not stage.get("block"):
@@ -404,6 +337,43 @@ def create_app(state_dir: Path | None = None, launch_workers=True):
                 "Ad economics",
                 "FAST channel launch",
             ],
+        }
+
+    @app.get("/api/media/setup")
+    def setup(dataset_id: str = "", pipeline: str = Query("fast", pattern="^(fast|predict|trends)$"), actor=Depends(session)):
+        """What the FAST pipeline reads and is set by, from the real manifests: every block with every setting."""
+        dataset = None
+        if dataset_id:
+            found = owned("dataset", dataset_id, actor)
+            folder = Path(found["body"]["path"])
+            try:
+                stale = fingerprint(ROOT / found["body"]["source"]) != found["body"]["fingerprint"]
+            except (OSError, ValueError):
+                stale = True
+            meta = found["body"]["meta"]
+            params = meta.get("params") or {}
+            start = date.fromisoformat(meta["as_of_date"]) + timedelta(days=int(params.get("launch_offset_days", 7)))
+            dataset = {
+                "id": found["id"],
+                "source": found["body"]["source"],
+                "asOf": meta["as_of_date"],
+                "launchWeek": [start.isoformat(), (start + timedelta(days=int(params.get("launch_days", 7)) - 1)).isoformat()],
+                "fingerprint": found["body"]["fingerprint"][:12],
+                "stale": stale,
+                "inventory": found["body"]["inventory"],
+                "files": sorted(p.name for p in folder.glob("*.csv")),
+            }
+        provider = os.environ.get("MODEL_PROVIDER", "").strip().lower()
+        return {
+            "workflow": fast_routes.workflow(pipeline),
+            "dataset": dataset,
+            "model": {
+                "enabled": os.environ.get("MEDIA_ENABLE_MODEL") == "1",
+                "provider": provider or "offline",
+                "id": os.environ.get("MODEL_ID", "") if provider else "",
+                "budgetUsd": os.environ.get("MODEL_BUDGET_USD", ""),
+                "role": "the agent filters themes, plans each day of the week and plans the ads; code checks every answer and a rule-based builder takes over when the agent cannot",
+            },
         }
 
     @app.post("/api/media/datasets")
@@ -502,6 +472,33 @@ def create_app(state_dir: Path | None = None, launch_workers=True):
             "steps": len(current["body"]["workflow"]["steps"]),
         }
 
+    def runnable_workflow(saved):
+        """A draft saved under an older edition of the template (a step added, a setting changed) runs on today's."""
+        try:
+            return compile_workflow(saved)
+        except ValueError:
+            ids = [s["id"] for s in saved.get("steps", [])]
+            which = pipeline_of(saved)
+            if set(ids) <= {s["id"] for s in canonical(which)["steps"]}:
+                return compile_workflow(canonical(which))
+            raise
+
+    def with_run(workflow, dataset, job_id):
+        """The step that starts the run's folder gets its own folder (runs/fast/<job id> or runs/predict/<job id>); a FAST run also gets the registered snapshot."""
+        which = pipeline_of(workflow)
+        first = next((s for s in workflow["steps"] if s.get("block") in STARTERS.get(which, ())), None)
+        if first is None:
+            return workflow  # the Trends pipeline writes trends.csv into data/out and needs no run folder
+        if which == "predict":
+            first["settings"] = {**first.get("settings", {}), "run_dir": f"runs/predict/{job_id}"}
+        else:
+            first["settings"] = {
+                **first.get("settings", {}),
+                "dataset_dir": str(Path(dataset["body"]["path"]).relative_to(ROOT)),
+                "run_dir": f"runs/fast/{job_id}",
+            }
+        return workflow
+
     @app.post("/api/media/specs/{ident}/runs", status_code=202)
     def start_run(ident: str, body: StartRun, actor=Depends(session)):
         spec = owned("spec", ident, actor)
@@ -537,7 +534,9 @@ def create_app(state_dir: Path | None = None, launch_workers=True):
                 "revision": body.revision,
                 "dataset_id": dataset["id"],
                 "dataset_as_of": dataset["body"]["meta"]["as_of_date"],
-                "workflow": compile_workflow(spec["body"]["workflow"]),
+                "workflow": with_run(runnable_workflow(spec["body"]["workflow"]), dataset, job_id),
+                "workspace": job_id,
+                "pipeline": pipeline_of(spec["body"]["workflow"]),
                 "code_fingerprint": code_fingerprint(),
                 "request_key": body.request_key,
             }
@@ -595,264 +594,6 @@ def create_app(state_dir: Path | None = None, launch_workers=True):
                 )
             return public(job)
 
-    @app.get("/api/media/runs/{ident}/records/{kind}")
-    def records(
-        ident: str,
-        kind: str,
-        offset: int = Query(default=0, ge=0),
-        limit: int = Query(default=50, ge=1, le=200),
-        territory: str = "",
-        label: str = "",
-        channel_id: str = "",
-        q: str = Query(default="", max_length=80),
-        day: str = Query(default="", pattern=r"^(\d{4}-\d{2}-\d{2})?$"),
-        actor=Depends(session),
-    ):
-        if kind not in ("rights", "channels", "schedule", "titles"):
-            raise HTTPException(404, "Unknown record type")
-        result = job_results(owned("job", ident, actor))
-        rows = result["records"].get(kind, [])
-        rows = [
-            r
-            for r in rows
-            if (not territory or r.get("territory") == territory)
-            and (not label or r.get("rights", r.get("decision")) == label)
-            and (not channel_id or r.get("channel_id") == channel_id)
-            and (not day or str(r.get("start_ts", "")).startswith(day))
-            and (
-                not q
-                or any(
-                    q.lower() in str(v).lower()
-                    for k, v in r.items()
-                    if k != "evidence" and isinstance(v, (str, int, float))
-                )
-            )
-        ]
-        return {
-            "total": len(rows),
-            "offset": offset,
-            "items": rows[offset : offset + limit],
-        }
-
-    @app.get("/api/media/runs/{ident}/summary")
-    def summary(ident: str, actor=Depends(session)):
-        result = job_results(owned("job", ident, actor))
-        rights = result["records"]["rights"]
-        channels = result["records"]["channels"]
-        go = [c for c in channels if c["decision"] == "go"]
-        days = sorted({str(r["start_ts"])[:10] for r in result["records"]["schedule"]})
-        return {
-            "launch_week": [days[0], days[-1]] if days else None,
-            "rights_counts": {
-                label: sum(r["rights"] == label for r in rights)
-                for label in ("cleared", "not_cleared", "unclear")
-            },
-            "queue_pairs": len(rights),
-            "candidate_channels": len(channels),
-            "go_channels": len(go),
-            "schedule_slots": len(result["records"]["schedule"]),
-            "go_revenue_usd": sum(c["revenue"] for c in go),
-            "go_cost_usd": sum(c["cost"] for c in go),
-            "model_calls": result["model_calls"],
-            "cost_usd": result["cost_usd"],
-            "runtime_s": result["runtime_s"],
-        }
-
-    @app.get("/api/media/runs/{ident}/insights")
-    def insights(ident: str, actor=Depends(session)):
-        """Totals for the launch report's charts, from the saved results only."""
-        result = job_results(owned("job", ident, actor))
-        rights = result["records"]["rights"]
-        labels = ("cleared", "unclear", "not_cleared")
-        by_territory: dict[str, dict[str, int]] = {}
-        by_reason: dict[tuple[str, str], int] = {}
-        for r in rights:
-            row = by_territory.setdefault(r["territory"], dict.fromkeys(labels, 0))
-            row[r["rights"]] = row.get(r["rights"], 0) + 1
-            key = (r["rights"], r.get("reason") or "No reason recorded")
-            by_reason[key] = by_reason.get(key, 0) + 1
-        days: dict[str, dict[str, float]] = {}
-        for slot in result["records"]["schedule"]:
-            try:
-                start = datetime.fromisoformat(slot["start_ts"])
-                end = datetime.fromisoformat(slot["end_ts"])
-            except ValueError:
-                continue
-            channel = days.setdefault(slot["channel_id"], {})
-            # A slot that runs past midnight counts on both days, split at midnight
-            while start < end:
-                midnight = datetime.combine(start.date(), datetime.min.time())
-                cut = min(end, midnight + timedelta(days=1))
-                day = start.date().isoformat()
-                channel[day] = (
-                    channel.get(day, 0) + (cut - start).total_seconds() / 3600
-                )
-                start = cut
-        return {
-            "rights_by_territory": sorted(
-                ({"territory": t, **c} for t, c in by_territory.items()),
-                key=lambda x: -(x["cleared"] + x["unclear"] + x["not_cleared"]),
-            ),
-            "rights_by_reason": sorted(
-                (
-                    {"label": label, "reason": reason, "count": n}
-                    for (label, reason), n in by_reason.items()
-                ),
-                key=lambda x: -x["count"],
-            ),
-            "schedule_hours_by_day": {
-                ch: [{"day": d, "hours": round(h, 2)} for d, h in sorted(v.items())]
-                for ch, v in days.items()
-            },
-        }
-
-    @app.get("/api/media/runs/{ident}/timeline")
-    def timeline(ident: str, channel_id: str, actor=Depends(session)):
-        """A channel's launch week as day rows of programme blocks, split at midnight."""
-        job = owned("job", ident, actor)
-        result = job_results(job)
-        slots = [
-            s
-            for s in result["records"]["schedule"]
-            if s.get("channel_id") == channel_id
-        ]
-        wanted = {s["title_id"] for s in slots}
-        meta: dict[str, dict[str, Any]] = {}
-        dataset = repo.get("dataset", job["body"]["dataset_id"])
-        if dataset:
-            path = Path(dataset["body"]["path"]) / "titles.csv"
-            with path.open(encoding="utf-8", newline="") as stream:
-                for row in csv.DictReader(stream):
-                    if row["title_id"] in wanted:
-                        meta[row["title_id"]] = {
-                            "kind": row.get("kind") or "",
-                            "genre": row.get("genre") or "",
-                            "year": row.get("year") or "",
-                            "series_id": row.get("series_id") or "",
-                            "episode_no": row.get("episode_no") or "",
-                        }
-        days: dict[str, list[dict[str, Any]]] = {}
-        for slot in sorted(slots, key=lambda s: s["start_ts"]):
-            try:
-                start = datetime.fromisoformat(slot["start_ts"])
-                end = datetime.fromisoformat(slot["end_ts"])
-            except ValueError:
-                continue
-            info = {
-                "title_id": slot["title_id"],
-                "start_ts": slot["start_ts"],
-                "end_ts": slot["end_ts"],
-                **meta.get(slot["title_id"], {}),
-            }
-            while start < end:
-                midnight = datetime.combine(start.date(), datetime.min.time())
-                cut = min(end, midnight + timedelta(days=1))
-                days.setdefault(start.date().isoformat(), []).append(
-                    {
-                        **info,
-                        "from_h": round((start - midnight).total_seconds() / 3600, 4),
-                        "to_h": round((cut - midnight).total_seconds() / 3600, 4),
-                    }
-                )
-                start = cut
-        return {
-            "channel_id": channel_id,
-            "days": [{"day": d, "blocks": b} for d, b in sorted(days.items())],
-        }
-
-    @app.get("/api/media/runs/{ident}/evidence")
-    def evidence(ident: str, source: str, evidence_id: str, actor=Depends(session)):
-        job = owned("job", ident, actor)
-        data = repo.get("dataset", job["body"]["dataset_id"])["body"]
-        folder = Path(data["path"])
-        if re.fullmatch(r"contracts/C\d{4}\.md", source):
-            cid = Path(source).stem
-            if not re.fullmatch(re.escape(cid) + r" (?:A\d+ )?§\d+\.\d+", evidence_id):
-                raise HTTPException(422, "Invalid clause ref")
-            text = (folder / source).read_text(encoding="utf-8")
-            label = evidence_id[len(cid) + 1 :]
-            if not any(line.startswith(label + " ") for line in text.splitlines()):
-                raise HTTPException(404, "Clause not found")
-            return {"source": source, "id": evidence_id, "text": text}
-        fields = {
-            "titles.csv": ["title_id"],
-            "viewing_monthly.csv": ["title_id", "territory", "month"],
-            "trends_weekly.csv": ["topic", "territory", "week"],
-            "ad_demand_weekly.csv": ["genre", "territory", "week"],
-            "events.csv": ["event_id"],
-        }
-        if source not in fields:
-            raise HTTPException(422, "Noncanonical evidence source")
-        with (folder / source).open(encoding="utf-8", newline="") as stream:
-            row = next(
-                (
-                    r
-                    for r in csv.DictReader(stream)
-                    if "|".join(r[k] for k in fields[source]) == evidence_id
-                ),
-                None,
-            )
-        if row is None:
-            raise HTTPException(404, "Evidence row not found")
-        return {"source": source, "id": evidence_id, "row": row}
-
-    @app.get("/api/media/runs/{ident}/dashboard")
-    def dashboard(ident: str, actor=Depends(session)):
-        job = owned("job", ident, actor)
-        job_results(job)
-        data = repo.get("dataset", job["body"]["dataset_id"])["body"]
-        folder = Path(data["path"])
-        as_of = date.fromisoformat(data["meta"]["as_of_date"])
-        weeks = {}
-        for filename, fields in [
-            ("trends_weekly.csv", ("search_interest",)),
-            ("ad_demand_weekly.csv", ("fill_rate", "cpm")),
-        ]:
-            with (folder / filename).open(encoding="utf-8", newline="") as stream:
-                for row in csv.DictReader(stream):
-                    week = date.fromisoformat(row["week"])
-                    if week > as_of:
-                        continue
-                    bucket = weeks.setdefault(week, {})
-                    for field in fields:
-                        values = bucket.setdefault(field, [0.0, 0])
-                        values[0] += float(row[field])
-                        values[1] += 1
-        series = {}
-        for period in ("week", "month", "quarter"):
-            groups = {}
-            for week, values in sorted(weeks.items()):
-                label = (
-                    week.isoformat()
-                    if period == "week"
-                    else week.strftime("%Y-%m")
-                    if period == "month"
-                    else f"{week.year}-Q{(week.month - 1) // 3 + 1}"
-                )
-                bucket = groups.setdefault(
-                    label, {"search_interest": [], "fill_rate": [], "cpm": []}
-                )
-                for field in bucket:
-                    total, count = values.get(field, (0, 0))
-                    if count:
-                        bucket[field].append(total / count)
-            series[period] = [
-                {
-                    "period": label,
-                    **{
-                        field: sum(values) / len(values) if values else None
-                        for field, values in bucket.items()
-                    },
-                }
-                for label, bucket in groups.items()
-            ]
-        return {
-            "as_of_date": as_of.isoformat(),
-            "series": series,
-            "sources": ["trends_weekly.csv", "ad_demand_weekly.csv"],
-            "aggregation": "Mean across observed topic/territory or genre/territory rows per week, then mean observed weeks per calendar period; no future weeks",
-        }
-
     @app.get("/api/media/runs/{ident}/steps/{step}/output")
     def step_output(ident: str, step: str, actor=Depends(session)):
         job = owned("job", ident, actor)
@@ -891,229 +632,7 @@ def create_app(state_dir: Path | None = None, launch_workers=True):
             raise HTTPException(404, "Artifact not found")
         return FileResponse(state_dir / "jobs" / ident / name, filename=name)
 
-    @app.post("/api/media/runs/{ident}/proposals")
-    def propose(ident: str, body: ProposalWrite, actor=Depends(session)):
-        job = owned("job", ident, actor)
-        if job["owner"] != actor["email"]:
-            raise HTTPException(403, "Only the run author can request approval")
-        result = job_results(job)
-        spec = owned("spec", job["body"]["spec_id"], actor)
-        if (
-            body.revision != spec["revision"]
-            or body.revision != job["body"]["revision"]
-        ):
-            raise HTTPException(409, "Run revision is stale")
-        channels = [
-            r
-            for r in result["records"]["channels"]
-            if r["decision"] == "go"
-            and (not body.channel_ids or r["channel_id"] in body.channel_ids)
-        ]
-        ids = {c["channel_id"] for c in channels}
-        if not ids or (body.channel_ids and ids != set(body.channel_ids)):
-            raise HTTPException(422, "Select only eligible GO channels")
-        data = repo.get("dataset", job["body"]["dataset_id"])["body"]
-        snapshot = {
-            "channels": channels,
-            "schedule": [
-                r for r in result["records"]["schedule"] if r["channel_id"] in ids
-            ],
-            "rights": result["records"]["rights"],
-            "dataset_id": job["body"]["dataset_id"],
-            "dataset_fingerprint": data["fingerprint"],
-            "code_fingerprint": job["body"]["code_fingerprint"],
-            "revision": body.revision,
-        }
-        value = {
-            "snapshot": snapshot,
-            "digest": digest(snapshot),
-            "revision": body.revision,
-            "spec_id": spec["id"],
-            "run_id": ident,
-            "expires": time.time() + 24 * 3600,
-        }
-        proposal = {"body": value}
-        current_proposal(proposal)
-        proposal_id = digest([spec["id"], value["digest"]])[:24]
-        with repo.db() as db:
-            db.execute("BEGIN IMMEDIATE")
-            existing = repo.get("proposal", proposal_id, db)
-            return existing or repo.put(
-                "proposal", proposal_id, actor["email"], "pending", value, db=db
-            )
-
-    @app.get("/api/media/proposals")
-    def proposals(actor=Depends(session)):
-        values = repo.list(
-            "proposal", None if actor["role"] == "programming_head" else actor["email"]
-        )
-        for proposal in values:
-            receipt = repo.get("emission", proposal["id"])
-            if receipt and receipt["state"] == "published":
-                proposal["body"]["recorded_state"] = proposal["state"]
-                proposal["state"] = "published"
-                proposal["body"]["receipt"] = receipt["body"]
-            elif proposal["state"] in ("pending", "approved"):
-                try:
-                    current_proposal(proposal)
-                except HTTPException as exc:
-                    proposal["body"]["recorded_state"] = proposal["state"]
-                    proposal["state"] = (
-                        "expired"
-                        if proposal["body"]["expires"] <= time.time()
-                        else "stale"
-                    )
-                    proposal["body"]["status_reason"] = exc.detail
-        return values
-
-    @app.post("/api/media/proposals/{ident}/decision")
-    def decision(ident: str, body: Decision, actor=Depends(session)):
-        if actor["role"] != "programming_head":
-            raise HTTPException(403, "Programming-head permission required")
-        with repo.db() as db:
-            db.execute("BEGIN IMMEDIATE")
-            proposal = owned("proposal", ident, actor)
-            if proposal["owner"] == actor["email"]:
-                raise HTTPException(
-                    403,
-                    "A different programming head must approve the author's proposal",
-                )
-            value = current_proposal(proposal, db)
-            if body.digest != value["digest"] or proposal["state"] not in (
-                "pending",
-                "approved",
-                "rejected",
-            ):
-                raise HTTPException(409, "Proposal changed")
-            target = "approved" if body.approve else "rejected"
-            if proposal["state"] != "pending":
-                if proposal["state"] == target:
-                    return proposal
-                raise HTTPException(
-                    409, "Decision is already final; create a new proposal"
-                )
-            value.update(
-                {
-                    "approver": actor["email"],
-                    "reason": body.reason,
-                    "decided_at": time.time(),
-                }
-            )
-            return repo.put("proposal", ident, proposal["owner"], target, value, db=db)
-
-    @app.post("/api/media/proposals/{ident}/emit")
-    def emit(ident: str, actor=Depends(session)):
-        proposal = owned("proposal", ident, actor)
-        value = current_proposal(proposal)
-        if proposal["state"] != "approved":
-            raise HTTPException(409, "Exact proposal must be approved first")
-        with repo.db() as db:
-            db.execute("BEGIN IMMEDIATE")
-            existing = repo.get("emission", ident, db)
-            if existing and existing["state"] == "published":
-                return existing
-            if existing and existing["state"] == "writing":
-                raise HTTPException(409, "Emission already in progress")
-            repo.put(
-                "emission",
-                ident,
-                proposal["owner"],
-                "writing",
-                {"digest": value["digest"]},
-                db=db,
-            )
-        try:
-            staging = ROOT / "outbox/media/.staging" / f"{ident}-{secrets.token_hex(4)}"
-            final = ROOT / "outbox/media" / ident
-            snapshot = value["snapshot"]
-            dataset = repo.get("dataset", snapshot["dataset_id"])["body"]
-            job_folder = state_dir / "jobs" / value["run_id"]
-            spec = {
-                "name": "approved_media_emission",
-                "statement": 7,
-                "blocks_dir": "blocks",
-                "data_dir": dataset["path"],
-                "outbox": str(staging),
-                "steps": [
-                    {
-                        "id": "approval",
-                        "type": "approval",
-                        "message": "Write the persisted approved Media proposal?",
-                    },
-                    {
-                        "id": "launch",
-                        "block": "launch_request",
-                        "inputs": {
-                            "channels": snapshot["channels"],
-                            "schedule": snapshot["schedule"],
-                        },
-                    },
-                ],
-            }
-            path = job_folder / f"emission-{ident}.yaml"
-            path.write_text(yaml.safe_dump(spec, sort_keys=False), encoding="utf-8")
-
-            def ask(_question):
-                refreshed = owned("proposal", ident, actor)
-                return (
-                    "yes"
-                    if refreshed["state"] == "approved"
-                    and current_proposal(refreshed)["digest"] == value["digest"]
-                    else "no"
-                )
-
-            result = run_usecase(
-                path,
-                data_dir=Path(dataset["path"]),
-                dry_run=False,
-                model=None,
-                approve="ask",
-                ask=ask,
-                runs_dir=job_folder / "emission-records",
-                log=lambda line: repo.event(
-                    value["run_id"], {"kind": "emission_log", "text": line}
-                ),
-            )
-            if result.record.status != "ok" or not staging.is_dir():
-                raise ValueError("Approved emission did not finish")
-            files = {
-                p.name: hashlib.sha256(p.read_bytes()).hexdigest()
-                for p in staging.iterdir()
-                if p.is_file()
-            }
-            if len(files) != 2 * len(snapshot["channels"]) + 1:
-                raise ValueError("Outbox package is incomplete")
-            receipt = {
-                "proposal_id": ident,
-                "digest": value["digest"],
-                "files": files,
-                "approver": value["approver"],
-                "path": str(final.relative_to(ROOT)),
-            }
-            (staging / "manifest.json").write_text(
-                json.dumps(receipt, indent=2), encoding="utf-8"
-            )
-            current_proposal(owned("proposal", ident, actor))
-            if final.exists():
-                previous = json.loads(
-                    (final / "manifest.json").read_text(encoding="utf-8")
-                )
-                if previous["digest"] != value["digest"]:
-                    raise ValueError("Existing receipt conflicts with this proposal")
-                receipt = previous
-            else:
-                staging.rename(final)
-            return repo.put("emission", ident, proposal["owner"], "published", receipt)
-        except Exception as exc:
-            repo.put(
-                "emission",
-                ident,
-                proposal["owner"],
-                "interrupted",
-                {"error": str(exc), "digest": value["digest"]},
-            )
-            raise HTTPException(409, str(exc)) from exc
-
+    fast_routes.register(app, session)
     return app
 
 

@@ -1,0 +1,50 @@
+{
+  "accepted": [
+    {
+      "theme": "arrest",
+      "rank": 7,
+      "on_air_hours": 48.0,
+      "share_percent": 28.6
+    },
+    {
+      "theme": "motorcycling",
+      "rank": 8,
+      "on_air_hours": 106.7,
+      "share_percent": 63.5
+    }
+  ],
+  "skipped": [
+    {
+      "theme": "piracy",
+      "rank": 2,
+      "on_air_hours": 25.6,
+      "share_percent": 15.2,
+      "reason": "15% of the week, below the 20% needed"
+    },
+    {
+      "theme": "police",
+      "rank": 9,
+      "on_air_hours": 9.6,
+      "share_percent": 5.7,
+      "reason": "6% of the week, below the 20% needed"
+    },
+    {
+      "theme": "audio leak",
+      "rank": 15,
+      "on_air_hours": 6.4,
+      "share_percent": 3.8,
+      "reason": "4% of the week, below the 20% needed"
+    }
+  ],
+  "open_slot_percent": 40.0,
+  "rescued": [],
+  "channel": "FC02",
+  "week_hours": 168,
+  "min_share_percent": 20.0,
+  "themes_wanted": 4,
+  "break_rule": {
+    "name": "15/10",
+    "segment_minutes": 15,
+    "break_minutes": 10
+  }
+}

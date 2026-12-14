@@ -1,0 +1,37 @@
+name: trends_load_topics
+version: 1.0.0
+description: The topics the saved collection found, for the chosen regions. Starts the run.
+use_when:
+- A run of the Trends pipeline starts.
+not_for:
+- Tagging records.
+inputs: []
+outputs:
+- name: source_dir
+  type: str
+  description: ''
+- name: regions
+  type: list[str]
+  description: ''
+- name: topics
+  type: list[dict[str, str]]
+  description: ''
+- name: summary
+  type: str
+  description: ''
+data_needed:
+- a saved collection folder under data/ (the MCP collection saves it)
+writes: []
+needs_approval: false
+settings:
+  source_dir:
+    default: data/out/live
+    description: The folder of the saved collection (inside data/).
+    type: text
+  regions:
+    default:
+    - IN-TN
+    description: 'The regions to read, by code: IN-TN Tamil Nadu, IN-TG Telangana, IN-AP Andhra Pradesh.'
+    type: list
+use_case_types:
+- decision_intelligence

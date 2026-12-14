@@ -1,0 +1,35 @@
+name: predict_write
+version: 1.0.0
+description: One CSV for each channel in the run's predict folder, and the figures of the run.
+use_when:
+- The suggestions are final and must be saved.
+not_for:
+- Deciding themes.
+inputs:
+- name: workspace
+  type: str
+  description: ''
+- name: rows
+  type: list[ChannelRows]
+  description: ''
+outputs:
+- name: workspace
+  type: str
+  description: ''
+- name: channels
+  type: list[str]
+  description: ''
+- name: summary
+  type: str
+  description: ''
+- name: files
+  type: list[str]
+  description: ''
+data_needed:
+- what the blocks before it hand on
+writes:
+- the run's predict/ folder
+needs_approval: false
+settings: {}
+use_case_types:
+- decision_intelligence

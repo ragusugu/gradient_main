@@ -1,0 +1,81 @@
+name: predict_find_events
+version: 1.0.0
+description: The coming festivals, ceremonies and national days of each channel of the language. Starts
+  the run from a finished FAST workspace.
+use_when:
+- A run of the predict pipeline starts.
+not_for:
+- Choosing themes.
+inputs: []
+outputs:
+- name: workspace
+  type: str
+  description: ''
+- name: source
+  type: str
+  description: ''
+- name: first_day
+  type: str
+  description: ''
+- name: channels
+  type: list[str]
+  description: ''
+- name: events
+  type: list[ChannelEvents]
+  description: ''
+- name: summary
+  type: str
+  description: ''
+data_needed:
+- what the blocks before it hand on
+writes: []
+needs_approval: false
+settings:
+  channel_language:
+    default: ta
+    description: The channels of this language are planned (ta Tamil, te Telugu, ml Malayalam, kn Kannada).
+    type: choice
+    group: scope
+    choices:
+    - ta
+    - te
+    - ml
+    - kn
+  event_lookahead_weeks:
+    default: 12
+    description: How many weeks ahead festivals and other events are looked for.
+    type: int
+    group: events
+    min: 1
+    max: 52
+    unit: weeks
+  event_near_days:
+    default: 14
+    description: An event starting within this many days of the launch week makes its theme source 'event';
+      later ones 'predict'.
+    type: int
+    group: events
+    min: 0
+    max: 120
+    unit: days
+  event_lead_days:
+    default: 3
+    description: Days before an event that its theme is already live.
+    type: int
+    group: events
+    min: 0
+    max: 30
+    unit: days
+  source:
+    default: data/out
+    description: 'The FAST workspace to read: data/out is the current data, or runs/fast/<run> for a finished
+      run (predict only).'
+    type: text
+    group: run
+  run_dir:
+    default: runs/fast/run
+    description: The run's workspace folder, under runs/ (first block only).
+    type: text
+    group: run
+use_case_types:
+- decision_intelligence

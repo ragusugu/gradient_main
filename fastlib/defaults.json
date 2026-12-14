@@ -1,0 +1,110 @@
+{
+  "channel_language": "ta",
+  "plan_themes": 4,
+  "min_theme_share_percent": 20,
+  "recent_days": 14,
+  "pad_max_minutes": 10,
+  "max_spill_minutes": 300,
+  "episode_block_minutes": 120,
+  "every_theme_every_day": true,
+  "agent_retries": 1,
+  "agent_max_steps": 25,
+  "poor_share": 0.4,
+  "poor_min_airings": 3,
+  "pause_weeks": 3,
+  "strikes_to_retire": 2,
+  "expected_model": "ml",
+  "event_lookahead_weeks": 12,
+  "event_near_days": 14,
+  "event_lead_days": 3,
+  "predict_max_themes": 2,
+  "predict_min_word_length": 3,
+  "break_default": "15/10",
+  "rule_15_10_segment": 15,
+  "rule_15_10_break": 10,
+  "rule_20_12_segment": 20,
+  "rule_20_12_break": 12,
+  "spot_seconds": 30,
+  "fill_rate": {
+    "late night": 0.3,
+    "early morning": 0.5,
+    "morning": 0.6,
+    "afternoon": 0.65,
+    "evening": 0.8,
+    "prime time": 0.95,
+    "night": 0.6
+  },
+  "extra_over_expected": 2,
+  "min_share_of_expected": 0.8,
+  "tier_prices": {
+    "gold": 300,
+    "silver": 180,
+    "bronze": 100
+  },
+  "peak_dayparts": [
+    "evening",
+    "prime time"
+  ],
+  "peak_mix": {
+    "gold": 0.6,
+    "silver": 0.3,
+    "bronze": 0.1
+  },
+  "offpeak_mix": {
+    "gold": 0.1,
+    "silver": 0.3,
+    "bronze": 0.6
+  },
+  "tier_tolerance": 0.15,
+  "dayparts": [
+    {
+      "name": "late night",
+      "from": 0,
+      "to": 5,
+      "film": 0.25,
+      "episode": 0.2
+    },
+    {
+      "name": "early morning",
+      "from": 5,
+      "to": 9,
+      "film": 0.5,
+      "episode": 0.9
+    },
+    {
+      "name": "morning",
+      "from": 9,
+      "to": 12,
+      "film": 0.7,
+      "episode": 1.0
+    },
+    {
+      "name": "afternoon",
+      "from": 12,
+      "to": 16,
+      "film": 0.9,
+      "episode": 1.5
+    },
+    {
+      "name": "evening",
+      "from": 16,
+      "to": 19,
+      "film": 1.2,
+      "episode": 1.6
+    },
+    {
+      "name": "prime time",
+      "from": 19,
+      "to": 23,
+      "film": 2.2,
+      "episode": 1.8
+    },
+    {
+      "name": "night",
+      "from": 23,
+      "to": 24,
+      "film": 0.8,
+      "episode": 0.6
+    }
+  ]
+}

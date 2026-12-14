@@ -1,0 +1,89 @@
+title_id,title,year,genre,duration_min,theme,in_plan,airings,hours,avg_hours_per_airing,first_aired,last_aired,days_since,weekday_airings,weekend_airings,weekend_peak_airings,best_daypart
+T0199,Kadal Mazhai,2003,drama,125,death,yes,9,45815.0,5090.6,2026-10-26,2026-12-04,2,9,0,0,evening
+T0210,Raja Nanban 2,1994,drama,133,death,yes,0,0.0,,,,,0,0,0,
+T0318,Mazhai Vetri,1992,drama,123,death,yes,0,0.0,,,,,0,0,0,
+T0526,Oor Vetri,2007,drama,120,death,yes,0,0.0,,,,,0,0,0,
+T0799,Nanban Oor,1994,drama,124,death,yes,4,30025.9,7506.5,2026-10-27,2026-12-05,1,3,1,0,prime time
+T1015,Raja Iravu,2007,drama,105,death,yes,0,0.0,,,,,0,0,0,
+T1103,Nanban Vetri 2,2008,drama,83,death,yes,5,15367.4,3073.5,2026-10-27,2026-12-03,3,4,1,0,morning
+T1168,Rani Amma,2003,drama,135,death,yes,1,2542.7,2542.7,2026-11-10,2026-11-10,26,1,0,0,late night
+T1677,Amma Pookkal,2005,drama,145,death,yes,0,0.0,,,,,0,0,0,
+T1853,Amma Nanban,2001,drama,135,death,yes,4,104713.0,26178.2,2026-10-28,2026-11-18,18,4,0,0,prime time
+T2332,Nanban Mazhai,1996,drama,84,death,yes,1,7433.4,7433.4,2026-11-02,2026-11-02,34,1,0,0,afternoon
+T2470,Thangam Iravu 2,1996,drama,147,death,yes,4,13895.3,3473.8,2026-11-01,2026-12-03,3,3,1,0,afternoon
+T2491,Kalyanam Oor,2006,drama,117,death,yes,0,0.0,,,,,0,0,0,
+T3213,Kadal Thangam 2,2003,drama,132,death,yes,13,183161.6,14089.4,2026-10-31,2026-12-05,1,8,5,1,afternoon
+T3636,Thangam Nilavu,2000,drama,90,death,yes,0,0.0,,,,,0,0,0,
+T3667,Kaadhal Vetri 2,1992,drama,138,death,yes,1,1448.0,1448.0,2026-12-03,2026-12-03,3,1,0,0,late night
+T0843,Kadal Raja 2,2010,drama,147,politics,yes,5,21913.1,4382.6,2026-11-03,2026-12-06,0,2,3,0,afternoon
+T1053,Oor Kadal 2,2010,drama,91,politics,yes,0,0.0,,,,,0,0,0,
+T1282,Thangam Pookkal,2008,drama,139,politics,yes,14,164862.2,11775.9,2026-10-28,2026-12-06,0,11,3,2,prime time
+T1287,Rani Kadal 2,1995,drama,136,politics,yes,2,20536.7,10268.4,2026-11-01,2026-11-10,26,1,1,0,afternoon
+T1854,Vaanam Kadal 2,2009,drama,96,politics,yes,4,30895.6,7723.9,2026-11-05,2026-11-17,19,2,2,1,prime time
+T1972,Mazhai Rani,2007,drama,103,politics,yes,11,127112.2,11555.7,2026-10-29,2026-12-05,1,8,3,1,prime time
+T2818,Amma Nilavu 2,2002,drama,125,politics,yes,0,0.0,,,,,0,0,0,
+T3356,Pookkal Kadal 2,2002,drama,82,politics,yes,3,19984.7,6661.6,2026-11-01,2026-11-28,8,0,3,0,evening
+T3359,Kalyanam Vaanam 2,1996,drama,98,politics,yes,2,9585.6,4792.8,2026-11-03,2026-11-07,29,1,1,0,early morning
+T3466,Vaanam Nanban 2,2001,drama,136,politics,yes,0,0.0,,,,,0,0,0,
+T3835,Vaanam Pookkal 2,2006,drama,141,politics,yes,9,81103.3,9011.5,2026-10-26,2026-12-06,0,5,4,1,evening
+T3838,Mazhai Pookkal 2,1996,drama,99,politics,yes,3,24395.1,8131.7,2026-10-26,2026-11-13,23,3,0,0,morning
+T0019,Vetri Oor,1996,drama,143,censor board,no,0,0.0,,,,,0,0,0,
+T0114,Veeran Pookkal 2,1998,drama,104,censor board,no,5,84134.2,16826.8,2026-10-27,2026-12-01,5,5,0,0,prime time
+T0367,Oor Thangam,2007,drama,143,censor board,no,0,0.0,,,,,0,0,0,
+T0459,Mazhai Iravu 2,1996,drama,115,censor board,no,6,117270.8,19545.1,2026-10-27,2026-11-20,16,3,3,1,afternoon
+T0497,Kalyanam Nanban,1999,drama,93,censor board,no,1,3727.2,3727.2,2026-11-23,2026-11-23,13,1,0,0,early morning
+T0637,Rani Thangam,2006,drama,119,casteism,yes,5,26296.1,5259.2,2026-11-08,2026-12-06,0,3,2,0,prime time
+T0803,Nilavu Vetri,2004,drama,108,casteism,yes,21,85463.8,4069.7,2026-10-27,2026-12-05,1,13,8,2,prime time
+T1206,Kalyanam Veeran 2,2000,drama,116,casteism,yes,0,0.0,,,,,0,0,0,
+T1829,Amma Iravu,2002,drama,138,casteism,yes,0,0.0,,,,,0,0,0,
+T2187,Nanban Nilavu,2009,drama,82,casteism,yes,2,4284.7,2142.4,2026-11-05,2026-11-11,25,2,0,0,early morning
+T2606,Oor Amma,2006,drama,125,casteism,yes,2,9636.4,4818.2,2026-11-13,2026-11-29,7,1,1,0,early morning
+T2829,Veeran Vaanam,2000,drama,100,casteism,yes,0,0.0,,,,,0,0,0,
+T2964,Oor Veeran 2,1996,drama,148,casteism,yes,1,1536.3,1536.3,2026-11-18,2026-11-18,18,1,0,0,late night
+T3018,Kalyanam Kaadhal 2,1994,drama,106,casteism,yes,4,41118.0,10279.5,2026-11-05,2026-12-06,0,3,1,0,afternoon
+T3362,Vetri Raja,1994,drama,142,casteism,yes,0,0.0,,,,,0,0,0,
+T3549,Rani Nanban,1996,drama,101,casteism,yes,3,22567.2,7522.4,2026-10-28,2026-11-16,20,2,1,0,afternoon
+T3847,Kadal Rani 2,2007,drama,90,casteism,yes,0,0.0,,,,,0,0,0,
+T0144,Raja Vetri 2,2006,drama,146,birthday,yes,13,156243.4,12018.7,2026-10-26,2026-12-06,0,9,4,0,prime time
+T0441,Kadal Amma,2001,drama,111,birthday,yes,0,0.0,,,,,0,0,0,
+T0555,Kadal Iravu 2,1993,drama,98,birthday,yes,11,135562.8,12323.9,2026-10-26,2026-12-04,2,11,0,0,evening
+T0609,Oor Mazhai,1998,drama,97,birthday,yes,6,105804.9,17634.1,2026-10-31,2026-12-05,1,1,5,2,prime time
+T0813,Oor Raja 2,2001,drama,88,birthday,yes,2,4878.2,2439.1,2026-10-26,2026-11-26,10,2,0,0,afternoon
+T1256,Oor Vaanam 2,2007,drama,109,birthday,yes,3,17537.8,5845.9,2026-10-27,2026-11-29,7,1,2,0,evening
+T1328,Oor Kalyanam 2,1995,drama,140,birthday,yes,0,0.0,,,,,0,0,0,
+T1470,Kadal Vetri,1999,drama,117,birthday,yes,1,8889.0,8889.0,2026-11-24,2026-11-24,12,1,0,0,afternoon
+T1506,Nanban Iravu 2,1997,drama,135,birthday,yes,9,98312.2,10923.6,2026-10-27,2026-11-29,7,6,3,1,prime time
+T2513,Mazhai Nanban,1995,drama,144,birthday,yes,0,0.0,,,,,0,0,0,
+T2584,Nilavu Vaanam,2007,drama,87,birthday,yes,8,50209.3,6276.2,2026-10-30,2026-12-03,3,6,2,0,prime time
+T3046,Mazhai Oor,1995,drama,110,birthday,yes,3,11198.8,3732.9,2026-10-30,2026-11-29,7,2,1,0,early morning
+T3602,Nanban Raja,2004,drama,107,birthday,yes,0,0.0,,,,,0,0,0,
+T0582,Amma Mazhai,2008,drama,127,police,no,2,10285.7,5142.9,2026-11-11,2026-11-29,7,1,1,0,morning
+T0653,Vaanam Nilavu 2,2009,drama,97,police,no,0,0.0,,,,,0,0,0,
+T0051,Nanban Amma,1995,drama,112,television,no,3,27381.2,9127.1,2026-11-12,2026-11-29,7,2,1,1,prime time
+T0820,Kadal Oor 2,2002,drama,131,television,no,1,27754.6,27754.6,2026-11-13,2026-11-13,23,1,0,0,prime time
+T0828,Nilavu Pookkal 2,1994,drama,97,television,no,0,0.0,,,,,0,0,0,
+T0920,Kalyanam Nanban 2,2000,drama,98,television,no,0,0.0,,,,,0,0,0,
+T1072,Amma Kalyanam,2006,drama,113,television,no,1,10856.7,10856.7,2026-11-02,2026-11-02,34,1,0,0,afternoon
+T1143,Thangam Pookkal 2,2007,drama,126,television,no,0,0.0,,,,,0,0,0,
+T1208,Pookkal Iravu,1995,drama,114,television,no,0,0.0,,,,,0,0,0,
+T1652,Kalyanam Thangam 2,2001,drama,122,television,no,3,48119.8,16039.9,2026-10-28,2026-12-04,2,3,0,0,prime time
+T1733,Vaanam Rani,2007,drama,95,television,no,0,0.0,,,,,0,0,0,
+T1766,Oor Iravu,1997,drama,138,television,no,2,6188.6,3094.3,2026-11-11,2026-11-27,9,2,0,0,evening
+T1855,Raja Mazhai 2,2008,drama,134,television,no,7,135848.6,19406.9,2026-10-26,2026-12-04,2,6,1,0,prime time
+T1951,Kaadhal Raja,2005,drama,129,television,no,0,0.0,,,,,0,0,0,
+T2397,Kaadhal Veeran 2,1993,drama,134,television,no,0,0.0,,,,,0,0,0,
+T2560,Veeran Mazhai,2009,drama,126,television,no,1,8783.2,8783.2,2026-11-19,2026-11-19,17,1,0,0,prime time
+T2931,Iravu Thangam 2,2004,drama,121,television,no,0,0.0,,,,,0,0,0,
+T3115,Vetri Oor 2,2006,drama,125,television,no,6,48168.5,8028.1,2026-11-01,2026-12-05,1,3,3,0,morning
+T3730,Amma Kadal,2010,drama,109,television,no,1,1852.9,1852.9,2026-10-30,2026-10-30,37,1,0,0,late night
+T1886,Raja Veeran 2,1993,music,135,temple festival,no,0,0.0,,,,,0,0,0,
+T2202,Raja Rani 2,1995,music,135,temple festival,no,7,77894.9,11127.8,2026-10-30,2026-12-02,4,7,0,0,afternoon
+T2373,Rani Mazhai 2,2010,music,132,temple festival,no,0,0.0,,,,,0,0,0,
+T2462,Thangam Kadal,1992,music,142,temple festival,no,4,44334.3,11083.6,2026-11-08,2026-12-05,1,1,3,1,prime time
+T2593,Kadal Thangam,2004,music,148,temple festival,no,7,60717.7,8674.0,2026-10-30,2026-12-03,3,6,1,1,evening
+T2948,Vaanam Nilavu,2006,music,104,temple festival,no,2,9615.1,4807.6,2026-11-24,2026-11-29,7,1,1,0,morning
+T3071,Thangam Amma 2,1992,music,93,temple festival,no,3,8233.6,2744.5,2026-10-29,2026-11-11,25,3,0,0,prime time
+T3234,Iravu Kaadhal 2,2009,music,94,temple festival,no,6,16956.8,2826.1,2026-11-05,2026-12-04,2,5,1,0,afternoon
+T3286,Oor Vaanam,2001,music,145,temple festival,no,2,34246.9,17123.5,2026-11-03,2026-12-02,4,2,0,0,prime time
+T3628,Nilavu Veeran,1999,music,129,temple festival,no,0,0.0,,,,,0,0,0,
+T3742,Kaadhal Raja 2,2010,music,97,temple festival,no,0,0.0,,,,,0,0,0,

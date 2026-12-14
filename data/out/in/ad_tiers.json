@@ -1,0 +1,12 @@
+{
+  "note": "DUMMY prices (not measured). Gold = a new ad at the highest price, silver = an existing ad at a medium price, bronze = a regular ad at the lowest price. Prices are for one 30-second spot.",
+  "tiers": {
+    "gold": {"price": 300},
+    "silver": {"price": 180},
+    "bronze": {"price": 100}
+  },
+  "peak_dayparts": ["evening", "prime time"],
+  "peak_mix": {"gold": 0.6, "silver": 0.3, "bronze": 0.1},
+  "offpeak_mix": {"gold": 0.1, "silver": 0.3, "bronze": 0.6},
+  "tolerance": 0.15
+}

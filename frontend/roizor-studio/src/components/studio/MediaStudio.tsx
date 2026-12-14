@@ -1,7 +1,10 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Canvas } from "./Canvas";
 import { MediaOperations } from "./MediaOperations";
-import { MediaReport, place, type Insights } from "./MediaReport";
+import { FastSetup } from "./FastSetup";
+import { FastReport } from "./FastReport";
+import { PredictReport } from "./PredictReport";
+import { TrendsReport } from "./TrendsReport";
 import { Icon } from "./Icon";
 import { displayTitle } from "@/lib/blockInfo";
 import { Loading } from "./Loading";
@@ -21,7 +24,7 @@ import {
 import { MediaStudioFrame } from "./MediaStudioFrame";
 import type { Template } from "@/data/taxonomy";
 import { Button } from "@/components/ui/button";
-import { ArrowRightIcon, CircleCheckIcon, CircleXIcon, ClockIcon, CodeIcon, DatabaseIcon, PackageCheckIcon, RefreshCwIcon, ShieldCheckIcon, UserCheckIcon } from "@/lib/icons";
+import { ArrowRightIcon, CircleCheckIcon, CircleXIcon, ClockIcon, DatabaseIcon, RefreshCwIcon, ShieldCheckIcon } from "@/lib/icons";
 import { blockTypes } from "@/data/studio-mock";
 import { ScopeContext, scopeOf } from "@/lib/intake";
 import { useFlow } from "@/lib/useFlow";
@@ -41,16 +44,16 @@ import "@/styles/media.css";
 export const mediaStarter = (): Spec => ({
   kind: "decision",
   area: "media",
-  title: "Archive to FAST channel",
+  title: "FAST channels",
   owner: "",
-  subjects: ["media-archive"],
-  mediaSubjectVersion: 3,
+  subjects: ["media-fast"],
+  mediaSubjectVersion: 4,
   subjectsPicked: true,
   mediaFlowConfirmed: true,
   values: {
-    goal: "Decide which archive themes can launch a rights-cleared, profitable FAST channel next week.",
+    goal: "Plan the week of the FAST channels of one language from the trending themes and the festival calendar, and plan the ads of every break.",
     decision:
-      "Per theme and territory: GO or NO-GO; every queued title: cleared, not_cleared or unclear.",
+      "Per channel: its themes, its seven-day schedule and the ads of every break.",
     kpis: [
       "Rights clearance",
       "Trend uplift",
@@ -63,6 +66,58 @@ export const mediaStarter = (): Spec => ({
   touched: ["goal", "decision", "kpis"],
   graph: null,
 });
+/** Predict: the coming festivals and ceremonies, and the themes each channel should lean on. A pipeline of its own */
+export const predictStarter = (): Spec => ({
+  pipeline: "predict",
+  kind: "decision",
+  area: "media",
+  title: "Predict",
+  owner: "",
+  subjects: ["media-predict"],
+  mediaSubjectVersion: 4,
+  subjectsPicked: true,
+  mediaFlowConfirmed: true,
+  values: {
+    goal: "Look ahead for festivals, ceremonies and national days, and suggest which themes each channel should lean on.",
+    decision: "Per channel and event: the themes that fit, and whether the channel plans them.",
+    kpis: ["Trend uplift"],
+  },
+  touched: ["goal", "decision", "kpis"],
+  graph: null,
+});
+/** Trends: what the regions search, watch and read, as records with a theme (trends.csv). A pipeline of its own */
+export const trendsStarter = (): Spec => ({
+  pipeline: "trends",
+  kind: "analytics",
+  area: "media",
+  title: "Trends",
+  owner: "",
+  subjects: ["media-trends"],
+  mediaSubjectVersion: 4,
+  subjectsPicked: true,
+  mediaFlowConfirmed: true,
+  values: {
+    goal: "Build trends.csv: one record for each thing the regions searched, watched or read, from the news, Google searches, YouTube and Google's trending lists, each with a theme.",
+    kpis: ["Trend uplift"],
+    recipients: ["Programming team"],
+    channel: "Dashboard only",
+    frequency: "On demand",
+  },
+  touched: ["goal", "kpis"],
+  graph: null,
+});
+/** A step's settings, for the properties panel: the block's own, with the value this template gives each (else its default) */
+function settingsOf(descriptor: any): { name: string; value: unknown; description: string; set: boolean }[] {
+  const given: Record<string, unknown> = descriptor?.settings ?? {};
+  const own: Record<string, { default: unknown; description?: string }> = descriptor?.manifest?.settings ?? {};
+  if (descriptor?.approval) return [{ name: "approver", value: "Programming head", description: "Who approves the launch", set: true }];
+  return Object.entries(own).map(([name, spec]) => ({
+    name,
+    value: name in given ? given[name] : spec.default,
+    description: spec.description ?? "",
+    set: name in given,
+  }));
+}
 function definitionOf(spec: Spec) {
   const v = spec.values;
   return {
@@ -85,29 +140,12 @@ function graphOf(
   const steps = catalog.workflow.steps as any[];
   const nodes = steps.map((s, stepIndex) => {
     const id = s.id as string;
-    const col =
-      s.type === "approval"
-        ? 3
-        : id === "launch"
-          ? 4
-          : [
-                "kpis",
-                "genres",
-                "corrected_kpis",
-                "themes",
-                "contracts",
-                "media_graph",
-              ].includes(id)
-            ? 1
-            : 2;
+    const col = ["prompts", "filter", "split", "slots", "rights", "events", "themes", "rules", "topics", "news", "searches", "videos", "trending"].includes(id) ? 1 : 2;
     const index = used[col] ?? 0;
     used[col] = index + 1;
     const type = `media-${id}`;
     const descriptor = catalog.blocks.find((b) => b.step_id === id);
-    const title =
-      id === "programming_head_approval"
-        ? "Programming-head approval"
-        : (s.block as string).replaceAll("_", " ");
+    const title = (s.block as string).replace(/^(fast|predict|trends)_/, "").replaceAll("_", " ");
     const description =
       descriptor?.manifest?.description ??
       descriptor?.description ??
@@ -120,7 +158,7 @@ function graphOf(
           ? "approval"
           : id.includes("review")
             ? "ai"
-            : id.includes("valid") || id.includes("verif")
+            : id.includes("valid") || id.includes("verif") || id === "theme_titles_checked"
               ? "check"
               : "automated",
       title,
@@ -155,47 +193,40 @@ function graphOf(
     if (!edges.some((e) => e.from === from && e.to === to))
       edges.push({ id: `${from}-${to}`, from, to, port: "out" });
   };
+  // One simple chain, in the order the steps run. What each step reads from the ones before it (the $step.field
+  // references in the workflow) is protected by the server and is not drawn: those lines only crossed each other.
   steps.forEach((s, i) => {
-    const refs = Object.values(s.inputs ?? {}).filter(
-      (v): v is string => typeof v === "string" && v.startsWith("$"),
-    );
-    refs.forEach((ref) => connect(ref.slice(1).split(".")[0], s.id));
-    if (!refs.length && i > 0) connect(steps[i - 1].id, s.id);
+    if (i > 0) connect(steps[i - 1].id, s.id);
   });
-  connect("genres", "corrected_kpis");
-  connect("corrected_kpis", "themes");
-  connect("genres", "channels");
-  connect("final_outputs", "programming_head_approval");
-  connect("programming_head_approval", "launch");
   return { nodes, edges };
 }
 export default function MediaStudio({ spec }: { spec: Spec }) {
+  const pipeline = spec.pipeline ?? "fast";
+  const pipelineTitle = { fast: "FAST channels", predict: "Predict", trends: "Trends" }[pipeline];
   const studioSession = useSession();
   const evidenceFocus = useRef<HTMLElement | null>(null);
   useEffect(() => {
-    if (spec.mediaSubjectVersion !== 3)
+    if (spec.mediaSubjectVersion !== 4)
       setSpec((s) => ({
         ...s,
-        subjects: s.subjects.slice(0, 1),
-        mediaSubjectVersion: 3,
+        subjects: [`media-${pipeline}`],
+        mediaSubjectVersion: 4,
       }));
   }, [spec.mediaSubjectVersion]);
-  const [summary, setSummary] = useState<any>(null);
-  const [insights, setInsights] = useState<Insights | null>(null);
-  const [loadedReportId, setLoadedReportId] = useState("");
   const [actor, setActor] = useState<any>(null);
   const [catalog, setCatalog] = useState<MediaCatalog | null>(null);
   const [draft, setDraft] = useState<MediaObject | null>(null);
   const [savedDraft, setSavedDraft] = useState<MediaObject | null>(null);
   const [datasets, setDatasets] = useState<MediaObject[]>([]);
   const [datasetId, setDatasetId] = useState("");
-  const [datasetPath, setDatasetPath] = useState("data/out");
+  const [datasetPath, setDatasetPath] = useState("data/out/in");
   const [jobs, setJobs] = useState<MediaObject[]>([]);
   const [activeId, setActiveId] = useState(
     localStorage.getItem("media-active-run") ?? "",
   );
   const [active, setActive] = useState<MediaObject | null>(null);
   const [events, setEvents] = useState<MediaEvent[]>([]);
+<<<<<<< HEAD
   const [channels, setChannels] = useState<any[]>([]);
   const [rights, setRights] = useState<{ items: any[]; total: number }>({
     items: [],
@@ -219,6 +250,9 @@ export default function MediaStudio({ spec }: { spec: Spec }) {
   const [rightsBusy, setRightsBusy] = useState(false);
   const [slotsBusy, setSlotsBusy] = useState(false);
   const [proposals, setProposals] = useState<MediaObject[]>([]);
+=======
+  const proposals: MediaObject[] = [];
+>>>>>>> origin/main
   const [evidence, setEvidence] = useState<any>(null);
   const [mode, setMode] = useState<Mode>("design");
   const [section, setSection] = useState("blocks");
@@ -253,24 +287,9 @@ export default function MediaStudio({ spec }: { spec: Spec }) {
           .filter((b) =>
             (
               ({
-                "media-archive": ["kpis", "genres", "corrected_kpis"],
-                "media-rights": [
-                  "contracts",
-                  "media_graph",
-                  "reviewed",
-                  "rights",
-                  "verified_rights",
-                ],
-                "media-demand": ["themes"],
-                "media-economics": ["forecast"],
-                "media-programming": [
-                  "channels",
-                  "schedule",
-                  "validated_plan",
-                  "final_outputs",
-                  "programming_head_approval",
-                  "launch",
-                ],
+                "media-fast": ["prompts", "filter", "split", "slots", "rights", "status", "pool", "week", "ads"],
+                "media-predict": ["prompts", "events", "themes", "rules", "agent", "decide", "write"],
+                "media-trends": ["prompts", "topics", "news", "searches", "videos", "trending", "records", "tag", "check", "write"],
               })[subject.id] ?? []
             ).includes(b.step_id),
           )
@@ -329,23 +348,30 @@ export default function MediaStudio({ spec }: { spec: Spec }) {
     const who = await mediaApi("/session", "POST", {
       email: studioSession?.email ?? spec.owner,
     });
-    const [cat, saved, data, runs, pending] = await Promise.all([
-      mediaApi<MediaCatalog>("/catalog"),
+    let [cat, saved, data, runs] = await Promise.all([
+      mediaApi<MediaCatalog>(`/catalog?pipeline=${pipeline}`),
       mediaApi<MediaObject[]>("/specs"),
       mediaApi<MediaObject[]>("/datasets"),
       mediaApi<MediaObject[]>("/runs"),
-      mediaApi<MediaObject[]>("/proposals"),
     ]);
+    // The Studio opens the person's newest draft of this pipeline (the list is newest first). A shared link
+    // (another person's draft) keeps its own id.
+    const newestArchive = saved.find((s) => s.owner === who.email && s.body.title === pipelineTitle);
+    const shared = !!spec.mediaSpecId && !saved.some((s) => s.id === spec.mediaSpecId);
     const current =
-      (spec.mediaSpecId
+      (spec.mediaSpecId && (shared || !newestArchive)
         ? (saved.find((s) => s.id === spec.mediaSpecId) ??
+          // A draft saved in this browser by someone else (or since deleted) is "not found": fall back to this person's own
           (await mediaApi<MediaObject>(
             `/specs/${encodeURIComponent(spec.mediaSpecId)}`,
-          )))
-        : undefined) ??
+          ).catch((e) => {
+            if (e instanceof MediaApiError && e.status === 404) return newestArchive;
+            throw e;
+          })))
+        : newestArchive) ??
       (await mediaApi<MediaObject>("/specs", "POST", {
         title: spec.title,
-        client_key: String(spec.createdAt ?? "media-default"),
+        client_key: { fast: "fast-channels", predict: "predict-events", trends: "trends-pipeline" }[pipeline], // one spec per person and pipeline
         setup: definitionOf(spec),
       }));
     setActor(who);
@@ -359,14 +385,25 @@ export default function MediaStudio({ spec }: { spec: Spec }) {
         : { nodes: [], edges: [] },
     );
     const relevantRuns = runs.filter((r) => r.body.spec_id === current.id);
+    // The pipeline's input is data/out/in: register it now (it is the same snapshot if nothing changed), so a run needs no manual step.
+    // A failure here is not fatal: the Data tab still lets you register by hand and says why.
+    let why = "";
+    const auto = await mediaApi<MediaObject>("/datasets", "POST", { path: "data/out/in" }).catch((e: Error) => {
+      why = e.message; // in development the screen loads twice at once: the second registration can lose the race, which is harmless
+      return null;
+    });
+    if (!auto && why && !data.length) setNotice(`data/out/in was not registered: ${why}`);
+    if (auto) {
+      data = [auto, ...data.filter((d) => d.id !== auto.id)];
+      localStorage.setItem(`media-dataset-${current.id}`, auto.id);
+    }
     setDatasets(data);
     const rememberedDataset = localStorage.getItem(`media-dataset-${current.id}`);
     const previousDataset = runs.find((r) => r.id === activeId && r.body.spec_id === current.id)?.body.dataset_id;
     setDatasetId(data.find((d) => d.id === rememberedDataset)?.id ?? data.find((d) => d.id === previousDataset)?.id ?? data[0]?.id ?? "");
     setJobs(relevantRuns);
-    setProposals(pending);
-    if (!relevantRuns.some((r) => r.id === activeId))
-      setActiveId(relevantRuns[0]?.id ?? "");
+    // Opening the Studio shows the newest run of this draft
+    setActiveId(relevantRuns[0]?.id ?? "");
     setSpec((s) =>
       s.createdAt === spec.createdAt && s.area === "media"
         ? {
@@ -397,14 +434,6 @@ export default function MediaStudio({ spec }: { spec: Spec }) {
       cursor = 0,
       polling = false;
     setEvents([]);
-    setChannels([]);
-    setSummary(null);
-    setLoadedReportId("");
-    setRights({ items: [], total: 0 });
-    setSlots({ items: [], total: 0 });
-    setOffset(0);
-    setSlotOffset(0);
-    setChannel("");
     localStorage.setItem("media-active-run", activeId);
     const update = async () => {
       if (polling) return;
@@ -422,7 +451,11 @@ export default function MediaStudio({ spec }: { spec: Spec }) {
         }
         setJobs((list) => [job, ...list.filter((r) => r.id !== job.id)]);
       } catch (e) {
-        if (!closed) setError((e as Error).message);
+        // A run saved in this browser by someone else (or since removed) is not found: forget it instead of retrying
+        if (!closed && e instanceof MediaApiError && e.status === 404) {
+          localStorage.removeItem("media-active-run");
+          setActiveId("");
+        } else if (!closed) setError((e as Error).message);
       } finally {
         polling = false;
       }
@@ -434,68 +467,6 @@ export default function MediaStudio({ spec }: { spec: Spec }) {
       window.clearInterval(timer);
     };
   }, [actor?.email, activeId]);
-  useEffect(() => {
-    if (!activeId || active?.id !== activeId || active?.state !== "complete")
-      return;
-    let closed = false;
-    Promise.all([
-      mediaApi(`/runs/${activeId}/summary`),
-      mediaApi(`/runs/${activeId}/records/channels?limit=200`),
-      // The report's findings and rights charts need these; without them it still opens
-      mediaApi<Insights>(`/runs/${activeId}/insights`).catch(() => null),
-    ]).then(([summary, r, ins]) => {
-        if (!closed) {
-          setSummary(summary);
-          setInsights(ins);
-          setChannels(r.items);
-          setLoadedReportId(activeId);
-          setChannel((c) =>
-            r.items.some((x: any) => x.channel_id === c)
-              ? c
-              : (r.items[0]?.channel_id ?? ""),
-          );
-        }
-      })
-      .catch((e) => !closed && setError(e.message));
-    return () => {
-      closed = true;
-    };
-  }, [activeId, active?.id, active?.state]);
-  useEffect(() => {
-    if (!activeId || active?.id !== activeId || active?.state !== "complete")
-      return;
-    let closed = false;
-    setRightsBusy(true);
-    mediaApi(
-      `/runs/${activeId}/records/rights?offset=${offset}&limit=25&label=${encodeURIComponent(label)}&territory=${encodeURIComponent(territory)}&q=${encodeURIComponent(rightsSearch)}`,
-    )
-      .then((r) => !closed && setRights(r))
-      .catch((e) => !closed && setError(e.message))
-      .finally(() => !closed && setRightsBusy(false));
-    return () => {
-      closed = true;
-    };
-  }, [activeId, active?.id, active?.state, offset, label, territory, rightsSearch]);
-  useEffect(() => {
-    if (
-      !activeId ||
-      active?.id !== activeId ||
-      active?.state !== "complete" ||
-      !channel
-    )
-      return;
-    let closed = false;
-    setSlotsBusy(true);
-    mediaApi(
-      `/runs/${activeId}/records/schedule?channel_id=${channel}&offset=${slotOffset}&limit=25&day=${slotDay}&q=${encodeURIComponent(slotSearch)}`,
-    )
-      .then((r) => !closed && setSlots(r))
-      .catch((e) => !closed && setError(e.message))
-      .finally(() => !closed && setSlotsBusy(false));
-    return () => {
-      closed = true;
-    };
-  }, [activeId, active?.id, active?.state, channel, slotOffset, slotDay, slotSearch]);
   const checkGraph = () => {
     if (!catalog) throw new Error("Load the Media template first");
     const required = graphOf(catalog);
@@ -561,16 +532,6 @@ export default function MediaStudio({ spec }: { spec: Spec }) {
       document.querySelector<HTMLButtonElement>(".media-modal button")?.focus();
     else evidenceFocus.current?.focus();
   }, [evidence]);
-  const showEvidence = (e: any) => {
-    evidenceFocus.current = document.activeElement as HTMLElement;
-    return action(async () => {
-      setEvidence(
-        await mediaApi(
-          `/runs/${activeId}/evidence?source=${encodeURIComponent(e.source)}&evidence_id=${encodeURIComponent(e.id)}`,
-        ),
-      );
-    });
-  };
   const compose = () => {
     if (!catalog || !spec.subjectsPicked || spec.subjects.length !== 1) {
       setError(
@@ -608,7 +569,7 @@ export default function MediaStudio({ spec }: { spec: Spec }) {
   }, [flow.selected, activeId, active?.id, active?.state]);
   const mediaTemplate: Template = {
     id: "media-fast-launch",
-    title: "Archive to FAST channel launch",
+    title: "FAST channels launch",
     description:
       "Rights-cleared, scheduled, profitable Media channels with programming-head approval.",
     kind: "decision",
@@ -709,6 +670,12 @@ export default function MediaStudio({ spec }: { spec: Spec }) {
       </div>
     </PanelSection>
   );
+  const dataPanel = (
+    <>
+      {dataControls}
+      <FastSetup pipeline={pipeline} datasetId={datasetId} draft={draft} workflow={catalog?.workflow} canEdit={canEdit} onSaved={(d) => { setDraft(d); setSavedDraft(d); }} />
+    </>
+  );
   /** Why Test run is off, in words (the first thing to fix); empty while it can be pressed or is only busy */
   const runWhy = !actor
     ? "the Media service isn't connected. Start it with make media-api."
@@ -725,86 +692,15 @@ export default function MediaStudio({ spec }: { spec: Spec }) {
               : running
                 ? "a run is already in progress."
                 : "";
-  /** Why "Request approval" is off, in words; empty when it can be pressed */
-  const approveWhy =
-    active?.owner !== actor?.email
-      ? "Only the person who ran it can request approval."
-      : dirty
-        ? "Save the draft first: approval needs the saved revision that ran."
-        : !spec.subjectsPicked
-          ? "Pick the Media subject area first."
-          : draft?.id !== active?.body.spec_id || draft?.revision !== active?.body.revision
-            ? "The flow has changed since this run. Run it again to request approval."
-            : "";
+  // The report is the FAST pipeline's: it reads the FAST out folder, not a run of the Archive pipeline.
   const reportView = (
     <main className="media-report surface">
-      {active?.state !== "complete" ? (
-        <div className="mrep-empty">
-          <h2>No report yet</h2>
-          <p>
-            The report appears after a complete run. Register a dataset in the
-            Data tab, save and validate the flow, then press Test run. Partial,
-            failed and cancelled runs can't create a launch proposal.
-          </p>
-          <Button variant="secondary" size="sm" onClick={() => setMode("design")}>
-            Back to the flow
-          </Button>
-        </div>
-      ) : loadedReportId !== activeId ? (
-        <Loading kind="report" label="Loading the report…" />
+      {pipeline === "trends" ? (
+        <TrendsReport />
+      ) : pipeline === "predict" ? (
+        <PredictReport preferred={active?.state === "complete" && active.body.pipeline === "predict" ? (active.body.workspace ?? "") : ""} />
       ) : (
-        <MediaReport
-          runId={activeId}
-          run={{
-            revision: active.body.revision,
-            datasetAsOf: active.body.dataset_as_of,
-            updated: active.updated,
-            modelCalls: active.body.model_calls,
-            costUsd: active.body.cost_usd,
-          }}
-          summary={summary}
-          channels={channels}
-          rights={rights}
-          insights={insights}
-          rightsBusy={rightsBusy}
-          slotsBusy={slotsBusy}
-          slots={slots}
-          channel={channel}
-          onChannel={setChannel}
-          label={label}
-          onLabel={setLabel}
-          territory={territory}
-          onTerritory={setTerritory}
-          offset={offset}
-          onOffset={setOffset}
-          slotOffset={slotOffset}
-          onSlotOffset={setSlotOffset}
-          rightsQuery={rightsQuery}
-          onRightsQuery={setRightsQuery}
-          slotDay={slotDay}
-          onSlotDay={setSlotDay}
-          slotQuery={slotQuery}
-          onSlotQuery={setSlotQuery}
-          onEvidence={showEvidence}
-          onStep={(id) => {
-            setMode("design");
-            flow.select(id);
-          }}
-          onManage={() => setMode("manage")}
-          approve={{
-            busy,
-            disabled: !!approveWhy,
-            why: approveWhy,
-            onClick: () =>
-              action(async () => {
-                await mediaApi(`/runs/${activeId}/proposals`, "POST", {
-                  revision: draft!.revision,
-                });
-                setProposals(await mediaApi("/proposals"));
-                setMode("manage");
-              }),
-          }}
-        />
+        <FastReport preferred={active?.state === "complete" && active.body.pipeline !== "predict" ? (active.body.workspace ?? "") : ""} />
       )}
     </main>
   );
@@ -843,8 +739,6 @@ export default function MediaStudio({ spec }: { spec: Spec }) {
               aria-pressed={activeId === job.id}
               onClick={() => {
                 setActiveId(job.id);
-                setOffset(0);
-                setSlotOffset(0);
               }}
             >
               <span className="media-job__top">
@@ -949,153 +843,17 @@ export default function MediaStudio({ spec }: { spec: Spec }) {
       </section>
     </main>
   );
-  const [openProposal, setOpenProposal] = useState<string | null>(null);
-  const refreshProposals = () => action(async () => setProposals(await mediaApi("/proposals")));
-  const PROPOSAL: Record<string, { label: string; tone: "warning" | "success" | "danger" | "purple"; icon: typeof ClockIcon }> = {
-    pending: { label: "Waiting for approval", tone: "warning", icon: ClockIcon },
-    approved: { label: "Approved", tone: "success", icon: CircleCheckIcon },
-    rejected: { label: "Rejected", tone: "danger", icon: CircleXIcon },
-    published: { label: "Package written", tone: "purple", icon: PackageCheckIcon },
-  };
-  const expiresIn = (t: number) => {
-    const h = Math.round((t - Date.now() / 1000) / 3600);
-    return h <= 0 ? "expired" : h < 48 ? `expires in ${h} h` : `expires in ${Math.round(h / 24)} days`;
-  };
+  // The FAST pipeline has no approval step: a run writes only into its own folder.
   const manageView = (
     <section className="mops__card" aria-labelledby="mops-approvals">
       <div className="mops__card-head">
         <div>
-          <h2 id="mops-approvals">Approvals</h2>
+          <h2 id="mops-approvals">Lifecycle</h2>
           <p className="mops__card-sub">
-            The programming head approves a run's exact channels, schedules and rights. Approval writes a local package only.
+            A run of the FAST pipeline writes only into its own folder under runs/fast. Nothing leaves the workspace and no approval is needed.
           </p>
         </div>
-        <Button variant="ghost" size="sm" icon={<Icon icon={RefreshCwIcon} size={14} />} onClick={refreshProposals} disabled={busy}>
-          Refresh
-        </Button>
       </div>
-      {!proposals.length && (
-        <div className="mops__empty">
-          <Icon icon={UserCheckIcon} size={22} />
-          <strong>No approval requests yet</strong>
-          <span>Run the flow, then choose Request approval in the report.</span>
-        </div>
-      )}
-      {proposals.map((p) => {
-        const st = PROPOSAL[p.state] ?? { label: p.state, tone: "warning" as const, icon: ClockIcon };
-        const chans: any[] = p.body.snapshot.channels ?? [];
-        const marginSum = chans.reduce((a, c) => a + (c.revenue - c.cost), 0);
-        const canDecide = actor?.role === "programming_head" && actor?.email !== p.owner && p.state === "pending";
-        const open = openProposal === p.id;
-        return (
-          <article className="mops__proposal" key={p.id} data-proposal-id={p.id}>
-            <header className="mops__proposal-head">
-              <Badge tone={st.tone} icon={st.icon}>{st.label}</Badge>
-              <strong>{`Revision ${p.body.revision}`}</strong>
-              <span className="mops__muted">{`Requested by ${p.owner}${p.state === "pending" ? ` · ${expiresIn(p.body.expires)}` : ""}`}</span>
-            </header>
-            <dl className="mops__stats">
-              <div><dt>Go channels</dt><dd>{chans.length}</dd></div>
-              <div><dt>Schedule slots</dt><dd>{(p.body.snapshot.schedule ?? []).length.toLocaleString("en-US")}</dd></div>
-              <div><dt>Rights pairs</dt><dd>{(p.body.snapshot.rights ?? []).length.toLocaleString("en-US")}</dd></div>
-              <div><dt>Launch-week margin</dt><dd>{new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", notation: "compact", maximumFractionDigits: 1 }).format(marginSum)}</dd></div>
-            </dl>
-            <ul className="mops__chips" aria-label="Channels in this request">
-              {chans.map((c) => (
-                <li key={c.channel_id}>
-                  {c.topic}
-                  <small>{place(c.territory)}</small>
-                </li>
-              ))}
-            </ul>
-            {(p.body.reason || p.body.status_reason) && <p className="mops__note">{p.body.reason || p.body.status_reason}</p>}
-            {p.body.receipt && (
-              <p className="mops__note mops__note--ok">
-                <Icon icon={PackageCheckIcon} size={15} />
-                {`Local package written to ${p.body.receipt.path} · ${Object.keys(p.body.receipt.files).length} files`}
-              </p>
-            )}
-            {open && (
-              <pre className="mops__json">
-                {JSON.stringify(
-                  { digest: p.body.digest, channels: chans.map((c) => c.channel_id), schedule_slots: (p.body.snapshot.schedule ?? []).length, rights_pairs: (p.body.snapshot.rights ?? []).length, dataset: p.body.snapshot.dataset_id },
-                  null,
-                  2,
-                )}
-              </pre>
-            )}
-            <footer className="mops__proposal-foot">
-              <Button
-                variant="secondary"
-                size="sm"
-                icon={<Icon icon={ArrowRightIcon} size={14} />}
-                onClick={() => {
-                  setActiveId(p.body.run_id);
-                  setMode("report");
-                }}
-              >
-                Open report
-              </Button>
-              <Button variant="ghost" size="sm" icon={<Icon icon={CodeIcon} size={14} />} aria-expanded={open} onClick={() => setOpenProposal(open ? null : p.id)}>
-                {open ? "Hide exact proposal" : "Exact proposal"}
-              </Button>
-              <span className="media-spacer" />
-              {canDecide && (
-                <>
-                  <Button
-                    variant="secondary"
-                    size="sm"
-                    icon={<Icon icon={CircleXIcon} size={14} />}
-                    disabled={busy}
-                    onClick={() =>
-                      action(async () => {
-                        const reason = window.prompt("Reason for rejection");
-                        if (reason === null) return;
-                        await mediaApi(`/proposals/${p.id}/decision`, "POST", { digest: p.body.digest, approve: false, reason });
-                        setProposals(await mediaApi("/proposals"));
-                      })
-                    }
-                  >
-                    Reject
-                  </Button>
-                  <Button
-                    size="sm"
-                    icon={<Icon icon={CircleCheckIcon} size={14} />}
-                    loading={busy}
-                    onClick={() =>
-                      action(async () => {
-                        await mediaApi(`/proposals/${p.id}/decision`, "POST", { digest: p.body.digest, approve: true });
-                        setProposals(await mediaApi("/proposals"));
-                      })
-                    }
-                  >
-                    Approve
-                  </Button>
-                </>
-              )}
-              {p.state === "pending" && !canDecide && (
-                <span className="mops__muted">{actor?.email === p.owner ? "A programming head other than you approves this." : "Only a programming head can approve."}</span>
-              )}
-              {p.state === "approved" && (
-                <Button
-                  size="sm"
-                  icon={<Icon icon={PackageCheckIcon} size={14} />}
-                  loading={busy}
-                  onClick={() =>
-                    action(async () => {
-                      const receipt = await mediaApi(`/proposals/${p.id}/emit`, "POST");
-                      setNotice(`Approved local package ${receipt.state}: ${Object.keys(receipt.body.files ?? {}).length} files`);
-                      setProposals(await mediaApi("/proposals"));
-                    })
-                  }
-                >
-                  Write launch package
-                </Button>
-              )}
-            </footer>
-          </article>
-        );
-      })}
     </section>
   );
   const view =
@@ -1190,7 +948,7 @@ export default function MediaStudio({ spec }: { spec: Spec }) {
               </p>
               <p className="muted small">
                 {active?.state === "complete"
-                  ? `${summary?.go_channels ?? 0} GO channels in the selected run`
+                  ? "The selected run is complete."
                   : "Complete a saved Media run before requesting approval."}
               </p>
               <Button size="sm" onClick={() => setMode("manage")}>
@@ -1269,7 +1027,7 @@ export default function MediaStudio({ spec }: { spec: Spec }) {
                   spec={spec}
                   onSpec={setSpec}
                   readOnly={!canEdit}
-                  dataContent={dataControls}
+                  dataContent={dataPanel}
                   dataAdapter={{ onSelectTable: showTableSource, kpis: dataKpis }}
                   outlineOrder={catalog.workflow.steps.map((step: any) => step.id)}
                   ownerReadOnly
@@ -1327,10 +1085,7 @@ export default function MediaStudio({ spec }: { spec: Spec }) {
                     node={selected}
                     onClose={() => flow.select(null)}
                     runtime={{
-                      settings: descriptor?.settings ?? {
-                        approval: "Programming head",
-                      },
-                      inputSchema: descriptor?.input_schema ?? {},
+                      settings: settingsOf(descriptor),
                       outputSchema: descriptor?.output_schema ?? {},
                       output: stepOutput,
                     }}
@@ -1478,14 +1233,4 @@ export default function MediaStudio({ spec }: { spec: Spec }) {
       </div>
     </ScopeContext.Provider>
   );
-}
-
-/** `value`, once it has stayed the same for `ms` */
-function useDebounced<T>(value: T, ms = 300): T {
-  const [v, setV] = useState(value);
-  useEffect(() => {
-    const t = window.setTimeout(() => setV(value), ms);
-    return () => window.clearTimeout(t);
-  }, [value, ms]);
-  return v;
 }

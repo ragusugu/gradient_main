@@ -28,11 +28,12 @@ same shape as yours: data generator, graph, six blocks, use case, eval, decision
 | Folder | What goes there |
 |---|---|
 | `contract/` | the block contract, model adapters, store, graph, agent loop, scoring. Read it; do not change it. |
-| `blocks/` | your blocks, one folder each: `block.py`, `manifest.yaml`, `test_block.py` |
-| `data/` | `generate.py` (yours), `SCHEMA.md` (agreed with the other team), `templates/` (committed text pool) |
+| `blocks/` | the blocks, one folder each: `block.py`, `manifest.yaml`, `test_block.py` |
+| `fastlib/` | the code the FAST blocks share: the stages, the run folders, the settings table. `prompts/` holds the agents' instructions; `scripts/` the block generator |
+| `data/` | `out/in` is the dummy input of the FAST pipelines (in git); `out/out`, `out/predict` their current results; `out/live` the saved trend collection. Small tools that edit the dummy data. See `data/README.md` |
 | `graph/` | notes on `graph.json`; a hand-written graph lives here |
-| `usecase/` | `usecase.yaml` (your chain, and what goes into results.json); `run.py` is the runner |
-| `research/` | `eval.py`, `decision_note.md`, `testset/`; `make eval` writes `results.json` and `scorecard.md` here |
+| `usecase/` | `usecase.yaml` (FAST channels), `predict.yaml`, `trends.yaml`: one chain of blocks each; `run.py` is the runner |
+| `research/` | `eval.py`: `make eval` runs the three pipelines, checks their rules and writes `results.json` and `scorecard.md` here |
 | `demo/` | anything for the demo: UIs, notebooks, agent frameworks. Never plugged in. |
 | `examples/sample_reviews/` | the complete worked sample |
 | `tests/` | contract tests over every block in `blocks/` and `examples/*/blocks/` |
@@ -42,9 +43,9 @@ same shape as yours: data generator, graph, six blocks, use case, eval, decision
 | Command | What it does | Must work |
 |---|---|---|
 | `make check` | `ruff format --check`, `ruff check`, `mypy` (strict), `pytest` incl. contract tests | from the first commit, before every push |
-| `make data SEED=n OUT=dir` | runs `data/generate.py`: raw files to `OUT/` (default `data/out`), answer key to `OUT/_key/answer_key.json` | by the end of day 1 |
-| `make eval DATA_DIR=dir` | runs your use case **unattended** on `DATA_DIR`, writes `research/results.json`, scores it against `DATA_DIR/_key/answer_key.json`, writes `research/scorecard.md` | from day 3. The judges run it on data you have not seen, including data from the other team's generator, with `_key/` removed: it must still write `results.json` |
-| `make demo DATA_DIR=dir` | runs `usecase/usecase.yaml` as a dry run and prints the last step's `summary` | from day 3 |
+| `make run-fast`, `run-predict`, `run-trends`, `make collect` | the three pipelines from the command line; `collect` is the live MCP collection into `data/out/live` | when you change a block |
+| `make eval` | runs the three pipelines on the dummy data, checks their rules, writes `research/results.json` and `scorecard.md` (`ARGS=--agent` lets the agent decide) | before every push that changes a pipeline |
+| `make blocks` | writes the manifests and defaults of the blocks again after a change in `fastlib/settings_spec.py` | after such a change |
 
 `make sample-data`, `sample-eval`, `sample-demo` do the same for the sample and work
 from a fresh clone with no keys.
@@ -81,7 +82,7 @@ file is recorded.
 
 **Data layers**: the runner loads `DATA_DIR` into `raw.*`. Blocks build `clean.*`
 and `kpi.*` with `ctx.store.write(...)`, and later blocks query them. The store is in
-memory for one run, so this works in a dry run too (`make eval`, `make demo`).
+memory for one run, so this works in a dry run too (`make eval`, `make run-fast`).
 
 **Run records**: every run writes `runs/<timestamp>.json`: per block, what it read,
 wrote or planned to write, model calls, tokens, cost and decisions. Each run also
@@ -99,8 +100,8 @@ person, rather than letting one slow request stop the run.
 
 | | Approval steps (and blocks with `needs_approval: true`) |
 |---|---|
-| `make demo` | dry run: printed and recorded as "pending approval", not asked, nothing written |
-| `make eval` | unattended dry run: recorded as "pending approval", never waits for input, no outbox writes |
+| `make run-fast`, `run-predict`, `run-trends`, `make sample-demo` | dry run: printed and recorded as "pending approval", not asked, nothing written |
+| `make eval`, `make sample-eval` | unattended dry run: recorded as "pending approval", never waits for input, no outbox writes |
 | `--no-dry-run --approve ask` | asks on the terminal; no means the run stops there |
 | `--no-dry-run --approve auto` | approves without asking, and the record says so |
 
@@ -163,3 +164,26 @@ uv run python -m usecase.run usecase/usecase.yaml --data-dir other/data
 uv run python -m usecase.run usecase/usecase.yaml --unattended --results-out research/results.json
 uv run python -m usecase.run usecase/usecase.yaml --no-dry-run --approve ask
 ```
+
+## The FAST pipelines (Roizor Studio), for the next person or LLM
+
+Three pipelines (FAST channels, Predict, Trends), each a chain of blocks, run from the Studio and from the command line. The whole picture
+(blocks, data, settings, prompts, commands) is in `docs/fast-pipelines.md`.
+
+**Run it** (the Media API must see `.env`, or the agents silently run offline):
+
+```bash
+set -a; . ./.env; set +a; MEDIA_ENABLE_MODEL=1 MEDIA_PORT=8010 make media-api
+make ui                                       # http://localhost:5173, sign in with any email
+```
+
+**Things that are easy to get wrong**
+
+- Registering a dataset fingerprints file names and contents of the whole input folder; a changed setting is written into the run's own
+  copy of the input and never into `data/out/in`.
+- A later block's untouched default never undoes an earlier block's choice: only a value changed from the shipped default is written.
+- A run of FAST or Predict writes into `runs/fast/<id>` or `runs/predict/<id>`; `data/out/out` and `data/out/predict` are the current data
+  the report shows until a run is opened.
+- The agents' answers change from run to run. A saved run (or `keep_saved` in the settings) keeps one answer; `make eval` runs with the
+  agent off so it is repeatable.
+- Git hosting rules are in `AGENTS.md`.

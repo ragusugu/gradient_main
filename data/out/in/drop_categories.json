@@ -1,0 +1,61 @@
+{
+  "note": "Categories of trend themes that are dropped when they have no film evidence. Sports and politics are not dropped. A keyword matches a whole word of the theme name or its description.",
+  "film_roles": [
+    "actor",
+    "director"
+  ],
+  "min_film_records": 2,
+  "drop": {
+    "natural disaster": [
+      "rain",
+      "flood",
+      "floods",
+      "cyclone",
+      "storm",
+      "earthquake",
+      "tsunami",
+      "landslide",
+      "drought",
+      "wildfire",
+      "waterlogging",
+      "heatwave",
+      "lightning",
+      "avalanche",
+      "volcano"
+    ],
+    "accident and crime news": [
+      "accident",
+      "crash",
+      "murder",
+      "robbery",
+      "kidnap",
+      "manhunt",
+      "explosion",
+      "stampede",
+      "shooting",
+      "fire"
+    ],
+    "finance and markets": [
+      "stock",
+      "stocks",
+      "market",
+      "markets",
+      "investor",
+      "billionaire",
+      "fortune",
+      "wealth",
+      "inflation",
+      "economy",
+      "sensex",
+      "nifty",
+      "bitcoin"
+    ],
+    "weather": [
+      "weather",
+      "forecast",
+      "temperature",
+      "monsoon",
+      "humidity"
+    ]
+  }
+}

@@ -11,7 +11,7 @@
  * Nothing runs from here: it only writes the spec, kept as a draft in this browser (src/lib/spec.ts).
  */
 import { useState } from "react";
-import { mediaStarter } from "@/components/studio/MediaStudio";
+import { mediaStarter, predictStarter, trendsStarter } from "@/components/studio/MediaStudio";
 
 import { Badge } from "@/components/ui/badge";
 import { Breadcrumb } from "@/components/ui/breadcrumb";
@@ -28,7 +28,7 @@ import { IconRail } from "@/components/studio/IconRail";
 import { Logo } from "@/components/studio/Logo";
 import { useCase as sampleUseCase } from "@/data/studio-mock";
 import { areaOf, businessAreas, industry, kindOf, kinds, type IntakeValue, type Kind } from "@/data/taxonomy";
-import { ArrowRightIcon, ChevronLeftIcon, ChevronRightIcon, MediaIcon, SparklesIcon } from "@/lib/icons";
+import { ArrowRightIcon, CalendarIcon, TrendingUpIcon, ChevronLeftIcon, ChevronRightIcon, MediaIcon, SparklesIcon } from "@/lib/icons";
 import { countStates, draftFromText, fieldsFor, groupFields, resolvedValues, starterGraph, statusOf, suggestedSubjects, titleFrom, valueOf } from "@/lib/intake";
 import { navigate } from "@/lib/router";
 import { useRailOpen } from "@/lib/rail";
@@ -73,27 +73,20 @@ function fillFrom(text: string, kind: Kind, hadArea: boolean) {
 
 /* ---------- Step 1: pick a kind ---------- */
 
-/** The featured card: the Media FAST launch, already set up. The whole card opens it in the Studio; the purple
+/** A featured card: a use case that is already set up. The whole card opens it in the Studio; the purple
  *  "Open in Studio" pill on its right only shows that it's clickable */
-function ReadyCard() {
-  const open = () => {
-    startUseCase(mediaStarter());
-    navigate("/");
-  };
+function ReadyCard({ title, line, icon, onOpen }: { title: string; line: string; icon: typeof MediaIcon; onOpen: () => void }) {
   return (
-    <button type="button" className="onb-hero" onClick={open} aria-label="Open the Media FAST launch in the Studio">
+    <button type="button" className="onb-hero" onClick={onOpen} aria-label={`Open the ${title} in the Studio`}>
       <span className="onb-hero__main">
         <span className="onb-hero__top">
           <span className="onb-tile onb-tile--lg" data-kind="media">
-            <Icon icon={MediaIcon} size={22} />
+            <Icon icon={icon} size={22} />
           </span>
           <Badge tone="success" dot>Ready to run</Badge>
         </span>
-        <span className="onb-hero__title">Media FAST launch</span>
-        <span className="onb-hero__line">
-          Turn the archive into themed FAST channels. It finds trending themes, checks every title's rights, schedules
-          and costs each channel, then asks the programming head to approve.
-        </span>
+        <span className="onb-hero__title">{title}</span>
+        <span className="onb-hero__line">{line}</span>
       </span>
       <span className="onb-hero__cta">
         Open in Studio
@@ -133,19 +126,10 @@ function NewCard({ kind, onOpen }: { kind: Kind; onOpen: () => void }) {
   );
 }
 
-/** This build offers one new use case: the Archive to FAST channel decision, on the Decision Intelligence kind */
+/** This build offers one new use case: the FAST channels decision, on the Decision Intelligence kind */
 const shownKinds: Kind[] = kinds
   .filter((k) => k.id === "decision")
-  .map((k) => ({ ...k, title: "Archive to FAST channel", oneLiner: "Launch themed FAST channels from the archive; the programming head approves", sideEffect: "A local launch package, after approval" }));
-
-/** The second use case: opens the console, where the live Tamil and Telugu trends and the launchable channels are shown */
-const trendScoutKind: Kind = {
-  ...kinds.filter((k) => k.id === "analytics")[0],
-  title: "Trend scout (India)",
-  oneLiner: "An agent reads live Tamil and Telugu trends from the web and MCP tools, then shows which archive channels they point to",
-  sideEffect: "Nothing: it only writes trend files",
-  switchOn: "The programming team, any day",
-};
+  .map((k) => ({ ...k, title: "FAST channels", oneLiner: "Plan the week and the ads of themed FAST channels", sideEffect: "Files in its own run folder" }));
 
 function StepKind({ intake, onDraft, onNew }: { intake: Intake; onDraft: (text: string) => void; onNew: (kind: Kind["id"]) => void }) {
   const [text, setText] = useState(intake.described ?? "");
@@ -160,13 +144,29 @@ function StepKind({ intake, onDraft, onNew }: { intake: Intake; onDraft: (text: 
   };
   return (
     <div className="onb-start">
-      <ReadyCard />
+      <ReadyCard
+        title="FAST channels"
+        line="Plan the week of the FAST channels of one language: filter the trending and festival themes, match titles and rights, plan every day with an agent, and plan the ads of every break."
+        icon={MediaIcon}
+        onOpen={() => { startUseCase(mediaStarter()); navigate("/"); }}
+      />
+      <ReadyCard
+        title="Trends"
+        line="Build trends.csv: what the regions searched, watched and read (news, Google, YouTube, trending lists), each record with a theme. The topics feed the FAST channels."
+        icon={TrendingUpIcon}
+        onOpen={() => { startUseCase(trendsStarter()); navigate("/"); }}
+      />
+      <ReadyCard
+        title="Predict"
+        line="Look ahead for festivals, ceremonies and national days, and suggest which themes each channel should lean on. A pipeline of its own that reads a finished FAST run."
+        icon={CalendarIcon}
+        onOpen={() => { startUseCase(predictStarter()); navigate("/"); }}
+      />
       <p className="onb-divider"><span>Or start something new</span></p>
       <div className="onb-start__new">
         {shownKinds.map((k) => (
           <NewCard key={k.id} kind={k} onOpen={() => onNew(k.id)} />
         ))}
-        <NewCard kind={trendScoutKind} onOpen={() => navigate("/console")} />
         <div className="onb-describe">
           <div className="onb-describe__head">
             <span className="onb-tile" data-kind="assist">

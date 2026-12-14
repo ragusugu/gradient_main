@@ -1,0 +1,551 @@
+{
+  "channel_id": "FC05",
+  "name": "Kollywood Night Shift",
+  "language": "Tamil",
+  "state": "IN-TN",
+  "period": {
+    "from": "2026-10-26",
+    "to": "2026-12-06",
+    "days": 42
+  },
+  "slots": [
+    {
+      "name": "late night",
+      "from": 0,
+      "to": 5
+    },
+    {
+      "name": "early morning",
+      "from": 5,
+      "to": 9
+    },
+    {
+      "name": "morning",
+      "from": 9,
+      "to": 12
+    },
+    {
+      "name": "afternoon",
+      "from": 12,
+      "to": 16
+    },
+    {
+      "name": "evening",
+      "from": 16,
+      "to": 19
+    },
+    {
+      "name": "prime time",
+      "from": 19,
+      "to": 23
+    },
+    {
+      "name": "night",
+      "from": 23,
+      "to": 24
+    }
+  ],
+  "notes": "Viewing hours are simulated, with a dummy time-of-day demand (in/time_demand.json) common to every channel.",
+  "movies": {
+    "all": {
+      "best_slot": "prime time",
+      "total_hours": 4429786.7,
+      "ranking": [
+        {
+          "slot": "prime time",
+          "from": 19,
+          "to": 23,
+          "hours": 1671401.0,
+          "share_percent": 37.7,
+          "airings": 115,
+          "avg_hours_per_airing": 14533.9,
+          "top_title": "Pookkal Mazhai 2",
+          "top_genre": "horror"
+        },
+        {
+          "slot": "evening",
+          "from": 16,
+          "to": 19,
+          "hours": 809163.5,
+          "share_percent": 18.3,
+          "airings": 95,
+          "avg_hours_per_airing": 8517.5,
+          "top_title": "Thangam Rani",
+          "top_genre": "horror"
+        },
+        {
+          "slot": "afternoon",
+          "from": 12,
+          "to": 16,
+          "hours": 684300.9,
+          "share_percent": 15.4,
+          "airings": 113,
+          "avg_hours_per_airing": 6055.8,
+          "top_title": "Pookkal Mazhai 2",
+          "top_genre": "horror"
+        },
+        {
+          "slot": "morning",
+          "from": 9,
+          "to": 12,
+          "hours": 413163.3,
+          "share_percent": 9.3,
+          "airings": 94,
+          "avg_hours_per_airing": 4395.4,
+          "top_title": "Vaanam Mazhai",
+          "top_genre": "horror"
+        },
+        {
+          "slot": "early morning",
+          "from": 5,
+          "to": 9,
+          "hours": 365447.9,
+          "share_percent": 8.2,
+          "airings": 113,
+          "avg_hours_per_airing": 3234.1,
+          "top_title": "Kaadhal Kalyanam 2",
+          "top_genre": "horror"
+        },
+        {
+          "slot": "late night",
+          "from": 0,
+          "to": 5,
+          "hours": 270502.5,
+          "share_percent": 6.1,
+          "airings": 129,
+          "avg_hours_per_airing": 2096.9,
+          "top_title": "Thangam Rani",
+          "top_genre": "sci-fi"
+        },
+        {
+          "slot": "night",
+          "from": 23,
+          "to": 24,
+          "hours": 215807.6,
+          "share_percent": 4.9,
+          "airings": 54,
+          "avg_hours_per_airing": 3996.4,
+          "top_title": "Thangam Rani",
+          "top_genre": "sci-fi"
+        }
+      ]
+    },
+    "weekday": {
+      "best_slot": "prime time",
+      "total_hours": 2930569.2,
+      "ranking": [
+        {
+          "slot": "prime time",
+          "from": 19,
+          "to": 23,
+          "hours": 1087062.7,
+          "share_percent": 37.1,
+          "airings": 80,
+          "avg_hours_per_airing": 13588.3,
+          "top_title": "Thangam Rani",
+          "top_genre": "horror"
+        },
+        {
+          "slot": "evening",
+          "from": 16,
+          "to": 19,
+          "hours": 555622.7,
+          "share_percent": 19.0,
+          "airings": 67,
+          "avg_hours_per_airing": 8292.9,
+          "top_title": "Thangam Rani",
+          "top_genre": "sci-fi"
+        },
+        {
+          "slot": "afternoon",
+          "from": 12,
+          "to": 16,
+          "hours": 494593.4,
+          "share_percent": 16.9,
+          "airings": 82,
+          "avg_hours_per_airing": 6031.6,
+          "top_title": "Pookkal Mazhai 2",
+          "top_genre": "horror"
+        },
+        {
+          "slot": "morning",
+          "from": 9,
+          "to": 12,
+          "hours": 266488.7,
+          "share_percent": 9.1,
+          "airings": 67,
+          "avg_hours_per_airing": 3977.4,
+          "top_title": "Pookkal Mazhai 2",
+          "top_genre": "horror"
+        },
+        {
+          "slot": "early morning",
+          "from": 5,
+          "to": 9,
+          "hours": 238781.4,
+          "share_percent": 8.1,
+          "airings": 81,
+          "avg_hours_per_airing": 2947.9,
+          "top_title": "Pookkal Mazhai 2",
+          "top_genre": "horror"
+        },
+        {
+          "slot": "late night",
+          "from": 0,
+          "to": 5,
+          "hours": 185274.5,
+          "share_percent": 6.3,
+          "airings": 94,
+          "avg_hours_per_airing": 1971.0,
+          "top_title": "Thangam Rani",
+          "top_genre": "horror"
+        },
+        {
+          "slot": "night",
+          "from": 23,
+          "to": 24,
+          "hours": 102745.8,
+          "share_percent": 3.5,
+          "airings": 37,
+          "avg_hours_per_airing": 2776.9,
+          "top_title": "Pookkal Mazhai 2",
+          "top_genre": "horror"
+        }
+      ]
+    },
+    "weekend": {
+      "best_slot": "prime time",
+      "total_hours": 1499217.5,
+      "ranking": [
+        {
+          "slot": "prime time",
+          "from": 19,
+          "to": 23,
+          "hours": 584338.3,
+          "share_percent": 39.0,
+          "airings": 35,
+          "avg_hours_per_airing": 16695.4,
+          "top_title": "Pookkal Mazhai 2",
+          "top_genre": "horror"
+        },
+        {
+          "slot": "evening",
+          "from": 16,
+          "to": 19,
+          "hours": 253540.8,
+          "share_percent": 16.9,
+          "airings": 28,
+          "avg_hours_per_airing": 9055.0,
+          "top_title": "Raja Vetri",
+          "top_genre": "horror"
+        },
+        {
+          "slot": "afternoon",
+          "from": 12,
+          "to": 16,
+          "hours": 189707.6,
+          "share_percent": 12.7,
+          "airings": 31,
+          "avg_hours_per_airing": 6119.6,
+          "top_title": "Raja Vetri",
+          "top_genre": "horror"
+        },
+        {
+          "slot": "morning",
+          "from": 9,
+          "to": 12,
+          "hours": 146674.6,
+          "share_percent": 9.8,
+          "airings": 27,
+          "avg_hours_per_airing": 5432.4,
+          "top_title": "Thangam Rani",
+          "top_genre": "horror"
+        },
+        {
+          "slot": "early morning",
+          "from": 5,
+          "to": 9,
+          "hours": 126666.5,
+          "share_percent": 8.4,
+          "airings": 32,
+          "avg_hours_per_airing": 3958.3,
+          "top_title": "Mazhai Oor 2",
+          "top_genre": "horror"
+        },
+        {
+          "slot": "night",
+          "from": 23,
+          "to": 24,
+          "hours": 113061.7,
+          "share_percent": 7.5,
+          "airings": 17,
+          "avg_hours_per_airing": 6650.7,
+          "top_title": "Vaanam Mazhai",
+          "top_genre": "sci-fi"
+        },
+        {
+          "slot": "late night",
+          "from": 0,
+          "to": 5,
+          "hours": 85228.0,
+          "share_percent": 5.7,
+          "airings": 35,
+          "avg_hours_per_airing": 2435.1,
+          "top_title": "Thangam Rani",
+          "top_genre": "sci-fi"
+        }
+      ]
+    }
+  },
+  "episodes": {
+    "all": {
+      "best_slot": "afternoon",
+      "total_hours": 1624107.4,
+      "ranking": [
+        {
+          "slot": "afternoon",
+          "from": 12,
+          "to": 16,
+          "hours": 474677.0,
+          "share_percent": 29.2,
+          "airings": 50,
+          "avg_hours_per_airing": 9493.5,
+          "top_title": "Kaadhal Vaanam 2 Ep 7",
+          "top_genre": "sci-fi"
+        },
+        {
+          "slot": "prime time",
+          "from": 19,
+          "to": 23,
+          "hours": 429122.4,
+          "share_percent": 26.4,
+          "airings": 39,
+          "avg_hours_per_airing": 11003.1,
+          "top_title": "Kaadhal Vaanam 2 Ep 7",
+          "top_genre": "sci-fi"
+        },
+        {
+          "slot": "early morning",
+          "from": 5,
+          "to": 9,
+          "hours": 238488.7,
+          "share_percent": 14.7,
+          "airings": 43,
+          "avg_hours_per_airing": 5546.2,
+          "top_title": "Kaadhal Vaanam 2 Ep 4",
+          "top_genre": "sci-fi"
+        },
+        {
+          "slot": "evening",
+          "from": 16,
+          "to": 19,
+          "hours": 173556.6,
+          "share_percent": 10.7,
+          "airings": 17,
+          "avg_hours_per_airing": 10209.2,
+          "top_title": "Kaadhal Vaanam 2 Ep 1",
+          "top_genre": "sci-fi"
+        },
+        {
+          "slot": "morning",
+          "from": 9,
+          "to": 12,
+          "hours": 165293.2,
+          "share_percent": 10.2,
+          "airings": 27,
+          "avg_hours_per_airing": 6122.0,
+          "top_title": "Kaadhal Vaanam 2 Ep 7",
+          "top_genre": "sci-fi"
+        },
+        {
+          "slot": "late night",
+          "from": 0,
+          "to": 5,
+          "hours": 84314.5,
+          "share_percent": 5.2,
+          "airings": 52,
+          "avg_hours_per_airing": 1621.4,
+          "top_title": "Kaadhal Vaanam 2 Ep 10",
+          "top_genre": "sci-fi"
+        },
+        {
+          "slot": "night",
+          "from": 23,
+          "to": 24,
+          "hours": 58655.1,
+          "share_percent": 3.6,
+          "airings": 19,
+          "avg_hours_per_airing": 3087.1,
+          "top_title": "Kaadhal Vaanam 2 Ep 4",
+          "top_genre": "sci-fi"
+        }
+      ]
+    },
+    "weekday": {
+      "best_slot": "prime time",
+      "total_hours": 1111929.4,
+      "ranking": [
+        {
+          "slot": "prime time",
+          "from": 19,
+          "to": 23,
+          "hours": 312464.8,
+          "share_percent": 28.1,
+          "airings": 31,
+          "avg_hours_per_airing": 10079.5,
+          "top_title": "Kaadhal Vaanam 2 Ep 7",
+          "top_genre": "sci-fi"
+        },
+        {
+          "slot": "afternoon",
+          "from": 12,
+          "to": 16,
+          "hours": 272868.4,
+          "share_percent": 24.5,
+          "airings": 33,
+          "avg_hours_per_airing": 8268.7,
+          "top_title": "Kaadhal Vaanam 2 Ep 7",
+          "top_genre": "sci-fi"
+        },
+        {
+          "slot": "early morning",
+          "from": 5,
+          "to": 9,
+          "hours": 169601.2,
+          "share_percent": 15.3,
+          "airings": 31,
+          "avg_hours_per_airing": 5471.0,
+          "top_title": "Kaadhal Vaanam 2 Ep 4",
+          "top_genre": "sci-fi"
+        },
+        {
+          "slot": "morning",
+          "from": 9,
+          "to": 12,
+          "hours": 124239.8,
+          "share_percent": 11.2,
+          "airings": 18,
+          "avg_hours_per_airing": 6902.2,
+          "top_title": "Kaadhal Vaanam 2 Ep 7",
+          "top_genre": "sci-fi"
+        },
+        {
+          "slot": "evening",
+          "from": 16,
+          "to": 19,
+          "hours": 120270.0,
+          "share_percent": 10.8,
+          "airings": 12,
+          "avg_hours_per_airing": 10022.5,
+          "top_title": "Kaadhal Vaanam 2 Ep 1",
+          "top_genre": "sci-fi"
+        },
+        {
+          "slot": "night",
+          "from": 23,
+          "to": 24,
+          "hours": 56484.1,
+          "share_percent": 5.1,
+          "airings": 16,
+          "avg_hours_per_airing": 3530.3,
+          "top_title": "Kaadhal Vaanam 2 Ep 4",
+          "top_genre": "sci-fi"
+        },
+        {
+          "slot": "late night",
+          "from": 0,
+          "to": 5,
+          "hours": 56001.1,
+          "share_percent": 5.0,
+          "airings": 36,
+          "avg_hours_per_airing": 1555.6,
+          "top_title": "Kaadhal Vaanam 2 Ep 10",
+          "top_genre": "sci-fi"
+        }
+      ]
+    },
+    "weekend": {
+      "best_slot": "afternoon",
+      "total_hours": 512178.0,
+      "ranking": [
+        {
+          "slot": "afternoon",
+          "from": 12,
+          "to": 16,
+          "hours": 201808.6,
+          "share_percent": 39.4,
+          "airings": 17,
+          "avg_hours_per_airing": 11871.1,
+          "top_title": "Kaadhal Vaanam 2 Ep 7",
+          "top_genre": "sci-fi"
+        },
+        {
+          "slot": "prime time",
+          "from": 19,
+          "to": 23,
+          "hours": 116657.5,
+          "share_percent": 22.8,
+          "airings": 8,
+          "avg_hours_per_airing": 14582.2,
+          "top_title": "Kaadhal Vaanam 2 Ep 7",
+          "top_genre": "sci-fi"
+        },
+        {
+          "slot": "early morning",
+          "from": 5,
+          "to": 9,
+          "hours": 68887.5,
+          "share_percent": 13.4,
+          "airings": 12,
+          "avg_hours_per_airing": 5740.6,
+          "top_title": "Kaadhal Vaanam 2 Ep 10",
+          "top_genre": "sci-fi"
+        },
+        {
+          "slot": "evening",
+          "from": 16,
+          "to": 19,
+          "hours": 53286.6,
+          "share_percent": 10.4,
+          "airings": 5,
+          "avg_hours_per_airing": 10657.3,
+          "top_title": "Kaadhal Vaanam 2 Ep 1",
+          "top_genre": "sci-fi"
+        },
+        {
+          "slot": "morning",
+          "from": 9,
+          "to": 12,
+          "hours": 41053.4,
+          "share_percent": 8.0,
+          "airings": 9,
+          "avg_hours_per_airing": 4561.5,
+          "top_title": "Kaadhal Vaanam 2 Ep 4",
+          "top_genre": "sci-fi"
+        },
+        {
+          "slot": "late night",
+          "from": 0,
+          "to": 5,
+          "hours": 28313.3,
+          "share_percent": 5.5,
+          "airings": 16,
+          "avg_hours_per_airing": 1769.6,
+          "top_title": "Kaadhal Vaanam 2 Ep 7",
+          "top_genre": "sci-fi"
+        },
+        {
+          "slot": "night",
+          "from": 23,
+          "to": 24,
+          "hours": 2170.9,
+          "share_percent": 0.4,
+          "airings": 3,
+          "avg_hours_per_airing": 723.6,
+          "top_title": "Kaadhal Vaanam 2 Ep 3",
+          "top_genre": "sci-fi"
+        }
+      ]
+    }
+  }
+}

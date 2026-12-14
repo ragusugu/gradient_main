@@ -28,10 +28,10 @@ import type { AssistantAction } from "@/lib/assistant";
 import type { RunState } from "@/components/studio/StepNode";
 import { needInputText, needsOf, runOrder } from "@/lib/flow";
 import { useFlow } from "@/lib/useFlow";
-import { navigate } from "@/lib/router";
 import { ScopeContext, kpisOf, scopeOf, templateGraph } from "@/lib/intake";
 import { setSpec, useUseCase, type Spec } from "@/lib/spec";
 import type { Template } from "@/data/taxonomy";
+import { useSession } from "@/lib/session";
 import { useTestRuns } from "@/lib/useTestRuns";
 
 /** Panel widths in px (library includes its 48px rail), as % of the row the first time the screen opens.
@@ -70,7 +70,7 @@ function focusWhenReady(selectors: string[]) {
 /** The Studio opens the use case set up on the start screen (App sends you there when there's none) */
 export default function StudioPage() {
   const { spec } = useUseCase();
-  return spec ? spec.area === "media" ? <MediaStudio spec={spec} /> : <Studio spec={spec} /> : null;
+  return spec ? spec.area === "media" ? <MediaStudio key={spec.pipeline ?? "fast"} spec={spec} /> : <Studio spec={spec} /> : null;
 }
 
 function Studio({ spec }: { spec: Spec }) {
@@ -99,6 +99,9 @@ function Studio({ spec }: { spec: Spec }) {
   }), [narrow, railW]);
   /** The properties panel's last width, so it opens again at the width it was dragged to */
   const propertiesSize = useRef(sizes.properties);
+  const session = useSession();
+  // Whoever opens the use case owns it until they name someone else
+  useEffect(() => { if (session?.email) setUseCase((u) => (u.owner ? u : { ...u, owner: session.email })); }, [session?.email]);
   const flow = useFlow(spec.graph);
   // The spec follows every change: the flow, the name, the goal and the owner, kept as a draft in this browser
   useEffect(() => setSpec((s) => ({ ...s, graph: flow.graph })), [flow.graph]);
@@ -116,6 +119,7 @@ function Studio({ spec }: { spec: Spec }) {
     flow.replace(templateGraph(t));
     if (t.area === spec.area) setSpec((s) => ({ ...s, subjects: t.subjectAreas.slice(0, 1), subjectsPicked: true }));
   };
+  // A test run walks the flow's steps with sample data
   const tests = useTestRuns(flow.graph);
   const runState: Record<string, RunState> = {};
   const runMs: Record<string, number> = {};
@@ -191,7 +195,7 @@ function Studio({ spec }: { spec: Spec }) {
     }
   };
   /** The rail is ROIzor's navigation, and this is the Optimization studio: its own item opens Design */
-  const onRail = (id: RailId) => (id === "optimization" ? setMode("design") : id === "console" ? navigate("/console") : undefined);
+  const onRail = (id: RailId) => (id === "optimization" ? setMode("design") : undefined);
   const railActive: RailId = "optimization";
 
   /** A change the person applied from an Assistant answer. False when it no longer fits (the step is gone) */
