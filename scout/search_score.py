@@ -1,6 +1,6 @@
 """How much Tamil Nadu searches for each trend: every real signal we can get, put into one score.
 
-    uv run python -m scout.search_score --out data/out/live --geo IN-TN        # make trends runs it after the themes step
+    uv run python -m scout.search_score --out data/out/live --geo IN-TN        # make collect runs it after the themes step
 
 Google Trends alone gives 0 for many regional topics: it shows a topic on a 0-100 scale against the busiest term, and a
 term under its privacy threshold shows as 0. We also ask in English only, while people search in Tamil script too. So

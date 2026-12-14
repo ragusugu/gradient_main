@@ -1,0 +1,105 @@
+{
+  "week": {
+    "first_day": "2026-12-13",
+    "days": 7
+  },
+  "planned_themes": [
+    "arrest",
+    "motorcycling"
+  ],
+  "week_check": {
+    "ok": true,
+    "errors": [],
+    "share_percent": {
+      "arrest": 34.7,
+      "motorcycling": 64.8
+    }
+  },
+  "weekend_peak_films": [
+    {
+      "date": "2026-12-13",
+      "title_id": "T0021",
+      "title": "Nanban Pookkal 2",
+      "theme": "motorcycling",
+      "starts": "Sun 13 19:00"
+    },
+    {
+      "date": "2026-12-19",
+      "title_id": "T1263",
+      "title": "Veeran Iravu",
+      "theme": "motorcycling",
+      "starts": "Sat 19 19:06"
+    }
+  ],
+  "days": [
+    {
+      "day": 0,
+      "date": "2026-12-13",
+      "source": "agent",
+      "agent_attempts": 1,
+      "ok": true,
+      "errors": [],
+      "agent_errors": []
+    },
+    {
+      "day": 1,
+      "date": "2026-12-14",
+      "source": "agent",
+      "agent_attempts": 2,
+      "ok": true,
+      "errors": [],
+      "agent_errors": []
+    },
+    {
+      "day": 2,
+      "date": "2026-12-15",
+      "source": "agent",
+      "agent_attempts": 1,
+      "ok": true,
+      "errors": [],
+      "agent_errors": []
+    },
+    {
+      "day": 3,
+      "date": "2026-12-16",
+      "source": "agent",
+      "agent_attempts": 1,
+      "ok": true,
+      "errors": [],
+      "agent_errors": []
+    },
+    {
+      "day": 4,
+      "date": "2026-12-17",
+      "source": "agent",
+      "agent_attempts": 1,
+      "ok": true,
+      "errors": [],
+      "agent_errors": []
+    },
+    {
+      "day": 5,
+      "date": "2026-12-18",
+      "source": "agent",
+      "agent_attempts": 1,
+      "ok": true,
+      "errors": [],
+      "agent_errors": []
+    },
+    {
+      "day": 6,
+      "date": "2026-12-19",
+      "source": "agent",
+      "agent_attempts": 1,
+      "ok": true,
+      "errors": [],
+      "agent_errors": []
+    }
+  ],
+  "days_by_agent": 7,
+  "days_by_fallback": 0,
+  "all_days_ok": true,
+  "model": "azure:DeepSeek-V4.1-Flash-1017",
+  "model_calls": 96,
+  "model_cost_usd": 0.0
+}

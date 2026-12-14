@@ -1,0 +1,21 @@
+title_id,title,year,genre,duration_min,theme,in_plan,airings,hours,avg_hours_per_airing,first_aired,last_aired,days_since,weekday_airings,weekend_airings,weekend_peak_airings,best_daypart
+T1635,Mazhai Oor 2,2009,horror,94,death,no,16,289465.9,18091.6,2026-10-27,2026-12-06,0,11,5,2,prime time
+T2286,Amma Oor,1999,horror,144,death,no,7,45073.3,6439.0,2026-10-29,2026-12-05,1,4,3,0,prime time
+T0354,Pookkal Raja,1992,horror,104,censor board,yes,29,114103.8,3934.6,2026-10-26,2026-12-06,0,21,8,0,evening
+T0627,Pookkal Nilavu 2,2006,horror,113,censor board,yes,2,26519.0,13259.5,2026-10-28,2026-12-04,2,2,0,0,afternoon
+T0722,Veeran Nilavu,2001,horror,95,censor board,yes,0,0.0,,,,,0,0,0,
+T0848,Mazhai Nilavu 2,1997,horror,104,censor board,yes,4,67369.9,16842.5,2026-11-15,2026-12-03,3,2,2,1,prime time
+T1055,Kaadhal Kalyanam 2,2007,horror,145,censor board,yes,15,279691.1,18646.1,2026-10-28,2026-12-06,0,12,3,0,prime time
+T1109,Pookkal Kaadhal,1996,horror,105,censor board,yes,18,215721.8,11984.5,2026-10-26,2026-12-05,1,12,6,0,prime time
+T1383,Iravu Mazhai,2003,horror,93,censor board,yes,0,0.0,,,,,0,0,0,
+T2141,Pookkal Raja 2,2002,horror,105,censor board,yes,8,23631.8,2954.0,2026-11-03,2026-11-29,7,5,3,0,afternoon
+T2474,Vetri Iravu 2,2010,horror,114,censor board,yes,5,76456.5,15291.3,2026-10-27,2026-12-04,2,3,2,0,evening
+T0023,Nilavu Mazhai,2010,sci-fi,118,motorcycling,no,28,277614.1,9914.8,2026-10-27,2026-12-06,0,20,8,2,prime time
+T0117,Thangam Rani,2000,sci-fi,104,motorcycling,no,27,568219.6,21045.2,2026-10-26,2026-12-06,0,20,7,1,evening
+T0248,Kaadhal Oor 2,1993,sci-fi,97,motorcycling,no,4,17119.9,4280.0,2026-10-28,2026-11-15,21,3,1,0,afternoon
+T0481,Vetri Raja 2,1998,sci-fi,126,motorcycling,no,3,10518.7,3506.2,2026-11-22,2026-12-05,1,1,2,0,morning
+T0571,Kadal Pookkal 2,2005,sci-fi,137,motorcycling,no,10,31358.7,3135.9,2026-10-27,2026-12-04,2,9,1,0,evening
+T0846,Iravu Nanban,2006,sci-fi,127,motorcycling,no,6,28266.0,4711.0,2026-10-30,2026-12-05,1,3,3,1,prime time
+T3692,Pookkal Mazhai 2,2010,sci-fi,83,motorcycling,no,28,472857.5,16887.8,2026-10-26,2026-12-06,0,22,6,3,prime time
+T3307,Veeran Vetri,1997,horror,108,audio leak,no,2,9499.4,4749.7,2026-11-04,2026-11-30,6,2,0,0,morning
+T3792,Nanban Nilavu 2,2004,horror,104,audio leak,no,4,26497.5,6624.4,2026-11-03,2026-11-26,10,3,1,1,prime time

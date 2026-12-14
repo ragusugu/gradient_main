@@ -1,131 +1,45 @@
-name: launch_themed_fast_channel
+name: fast_channels
 statement: 7
-description: Which archive titles can legally run on a FAST channel next week in each
-  territory, and which trending themes are worth launching as channels?
+description: Plan the week of the FAST channels of one language (Tamil by default) from the trending themes and the festival calendar, and plan
+  the ads of every break. Every number the plan uses is a setting of a block and can be changed on the setup page.
 blocks_dir: blocks
-data_dir: data/out
+data_dir: data/out/in
 graph: null
 outbox: outbox
-tools:
-- trend_status
 steps:
-- id: wait_trends
-  block: wait_for_trends
-  settings:
-    timeout_s: 900
-    poll_s: 2
-- id: trend_gate
-  block: check_trend_run
-  settings:
-    max_age_days: 30
-    require: true
-- id: kpis
-  block: load_kpis
-- id: genres
-  block: infer_genre
-  settings:
-    method: classifier
-    use_model: true
-    max_model_calls: 20
-- id: corrected_kpis
-  block: refresh_media_kpis
+- id: prompts
+  block: load_prompts
+- id: filter
+  block: fast_filter_themes
   inputs:
-    as_of_date: $kpis.as_of_date
-- id: themes
-  block: spot_themes
+    prompts: $prompts.prompts
+- id: split
+  block: fast_split_movies
   inputs:
-    as_of_date: $kpis.as_of_date
-- id: contracts
-  block: parse_contracts
-  settings:
-    use_model: true
-    max_model_calls: 40
-- id: media_graph
-  block: build_media_graph
+    workspace: $filter.workspace
+- id: slots
+  block: fast_time_slots
   inputs:
-    clauses: $contracts.clauses
-- id: reviewed
-  block: review_contract_clauses
-  inputs:
-    clauses: $contracts.clauses
-    graph: $media_graph.graph
+    workspace: $split.workspace
 - id: rights
-  block: decide_rights
+  block: fast_rights_split
   inputs:
-    clauses: $reviewed.clauses
-    contracts: $contracts.contracts
-    launch_start: $kpis.launch_start
-    launch_end: $kpis.launch_end
-- id: verified_rights
-  block: verify_rights_evidence
+    workspace: $slots.workspace
+- id: status
+  block: fast_title_status
   inputs:
-    rights: $rights.results
-    clauses: $reviewed.clauses
-    contracts: $contracts.contracts
-    launch_start: $kpis.launch_start
-    launch_end: $kpis.launch_end
-- id: channels
-  block: build_channels
+    workspace: $rights.workspace
+- id: pool
+  block: fast_schedule_pool
   inputs:
-    themes: $themes.themes
-    rights: $verified_rights.results
-  settings:
-    max_titles: null
-- id: schedule
-  block: schedule_channel
+    workspace: $status.workspace
+- id: week
+  block: fast_schedule_week
   inputs:
-    channels: $channels.channels
-    launch_start: $kpis.launch_start
-    launch_end: $kpis.launch_end
-- id: validated_plan
-  block: validate_media_plan
+    workspace: $pool.workspace
+    prompts: $prompts.prompts
+- id: ads
+  block: fast_ad_plan
   inputs:
-    channels: $channels.channels
-    schedule: $schedule.schedule
-    plans: $schedule.plans
-    rights: $verified_rights.results
-    launch_start: $kpis.launch_start
-    launch_end: $kpis.launch_end
-- id: forecast
-  block: forecast_economics
-  inputs:
-    channels: $channels.channels
-    plans: $validated_plan.plans
-    as_of_date: $kpis.as_of_date
-- id: final_outputs
-  block: finalize_media_outputs
-  inputs:
-    channels: $forecast.results
-    schedule: $validated_plan.schedule
-- id: theme_titles
-  block: match_theme_titles
-  inputs:
-    rights: $verified_rights.results
-    schedule: $final_outputs.schedule
-  settings:
-    territory: IN
-    max_themes: 10
-    allow_invented_themes: true  # demo: the dummy themes of data/dummy_themes.py are matched too; data without origin=dummy rows is unaffected
-- id: theme_titles_checked
-  block: check_theme_matches
-  inputs:
-    matches: $theme_titles.matches
-  settings:
-    use_model: true
-    max_model_calls: 200
-    max_steps: 8
-- id: programming_head_approval
-  type: approval
-  message: Programming head, approve the launch of the go channels (plans, schedules
-    and launch request go to the outbox)?
-- id: launch
-  block: launch_request
-  inputs:
-    channels: $final_outputs.channels
-    schedule: $final_outputs.schedule
-results:
-  rights: $verified_rights.results
-  channels: $final_outputs.channels
-  schedule: $final_outputs.schedule
-  titles: $genres.results
-  theme_matches: $theme_titles_checked.results
+    workspace: $week.workspace
+    prompts: $prompts.prompts

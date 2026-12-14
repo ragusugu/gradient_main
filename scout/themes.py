@@ -1,6 +1,6 @@
 """What a region is searching and watching, as themes: police, tiger, escape, temple festival ...
 
-    uv run python -m scout.themes --out data/out/live --regions IN-TN        # make trends runs it after the search step
+    uv run python -m scout.themes --out data/out/live --regions IN-TN        # make collect runs it after the search step
 
 For each region the step builds records, classifies them, and ranks the themes by views and searches.
 
@@ -146,6 +146,14 @@ def _json_list(text: str) -> list[str]:
 
 
 AVOID_FILE = Path(__file__).resolve().parents[1] / "config" / "theme_avoid.json"
+PROMPTS = Path(__file__).resolve().parents[1] / "prompts"
+
+
+def default_prompt(name: str) -> str:
+    """The instructions of an agent: prompts/<name>.md."""
+    return (PROMPTS / f"{name}.md").read_text(encoding="utf-8").strip()
+
+
 # used when the file is missing: words about the medium or the marketing, not about what a story or a search is about
 DEFAULT_AVOID_THEMES = ("news", "trend", "trends", "trending", "teaser", "trailer", "video", "search", "searches", "film", "movie", "cinema", "release", "review", "song", "update", "latest", "tamil", "telugu", "india", "actor", "actress", "director", "producer", "cast", "star", "hero", "heroine", "ott", "life", "interview", "images", "podcast")  # fmt: skip
 
@@ -235,19 +243,21 @@ def name_in(name: str, text: str) -> bool | None:
 # ------------------------------------------------------------------------------------------------ 1. records
 
 
-def records_of(live: Path, region: str) -> list[Record]:
-    """Every real item the collection holds about the region."""
+def records_from(
+    region: str,
+    topics: list[dict[str, str]],
+    sources: list[dict[str, str]],
+    events: list[dict[str, str]],
+    interest: list[dict[str, str]],
+    videos: list[dict[str, str]],
+    snapshots: list[dict[str, str]],
+) -> list[Record]:
+    """Every real item the collection holds about the region, from the rows of the five collected tables (in memory)."""
     lang = REGION_LANG.get(region, "")
-    topics = {t["topic_id"]: t for t in _read(live / "trend_topics.csv")}
-    sources = {s["source_id"]: s for s in _read(live / "trend_sources.csv")}
-    events = _read(live / "trend_events.csv")
-    interest = {
-        r["topic_id"]: r
-        for r in _read(live / "trend_interest.csv")
-        if r.get("geo") == region
-    }
+    topic_by_id = {t["topic_id"]: t for t in topics}
+    source_by_id = {s["source_id"]: s for s in sources}
+    interest_by_topic = {r["topic_id"]: r for r in interest if r.get("geo") == region}
     out: list[Record] = []
-    mine: set[str] = set()
     for e in events:
         placed = e["region_code"].split("|")
         if lang and e["language_code"] != lang:
@@ -255,9 +265,8 @@ def records_of(live: Path, region: str) -> list[Record]:
         if region != "IN" and not (region in placed or placed == ["IN"]):
             continue
         tid = e["topic_id"]
-        mine.add(tid)
-        name = topics.get(tid, {}).get("canonical_name", "")
-        g = interest.get(tid)
+        name = topic_by_id.get(tid, {}).get("canonical_name", "")
+        g = interest_by_topic.get(tid)
         if (
             g
             and float(g["interest_week"] or 0) > 0
@@ -271,7 +280,7 @@ def records_of(live: Path, region: str) -> list[Record]:
                 )
             )  # fmt: skip
         for sid in _json_list(e.get("evidence_source_ids", "[]")):
-            s = sources.get(sid)
+            s = source_by_id.get(sid)
             if not s or any(r.record == f"N-{sid}" for r in out):
                 continue
             try:
@@ -284,7 +293,7 @@ def records_of(live: Path, region: str) -> list[Record]:
                     text=f"{s['article_title']}. {summary}".strip(), date=s["published_at"][:16], topic_id=tid,
                 )
             )  # fmt: skip
-    for v in _read(live / "trend_videos.csv"):
+    for v in videos:
         if v.get("region") == region:
             out.append(
                 Record(
@@ -293,10 +302,8 @@ def records_of(live: Path, region: str) -> list[Record]:
                     context="" if v["topic_id"] else f"found by the search: {v.get('query', '')}",
                 )
             )  # fmt: skip
-    day = max(
-        (s["snapshot_date"] for s in _read(live / "trend_snapshots.csv")), default=""
-    )
-    for s in _read(live / "trend_snapshots.csv"):
+    day = max((s["snapshot_date"] for s in snapshots), default="")
+    for s in snapshots:
         if s["list_region"] == region and s["snapshot_date"] == day:
             out.append(
                 Record(
@@ -307,6 +314,39 @@ def records_of(live: Path, region: str) -> list[Record]:
     return out
 
 
+def records_of(live: Path, region: str) -> list[Record]:
+    """Every real item the collection holds about the region, read from the collected tables in `live`."""
+    return records_from(
+        region,
+        _read(live / "trend_topics.csv"),
+        _read(live / "trend_sources.csv"),
+        _read(live / "trend_events.csv"),
+        _read(live / "trend_interest.csv"),
+        _read(live / "trend_videos.csv"),
+        _read(live / "trend_snapshots.csv"),
+    )
+
+
+def write_trends_csv(records: list[Record], path: Path) -> int:
+    """trends.csv: one row for each record that has a theme or was avoided. Returns the rows written."""
+    n = 0
+    with path.open("w", encoding="utf-8", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=RECORD_COLUMNS, lineterminator="\n")
+        w.writeheader()
+        for r in records:
+            if r.themes or r.avoided:
+                n += 1
+                w.writerow(
+                    {
+                        "record": r.record, "region": r.region, "source": r.source, "theme": "; ".join(r.themes),
+                        "title": (r.title_en or (r.title if is_latin(r.title) else ""))[:200], "movie": r.movie, "names": "; ".join(r.names),
+                        "views": r.views or "", "interest": r.interest or "", "searches": r.searches or "", "date": r.date, "check": r.check,
+                        "origin": "real",
+                    }
+                )  # fmt: skip
+    return n
+
+
 # ------------------------------------------------------------------------------------------------ 2-3. classify, check
 
 
@@ -315,19 +355,15 @@ def _brief(r: Record, limit: int = 260) -> str:
     return f"id={r.record} | {r.source} | {r.text[:limit]}{topic}"
 
 
-def _classify_chunk(chunk: list[Record], model: Model) -> tuple[list[_Tag], str]:
+def _classify_chunk(
+    chunk: list[Record], model: Model, system: str | None = None
+) -> tuple[list[_Tag], str]:
     try:
         reply = model.complete(
             [
                 {
                     "role": "system",
-                    "content": "You read what people in an Indian state search for and watch. For every record give: themes: one or two short "
-                    "English keywords for the subject of the story or the search, such as police, tiger, escape, temple festival, election, cricket, "
-                    "birthday, award, rain, wedding (lower case, at most three words; use the same word for the same idea; never a word about the "
-                    "medium such as news, trailer, teaser, trending or film); title_en: the title in English letters; movie: the film or series "
-                    "it is about, else empty; names: people the text names, in English letters, else empty. Use only what the text says. A record "
-                    "about no clear theme gets none. A record may end with 'topic:', the trend it belongs to: its themes are about the subject of that "
-                    "trend and the record together, so a trailer of a police film is about police. record is the id after id= (for example N-S12), nothing more.",
+                    "content": system or default_prompt("trends_tag_agent"),
                 },
                 {"role": "user", "content": "\n".join(_brief(r) for r in chunk)},
             ],
@@ -346,16 +382,8 @@ def _key(r: Record) -> str:
     ).hexdigest()[:20]
 
 
-def classify(
-    records: list[Record],
-    model: Model,
-    log: Callable[[str], None] = print,
-    cache: dict[str, Any] | None = None,
-) -> str:
-    """Give each record its themes, English title, film and people. A record seen before (same text and trend) takes its
-    answer from the cache, so a re-run asks the model only about new records. Returns why it stopped, or ""."""
-    cache = cache if cache is not None else {}
-    by_id = {r.record: r for r in records}
+def apply_cache(records: list[Record], cache: dict[str, Any]) -> list[Record]:
+    """Gives each record its saved answer (same text, same trend). Returns the records that had none."""
     todo = []
     for x in records:
         hit = cache.get(_key(x))
@@ -368,10 +396,25 @@ def classify(
                 hit["movie"],
                 hit["names"],
             )
+    return todo
+
+
+def classify(
+    records: list[Record],
+    model: Model,
+    log: Callable[[str], None] = print,
+    cache: dict[str, Any] | None = None,
+    system: str | None = None,
+) -> str:
+    """Give each record its themes, English title, film and people. A record seen before (same text and trend) takes its
+    answer from the cache, so a re-run asks the model only about new records. Returns why it stopped, or ""."""
+    cache = cache if cache is not None else {}
+    by_id = {r.record: r for r in records}
+    todo = apply_cache(records, cache)
     chunks = [todo[i : i + BATCH] for i in range(0, len(todo), BATCH)]
     problem = ""
     with ThreadPoolExecutor(max_workers=WORKERS) as pool:
-        for tags, why in pool.map(lambda c: _classify_chunk(c, model), chunks):
+        for tags, why in pool.map(lambda c: _classify_chunk(c, model, system), chunks):
             problem = problem or why
             for t in tags:
                 r = by_id.get(record_id(t.record))
@@ -437,7 +480,10 @@ def inherit(records: list[Record]) -> int:
 
 
 def check(
-    records: list[Record], model: Model, log: Callable[[str], None] = print
+    records: list[Record],
+    model: Model,
+    log: Callable[[str], None] = print,
+    system: str | None = None,
 ) -> str:
     """The checker agent: drops a theme the record's text does not support and a name that is not in it."""
     by_id = {r.record: r for r in records}
@@ -451,9 +497,7 @@ def check(
 
     agent = Agent(
         model,
-        system="You are the checker. A first model gave each record theme keywords and names. Find what is wrong: a theme the text does not "
-        "support, a name that is not in the text. Be strict; when unsure drop it. The text is in the task; call read_record only when it is cut. "
-        "record is the id after id= (for example N-S12), nothing more. Give one verdict per record: themes_ok (the themes you keep), names_ok (false when a name is not in the text) and a short note.",
+        system=system or default_prompt("trends_check_agent"),
         tools=[Tool("read_record", "the full text of a record", _Id, read_record)],
         answer_model=_Verdicts,
         max_steps=CHECK_STEPS,
@@ -730,19 +774,7 @@ def run(
 def write_files(
     live: Path, records: list[Record], themes: list[dict[str, Any]]
 ) -> None:
-    with (live / "trends.csv").open("w", encoding="utf-8", newline="") as f:
-        w = csv.DictWriter(f, fieldnames=RECORD_COLUMNS, lineterminator="\n")
-        w.writeheader()
-        for r in records:
-            if r.themes or r.avoided:
-                w.writerow(
-                    {
-                        "record": r.record, "region": r.region, "source": r.source, "theme": "; ".join(r.themes),
-                        "title": (r.title_en or (r.title if is_latin(r.title) else ""))[:200], "movie": r.movie, "names": "; ".join(r.names),
-                        "views": r.views or "", "interest": r.interest or "", "searches": r.searches or "", "date": r.date, "check": r.check,
-                        "origin": "real",
-                    }
-                )  # fmt: skip
+    write_trends_csv(records, live / "trends.csv")
     with (live / "trend_themes.csv").open("w", encoding="utf-8", newline="") as f:
         w = csv.DictWriter(f, fieldnames=THEME_COLUMNS, lineterminator="\n")
         w.writeheader()

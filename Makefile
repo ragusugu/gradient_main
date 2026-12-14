@@ -4,46 +4,39 @@
 export
 
 SEED ?= 42
-# The Media Studio uses the model set in .env (the one the Trends finder uses) unless MEDIA_MODEL=0; no MODEL_PROVIDER means offline
+# The Media Studio uses the model set in .env unless MEDIA_MODEL=0; no MODEL_PROVIDER means offline
 MEDIA_MODEL ?= $(if $(MODEL_PROVIDER),1,0)
-DATA_DIR ?= data/out
 SAMPLE := examples/sample_reviews
 SAMPLE_DATA_DIR ?= $(SAMPLE)/data/out
+# The input of the FAST pipelines (dummy data, in git)
+FAST_IN ?= data/out/in
+ARGS ?=
 
-.PHONY: help setup check format eval demo api media-api ui trends build-out regional-data regional-build sample-data sample-eval sample-demo clean
+.PHONY: help setup check format eval collect run-fast run-predict run-trends blocks media-api ui sample-data sample-eval sample-demo clean
 
 help:
 	@echo "make setup         create .venv and install everything (uv)"
 	@echo "make check         format check, lint, types, tests (run before you push)"
 	@echo "make format        apply ruff formatting and safe lint fixes"
 	@echo ""
-	@echo "The data (all of it in data/out):"
-	@echo "  make regional-data    invented Indian films, dramas and their rights as CSV lists -> data/out/constant/regional/"
-	@echo "  make regional-build   turn those lists into the archive files in data/out/constant/"
-	@echo "  make trends           last 10 days of Tamil and Telugu trends -> data/out/live/*.csv"
-	@echo "  make build-out        check the trends, then write the trend files in data/out from data/out/live"
+	@echo "The pipelines (usecase/*.yaml; each is also a pipeline in the Studio):"
+	@echo "  make run-fast      FAST channels: themes, week, ads, for the channels of one language (data/out/in -> runs/fast/run)"
+	@echo "  make run-predict   Predict: the themes to lean on around coming festivals (reads the FAST run)"
+	@echo "  make run-trends    Trends: builds data/out/trends.csv from the saved collection in data/out/live"
+	@echo "  make collect       the live MCP collection: last 10 days of Tamil and Telugu trends -> data/out/live/*.csv"
+	@echo "  make eval          run the three pipelines and check their rules -> research/results.json + scorecard.md"
+	@echo "                     (agent off; make eval ARGS=--agent lets the agent decide and costs money)"
+	@echo "  make blocks        write the manifests and defaults of the blocks again after a settings change"
 	@echo ""
-	@echo "make eval DATA_DIR=data/out   unattended run -> research/results.json + scorecard.md"
-	@echo "make demo DATA_DIR=data/out   run usecase/usecase.yaml as a dry run"
-	@echo "make api           the Trends finder's backend (http://127.0.0.1:8765/docs)"
-	@echo "make media-api     the Archive to FAST channel backend (port MEDIA_PORT, default 8010)"
-	@echo "make ui            ROIzor Studio (http://localhost:5173; needs Node 20.19+, run make api and make media-api too)"
+	@echo "make media-api     the Studio backend (port MEDIA_PORT, default 8010)"
+	@echo "make ui            Roizor Studio on http://localhost:5173"
 	@echo "make sample-data | sample-eval | sample-demo   the same for the worked sample"
 
 setup:
 	uv sync --all-extras
 
-trends:
+collect:
 	uv run python -m scout.trends --languages ta te --days 10 --out data/out/live
-
-regional-data:
-	uv run python data/regional.py --seed $(SEED) --out data/out/constant/regional
-
-regional-build:
-	uv run python data/regional_canon.py --lists data/out/constant/regional --out data/out --seed $(SEED)
-
-build-out:
-	uv run python -m scout.build_out --dir data/out --check
 
 # Tests never call a real model: MODEL_PROVIDER is cleared for pytest.
 check:
@@ -57,15 +50,22 @@ format:
 	uv run ruff check --fix .
 
 eval:
-	uv run python -m research.eval --data-dir $(DATA_DIR)
+	uv run python -m research.eval $(ARGS)
 
-demo:
-	uv run python -m usecase.run usecase/usecase.yaml --dry-run --data-dir $(DATA_DIR)
+run-fast:
+	uv run python -m usecase.run usecase/usecase.yaml --dry-run --data-dir $(FAST_IN)
 
-api:
-	uv run --group demo uvicorn demo.api.server:app --host 127.0.0.1 --port 8765
+run-predict:
+	uv run python -m usecase.run usecase/predict.yaml --dry-run --data-dir $(FAST_IN)
 
-# The Archive to FAST channel's backend (the macOS/Linux version of scripts/start-media-api.ps1).
+run-trends:
+	uv run python -m usecase.run usecase/trends.yaml --dry-run --data-dir $(FAST_IN)
+
+blocks:
+	uv run python -m fastlib.settings_spec --write-defaults
+	uv run python scripts/make_blocks.py
+
+# The Studio's backend (the macOS/Linux version of scripts/start-media-api.ps1).
 MEDIA_PORT ?= 8010
 media-api:
 	set -a; . config/media-local.env.example; set +a; \

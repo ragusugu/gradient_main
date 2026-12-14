@@ -1,7 +1,7 @@
 """English names for the trend files.
 
 The live trends come in Tamil and Telugu: a topic is often named in its own script. The files the pipeline reads
-(data/out/output) are English only, so each such name gets an English form: the usual English spelling of a person or
+(trends.csv and the trend files) are English only, so each such name gets an English form: the usual English spelling of a person or
 a place, or a transliteration. A model writes it once; the answer is kept in live/english_names.json, so a rebuild
 gives the same names and needs no model.
 """

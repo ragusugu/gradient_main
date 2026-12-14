@@ -11,7 +11,7 @@
  * Nothing runs from here: it only writes the spec, kept as a draft in this browser (src/lib/spec.ts).
  */
 import { useState } from "react";
-import { mediaStarter, trendsStarter } from "@/components/studio/MediaStudio";
+import { mediaStarter, predictStarter, trendsStarter } from "@/components/studio/MediaStudio";
 
 import { Badge } from "@/components/ui/badge";
 import { Breadcrumb } from "@/components/ui/breadcrumb";
@@ -28,7 +28,7 @@ import { IconRail } from "@/components/studio/IconRail";
 import { Logo } from "@/components/studio/Logo";
 import { useCase as sampleUseCase } from "@/data/studio-mock";
 import { areaOf, businessAreas, industry, kindOf, kinds, type IntakeValue, type Kind } from "@/data/taxonomy";
-import { ArrowRightIcon, TrendingUpIcon, ChevronLeftIcon, ChevronRightIcon, MediaIcon, SparklesIcon } from "@/lib/icons";
+import { ArrowRightIcon, CalendarIcon, TrendingUpIcon, ChevronLeftIcon, ChevronRightIcon, MediaIcon, SparklesIcon } from "@/lib/icons";
 import { countStates, draftFromText, fieldsFor, groupFields, resolvedValues, starterGraph, statusOf, suggestedSubjects, titleFrom, valueOf } from "@/lib/intake";
 import { navigate } from "@/lib/router";
 import { useRailOpen } from "@/lib/rail";
@@ -126,10 +126,10 @@ function NewCard({ kind, onOpen }: { kind: Kind; onOpen: () => void }) {
   );
 }
 
-/** This build offers one new use case: the Archive to FAST channel decision, on the Decision Intelligence kind */
+/** This build offers one new use case: the FAST channels decision, on the Decision Intelligence kind */
 const shownKinds: Kind[] = kinds
   .filter((k) => k.id === "decision")
-  .map((k) => ({ ...k, title: "Archive to FAST channel", oneLiner: "Launch themed FAST channels from the archive; the programming head approves", sideEffect: "A local launch package, after approval" }));
+  .map((k) => ({ ...k, title: "FAST channels", oneLiner: "Plan the week and the ads of themed FAST channels", sideEffect: "Files in its own run folder" }));
 
 function StepKind({ intake, onDraft, onNew }: { intake: Intake; onDraft: (text: string) => void; onNew: (kind: Kind["id"]) => void }) {
   const [text, setText] = useState(intake.described ?? "");
@@ -145,16 +145,22 @@ function StepKind({ intake, onDraft, onNew }: { intake: Intake; onDraft: (text: 
   return (
     <div className="onb-start">
       <ReadyCard
-        title="Media FAST launch"
-        line="Turn the archive into themed FAST channels. It finds trending themes, checks every title's rights, schedules and costs each channel, then asks the programming head to approve."
+        title="FAST channels"
+        line="Plan the week of the FAST channels of one language: filter the trending and festival themes, match titles and rights, plan every day with an agent, and plan the ads of every break."
         icon={MediaIcon}
         onOpen={() => { startUseCase(mediaStarter()); navigate("/"); }}
       />
       <ReadyCard
-        title="Trends finder"
-        line="Find what is trending now in Tamil and Telugu, with the reason and the state, then hand the topics to the channel pipeline. Built from blocks on the canvas."
+        title="Trends"
+        line="Build trends.csv: what the regions searched, watched and read (news, Google, YouTube, trending lists), each record with a theme. The topics feed the FAST channels."
         icon={TrendingUpIcon}
         onOpen={() => { startUseCase(trendsStarter()); navigate("/"); }}
+      />
+      <ReadyCard
+        title="Predict"
+        line="Look ahead for festivals, ceremonies and national days, and suggest which themes each channel should lean on. A pipeline of its own that reads a finished FAST run."
+        icon={CalendarIcon}
+        onOpen={() => { startUseCase(predictStarter()); navigate("/"); }}
       />
       <p className="onb-divider"><span>Or start something new</span></p>
       <div className="onb-start__new">

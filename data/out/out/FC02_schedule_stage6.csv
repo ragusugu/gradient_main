@@ -1,0 +1,125 @@
+day,date,weekday,start,end,start_clock,end_clock,daypart,kind,title_id,title,theme,series_id,episode_no,content_min,ad_min,breaks,break_rule,source
+0,2026-12-13,Sunday,0,188.0,Sun 13 00:00,Sun 13 03:08,late night,film,T0931,Kalyanam Pookkal,arrest,,,118.0,70.0,7,15/10,agent
+0,2026-12-13,Sunday,188.0,368.0,Sun 13 03:08,Sun 13 06:08,late night,film,T1568,Nanban Iravu,arrest,,,110.0,70.0,7,15/10,agent
+0,2026-12-13,Sunday,368.0,506.0,Sun 13 06:08,Sun 13 08:26,early morning,film,T0410,Rani Nilavu 2,arrest,,,88.0,50.0,5,15/10,agent
+0,2026-12-13,Sunday,506.0,643.0,Sun 13 08:26,Sun 13 10:43,early morning,film,T0664,Nilavu Amma 2,arrest,,,87.0,50.0,5,15/10,agent
+0,2026-12-13,Sunday,643.0,795.0,Sun 13 10:43,Sun 13 13:15,morning,film,T2993,Vetri Veeran,arrest,,,92.0,60.0,6,15/10,agent
+0,2026-12-13,Sunday,795.0,958.0,Sun 13 13:15,Sun 13 15:58,afternoon,film,T3497,Amma Rani,arrest,,,103.0,60.0,6,15/10,agent
+0,2026-12-13,Sunday,958.0,1136.0,Sun 13 15:58,Sun 13 18:56,afternoon,film,T3783,Kaadhal Nanban 2,arrest,,,108.0,70.0,7,15/10,agent
+0,2026-12-13,Sunday,1136.0,1140.0,Sun 13 18:56,Sun 13 19:00,evening,pad,,,,,,0.0,4.0,0,,agent
+0,2026-12-13,Sunday,1140.0,1347.0,Sun 13 19:00,Sun 13 22:27,prime time,film,T0021,Nanban Pookkal 2,motorcycling,,,127.0,80.0,8,15/10,agent
+0,2026-12-13,Sunday,1347.0,1508.0,Sun 13 22:27,Mon 14 01:08,prime time,film,T1200,Kaadhal Vaanam,motorcycling,,,101.0,60.0,6,15/10,agent
+1,2026-12-14,Monday,1508.0,1641.0,Mon 14 01:08,Mon 14 03:21,late night,film,T1690,Vetri Amma 2,motorcycling,,,83.0,50.0,5,15/10,agent
+1,2026-12-14,Monday,1641.0,1780.0,Mon 14 03:21,Mon 14 05:40,late night,film,T3543,Amma Raja 2,motorcycling,,,89.0,50.0,5,15/10,agent
+1,2026-12-14,Monday,1780.0,1916.0,Mon 14 05:40,Mon 14 07:56,early morning,film,T1005,Raja Pookkal,arrest,,,86.0,50.0,5,15/10,agent
+1,2026-12-14,Monday,1916.0,2050.0,Mon 14 07:56,Mon 14 10:10,early morning,film,T3618,Mazhai Veeran 2,motorcycling,,,84.0,50.0,5,15/10,agent
+1,2026-12-14,Monday,2050.0,2201.0,Mon 14 10:10,Mon 14 12:41,morning,film,T2704,Kaadhal Amma,motorcycling,,,91.0,60.0,6,15/10,agent
+1,2026-12-14,Monday,2201.0,2339.0,Mon 14 12:41,Mon 14 14:59,afternoon,film,T2824,Veeran Kadal,motorcycling,,,88.0,50.0,5,15/10,agent
+1,2026-12-14,Monday,2339.0,2400.0,Mon 14 14:59,Mon 14 16:00,afternoon,episode,T1057,Amma Kalyanam 2 Ep 2,motorcycling,S064,2,55.0,6.0,1,block,agent
+1,2026-12-14,Monday,2400.0,2432.0,Mon 14 16:00,Mon 14 16:32,evening,episode,T0488,Nilavu Mazhai 2 Ep 1,arrest,S024,1,28.0,4.0,1,block,agent
+1,2026-12-14,Monday,2432.0,2459.0,Mon 14 16:32,Mon 14 16:59,evening,episode,T0260,Nilavu Mazhai 2 Ep 2,arrest,S024,2,23.0,4.0,1,block,agent
+1,2026-12-14,Monday,2459.0,2486.0,Mon 14 16:59,Mon 14 17:26,evening,episode,T2848,Nilavu Mazhai 2 Ep 3,arrest,S024,3,23.0,4.0,1,block,agent
+1,2026-12-14,Monday,2486.0,2540.0,Mon 14 17:26,Mon 14 18:20,evening,episode,T1618,Kaadhal Mazhai 2 Ep 1,motorcycling,S039,1,48.0,6.0,1,block,agent
+1,2026-12-14,Monday,2540.0,2594.0,Mon 14 18:20,Mon 14 19:14,evening,episode,T3169,Kaadhal Mazhai 2 Ep 3,motorcycling,S039,3,48.0,6.0,1,block,agent
+1,2026-12-14,Monday,2594.0,2746.0,Mon 14 19:14,Mon 14 21:46,prime time,film,T2993,Vetri Veeran,arrest,,,92.0,60.0,6,15/10,agent
+1,2026-12-14,Monday,2746.0,2907.0,Mon 14 21:46,Tue 15 00:27,prime time,film,T2364,Amma Thangam,motorcycling,,,101.0,60.0,6,15/10,agent
+2,2026-12-15,Tuesday,2907.0,2936.0,Tue 15 00:27,Tue 15 00:56,late night,episode,T2727,Nilavu Mazhai 2 Ep 5,arrest,S024,5,26.0,3.0,1,block,agent
+2,2026-12-15,Tuesday,2936.0,2962.0,Tue 15 00:56,Tue 15 01:22,late night,episode,T0482,Nilavu Mazhai 2 Ep 6,arrest,S024,6,23.0,3.0,1,block,agent
+2,2026-12-15,Tuesday,2962.0,2988.0,Tue 15 01:22,Tue 15 01:48,late night,episode,T0805,Nilavu Mazhai 2 Ep 8,arrest,S024,8,23.0,3.0,1,block,agent
+2,2026-12-15,Tuesday,2988.0,3019.0,Tue 15 01:48,Tue 15 02:19,late night,episode,T2542,Nilavu Mazhai 2 Ep 9,arrest,S024,9,28.0,3.0,1,block,agent
+2,2026-12-15,Tuesday,3019.0,3048.0,Tue 15 02:19,Tue 15 02:48,late night,episode,T3300,Nilavu Mazhai 2 Ep 10,arrest,S024,10,26.0,3.0,1,block,agent
+2,2026-12-15,Tuesday,3048.0,3077.0,Tue 15 02:48,Tue 15 03:17,late night,episode,T1702,Nilavu Mazhai 2 Ep 11,arrest,S024,11,26.0,3.0,1,block,agent
+2,2026-12-15,Tuesday,3077.0,3103.0,Tue 15 03:17,Tue 15 03:43,late night,episode,T2995,Nilavu Mazhai 2 Ep 12,arrest,S024,12,23.0,3.0,1,block,agent
+2,2026-12-15,Tuesday,3103.0,3129.0,Tue 15 03:43,Tue 15 04:09,late night,episode,T3573,Nilavu Mazhai 2 Ep 13,arrest,S024,13,23.0,3.0,1,block,agent
+2,2026-12-15,Tuesday,3129.0,3157.0,Tue 15 04:09,Tue 15 04:37,late night,episode,T1477,Nilavu Mazhai 2 Ep 14,arrest,S024,14,25.0,3.0,1,block,agent
+2,2026-12-15,Tuesday,3157.0,3185.0,Tue 15 04:37,Tue 15 05:05,late night,episode,T0270,Nilavu Mazhai 2 Ep 15,arrest,S024,15,25.0,3.0,1,block,agent
+2,2026-12-15,Tuesday,3185.0,3213.0,Tue 15 05:05,Tue 15 05:33,early morning,episode,T2640,Nilavu Mazhai 2 Ep 16,arrest,S024,16,25.0,3.0,1,block,agent
+2,2026-12-15,Tuesday,3213.0,3241.0,Tue 15 05:33,Tue 15 06:01,early morning,episode,T2657,Nilavu Mazhai 2 Ep 17,arrest,S024,17,25.0,3.0,1,block,agent
+2,2026-12-15,Tuesday,3241.0,3270.0,Tue 15 06:01,Tue 15 06:30,early morning,episode,T1022,Nilavu Mazhai 2 Ep 18,arrest,S024,18,26.0,3.0,1,block,agent
+2,2026-12-15,Tuesday,3270.0,3298.0,Tue 15 06:30,Tue 15 06:58,early morning,episode,T0324,Nilavu Mazhai 2 Ep 19,arrest,S024,19,25.0,3.0,1,block,agent
+2,2026-12-15,Tuesday,3298.0,3350.0,Tue 15 06:58,Tue 15 07:50,early morning,episode,T3173,Kaadhal Mazhai 2 Ep 4,motorcycling,S039,4,46.0,6.0,1,block,agent
+2,2026-12-15,Tuesday,3350.0,3402.0,Tue 15 07:50,Tue 15 08:42,early morning,episode,T0165,Kaadhal Mazhai 2 Ep 8,motorcycling,S039,8,46.0,6.0,1,block,agent
+2,2026-12-15,Tuesday,3402.0,3451.0,Tue 15 08:42,Tue 15 09:31,early morning,episode,T1584,Kaadhal Mazhai 2 Ep 9,motorcycling,S039,9,43.0,6.0,1,block,agent
+2,2026-12-15,Tuesday,3451.0,3502.0,Tue 15 09:31,Tue 15 10:22,morning,episode,T1514,Kaadhal Mazhai 2 Ep 10,motorcycling,S039,10,45.0,6.0,1,block,agent
+2,2026-12-15,Tuesday,3502.0,3554.0,Tue 15 10:22,Tue 15 11:14,morning,episode,T3468,Kaadhal Mazhai 2 Ep 11,motorcycling,S039,11,46.0,6.0,1,block,agent
+2,2026-12-15,Tuesday,3554.0,3605.0,Tue 15 11:14,Tue 15 12:05,morning,episode,T1987,Kaadhal Mazhai 2 Ep 12,motorcycling,S039,12,45.0,6.0,1,block,agent
+2,2026-12-15,Tuesday,3605.0,3659.0,Tue 15 12:05,Tue 15 12:59,afternoon,episode,T2978,Kaadhal Mazhai 2 Ep 13,motorcycling,S039,13,48.0,6.0,1,block,agent
+2,2026-12-15,Tuesday,3659.0,3889.0,Tue 15 12:59,Tue 15 16:49,afternoon,film,T3704,Vaanam Raja,motorcycling,,,140.0,90.0,9,15/10,agent
+2,2026-12-15,Tuesday,3889.0,4121.0,Tue 15 16:49,Tue 15 20:41,evening,film,T0268,Kalyanam Kadal,motorcycling,,,142.0,90.0,9,15/10,agent
+2,2026-12-15,Tuesday,4121.0,4255.0,Tue 15 20:41,Tue 15 22:55,prime time,film,T3618,Mazhai Veeran 2,motorcycling,,,84.0,50.0,5,15/10,agent
+2,2026-12-15,Tuesday,4255.0,4316.0,Tue 15 22:55,Tue 15 23:56,prime time,episode,T3280,Amma Kalyanam 2 Ep 3,motorcycling,S064,3,55.0,6.0,1,block,agent
+2,2026-12-15,Tuesday,4316.0,4320.0,Tue 15 23:56,Wed 16 00:00,night,pad,,,,,,0.0,4.0,0,,agent
+3,2026-12-16,Wednesday,4320.0,4453.0,Wed 16 00:00,Wed 16 02:13,late night,film,T1690,Vetri Amma 2,motorcycling,,,83.0,50.0,5,15/10,agent
+3,2026-12-16,Wednesday,4453.0,4610.0,Wed 16 02:13,Wed 16 04:50,late night,film,T1747,Vaanam Iravu,motorcycling,,,97.0,60.0,6,15/10,agent
+3,2026-12-16,Wednesday,4610.0,4664.0,Wed 16 04:50,Wed 16 05:44,late night,episode,T1618,Kaadhal Mazhai 2 Ep 1,motorcycling,S039,1,48.0,6.0,1,block,agent
+3,2026-12-16,Wednesday,4664.0,4718.0,Wed 16 05:44,Wed 16 06:38,early morning,episode,T3169,Kaadhal Mazhai 2 Ep 3,motorcycling,S039,3,48.0,6.0,1,block,agent
+3,2026-12-16,Wednesday,4718.0,4749.0,Wed 16 06:38,Wed 16 07:09,early morning,episode,T0488,Nilavu Mazhai 2 Ep 1,arrest,S024,1,28.0,3.0,1,block,agent
+3,2026-12-16,Wednesday,4749.0,4775.0,Wed 16 07:09,Wed 16 07:35,early morning,episode,T0260,Nilavu Mazhai 2 Ep 2,arrest,S024,2,23.0,3.0,1,block,agent
+3,2026-12-16,Wednesday,4775.0,4803.0,Wed 16 07:35,Wed 16 08:03,early morning,episode,T0517,Oor Rani 2 Ep 1,motorcycling,S109,1,25.0,3.0,1,block,agent
+3,2026-12-16,Wednesday,4803.0,4831.0,Wed 16 08:03,Wed 16 08:31,early morning,episode,T2118,Oor Rani 2 Ep 2,motorcycling,S109,2,25.0,3.0,1,block,agent
+3,2026-12-16,Wednesday,4831.0,4857.0,Wed 16 08:31,Wed 16 08:57,early morning,episode,T2848,Nilavu Mazhai 2 Ep 3,arrest,S024,3,23.0,3.0,1,block,agent
+3,2026-12-16,Wednesday,4857.0,4886.0,Wed 16 08:57,Wed 16 09:26,early morning,episode,T2727,Nilavu Mazhai 2 Ep 5,arrest,S024,5,26.0,3.0,1,block,agent
+3,2026-12-16,Wednesday,4886.0,4938.0,Wed 16 09:26,Wed 16 10:18,morning,episode,T3173,Kaadhal Mazhai 2 Ep 4,motorcycling,S039,4,46.0,6.0,1,block,agent
+3,2026-12-16,Wednesday,4938.0,4990.0,Wed 16 10:18,Wed 16 11:10,morning,episode,T0165,Kaadhal Mazhai 2 Ep 8,motorcycling,S039,8,46.0,6.0,1,block,agent
+3,2026-12-16,Wednesday,4990.0,5051.0,Wed 16 11:10,Wed 16 12:11,morning,episode,T2144,Amma Kalyanam 2 Ep 5,motorcycling,S064,5,55.0,6.0,1,block,agent
+3,2026-12-16,Wednesday,5051.0,5077.0,Wed 16 12:11,Wed 16 12:37,afternoon,episode,T0482,Nilavu Mazhai 2 Ep 6,arrest,S024,6,23.0,3.0,1,block,agent
+3,2026-12-16,Wednesday,5077.0,5103.0,Wed 16 12:37,Wed 16 13:03,afternoon,episode,T0805,Nilavu Mazhai 2 Ep 8,arrest,S024,8,23.0,3.0,1,block,agent
+3,2026-12-16,Wednesday,5103.0,5134.0,Wed 16 13:03,Wed 16 13:34,afternoon,episode,T3633,Oor Rani 2 Ep 4,motorcycling,S109,4,28.0,3.0,1,block,agent
+3,2026-12-16,Wednesday,5134.0,5160.0,Wed 16 13:34,Wed 16 14:00,afternoon,episode,T3512,Oor Rani 2 Ep 5,motorcycling,S109,5,23.0,3.0,1,block,agent
+3,2026-12-16,Wednesday,5160.0,5217.0,Wed 16 14:00,Wed 16 14:57,afternoon,episode,T2891,Vetri Kadal 2 Ep 2,arrest,S072,2,51.0,6.0,1,block,agent
+3,2026-12-16,Wednesday,5217.0,5272.0,Wed 16 14:57,Wed 16 15:52,afternoon,episode,T3664,Vetri Kadal 2 Ep 5,arrest,S072,5,49.0,6.0,1,block,agent
+3,2026-12-16,Wednesday,5272.0,5303.0,Wed 16 15:52,Wed 16 16:23,afternoon,episode,T2542,Nilavu Mazhai 2 Ep 9,arrest,S024,9,28.0,3.0,1,block,agent
+3,2026-12-16,Wednesday,5303.0,5332.0,Wed 16 16:23,Wed 16 16:52,evening,episode,T3300,Nilavu Mazhai 2 Ep 10,arrest,S024,10,26.0,3.0,1,block,agent
+3,2026-12-16,Wednesday,5332.0,5381.0,Wed 16 16:52,Wed 16 17:41,evening,episode,T1584,Kaadhal Mazhai 2 Ep 9,motorcycling,S039,9,43.0,6.0,1,block,agent
+3,2026-12-16,Wednesday,5381.0,5432.0,Wed 16 17:41,Wed 16 18:32,evening,episode,T1514,Kaadhal Mazhai 2 Ep 10,motorcycling,S039,10,45.0,6.0,1,block,agent
+3,2026-12-16,Wednesday,5432.0,5643.0,Wed 16 18:32,Wed 16 22:03,evening,film,T0207,Thangam Nanban,motorcycling,,,131.0,80.0,8,15/10,agent
+3,2026-12-16,Wednesday,5643.0,5675.0,Wed 16 22:03,Wed 16 22:35,prime time,episode,T1702,Nilavu Mazhai 2 Ep 11,arrest,S024,11,26.0,6.0,1,block,agent
+3,2026-12-16,Wednesday,5675.0,5703.0,Wed 16 22:35,Wed 16 23:03,prime time,episode,T1271,Oor Rani 2 Ep 8,motorcycling,S109,8,25.0,3.0,1,block,agent
+3,2026-12-16,Wednesday,5703.0,5734.0,Wed 16 23:03,Wed 16 23:34,night,episode,T0987,Oor Rani 2 Ep 9,motorcycling,S109,9,28.0,3.0,1,block,agent
+3,2026-12-16,Wednesday,5734.0,5744.0,Wed 16 23:34,Wed 16 23:44,night,pad,,,,,,0.0,10.0,0,,agent
+3,2026-12-16,Wednesday,5744.0,5750.0,Wed 16 23:44,Wed 16 23:50,night,pad,,,,,,0.0,6.0,0,,agent
+3,2026-12-16,Wednesday,5750.0,5760.0,Wed 16 23:50,Thu 17 00:00,night,pad,,,,,,0.0,10.0,0,,agent
+4,2026-12-17,Thursday,5760.0,5998.0,Thu 17 00:00,Thu 17 03:58,late night,film,T0929,Rani Nilavu,arrest,,,148.0,90.0,9,15/10,agent
+4,2026-12-17,Thursday,5998.0,6228.0,Thu 17 03:58,Thu 17 07:48,late night,film,T3704,Vaanam Raja,motorcycling,,,140.0,90.0,9,15/10,agent
+4,2026-12-17,Thursday,6228.0,6410.0,Thu 17 07:48,Thu 17 10:50,early morning,film,T0836,Rani Oor,motorcycling,,,112.0,70.0,7,15/10,agent
+4,2026-12-17,Thursday,6410.0,6544.0,Thu 17 10:50,Thu 17 13:04,morning,film,T3618,Mazhai Veeran 2,motorcycling,,,84.0,50.0,5,15/10,agent
+4,2026-12-17,Thursday,6544.0,6603.0,Thu 17 13:04,Thu 17 14:03,afternoon,episode,T3088,Amma Kalyanam 2 Ep 10,motorcycling,S064,10,53.0,6.0,1,block,agent
+4,2026-12-17,Thursday,6603.0,6665.0,Thu 17 14:03,Thu 17 15:05,afternoon,episode,T0300,Amma Kalyanam 2 Ep 11,motorcycling,S064,11,56.0,6.0,1,block,agent
+4,2026-12-17,Thursday,6665.0,6727.0,Thu 17 15:05,Thu 17 16:07,afternoon,episode,T1937,Amma Kalyanam 2 Ep 12,motorcycling,S064,12,56.0,6.0,1,block,agent
+4,2026-12-17,Thursday,6727.0,6753.0,Thu 17 16:07,Thu 17 16:33,evening,episode,T2995,Nilavu Mazhai 2 Ep 12,arrest,S024,12,23.0,3.0,1,block,agent
+4,2026-12-17,Thursday,6753.0,6779.0,Thu 17 16:33,Thu 17 16:59,evening,episode,T3573,Nilavu Mazhai 2 Ep 13,arrest,S024,13,23.0,3.0,1,block,agent
+4,2026-12-17,Thursday,6779.0,6807.0,Thu 17 16:59,Thu 17 17:27,evening,episode,T1477,Nilavu Mazhai 2 Ep 14,arrest,S024,14,25.0,3.0,1,block,agent
+4,2026-12-17,Thursday,6807.0,6835.0,Thu 17 17:27,Thu 17 17:55,evening,episode,T0270,Nilavu Mazhai 2 Ep 15,arrest,S024,15,25.0,3.0,1,block,agent
+4,2026-12-17,Thursday,6835.0,6864.0,Thu 17 17:55,Thu 17 18:24,evening,episode,T2640,Nilavu Mazhai 2 Ep 16,arrest,S024,16,25.0,4.0,1,block,agent
+4,2026-12-17,Thursday,6864.0,6893.0,Thu 17 18:24,Thu 17 18:53,evening,episode,T2657,Nilavu Mazhai 2 Ep 17,arrest,S024,17,25.0,4.0,1,block,agent
+4,2026-12-17,Thursday,6893.0,6923.0,Thu 17 18:53,Thu 17 19:23,evening,episode,T1022,Nilavu Mazhai 2 Ep 18,arrest,S024,18,26.0,4.0,1,block,agent
+4,2026-12-17,Thursday,6923.0,7061.0,Thu 17 19:23,Thu 17 21:41,prime time,film,T2824,Veeran Kadal,motorcycling,,,88.0,50.0,5,15/10,agent
+4,2026-12-17,Thursday,7061.0,7194.0,Thu 17 21:41,Thu 17 23:54,prime time,film,T1690,Vetri Amma 2,motorcycling,,,83.0,50.0,5,15/10,agent
+4,2026-12-17,Thursday,7194.0,7200.0,Thu 17 23:54,Fri 18 00:00,night,pad,,,,,,0.0,6.0,0,,agent
+5,2026-12-18,Friday,7200.0,7406.0,Fri 18 00:00,Fri 18 03:26,late night,film,T0566,Veeran Amma 2,arrest,,,126.0,80.0,8,15/10,agent
+5,2026-12-18,Friday,7406.0,7584.0,Fri 18 03:26,Fri 18 06:24,late night,film,T3783,Kaadhal Nanban 2,arrest,,,108.0,70.0,7,15/10,agent
+5,2026-12-18,Friday,7584.0,7615.0,Fri 18 06:24,Fri 18 06:55,early morning,episode,T0324,Nilavu Mazhai 2 Ep 19,arrest,S024,19,25.0,6.0,1,block,agent
+5,2026-12-18,Friday,7615.0,7667.0,Fri 18 06:55,Fri 18 07:47,early morning,episode,T3468,Kaadhal Mazhai 2 Ep 11,motorcycling,S039,11,46.0,6.0,1,block,agent
+5,2026-12-18,Friday,7667.0,7718.0,Fri 18 07:47,Fri 18 08:38,early morning,episode,T1987,Kaadhal Mazhai 2 Ep 12,motorcycling,S039,12,45.0,6.0,1,block,agent
+5,2026-12-18,Friday,7718.0,7772.0,Fri 18 08:38,Fri 18 09:32,early morning,episode,T2978,Kaadhal Mazhai 2 Ep 13,motorcycling,S039,13,48.0,6.0,1,block,agent
+5,2026-12-18,Friday,7772.0,7909.0,Fri 18 09:32,Fri 18 11:49,morning,film,T0664,Nilavu Amma 2,arrest,,,87.0,50.0,5,15/10,agent
+5,2026-12-18,Friday,7909.0,8045.0,Fri 18 11:49,Fri 18 14:05,morning,film,T1005,Raja Pookkal,arrest,,,86.0,50.0,5,15/10,agent
+5,2026-12-18,Friday,8045.0,8104.0,Fri 18 14:05,Fri 18 15:04,afternoon,episode,T1374,Amma Kalyanam 2 Ep 13,motorcycling,S064,13,53.0,6.0,1,block,agent
+5,2026-12-18,Friday,8104.0,8163.0,Fri 18 15:04,Fri 18 16:03,afternoon,episode,T3813,Amma Kalyanam 2 Ep 14,motorcycling,S064,14,53.0,6.0,1,block,agent
+5,2026-12-18,Friday,8163.0,8224.0,Fri 18 16:03,Fri 18 17:04,evening,episode,T0237,Amma Kalyanam 2 Ep 15,motorcycling,S064,15,55.0,6.0,1,block,agent
+5,2026-12-18,Friday,8224.0,8288.0,Fri 18 17:04,Fri 18 18:08,evening,episode,T0928,Amma Kalyanam 2 Ep 16,motorcycling,S064,16,58.0,6.0,1,block,agent
+5,2026-12-18,Friday,8288.0,8499.0,Fri 18 18:08,Fri 18 21:39,evening,film,T0207,Thangam Nanban,motorcycling,,,131.0,80.0,8,15/10,agent
+5,2026-12-18,Friday,8499.0,8633.0,Fri 18 21:39,Fri 18 23:53,prime time,film,T3618,Mazhai Veeran 2,motorcycling,,,84.0,50.0,5,15/10,agent
+5,2026-12-18,Friday,8633.0,8641.0,Fri 18 23:53,Sat 19 00:01,night,pad,,,,,,0.0,8.0,0,,agent
+6,2026-12-19,Saturday,8641.0,8774.0,Sat 19 00:01,Sat 19 02:14,late night,film,T1690,Vetri Amma 2,motorcycling,,,83.0,50.0,5,15/10,agent
+6,2026-12-19,Saturday,8774.0,8913.0,Sat 19 02:14,Sat 19 04:33,late night,film,T3543,Amma Raja 2,motorcycling,,,89.0,50.0,5,15/10,agent
+6,2026-12-19,Saturday,8913.0,9070.0,Sat 19 04:33,Sat 19 07:10,late night,film,T1747,Vaanam Iravu,motorcycling,,,97.0,60.0,6,15/10,agent
+6,2026-12-19,Saturday,9070.0,9221.0,Sat 19 07:10,Sat 19 09:41,early morning,film,T2704,Kaadhal Amma,motorcycling,,,91.0,60.0,6,15/10,agent
+6,2026-12-19,Saturday,9221.0,9359.0,Sat 19 09:41,Sat 19 11:59,morning,film,T2824,Veeran Kadal,motorcycling,,,88.0,50.0,5,15/10,agent
+6,2026-12-19,Saturday,9359.0,9520.0,Sat 19 11:59,Sat 19 14:40,morning,film,T1200,Kaadhal Vaanam,motorcycling,,,101.0,60.0,6,15/10,agent
+6,2026-12-19,Saturday,9520.0,9681.0,Sat 19 14:40,Sat 19 17:21,afternoon,film,T2364,Amma Thangam,motorcycling,,,101.0,60.0,6,15/10,agent
+6,2026-12-19,Saturday,9681.0,9735.0,Sat 19 17:21,Sat 19 18:15,evening,episode,T3454,Vetri Kadal 2 Ep 6,arrest,S072,6,48.0,6.0,1,block,agent
+6,2026-12-19,Saturday,9735.0,9786.0,Sat 19 18:15,Sat 19 19:06,evening,episode,T3406,Nanban Thangam 2 Ep 4,arrest,S090,4,45.0,6.0,1,block,agent
+6,2026-12-19,Saturday,9786.0,9988.0,Sat 19 19:06,Sat 19 22:28,prime time,film,T1263,Veeran Iravu,motorcycling,,,122.0,80.0,8,15/10,agent
+6,2026-12-19,Saturday,9988.0,10049.0,Sat 19 22:28,Sat 19 23:29,prime time,episode,T2639,Amma Kalyanam 2 Ep 18,motorcycling,S064,18,55.0,6.0,1,block,agent
+6,2026-12-19,Saturday,10049.0,10080.0,Sat 19 23:29,Sun 20 00:00,night,episode,T3433,Oor Rani 2 Ep 10,motorcycling,S109,10,25.0,6.0,1,block,agent

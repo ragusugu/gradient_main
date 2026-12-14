@@ -21,7 +21,7 @@ for step_id, output in result.outputs.items():
     print(step_id, output.model_dump_json(indent=2)[:500])
 ```
 
-- `make demo` is a dry run: approval steps are shown and recorded as "pending
+- `make run-fast` (and `run-predict`, `run-trends`) is a dry run: approval steps are shown and recorded as "pending
   approval", nothing is written. To show a real approval, run
   `uv run python -m usecase.run usecase/usecase.yaml --no-dry-run --approve ask`.
 - Add your demo's extra packages with `uv add --group demo <package>` so they stay
@@ -31,21 +31,16 @@ for step_id, output in result.outputs.items():
 
 ## Running the Studio (statement 7)
 
-The ROIzor Studio front end (`frontend/roizor-studio`) has two pipelines under "Optimization studio": the
-**Archive to FAST channel** (Media API, `demo/media_api`) and the **Trends finder** (`demo/api`). Three terminals:
+The ROIzor Studio front end (`frontend/roizor-studio`) opens three pipelines on one backend (`demo/media_api`): **FAST channels**,
+**Predict** and **Trends** (see `docs/fast-pipelines.md`). Two terminals:
 
 ```bash
-make media-api        # the Archive to FAST channel backend, http://127.0.0.1:8010 (the model follows .env; MEDIA_MODEL=0 turns it off)
-make api              # the Trends finder backend, http://127.0.0.1:8765  (docs at /docs)
+make media-api        # the backend, http://127.0.0.1:8010 (the model follows .env; MEDIA_MODEL=0 turns it off)
 make ui               # the Studio, http://localhost:5173  (needs Node 20.19+)
 ```
 
-First fill `data/out`: `make regional-data`, `make regional-build`, `make trends`, `make build-out` (see `data/README.md`).
-
-- **Trends finder:** the Studio's Test run is a real run (`demo/api/trends.py`): collect the live trends or reuse the ones
-  collected earlier, run the evidence check, build the trend files. When it succeeds it can start the Archive run.
-- **Archive to FAST channel:** the first step checks the Trends finder's record (`trend_run.csv`); the run stops there
-  if the trends were not checked and built. It is a dry run that waits for the programming head's approval.
+The dummy input is in `data/out/in` (in git). The Trends pipeline reads the saved collection in `data/out/live`; `make collect` makes it
+again from the live MCP sources (see `data/README.md`).
 
 ## Media Studio backend (the "Opening your Media workspace…" screen)
 
@@ -54,8 +49,7 @@ answers, the page stays on "Opening your Media workspace…" or shows "Retry ope
 
 ```bash
 make media-api        # terminal 1: the Media service on http://127.0.0.1:8010 (offline; MEDIA_MODEL=1 for the model)
-make api              # terminal 2: the Trends finder's API (port 8765)
-make ui               # terminal 3: the Studio on http://localhost:5173, pointed at the Media service
+make ui               # terminal 2: the Studio on http://localhost:5173, pointed at the Media service
 ```
 
 Open the Studio at `http://localhost:5173` or `http://127.0.0.1:5173`: the Media service only accepts the demo sign-in

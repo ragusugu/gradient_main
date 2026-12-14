@@ -1,308 +1,132 @@
 /*
- * The Trends finder's report: what the last real run found, read from the files it wrote (demo/api/trends.py).
- * Every figure here is real. It has the same sections as the other reports (cards, trend, breakdowns, narrative,
- * delivery) so they read the same way, but nothing is a sample.
+ * The Trends report: what the Trends pipeline wrote to data/out/trends.csv, from /api/media/trends/*.
+ * The themes with their records and views, the records by source, and the records themselves with filters.
  */
 import { useEffect, useState } from "react";
+import { Badge, type BadgeTone } from "@/components/ui/badge";
+import { Loading } from "./Loading";
+import { mediaApi } from "@/lib/mediaApi";
 
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader } from "@/components/ui/card";
-import { ScrollArea } from "@/components/ui/scroll-area";
-import { SegmentedControl } from "@/components/ui/segmented-control";
-import { Switch } from "@/components/ui/switch";
-import type { Graph } from "@/lib/flow";
-import { AlertIcon, ArrowRightIcon, ChartColumnIcon, CircleCheckIcon, DownloadIcon, SendIcon, SparklesIcon, WorkflowIcon } from "@/lib/icons";
-import { trendsApi, type TrendReport } from "@/lib/trendsApi";
-import { Insight, SectionLabel, TileIcon, TrendChart } from "./Dashboard";
-import { HBarChart } from "./ReportCharts";
-import { Icon } from "./Icon";
-import { ThemesPanel } from "./ThemesPanel";
+type Output = {
+  exists: boolean;
+  path: string;
+  modified: string | null;
+  rows: number;
+  by_source: Record<string, number>;
+  by_region: Record<string, number>;
+  themes: { theme: string; records: number; views: number; sources: string[]; latest: string }[];
+};
+type Rec = { record: string; region: string; source: string; theme: string; title: string; movie: string; names: string; views: string; interest: string; searches: string; date: string; check: string };
+const SOURCE_TONE: Record<string, BadgeTone> = { news: "info", youtube: "danger", search: "success", "trending list": "purple" };
+const PAGE = 25;
+const num = (v: number) => v.toLocaleString("en-US");
 
-const when = (iso: string) => (iso ? iso.replace("T", " ").slice(0, 16) : "");
-const num = (n: number) => n.toLocaleString("en-IN");
-const BLUE = "var(--brand)";
+export function TrendsReport() {
+  const [out, setOut] = useState<Output | null>(null);
+  const [error, setError] = useState("");
+  const [source, setSource] = useState("");
+  const [theme, setTheme] = useState("");
+  const [q, setQ] = useState("");
+  const [offset, setOffset] = useState(0);
+  const [page, setPage] = useState<{ total: number; items: Rec[] } | null>(null);
 
-/** The step on the canvas that makes a part of the report */
-const STEPS: [string, string][] = [
-  ["Finds the risers", "trend_risers"],
-  ["Finds the reason", "trend_reasons"],
-  ["Places it in a state", "trend_states"],
-  ["Labels it for films", "trend_labels"],
-  ["Checks the evidence", "check_web_trends"],
-  ["Builds the trend files", "build_trend_files"],
-];
-
-export function TrendsReport({ graph, onShowStep }: { graph: Graph; onShowStep: (id: string) => void }) {
-  const [r, setR] = useState<TrendReport | null>(null);
-  const [error, setError] = useState<string | null>(null);
-  const [lang, setLang] = useState<"all" | "ta" | "te">("all");
-  const [compare, setCompare] = useState(true);
-  const [chart, setChart] = useState<"area" | "bars">("area");
   useEffect(() => {
-    trendsApi.report().then(setR).catch((e: Error) => setError(e.message));
+    mediaApi<Output>("/trends/output").then(setOut).catch((e: Error) => setError(e.message));
   }, []);
-  const node = (type: string) => graph.nodes.find((n) => n.type === type);
+  useEffect(() => setOffset(0), [source, theme, q]);
+  useEffect(() => {
+    if (!out?.exists) return;
+    let live = true;
+    const query = new URLSearchParams({ source, theme, q, limit: String(PAGE), offset: String(offset) });
+    mediaApi<{ total: number; items: Rec[] }>(`/trends/records?${query}`).then((p) => live && setPage(p)).catch((e: Error) => live && setError(e.message));
+    return () => {
+      live = false;
+    };
+  }, [out, source, theme, q, offset]);
 
-  if (error) return <p className="small view__inner">{`The report could not be read: ${error}. Is \`make api\` running?`}</p>;
-  if (!r) return <p className="muted small view__inner">Reading the last run…</p>;
-  if (!r.ready)
+  if (error) return <div className="mrep-empty"><h2>The Trends report is unavailable</h2><p>{error}</p></div>;
+  if (!out) return <Loading kind="report" label="Loading the Trends report…" />;
+  if (!out.exists)
     return (
-      <div className="view__inner">
-        <p>No trends have been collected yet. Start a real run in Design and choose "Collect the live trends again".</p>
+      <div className="mrep-empty">
+        <h2>No trends.csv yet</h2>
+        <p>Run the Trends pipeline: it writes {out.path}. The report appears here.</p>
       </div>
     );
 
-  const series = r.trend.series[lang];
-  const week = series[series.length - 1];
-  const exportCsv = () => {
-    const rows = [["topic", "language", "state", "score", "growth %", "views", "outcome", "reason"], ...r.top.map((t) => [t.topic, t.language, t.state, t.score, t.growth, t.views, t.outcome, t.reason])];
-    const csv = rows.map((row) => row.map((c) => `"${String(c).replaceAll('"', '""')}"`).join(",")).join("\n");
-    const a = document.createElement("a");
-    a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv" }));
-    a.download = "trends-finder-top-trends.csv";
-    a.click();
-  };
-
   return (
-    <ScrollArea className="view" fade>
-      <div className="view__inner report">
-        <header className="view__head">
-          <div className="view__title">
-            <h1>
-              <TileIcon icon={ChartColumnIcon} />
-              Trends finder
-            </h1>
-            <p className="muted small">{`Media and Entertainment · Archive catalogue · window ${r.window[0]} to ${r.window[1]}`}</p>
-          </div>
-          <div className="view__actions">
-            <Button variant="secondary" size="sm" icon={<Icon icon={DownloadIcon} />} onClick={exportCsv}>Export</Button>
-          </div>
-        </header>
-
-        <div className="view__note" role="note">
-          <Badge tone="success" dot>Real data</Badge>
-          <span className="small">{`Collected ${when(r.collectedAt)}${r.lastRun?.finished ? `; last run ${when(r.lastRun.finished)} (${r.lastRun.mode === "collect" ? "collected again" : "used the trends collected earlier"}, ${((r.lastRun.total_ms ?? 0) / 1000).toFixed(1)} s)` : ""}.`}</span>
+    <div className="mrep fast">
+      <header className="mrep__head">
+        <div className="mrep__titles">
+          <p className="mrep__eyebrow">Trends</p>
+          <h1 className="mrep__h1">What the regions search, watch and read</h1>
+          <p className="mrep__meta">
+            <span>{out.path}</span>
+            <span>{num(out.rows)} records</span>
+            {out.modified && <span>written {out.modified.replace("T", " ")}</span>}
+          </p>
         </div>
-
-        {!r.check.checkedAfterCollect && (
-          <div className="alert" data-tone="attention" role="status">
-            <Icon icon={AlertIcon} size={16} className="alert__icon" />
-            <div className="alert__body">
-              <h2 className="alert__title">These trends were not checked yet</h2>
-              <p className="small">Start a real run: the evidence check runs before the trend files are built.</p>
-            </div>
-          </div>
-        )}
-
-        <section className="report__section" aria-labelledby="tr-cards">
-          <SectionLabel id="tr-cards" aside="From the last collection">What was found</SectionLabel>
-          <div className="tr__cards">
-            {r.cards.map((c) => (
-              <Card key={c.id} className="report__stat">
-                <CardContent>
-                  <p className="muted small">{c.label}</p>
-                  <p className="tr__big">{c.value}</p>
-                  <p className="muted small">{c.note}</p>
-                </CardContent>
-              </Card>
-            ))}
-          </div>
-        </section>
-
-        <section className="report__section" aria-labelledby="tr-trend">
-          <SectionLabel id="tr-trend">Page views of the rising pages</SectionLabel>
-          <Card className="report__trend">
-            <CardHeader
-              icon={<TileIcon icon={ChartColumnIcon} active />}
-              title="Weekly page views"
-              description={`Wikipedia views of the pages that rose: the last 12 weeks${compare ? " and the 12 before them" : ""}`}
-              titleAs="h3"
-              action={
-                <span className="report__chart-controls">
-                  <SegmentedControl<"all" | "ta" | "te">
-                    aria-label="Language"
-                    size="sm"
-                    value={lang}
-                    onChange={setLang}
-                    options={[{ value: "all", label: "Both" }, { value: "ta", label: "Tamil" }, { value: "te", label: "Telugu" }]}
-                  />
-                  <SegmentedControl<"area" | "bars">
-                    aria-label="Chart type"
-                    size="sm"
-                    value={chart}
-                    onChange={setChart}
-                    options={[{ value: "area", label: "Area" }, { value: "bars", label: "Bars" }]}
-                  />
-                  <Switch size="sm" label="Compare" checked={compare} onChange={(e) => setCompare(e.target.checked)} />
-                </span>
-              }
-            />
-            <CardContent className="report__trend-body">
-              <TrendChart name="Page views" series={series} labels={r.trend.labels} compare={compare ? r.trend.compare[lang] : undefined} compareLabel="The 12 weeks before" fmt={(v) => num(Math.round(v))} type={chart} />
-              <Insight>{`${num(week)} views in the latest week (week of ${r.trend.labels[r.trend.labels.length - 1]}); the highest of the 12 shown is ${num(Math.max(...series))}.`}</Insight>
-            </CardContent>
-          </Card>
-        </section>
-
-        <section className="report__section" aria-labelledby="tr-by">
-          <SectionLabel id="tr-by" aside="Trends found, by what places them">Breakdowns</SectionLabel>
-          <div className="g12">
-            <Card className="span-6">
-              <CardHeader icon={<TileIcon icon={ChartColumnIcon} />} title="By state" description="Where the evidence places each trend" titleAs="h3" />
-              <CardContent className="report__fill">
-                <HBarChart
-                  label="Trends by state"
-                  series={[{ key: "n", name: "Trends", color: BLUE }]}
-                  fmt={(v) => String(v)}
-                  rows={r.byState.map((s) => ({ id: s.label, label: s.label, sub: `${s.built} became topics`, values: { n: s.trends }, detail: [`Average score ${s.score}`, `${num(s.views)} views in the window`] }))}
-                />
-              </CardContent>
-            </Card>
-            <Card className="span-6">
-              <CardHeader icon={<TileIcon icon={ChartColumnIcon} />} title="By language" description="Tamil and Telugu Wikipedia" titleAs="h3" />
-              <CardContent className="report__fill">
-                <HBarChart
-                  label="Trends by language"
-                  series={[{ key: "n", name: "Trends", color: BLUE }]}
-                  fmt={(v) => String(v)}
-                  rows={r.byLanguage.map((s) => ({ id: s.label, label: s.label, sub: `${s.built} became topics`, values: { n: s.trends }, detail: [`Average score ${s.score}`, `${num(s.views)} views in the window`] }))}
-                />
-                <p className="muted small">{`Archive genres of the topics built: ${r.byGenre.map((g) => `${g.label} ${g.topics}`).join(", ") || "none"}.`}</p>
-              </CardContent>
-            </Card>
-          </div>
-        </section>
-
-        <section className="report__section" aria-labelledby="tr-themes">
-          <SectionLabel id="tr-themes" aside="From output/trend_themes.csv and trends.csv; an agent checked the themes of each record against its text">Top 10 themes</SectionLabel>
-          <Card>
-            <CardContent>
-              <ThemesPanel themes={r.topThemes ?? []} avoided={r.themeRun?.avoided} withRights={false} loadDetail={(rank) => trendsApi.themeTitles(rank)} />
-            </CardContent>
-          </Card>
-        </section>
-
-        <section className="report__section" aria-labelledby="tr-top">
-          <SectionLabel id="tr-top" aside="Most searched first; the same rows as output/top_trends.csv">Top trends</SectionLabel>
-          <Card>
-            <CardContent>
-              <div className="tr__table" role="table" aria-label="Top trends">
-                <div className="tr__row tr__row--top tr__row--head" role="row">
-                  <span>#</span><span>Topic</span><span>Language</span><span>State</span><span>Search</span><span>Trend</span><span>Interest</span><span>Based on</span>
-                </div>
-                {r.topTrends.map((t) => (
-                  <div key={t.rank} className="tr__row tr__row--top" role="row" title={t.what}>
-                    <span>{t.rank}</span>
-                    <span className="tr__topic">{t.topic}</span>
-                    <span>{t.language}</span>
-                    <span>{t.state}</span>
-                    <span title="0 to 100: Google interest, YouTube views, trending lists, Wikipedia views and news articles together"><strong>{t.search_score || "–"}</strong></span>
-                    <span>{t.trend_score}</span>
-                    <span title={t.interest_direction ? `Google says: ${t.interest_direction}` : "Google gave no answer"}>{t.interest === "" ? "–" : `${t.interest}${t.interest_direction === "rising" || t.interest_direction === "new" ? " ↑" : t.interest_direction === "falling" ? " ↓" : ""}`}</span>
-                    <span title={t.search_basis}>{t.search_basis || "–"}</span>
-                  </div>
-                ))}
-              </div>
-              <p className="muted small">Search score: 0 to 100, how much the region searches for the topic, from every signal that exists for it (Google interest, YouTube views, Google's trending-now list, Wikipedia views, news articles); "Based on" lists the ones it used. Trend score: how strongly the topic is trending (page-view growth, search interest, news, discussion, regional fit). Interest: Google Trends over the last 7 days in the chosen region, the most searched topic is 100.</p>
-            </CardContent>
-          </Card>
-        </section>
-
-        <section className="report__section" aria-labelledby="tr-search">
-          <SectionLabel id="tr-search" aside={r.topSearches[0] ? `Google trending now, ${r.topSearches[0].date}; the same rows as output/top_searches.csv` : ""}>What India is searching now</SectionLabel>
-          <Card>
-            <CardContent>
-              <div className="tr__table" role="table" aria-label="Top searches">
-                <div className="tr__row tr__row--search tr__row--head" role="row">
-                  <span>Region</span><span>#</span><span>Search</span><span>Traffic</span><span>Headline</span><span>Our topic</span>
-                </div>
-                {r.topSearches.map((t) => (
-                  <div key={`${t.region}-${t.rank}`} className="tr__row tr__row--search" role="row" title={t.headline}>
-                    <span>{t.region}</span>
-                    <span>{t.rank}</span>
-                    <span className="tr__topic">{t.search}</span>
-                    <span>{t.traffic}</span>
-                    <span>{t.headline}</span>
-                    <span>{t.our_topic || "–"}</span>
-                  </div>
-                ))}
-              </div>
-              {r.topSearches.every((t) => !t.our_topic) && <p className="muted small">None of today's top searches is one of our topics: they come from Wikipedia page views, and the top-search lists hold only the ten biggest searches per region.</p>}
-            </CardContent>
-          </Card>
-        </section>
-
-        <section className="report__section" aria-labelledby="tr-narr">
-          <SectionLabel id="tr-narr">Narrative</SectionLabel>
-          <div className="g12">
-            <Card className="report__summary span-7">
-              <CardHeader icon={<TileIcon icon={SparklesIcon} />} title="Summary" titleAs="h3" action={r.check.checkedAfterCollect ? <Badge tone="success" icon={CircleCheckIcon}>Every figure checked</Badge> : <Badge tone="warning">Not checked</Badge>} />
-              <CardContent className="report__fill">
-                {r.narrative.map((p) => (
-                  <p key={p} className="report__para">{p}</p>
-                ))}
-                <p className="muted small">Written from the numbers by code. The model only labels topics.</p>
-              </CardContent>
-            </Card>
-            <Card className="span-5">
-              <CardHeader icon={<TileIcon icon={CircleCheckIcon} />} title="The evidence check" description={r.check.summary} titleAs="h3" />
-              <CardContent className="report__fill">
-                {r.check.rejected.map((x) => (
-                  <p key={x.subject} className="small"><strong>{x.subject}</strong>{`: ${x.reasons.join("; ")}`}</p>
-                ))}
-                {r.check.warnings.length > 0 && (
-                  <ul className="report__gap-list">
-                    {r.check.warnings.slice(0, 6).map((w) => (
-                      <li key={w} className="small muted">{w}</li>
-                    ))}
-                  </ul>
-                )}
-                <Button variant="ghost" size="sm" iconRight={<Icon icon={ArrowRightIcon} />} onClick={() => node("check_web_trends") && onShowStep(node("check_web_trends")!.id)}>Check the evidence</Button>
-              </CardContent>
-            </Card>
-          </div>
-        </section>
-
-        <section className="report__section" aria-labelledby="tr-del">
-          <SectionLabel id="tr-del">Delivery &amp; provenance</SectionLabel>
-          <div className="g12">
-            <Card className="span-6">
-              <CardHeader icon={<TileIcon icon={SendIcon} />} title="Where it goes" description="The Archive to FAST channel pipeline reads these files" titleAs="h3" />
-              <CardContent className="report__fill">
-                <ul className="setup__list">
-                  {r.files.map((f) => (
-                    <li key={f.path} className="setup__row">
-                      <code className="setup__path">{f.path}</code>
-                      <span className="muted small">{`${f.rows ?? 0} rows · ${when(f.modified)}`}</span>
-                    </li>
-                  ))}
-                </ul>
-              </CardContent>
-            </Card>
-            <Card className="span-6">
-              <CardHeader icon={<TileIcon icon={WorkflowIcon} />} title="How the flow makes it" description="Each part of this report comes from a step on the canvas" titleAs="h3" />
-              <CardContent>
-                <ol className="report__made">
-                  {STEPS.map(([verb, type]) => {
-                    const n = node(type);
-                    return (
-                      <li key={type}>
-                        <span className="muted small report__made-verb">{verb}</span>
-                        {n ? (
-                          <Button variant="ghost" size="sm" iconRight={<Icon icon={ArrowRightIcon} />} onClick={() => onShowStep(n.id)}>{n.title}</Button>
-                        ) : (
-                          <span className="muted small">No step yet</span>
-                        )}
-                      </li>
-                    );
-                  })}
-                </ol>
-              </CardContent>
-            </Card>
-          </div>
-        </section>
+      </header>
+      <div className="mrep__kpis">
+        {Object.entries(out.by_source).map(([s, n]) => (
+          <button key={s} className="mrep__kpi" data-on={source === s} onClick={() => setSource(source === s ? "" : s)} style={{ textAlign: "left", cursor: "pointer" }}>
+            <span className="muted small">{s}</span>
+            <b>{num(n)}</b>
+          </button>
+        ))}
+        {Object.entries(out.by_region).map(([r, n]) => (
+          <div key={r} className="mrep__kpi"><span className="muted small">Region {r}</span><b>{num(n)}</b></div>
+        ))}
       </div>
-    </ScrollArea>
+
+      <section className="mrep__section" aria-labelledby="trends-themes">
+        <header className="mrep__section-head"><div><h2 id="trends-themes" className="mrep__h2">Themes</h2><p className="mrep__lead">Choose a theme to filter the records below.</p></div></header>
+        <div className="fast__chips">
+          {out.themes.slice(0, 40).map((t) => (
+            <button key={t.theme} className="fast__chip" data-on={theme === t.theme} onClick={() => setTheme(theme === t.theme ? "" : t.theme)} title={`${num(t.views)} views · ${t.sources.join(", ")} · latest ${t.latest.slice(0, 10)}`}>
+              {t.theme}<small>{t.records}</small>
+            </button>
+          ))}
+        </div>
+      </section>
+
+      <section className="mrep__section" aria-labelledby="trends-records">
+        <header className="mrep__section-head"><div><h2 id="trends-records" className="mrep__h2">Records</h2><p className="mrep__lead">Each row is one video, article, search reading or trending line, with its theme.</p></div></header>
+        <div className="fast__chips">
+          <input type="search" placeholder="Search the titles" value={q} onChange={(e) => setQ(e.target.value)} aria-label="Search the titles" />
+          {(source || theme) && <button className="fast__chip" onClick={() => { setSource(""); setTheme(""); }}>Clear filters</button>}
+        </div>
+        {!page ? <Loading kind="table" label="Loading the records…" /> : (
+          <>
+            <div className="mrep__table-wrap">
+              <table className="fast__table">
+                <thead><tr><th>Source</th><th>Title</th><th>Theme</th><th>Film</th><th>Names</th><th>Views</th><th>Date</th><th>Check</th></tr></thead>
+                <tbody>
+                  {page.items.map((r) => (
+                    <tr key={r.record}>
+                      <td><Badge tone={SOURCE_TONE[r.source] ?? "neutral"}>{r.source}</Badge></td>
+                      <td>{r.title}</td><td>{r.theme}</td><td>{r.movie}</td><td>{r.names}</td>
+                      <td>{r.views ? num(Number(r.views)) : r.interest ? `interest ${r.interest}` : r.searches ? `${num(Number(r.searches))} searches` : ""}</td>
+                      <td>{r.date.slice(0, 10)}</td><td>{r.check}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <p className="muted small">
+              {num(page.total)} records
+              {page.total > PAGE && (
+                <>
+                  {" · "}
+                  <button className="alert__link" disabled={offset === 0} onClick={() => setOffset(Math.max(0, offset - PAGE))}>Previous</button>
+                  {" "}{offset + 1} to {Math.min(offset + PAGE, page.total)}{" "}
+                  <button className="alert__link" disabled={offset + PAGE >= page.total} onClick={() => setOffset(offset + PAGE)}>Next</button>
+                </>
+              )}
+            </p>
+          </>
+        )}
+      </section>
+    </div>
   );
 }

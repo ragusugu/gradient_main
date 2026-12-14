@@ -1,0 +1,44 @@
+{
+  "statement": 7,
+  "seed": 42,
+  "as_of_date": "2026-12-06",
+  "params": {
+    "launch_offset_days": 7,
+    "launch_days": 7,
+    "currency": "INR",
+    "genres": [
+      "action",
+      "animation",
+      "comedy",
+      "crime",
+      "documentary",
+      "drama",
+      "family",
+      "horror",
+      "music",
+      "sci-fi",
+      "war",
+      "western"
+    ],
+    "schema_version": 1
+  },
+  "live": {
+    "signals": "live-only",
+    "live_collected_at": "2026-12-10T21:49:20",
+    "topics": [
+      "Vettuvam",
+      "TamilRockers",
+      "B. R. Ambedkar",
+      "J. Jayalalithaa",
+      "Makkal Kaavalan (film)",
+      "K. Manikandan",
+      "Rajshri Nair",
+      "Neem Karoli Baba",
+      "B. S. Saroja",
+      "Gram panchayat",
+      "Mahalingeswarar Temple Thiruvidaimarudur",
+      "Subramania Bharati"
+    ],
+    "note": "For these topics the IN trends_weekly rows are Google search interest where Google answered (0 topics; earlier weeks are Wikipedia page views brought to the same level) and Wikipedia page views alone otherwise (12 topics); any other territory in territories.csv is a flat synthetic series (the Indian archive has only IN)."
+  }
+}

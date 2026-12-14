@@ -5,7 +5,6 @@ import {
   ResizablePanelGroup,
 } from "@/components/ui/resizable";
 import { SegmentedControl } from "@/components/ui/segmented-control";
-import { navigate } from "@/lib/router";
 import { IconRail } from "./IconRail";
 import { useRailOpen } from "@/lib/rail";
 import { useMedia } from "@/lib/useMedia";

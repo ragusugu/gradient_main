@@ -1,6 +1,6 @@
 """Run the real check_web_trends block over the live trend tables, and keep which trends passed.
 
-Used by the Trends finder's run (demo/api/trends.py) and by `make build-out`, so the trend files are only ever
+Used by the Trends finder's collection, so the trend files are only ever
 built from trends that went through the same evidence check.
 """
 

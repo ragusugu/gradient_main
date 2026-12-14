@@ -1,0 +1,85 @@
+kind,id,field,old,new,why
+contract text,C0001,§1.1,"§1.1 Sahyadri Talkies Pvt Ltd (the Licensor) grants the Licensee the non-exclusive right to exhibit the Titles in Schedule A by FAST (free ad-supported streaming television) channels in IN from 25 January 2027 to 23 March 2028, both dates included.","§1.1 Sahyadri Talkies Pvt Ltd (the Licensor) grants the Licensee the non-exclusive right to exhibit the Titles in Schedule A by FAST (free ad-supported streaming television) channels in IN from 1 December 2025 to 23 March 2028, both dates included.",later contract: its window did not cover the launch week
+contract,C0001,window_start,2027-01-25,2025-12-01,later contract: its window did not cover the launch week
+contract,C0001,case,later,clear,later contract: its window did not cover the launch week
+contract text,C0038,§1.1,"§1.1 The Licensor licenses the Titles listed in Schedule A for FAST channels and AVOD distribution in IN. The licence period starts on 4 November 2024 and ends on 4 June 2026, inclusive.","§1.1 The Licensor licenses the Titles listed in Schedule A for FAST channels and AVOD distribution in IN. The licence period starts on 4 November 2024 and ends on 31 December 2027, inclusive.",ended contract: its window did not cover the launch week
+contract,C0038,window_end,2026-06-04,2027-12-31,ended contract: its window did not cover the launch week
+contract,C0038,case,ended,clear,ended contract: its window did not cover the launch week
+contract text,C0083,§1.1,"§1.1 The Licensor licenses the Titles listed in Schedule A for FAST distribution and AVOD distribution in IN. The licence period starts on 1 March 2025 and ends on 16 October 2026, inclusive.","§1.1 The Licensor licenses the Titles listed in Schedule A for FAST distribution and AVOD distribution in IN. The licence period starts on 1 March 2025 and ends on 31 December 2027, inclusive.",ended contract: its window did not cover the launch week
+contract,C0083,window_end,2026-10-16,2027-12-31,ended contract: its window did not cover the launch week
+contract,C0083,case,ended,clear,ended contract: its window did not cover the launch week
+contract text,C0091,§1.1,"§1.1 Subject to the terms of this agreement, the Licensee may exhibit the Titles by means of FAST channels and AVOD (ad-supported on demand) services within IN during the period 21 December 2025 to 1 November 2026 (inclusive).","§1.1 Subject to the terms of this agreement, the Licensee may exhibit the Titles by means of FAST channels and AVOD (ad-supported on demand) services within IN during the period 21 December 2025 to 31 December 2027 (inclusive).",ended contract: its window did not cover the launch week
+contract,C0091,window_end,2026-11-01,2027-12-31,ended contract: its window did not cover the launch week
+contract,C0091,case,ended,clear,ended contract: its window did not cover the launch week
+contract text,C0104,§1.1,"§1.1 The Licensor licenses the Titles listed in Schedule A for FAST (free ad-supported streaming television) channels in IN. The licence period starts on 14 January 2027 and ends on 11 June 2028, inclusive.","§1.1 The Licensor licenses the Titles listed in Schedule A for FAST (free ad-supported streaming television) channels in IN. The licence period starts on 1 December 2025 and ends on 11 June 2028, inclusive.",later contract: its window did not cover the launch week
+contract,C0104,window_start,2027-01-14,2025-12-01,later contract: its window did not cover the launch week
+contract,C0104,case,later,clear,later contract: its window did not cover the launch week
+decision,T0081,rights,not_cleared,cleared,its only contract C0104 was rewritten
+decision,T0100,rights,not_cleared,cleared,its only contract C0104 was rewritten
+decision,T0196,rights,not_cleared,cleared,its only contract C0083 was rewritten
+decision,T0281,rights,not_cleared,cleared,its only contract C0091 was rewritten
+decision,T0288,rights,not_cleared,cleared,its only contract C0104 was rewritten
+decision,T0291,rights,not_cleared,cleared,its only contract C0083 was rewritten
+decision,T0453,rights,not_cleared,cleared,its only contract C0104 was rewritten
+decision,T0516,rights,not_cleared,cleared,its only contract C0038 was rewritten
+decision,T0566,rights,not_cleared,cleared,its only contract C0091 was rewritten
+decision,T0727,rights,not_cleared,cleared,its only contract C0091 was rewritten
+decision,T0735,rights,not_cleared,cleared,its only contract C0001 was rewritten
+decision,T0746,rights,not_cleared,cleared,its only contract C0083 was rewritten
+decision,T0803,rights,not_cleared,cleared,its only contract C0104 was rewritten
+decision,T0813,rights,not_cleared,cleared,its only contract C0104 was rewritten
+decision,T0828,rights,not_cleared,cleared,its only contract C0104 was rewritten
+decision,T0844,rights,not_cleared,cleared,its only contract C0001 was rewritten
+decision,T0920,rights,not_cleared,cleared,its only contract C0091 was rewritten
+decision,T0958,rights,not_cleared,cleared,its only contract C0104 was rewritten
+decision,T1015,rights,not_cleared,cleared,its only contract C0091 was rewritten
+decision,T1035,rights,not_cleared,cleared,its only contract C0001 was rewritten
+decision,T1072,rights,not_cleared,cleared,its only contract C0083 was rewritten
+decision,T1211,rights,not_cleared,cleared,its only contract C0038 was rewritten
+decision,T1224,rights,not_cleared,cleared,its only contract C0038 was rewritten
+decision,T1256,rights,not_cleared,cleared,its only contract C0038 was rewritten
+decision,T1285,rights,not_cleared,cleared,its only contract C0001 was rewritten
+decision,T1298,rights,not_cleared,cleared,its only contract C0001 was rewritten
+decision,T1323,rights,not_cleared,cleared,its only contract C0091 was rewritten
+decision,T1335,rights,not_cleared,cleared,its only contract C0038 was rewritten
+decision,T1383,rights,not_cleared,cleared,its only contract C0083 was rewritten
+decision,T1777,rights,not_cleared,cleared,its only contract C0038 was rewritten
+decision,T1803,rights,not_cleared,cleared,its only contract C0083 was rewritten
+decision,T1810,rights,not_cleared,cleared,its only contract C0038 was rewritten
+decision,T2072,rights,not_cleared,cleared,its only contract C0038 was rewritten
+decision,T2098,rights,not_cleared,cleared,its only contract C0038 was rewritten
+decision,T2242,rights,not_cleared,cleared,its only contract C0038 was rewritten
+decision,T2266,rights,not_cleared,cleared,its only contract C0091 was rewritten
+decision,T2332,rights,not_cleared,cleared,its only contract C0104 was rewritten
+decision,T2419,rights,not_cleared,cleared,its only contract C0001 was rewritten
+decision,T2513,rights,not_cleared,cleared,its only contract C0083 was rewritten
+decision,T2544,rights,not_cleared,cleared,its only contract C0001 was rewritten
+decision,T2597,rights,not_cleared,cleared,its only contract C0038 was rewritten
+decision,T2691,rights,not_cleared,cleared,its only contract C0001 was rewritten
+decision,T2750,rights,not_cleared,cleared,its only contract C0083 was rewritten
+decision,T2811,rights,not_cleared,cleared,its only contract C0038 was rewritten
+decision,T2918,rights,not_cleared,cleared,its only contract C0104 was rewritten
+decision,T2962,rights,not_cleared,cleared,its only contract C0104 was rewritten
+decision,T2970,rights,not_cleared,cleared,its only contract C0001 was rewritten
+decision,T3025,rights,not_cleared,cleared,its only contract C0091 was rewritten
+decision,T3046,rights,not_cleared,cleared,its only contract C0104 was rewritten
+decision,T3138,rights,not_cleared,cleared,its only contract C0091 was rewritten
+decision,T3145,rights,not_cleared,cleared,its only contract C0091 was rewritten
+decision,T3219,rights,not_cleared,cleared,its only contract C0001 was rewritten
+decision,T3308,rights,not_cleared,cleared,its only contract C0038 was rewritten
+decision,T3377,rights,not_cleared,cleared,its only contract C0091 was rewritten
+decision,T3414,rights,not_cleared,cleared,its only contract C0091 was rewritten
+decision,T3466,rights,not_cleared,cleared,its only contract C0104 was rewritten
+decision,T3486,rights,not_cleared,cleared,its only contract C0083 was rewritten
+decision,T3497,rights,not_cleared,cleared,its only contract C0038 was rewritten
+decision,T3513,rights,not_cleared,cleared,its only contract C0001 was rewritten
+decision,T3518,rights,not_cleared,cleared,its only contract C0083 was rewritten
+decision,T3524,rights,not_cleared,cleared,its only contract C0104 was rewritten
+decision,T3565,rights,not_cleared,cleared,its only contract C0091 was rewritten
+decision,T3671,rights,not_cleared,cleared,its only contract C0104 was rewritten
+decision,T3686,rights,not_cleared,cleared,its only contract C0091 was rewritten
+decision,T3704,rights,not_cleared,cleared,its only contract C0104 was rewritten
+decision,T3721,rights,not_cleared,cleared,its only contract C0091 was rewritten
+decision,T3730,rights,not_cleared,cleared,its only contract C0104 was rewritten
+decision,T3732,rights,not_cleared,cleared,its only contract C0083 was rewritten
+decision,T3860,rights,not_cleared,cleared,its only contract C0091 was rewritten

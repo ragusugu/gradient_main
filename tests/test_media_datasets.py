@@ -1,69 +1,64 @@
-"""Registering a dataset for the Media Studio: two requests for the same data at once must both succeed."""
+"""Registering a FAST input folder as a snapshot."""
 
 from __future__ import annotations
 
-import errno
 import importlib
-import json
 import shutil
-import uuid
 from pathlib import Path
+from typing import Any
 
 import pytest
 
-from scout.build_out import build
-from tests.helpers import make_input, rows, topic
-
-datasets = importlib.import_module(
-    "demo.media_api.datasets"
-)  # untyped demo code: kept out of the type check
+datasets: Any = importlib.import_module("demo.media_api.datasets")  # untyped demo code
 ROOT: Path = datasets.ROOT
-
-
-def _built(base: Path, where: Path) -> Path:
-    folder = make_input(base, where, [topic("T1", "Makkal Kaavalan")])
-    events = rows(
-        folder / "live" / "trend_events.csv"
-    )  # the evidence check the Trends finder saves: every trend passed
-    (folder / "live" / "check_report.json").write_text(
-        json.dumps(
-            {
-                "collected_at": max(e["detected_at"] for e in events),
-                "checked_at": "2026-12-10T10:00:00",
-                "passed": len(events),
-                "passed_event_ids": [e["event_id"] for e in events],
-                "rejected": [],
-            }
-        ),
-        encoding="utf-8",
-    )
-    build(folder)
-    return folder
+SOURCE = "data/out/in"
 
 
 def test_a_second_registration_of_the_same_data_uses_the_first_snapshot(
-    base: Path, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+    tmp_path: Path,
 ) -> None:
-    folder = ROOT / "data" / f"_test_{uuid.uuid4().hex[:8]}"
-    shutil.copytree(
-        _built(base, tmp_path / "in"), folder, ignore=shutil.ignore_patterns("live")
+    first = datasets.register(SOURCE, tmp_path)
+    second = datasets.register(SOURCE, tmp_path)
+    assert (
+        first["path"] == second["path"]
+        and first["fingerprint"] == second["fingerprint"]
     )
-    original = Path.rename
+    assert (
+        first["inventory"]["channels"] == 20
+        and first["meta"]["as_of_date"] == "2026-12-06"
+    )
+    assert (Path(first["path"]) / "calendar/events.csv").is_file()
 
-    def rename(self: Path, target: Path) -> Path:
-        if (
-            ".staging-" in self.name
-        ):  # the other request finished first: macOS says "Directory not empty"
-            shutil.copytree(self, target)
-            raise OSError(errno.ENOTEMPTY, "Directory not empty")
-        return original(self, target)
 
-    monkeypatch.setattr(Path, "rename", rename)
+def test_the_snapshot_holds_every_file_of_the_folder_and_a_change_makes_a_new_one(
+    tmp_path: Path,
+) -> None:
+    snap = Path(datasets.register(SOURCE, tmp_path)["path"])
+    assert {f.relative_to(snap) for f in datasets.public_files(snap)} == {
+        f.relative_to(ROOT / SOURCE) for f in datasets.public_files(ROOT / SOURCE)
+    }
+    copy = ROOT / "data" / "_test_dataset"
     try:
-        got = datasets.register(str(folder.relative_to(ROOT)), tmp_path)
+        shutil.copytree(ROOT / SOURCE, copy)
+        before = datasets.fingerprint(copy)
+        (copy / "schedule_settings.json").write_text(
+            (copy / "schedule_settings.json").read_text() + " "
+        )
+        assert datasets.fingerprint(copy) != before
     finally:
-        shutil.rmtree(folder, ignore_errors=True)
-    assert Path(got["path"]).is_dir()
-    assert not list(
-        (tmp_path / "datasets").glob("*.staging-*")
-    )  # the losing request cleaned up its copy
+        shutil.rmtree(copy, ignore_errors=True)
+
+
+def test_a_folder_with_a_required_file_missing_or_outside_data_is_refused(
+    tmp_path: Path,
+) -> None:
+    copy = ROOT / "data" / "_test_dataset_missing"
+    try:
+        shutil.copytree(ROOT / SOURCE, copy)
+        (copy / "ad_tiers.json").unlink()
+        with pytest.raises(ValueError, match="ad_tiers.json"):
+            datasets.register("data/_test_dataset_missing", tmp_path)
+    finally:
+        shutil.rmtree(copy, ignore_errors=True)
+    with pytest.raises(ValueError):
+        datasets.register("fast", tmp_path)

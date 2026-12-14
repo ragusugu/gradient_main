@@ -8,7 +8,6 @@ from pathlib import Path
 from typing import Any
 
 from contract.model import FakeModel
-from scout.build_out import weekly_interest
 from scout.interest import Item, collect
 from scout.theme_match import match_theme
 from scout.themes import (
@@ -195,17 +194,6 @@ def test_old_titles_match_on_story_words_and_genre_and_episodes_make_one_show() 
         and got["S1"]["episodes"] == 2
         and got["S1"]["title"] == "Beat Cop"
     )
-
-
-def test_weekly_interest_uses_google_where_it_has_weeks_and_brings_older_weeks_to_its_level() -> (
-    None
-):
-    weeks = [f"2026-{m:02d}-01" for m in range(1, 13)]
-    views = {w: 100.0 for w in weeks}
-    google = {w: 40.0 for w in weeks[4:]}
-    series, source = weekly_interest(weeks, views, google)
-    assert source == "google_trends" and series == [100] * 12
-    assert weekly_interest(weeks, views, {weeks[0]: 5.0})[1] == "wikipedia"
 
 
 def test_collect_gives_the_weekly_curve_on_the_shared_scale() -> None:

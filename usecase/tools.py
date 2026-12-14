@@ -21,7 +21,7 @@ from scout.spend import ApifyGuard
 from scout.tools import TOOL_NAMES, build_tools
 from scout.web import Policy, SafeWeb, make_backend
 
-# The Trends finder writes its state here as it runs (demo/api/trends.py); SPOC_TRENDS_STATUS moves it (tests do).
+# A Trends finder run writes its state here, if one does; SPOC_TRENDS_STATUS moves it (tests do).
 TRENDS_STATUS = (
     Path(__file__).resolve().parents[1] / "data" / "out" / "live" / "trends_status.json"
 )

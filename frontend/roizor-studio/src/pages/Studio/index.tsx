@@ -8,7 +8,7 @@
  */
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { useMedia } from "@/lib/useMedia";
-import MediaStudio, { mediaStarter } from "@/components/studio/MediaStudio";
+import MediaStudio from "@/components/studio/MediaStudio";
 
 import { SegmentedControl } from "@/components/ui/segmented-control";
 import { ResizableHandle, ResizablePanel, ResizablePanelGroup } from "@/components/ui/resizable";
@@ -28,16 +28,11 @@ import type { AssistantAction } from "@/lib/assistant";
 import type { RunState } from "@/components/studio/StepNode";
 import { needInputText, needsOf, runOrder } from "@/lib/flow";
 import { useFlow } from "@/lib/useFlow";
-import { navigate } from "@/lib/router";
-import { ScopeContext, kpisOf, scopeOf, templateGraph, upgradeTrendsGraph } from "@/lib/intake";
-import { setSpec, startUseCase, useUseCase, type Spec } from "@/lib/spec";
+import { ScopeContext, kpisOf, scopeOf, templateGraph } from "@/lib/intake";
+import { setSpec, useUseCase, type Spec } from "@/lib/spec";
 import type { Template } from "@/data/taxonomy";
 import { useSession } from "@/lib/session";
 import { useTestRuns } from "@/lib/useTestRuns";
-import { useTrendsRuns } from "@/lib/useTrendsRuns";
-import { requestOf } from "@/lib/trendsApi";
-import { TrendsPayload, TrendsSetup } from "@/components/studio/TrendsSetup";
-import { TrendsReport } from "@/components/studio/TrendsReport";
 
 /** Panel widths in px (library includes its 48px rail), as % of the row the first time the screen opens.
  *  They start slim; drag the line between panes to widen them. */
@@ -75,7 +70,7 @@ function focusWhenReady(selectors: string[]) {
 /** The Studio opens the use case set up on the start screen (App sends you there when there's none) */
 export default function StudioPage() {
   const { spec } = useUseCase();
-  return spec ? spec.area === "media" && !spec.pipeline ? <MediaStudio spec={spec} /> : <Studio spec={spec} /> : null;
+  return spec ? spec.area === "media" ? <MediaStudio key={spec.pipeline ?? "fast"} spec={spec} /> : <Studio spec={spec} /> : null;
 }
 
 function Studio({ spec }: { spec: Spec }) {
@@ -107,7 +102,7 @@ function Studio({ spec }: { spec: Spec }) {
   const session = useSession();
   // Whoever opens the use case owns it until they name someone else
   useEffect(() => { if (session?.email) setUseCase((u) => (u.owner ? u : { ...u, owner: session.email })); }, [session?.email]);
-  const flow = useFlow(spec.pipeline === "trends" ? upgradeTrendsGraph(spec.graph) : spec.graph);
+  const flow = useFlow(spec.graph);
   // The spec follows every change: the flow, the name, the goal and the owner, kept as a draft in this browser
   useEffect(() => setSpec((s) => ({ ...s, graph: flow.graph })), [flow.graph]);
   useEffect(() => setSpec((s) => ({ ...s, title: useCase.title, owner: useCase.owner, values: { ...s.values, goal: useCase.goal } })), [useCase]);
@@ -124,11 +119,8 @@ function Studio({ spec }: { spec: Spec }) {
     flow.replace(templateGraph(t));
     if (t.area === spec.area) setSpec((s) => ({ ...s, subjects: t.subjectAreas.slice(0, 1), subjectsPicked: true }));
   };
-  const isTrends = spec.pipeline === "trends";
-  const simulated = useTestRuns(flow.graph);
-  // The Trends finder's test run is a real run on the backend; every other flow walks its steps with sample data
-  const real = useTrendsRuns(flow.graph, isTrends);
-  const tests = isTrends ? real : simulated;
+  // A test run walks the flow's steps with sample data
+  const tests = useTestRuns(flow.graph);
   const runState: Record<string, RunState> = {};
   const runMs: Record<string, number> = {};
   for (const [id, s] of Object.entries(tests.stepState)) {
@@ -362,7 +354,7 @@ function Studio({ spec }: { spec: Spec }) {
       />
       <div className="studio__frame">
       {mode === "report" ? (
-        page(isTrends ? <TrendsReport graph={flow.graph} onShowStep={showFix} /> : <ReportView spec={spec} graph={flow.graph} live={live} onShowStep={showFix} />)
+        page(<ReportView spec={spec} graph={flow.graph} live={live} onShowStep={showFix} />)
       ) : mode === "runs" ? (
         page(
           <RunsView
@@ -419,7 +411,6 @@ function Studio({ spec }: { spec: Spec }) {
               onSection={setRail}
               spec={spec}
               onSpec={setSpec}
-              dataContent={isTrends ? <TrendsSetup /> : undefined}
             />
           </aside>
         </ResizablePanel>
@@ -460,21 +451,6 @@ function Studio({ spec }: { spec: Spec }) {
                     onClose={() => setRunOpen(false)}
                     tab={runTab}
                     onTab={setRunTab}
-                    real={isTrends}
-                    payloadView={
-                      isTrends ? (
-                        <TrendsPayload
-                          request={requestOf(flow.graph, real.mode)}
-                          mode={real.mode}
-                          onMode={real.setMode}
-                          archive={real.job?.archive}
-                          onOpenArchive={() => {
-                            startUseCase(mediaStarter());
-                            navigate("/");
-                          }}
-                        />
-                      ) : undefined
-                    }
                   />
                 </aside>
               </ResizablePanel>

@@ -1,0 +1,10 @@
+{
+  "note": "How a film is broken up on air. Nothing is fixed: add rules, choose the default, or pick a rule for a daypart. 'segment_minutes' of film, then a break of 'break_minutes', and so on; no break after the last segment.",
+  "default": "15/10",
+  "rules": {
+    "15/10": {"segment_minutes": 15, "break_minutes": 10},
+    "20/12": {"segment_minutes": 20, "break_minutes": 12}
+  },
+  "by_daypart": {},
+  "ad": {"spot_seconds": 30}
+}

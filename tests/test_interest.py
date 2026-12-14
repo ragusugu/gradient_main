@@ -3,12 +3,9 @@
 from __future__ import annotations
 
 import json
-from pathlib import Path
 from typing import Any
 
-from scout.build_out import build, top_search_hit
 from scout.interest import Item, collect, parse_summary
-from tests.helpers import make_input, rows, topic, write
 
 
 def _answer(levels: dict[str, float]) -> str:
@@ -84,73 +81,3 @@ def test_a_batch_google_refused_leaves_its_topics_without_a_number() -> None:
     items = [Item(f"T{n}", n, 100 - i) for i, n in enumerate("ABCDEFG")]
     got = {r["query"] for r in collect(call, items, log=lambda _t: None)}
     assert got == {"A", "B", "C", "D", "E"}
-
-
-def test_a_top_search_is_found_by_the_topics_names_in_the_query_or_the_headline() -> (
-    None
-):
-    snapshots = [
-        {
-            "snapshot_date": "2026-12-10",
-            "list_region": "IN",
-            "rank": "3",
-            "query": "x",
-            "approx_traffic": "500+",
-            "news_title": "Makkal Kaavalan release date",
-        },
-        {
-            "snapshot_date": "2026-12-10",
-            "list_region": "IN-TN",
-            "rank": "1",
-            "query": "makkal kaavalan",
-            "approx_traffic": "1000+",
-            "news_title": "",
-        },
-        {
-            "snapshot_date": "2026-12-09",
-            "list_region": "IN",
-            "rank": "1",
-            "query": "makkal kaavalan",
-            "approx_traffic": "9000+",
-            "news_title": "",
-        },
-    ]
-    assert top_search_hit(snapshots, ["Makkal Kaavalan"]) == ("IN-TN #1", "1000+")
-    assert top_search_hit(snapshots, ["Nothing Here"]) == ("", "")
-
-
-def test_the_build_writes_the_top_numbers_in_english_and_ranked(
-    base: Path, tmp_path: Path
-) -> None:
-    src = make_input(
-        base,
-        tmp_path,
-        [topic("T1", "Makkal Kaavalan"), topic("T2", "Aaruguru Pativratalu")],
-    )
-    # the helper's events carry no score: give them one, and the interest Google answered with
-    events: list[dict[str, Any]] = [
-        dict(e) for e in rows(src / "live" / "trend_events.csv")
-    ]
-    for e, score in zip(events, (60, 90), strict=True):
-        e["trend_score"], e["growth_percentage"], e["recent_views"] = score, 500, 1000
-    write(src / "live" / "trend_events.csv", events)
-    write(
-        src / "live" / "trend_interest.csv",
-        [
-            {"topic_id": "T1", "interest_week": 8.0, "direction": "rising"},
-            {"topic_id": "T2", "interest_week": 2.0, "direction": "falling"},
-        ],
-    )
-    build(src)
-    top = rows(src / "output" / "top_trends.csv")
-    assert [(r["rank"], r["topic"]) for r in top] == [
-        ("1", "Aaruguru Pativratalu"),
-        ("2", "Makkal Kaavalan"),
-    ]  # by trend score
-    assert (
-        top[0]["interest"] == "25.0" and top[1]["interest"] == "100.0"
-    )  # an index: the most searched is 100
-    assert (
-        top[0]["interest_source"] == "google_trends"
-        and top[1]["interest_direction"] == "rising"
-    )

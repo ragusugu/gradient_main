@@ -220,7 +220,7 @@ export function MediaOperations({
         <div className="mops__titles">
           <p className="mops__eyebrow">Manage</p>
           <div className="mops__title-row">
-            <h1>Archive to FAST channel</h1>
+            <h1>Lifecycle</h1>
             <Badge tone={published.length ? "success" : complete ? "info" : "neutral"} icon={published.length ? PackageCheckIcon : complete ? CircleCheckIcon : PencilIcon}>
               {lifecycle}
             </Badge>

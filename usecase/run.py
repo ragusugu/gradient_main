@@ -318,7 +318,7 @@ def run_usecase(
         # A typo in DATA_DIR must not produce an empty results.json and exit 0.
         problem = "does not exist" if not data_dir.exists() else "has no data files"
         log(
-            f"Data: {data_dir} {problem}. Check DATA_DIR, or run `make regional-data` and `make regional-build` first."
+            f"Data: {data_dir} {problem}. Check the data folder (the FAST pipelines read data/out/in)."
         )
         record.status = "failed"
         record.error = f"data dir {problem}: {data_dir}"

@@ -1,0 +1,210 @@
+title_id,title,kind,series_id,episode_no,year,genre,duration_min,slot_minutes,on_air_minutes,theme,theme_score,other_themes_dropped,in_plan,rights_holder,window
+T0199,Kadal Mazhai,film,,,2003,drama,125,143,205,death,9,5,yes,Sahyadri Picture House Pvt Ltd,2024-08-11 to 2027-08-19
+T0210,Raja Nanban 2,film,,,1994,drama,133,151,213,death,9,3,yes,Malabar Visuals Pvt Ltd,2024-11-04 to 2028-10-12
+T0318,Mazhai Vetri,film,,,1992,drama,123,141,203,death,8,3,yes,Krishna Visuals Pvt Ltd,2026-05-07 to 2028-08-30
+T0526,Oor Vetri,film,,,2007,drama,120,132,190,death,4,3,yes,Malabar Frames Pvt Ltd,2025-11-07 to 2028-02-01
+T0799,Nanban Oor,film,,,1994,drama,124,142,204,death,8,3,yes,Sahyadri Picture House Pvt Ltd,2024-10-25 to 2028-02-17
+T1015,Raja Iravu,film,,,2007,drama,105,117,165,death,3,0,yes,Deccan Studios Pvt Ltd,2025-12-21 to 2027-12-31
+T1103,Nanban Vetri 2,film,,,2008,drama,83,95,133,death,3,0,yes,Sahyadri Picture House Pvt Ltd,2026-02-18 to 2027-06-14
+T1168,Rani Amma,film,,,2003,drama,135,153,215,death,4,0,yes,Malabar Frames Pvt Ltd,2025-11-07 to 2028-02-01
+T1677,Amma Pookkal,film,,,2005,drama,145,163,235,death,3,0,yes,Malabar Visuals Pvt Ltd,2024-06-22 to 2028-09-01
+T1853,Amma Nanban,film,,,2001,drama,135,153,215,death,3,0,yes,Malabar Visuals Pvt Ltd,2024-11-14 to 2027-08-06
+T2332,Nanban Mazhai,film,,,1996,drama,84,96,134,death,3,0,yes,Deccan Studios Pvt Ltd,2025-12-01 to 2028-06-11
+T2470,Thangam Iravu 2,film,,,1996,drama,147,165,237,death,8,3,yes,Malabar Frames Pvt Ltd,2025-09-21 to 2028-05-27
+T2491,Kalyanam Oor,film,,,2006,drama,117,129,187,death,4,0,yes,Sahyadri Picture House Pvt Ltd,2025-05-13 to 2028-06-12
+T3213,Kadal Thangam 2,film,,,2003,drama,132,150,212,death,3,0,yes,Sahyadri Talkies Pvt Ltd,2024-12-28 to 2028-01-21
+T3636,Thangam Nilavu,film,,,2000,drama,90,102,140,death,3,1,yes,Malabar Frames Pvt Ltd,2025-11-07 to 2028-02-01
+T3667,Kaadhal Vetri 2,film,,,1992,drama,138,156,228,death,4,0,yes,Malabar Visuals Pvt Ltd,2024-06-22 to 2028-09-01
+T0843,Kadal Raja 2,film,,,2010,drama,147,165,237,politics,3,0,yes,Sahyadri Talkies Pvt Ltd,2025-01-03 to 2027-08-15
+T1053,Oor Kadal 2,film,,,2010,drama,91,103,151,politics,5,0,yes,Sahyadri Picture House Pvt Ltd,2026-02-18 to 2027-06-14
+T1282,Thangam Pookkal,film,,,2008,drama,139,157,229,politics,3,0,yes,Malabar Visuals Pvt Ltd,2024-06-22 to 2028-09-01
+T1287,Rani Kadal 2,film,,,1995,drama,136,154,226,politics,4,2,yes,Sahyadri Picture House Pvt Ltd,2026-02-18 to 2027-06-14
+T1854,Vaanam Kadal 2,film,,,2009,drama,96,108,156,politics,4,3,yes,Sahyadri Talkies Pvt Ltd,2025-01-03 to 2027-08-15
+T1972,Mazhai Rani,film,,,2007,drama,103,115,163,politics,4,0,yes,Sahyadri Picture House Pvt Ltd,2024-11-25 to 2028-02-25
+T2818,Amma Nilavu 2,film,,,2002,drama,125,143,205,politics,4,0,yes,Deccan Studios Pvt Ltd,2026-01-22 to 2027-06-04
+T3356,Pookkal Kadal 2,film,,,2002,drama,82,94,132,politics,4,0,yes,Deccan Studios Pvt Ltd,2026-02-04 to 2027-04-13
+T3359,Kalyanam Vaanam 2,film,,,1996,drama,98,110,158,politics,4,2,yes,Krishna Visuals Pvt Ltd,2024-10-03 to 2028-08-04
+T3466,Vaanam Nanban 2,film,,,2001,drama,136,154,226,politics,5,1,yes,Deccan Studios Pvt Ltd,2025-12-01 to 2028-06-11
+T3835,Vaanam Pookkal 2,film,,,2006,drama,141,159,231,politics,4,0,yes,Sahyadri Film Works Pvt Ltd,2025-06-03 to 2028-05-17
+T3838,Mazhai Pookkal 2,film,,,1996,drama,99,111,159,politics,4,0,yes,Malabar Visuals Pvt Ltd,2024-11-26 to 2028-01-30
+T0019,Vetri Oor,film,,,1996,drama,143,161,233,censor board,4,3,no,Malabar Visuals Pvt Ltd,2024-08-30 to 2027-08-25
+T0114,Veeran Pookkal 2,film,,,1998,drama,104,116,164,censor board,4,1,no,Malabar Visuals Pvt Ltd,2024-08-30 to 2027-08-25
+T0367,Oor Thangam,film,,,2007,drama,143,161,233,censor board,4,3,no,Deccan Studios Pvt Ltd,2024-07-17 to 2028-07-15
+T0459,Mazhai Iravu 2,film,,,1996,drama,115,127,185,censor board,4,1,no,Sahyadri Talkies Pvt Ltd,2025-07-21 to 2028-06-12
+T0497,Kalyanam Nanban,film,,,1999,drama,93,105,153,censor board,4,0,no,Sahyadri Talkies Pvt Ltd,2025-07-21 to 2028-06-12
+T0637,Rani Thangam,film,,,2006,drama,119,131,189,casteism,4,1,yes,Malabar Visuals Pvt Ltd,2024-11-04 to 2028-10-12
+T0803,Nilavu Vetri,film,,,2004,drama,108,120,178,casteism,4,2,yes,Deccan Studios Pvt Ltd,2025-12-01 to 2028-06-11
+T1206,Kalyanam Veeran 2,film,,,2000,drama,116,128,186,casteism,4,3,yes,Malabar Visuals Pvt Ltd,2024-11-26 to 2028-01-30
+T1829,Amma Iravu,film,,,2002,drama,138,156,228,casteism,4,2,yes,Malabar Frames Pvt Ltd,2025-11-11 to 2027-06-19
+T2187,Nanban Nilavu,film,,,2009,drama,82,94,132,casteism,4,0,yes,Deccan Studios Pvt Ltd,2026-01-22 to 2027-06-04
+T2606,Oor Amma,film,,,2006,drama,125,143,205,casteism,4,1,yes,Malabar Frames Pvt Ltd,2025-09-01 to 2028-07-07
+T2829,Veeran Vaanam,film,,,2000,drama,100,112,160,casteism,4,0,yes,Sahyadri Talkies Pvt Ltd,2024-07-02 to 2027-06-11
+T2964,Oor Veeran 2,film,,,1996,drama,148,166,238,casteism,4,3,yes,Sahyadri Picture House Pvt Ltd,2024-10-25 to 2028-02-17
+T3018,Kalyanam Kaadhal 2,film,,,1994,drama,106,118,176,casteism,4,1,yes,Sahyadri Picture House Pvt Ltd,2024-11-17 to 2028-07-28
+T3362,Vetri Raja,film,,,1994,drama,142,160,232,casteism,4,0,yes,Deccan Studios Pvt Ltd,2026-01-22 to 2027-06-04
+T3549,Rani Nanban,film,,,1996,drama,101,113,161,casteism,4,1,yes,Sahyadri Talkies Pvt Ltd,2025-07-21 to 2028-06-12
+T3847,Kadal Rani 2,film,,,2007,drama,90,102,140,casteism,4,1,yes,Malabar Visuals Pvt Ltd,2024-11-26 to 2028-01-30
+T0144,Raja Vetri 2,film,,,2006,drama,146,164,236,birthday,8,4,yes,Malabar Visuals Pvt Ltd,2024-11-04 to 2028-10-12
+T0441,Kadal Amma,film,,,2001,drama,111,123,181,birthday,8,6,yes,Sahyadri Film Works Pvt Ltd,2026-03-23 to 2027-05-06
+T0555,Kadal Iravu 2,film,,,1993,drama,98,110,158,birthday,8,4,yes,Malabar Visuals Pvt Ltd,2025-12-07 to 2027-08-29
+T0609,Oor Mazhai,film,,,1998,drama,97,109,157,birthday,8,2,yes,Krishna Visuals Pvt Ltd,2024-09-01 to 2027-09-17
+T0813,Oor Raja 2,film,,,2001,drama,88,100,138,birthday,8,2,yes,Deccan Studios Pvt Ltd,2025-12-01 to 2028-06-11
+T1025,Kalyanam Oor 2,film,,,2007,family,122,140,202,birthday,3,1,yes,Malabar Visuals Pvt Ltd,2025-09-28 to 2027-11-10
+T1256,Oor Vaanam 2,film,,,2007,drama,109,121,179,birthday,8,3,yes,Deccan Studios Pvt Ltd,2024-11-04 to 2027-12-31
+T1328,Oor Kalyanam 2,film,,,1995,drama,140,158,230,birthday,8,1,yes,Sahyadri Picture House Pvt Ltd,2024-11-17 to 2028-07-28
+T1470,Kadal Vetri,film,,,1999,drama,117,129,187,birthday,8,2,yes,Sahyadri Talkies Pvt Ltd,2025-07-21 to 2028-06-12
+T1488,Vaanam Oor 2,film,,,1992,family,103,115,163,birthday,3,2,yes,Deccan Studios Pvt Ltd,2024-10-15 to 2027-06-29
+T1506,Nanban Iravu 2,film,,,1997,drama,135,153,215,birthday,8,2,yes,Sahyadri Picture House Pvt Ltd,2025-05-13 to 2028-06-12
+T1862,Mazhai Veeran,film,,,2002,family,139,157,229,birthday,3,1,yes,Sahyadri Picture House Pvt Ltd,2024-08-19 to 2027-05-24
+T2513,Mazhai Nanban,film,,,1995,drama,144,162,234,birthday,8,2,yes,Krishna Visuals Pvt Ltd,2025-03-01 to 2027-12-31
+T2584,Nilavu Vaanam,film,,,2007,drama,87,99,137,birthday,8,4,yes,Malabar Visuals Pvt Ltd,2024-07-10 to 2028-03-28
+T2617,Kaadhal Mazhai,film,,,2003,family,123,141,203,birthday,3,1,yes,Malabar Visuals Pvt Ltd,2025-12-07 to 2027-08-29
+T3046,Mazhai Oor,film,,,1995,drama,110,122,180,birthday,8,2,yes,Deccan Studios Pvt Ltd,2025-12-01 to 2028-06-11
+T3474,Veeran Oor,film,,,2004,family,113,125,183,birthday,3,0,yes,Sahyadri Film Works Pvt Ltd,2026-03-23 to 2027-05-06
+T3602,Nanban Raja,film,,,2004,drama,107,119,177,birthday,8,3,yes,Malabar Visuals Pvt Ltd,2024-11-04 to 2028-10-12
+T0582,Amma Mazhai,film,,,2008,drama,127,145,207,police,4,1,no,Deccan Studios Pvt Ltd,2024-10-15 to 2027-06-29
+T0653,Vaanam Nilavu 2,film,,,2009,drama,97,109,157,police,4,1,no,Krishna Visuals Pvt Ltd,2025-08-25 to 2027-05-20
+T0051,Nanban Amma,film,,,1995,drama,112,124,182,television,8,2,no,Malabar Visuals Pvt Ltd,2025-12-07 to 2027-08-29
+T0820,Kadal Oor 2,film,,,2002,drama,131,149,211,television,8,4,no,Malabar Visuals Pvt Ltd,2024-08-30 to 2027-08-25
+T0828,Nilavu Pookkal 2,film,,,1994,drama,97,109,157,television,8,3,no,Deccan Studios Pvt Ltd,2025-12-01 to 2028-06-11
+T0920,Kalyanam Nanban 2,film,,,2000,drama,98,110,158,television,4,2,no,Deccan Studios Pvt Ltd,2025-12-21 to 2027-12-31
+T1072,Amma Kalyanam,film,,,2006,drama,113,125,183,television,10,2,no,Krishna Visuals Pvt Ltd,2025-03-01 to 2027-12-31
+T1143,Thangam Pookkal 2,film,,,2007,drama,126,144,206,television,4,1,no,Sahyadri Picture House Pvt Ltd,2026-02-18 to 2027-06-14
+T1208,Pookkal Iravu,film,,,1995,drama,114,126,184,television,10,2,no,Malabar Visuals Pvt Ltd,2024-06-22 to 2028-09-01
+T1652,Kalyanam Thangam 2,film,,,2001,drama,122,140,202,television,8,2,no,Malabar Visuals Pvt Ltd,2024-10-11 to 2028-08-05
+T1733,Vaanam Rani,film,,,2007,drama,95,107,155,television,4,2,no,Sahyadri Film Works Pvt Ltd,2026-03-23 to 2027-05-06
+T1766,Oor Iravu,film,,,1997,drama,138,156,228,television,4,2,no,Sahyadri Picture House Pvt Ltd,2025-05-13 to 2028-06-12
+T1855,Raja Mazhai 2,film,,,2008,drama,134,152,214,television,8,2,no,Krishna Visuals Pvt Ltd,2024-09-01 to 2027-09-17
+T1951,Kaadhal Raja,film,,,2005,drama,129,147,209,television,8,1,no,Sahyadri Talkies Pvt Ltd,2025-01-03 to 2027-08-15
+T2397,Kaadhal Veeran 2,film,,,1993,drama,134,152,214,television,4,3,no,Malabar Visuals Pvt Ltd,2024-10-11 to 2028-08-05
+T2560,Veeran Mazhai,film,,,2009,drama,126,144,206,television,8,2,no,Sahyadri Talkies Pvt Ltd,2025-07-21 to 2028-06-12
+T2931,Iravu Thangam 2,film,,,2004,drama,121,139,201,television,4,2,no,Sahyadri Talkies Pvt Ltd,2025-07-21 to 2028-06-12
+T3115,Vetri Oor 2,film,,,2006,drama,125,143,205,television,8,1,no,Deccan Studios Pvt Ltd,2025-09-13 to 2028-06-14
+T3730,Amma Kadal,film,,,2010,drama,109,121,179,television,4,2,no,Deccan Studios Pvt Ltd,2025-12-01 to 2028-06-11
+T0079,Thangam Vaanam,film,,,2004,family,109,121,179,temple festival,3,0,no,Deccan Studios Pvt Ltd,2026-02-04 to 2027-04-13
+T0189,Oor Iravu 2,film,,,1998,family,112,124,182,temple festival,3,1,no,Sahyadri Film Works Pvt Ltd,2026-03-23 to 2027-05-06
+T0837,Oor Raja,film,,,2005,family,138,156,228,temple festival,3,1,no,Malabar Visuals Pvt Ltd,2024-11-26 to 2028-01-30
+T1251,Kadal Pookkal,film,,,2008,family,120,132,190,temple festival,7,1,no,Sahyadri Talkies Pvt Ltd,2025-01-03 to 2027-08-15
+T1285,Veeran Nilavu 2,film,,,2005,family,98,110,158,temple festival,8,1,no,Sahyadri Talkies Pvt Ltd,2025-12-01 to 2028-03-23
+T1441,Rani Veeran,film,,,1993,family,116,128,186,temple festival,3,1,no,Sahyadri Picture House Pvt Ltd,2025-05-13 to 2028-06-12
+T2143,Vetri Kalyanam,film,,,2008,family,109,121,179,temple festival,3,1,no,Sahyadri Talkies Pvt Ltd,2025-10-07 to 2028-01-11
+T2152,Vetri Nilavu,film,,,1996,family,100,112,160,temple festival,7,1,no,Malabar Visuals Pvt Ltd,2024-07-10 to 2028-03-28
+T2266,Nanban Amma 2,film,,,2002,family,111,123,181,temple festival,7,0,no,Deccan Studios Pvt Ltd,2025-12-21 to 2027-12-31
+T2282,Kaadhal Oor,film,,,2005,family,109,121,179,temple festival,3,1,no,Malabar Visuals Pvt Ltd,2024-11-26 to 2028-01-30
+T2316,Vetri Amma,film,,,1993,family,128,146,208,temple festival,3,1,no,Deccan Studios Pvt Ltd,2025-01-20 to 2028-05-29
+T2616,Mazhai Thangam,film,,,2007,family,137,155,227,family,3,0,no,Malabar Visuals Pvt Ltd,2025-09-28 to 2027-11-10
+T2713,Raja Amma 2,film,,,2007,family,88,100,138,family,3,0,no,Malabar Visuals Pvt Ltd,2024-11-04 to 2028-10-12
+T2750,Mazhai Kadal,film,,,1995,family,138,156,228,family,4,0,no,Krishna Visuals Pvt Ltd,2025-03-01 to 2027-12-31
+T2811,Raja Kadal 2,film,,,2009,family,137,155,227,family,3,0,no,Deccan Studios Pvt Ltd,2024-11-04 to 2027-12-31
+T2933,Kalyanam Vaanam,film,,,2004,family,136,154,226,family,3,0,no,Sahyadri Picture House Pvt Ltd,2024-08-11 to 2027-08-19
+T3229,Kaadhal Kalyanam,film,,,2010,family,126,144,206,family,3,0,no,Sahyadri Film Works Pvt Ltd,2025-06-03 to 2028-05-17
+T3430,Rani Thangam 2,film,,,1998,family,141,159,231,family,3,0,no,Deccan Studios Pvt Ltd,2025-01-20 to 2028-05-29
+T3646,Mazhai Raja,film,,,2000,family,104,116,164,family,3,0,no,Sahyadri Picture House Pvt Ltd,2024-10-24 to 2028-08-24
+T3686,Nilavu Kadal 2,film,,,2006,family,146,164,236,family,3,0,no,Deccan Studios Pvt Ltd,2025-12-21 to 2027-12-31
+T3725,Oor Nanban 2,film,,,2001,family,143,161,233,family,3,0,no,Deccan Studios Pvt Ltd,2025-02-23 to 2028-06-17
+T3822,Amma Veeran,film,,,2004,family,142,160,232,family,3,0,no,Malabar Visuals Pvt Ltd,2024-06-22 to 2028-09-01
+T2255,Rani Iravu 2 Ep 1,episode,S049,1,1996,drama,28,34,34,death,3,1,yes,Malabar Visuals Pvt Ltd,2025-12-30 to 2027-06-26
+T2267,Rani Iravu 2 Ep 2,episode,S049,2,1996,drama,25,31,31,death,,1,yes,Malabar Visuals Pvt Ltd,2025-12-30 to 2027-06-26
+T1026,Rani Iravu 2 Ep 3,episode,S049,3,1996,drama,25,31,31,death,3,0,yes,Malabar Frames Pvt Ltd,2025-05-09 to 2028-04-25
+T2374,Rani Iravu 2 Ep 4,episode,S049,4,1996,drama,23,29,29,death,3,0,yes,Malabar Visuals Pvt Ltd,2025-12-30 to 2027-06-26
+T2125,Rani Iravu 2 Ep 5,episode,S049,5,1996,drama,25,31,31,death,,1,yes,Malabar Visuals Pvt Ltd,2025-12-30 to 2027-06-26
+T2753,Rani Iravu 2 Ep 6,episode,S049,6,1996,drama,25,31,31,death,,2,yes,Sahyadri Talkies Pvt Ltd,2024-12-28 to 2028-01-21
+T1240,Rani Iravu 2 Ep 7,episode,S049,7,1996,drama,25,31,31,death,3,0,yes,Malabar Frames Pvt Ltd,2025-05-09 to 2028-04-25
+T0853,Rani Iravu 2 Ep 8,episode,S049,8,1996,drama,25,31,31,death,3,1,yes,Malabar Frames Pvt Ltd,2025-05-09 to 2028-04-25
+T3720,Rani Iravu 2 Ep 9,episode,S049,9,1996,drama,25,31,31,death,,0,yes,Sahyadri Talkies Pvt Ltd,2024-12-28 to 2028-01-21
+T1771,Rani Iravu 2 Ep 10,episode,S049,10,1996,drama,23,29,29,death,3,0,yes,Malabar Visuals Pvt Ltd,2025-12-30 to 2027-06-26
+T2467,Rani Iravu 2 Ep 11,episode,S049,11,1996,drama,23,29,29,death,,1,yes,Malabar Visuals Pvt Ltd,2025-12-30 to 2027-06-26
+T3771,Kalyanam Kadal 2 Ep 1,episode,S062,1,1997,drama,33,39,39,death,3,2,yes,Sahyadri Picture House Pvt Ltd,2025-09-06 to 2028-08-02
+T3282,Kalyanam Kadal 2 Ep 2,episode,S062,2,1997,drama,31,37,37,death,3,0,yes,Sahyadri Picture House Pvt Ltd,2025-09-06 to 2028-08-02
+T2927,Kalyanam Kadal 2 Ep 3,episode,S062,3,1997,drama,28,34,34,death,3,1,yes,Sahyadri Picture House Pvt Ltd,2025-09-06 to 2028-08-02
+T2843,Kalyanam Kadal 2 Ep 4,episode,S062,4,1997,drama,28,34,34,death,3,0,yes,Sahyadri Picture House Pvt Ltd,2025-09-06 to 2028-08-02
+T0378,Kalyanam Kadal 2 Ep 5,episode,S062,5,1997,drama,31,37,37,death,3,0,yes,Sahyadri Picture House Pvt Ltd,2025-09-06 to 2028-08-02
+T1875,Kalyanam Kadal 2 Ep 6,episode,S062,6,1997,drama,33,39,39,death,3,2,yes,Sahyadri Picture House Pvt Ltd,2025-09-06 to 2028-08-02
+T1852,Kalyanam Kadal 2 Ep 8,episode,S062,8,1997,drama,28,34,34,death,,0,yes,Sahyadri Picture House Pvt Ltd,2025-09-06 to 2028-08-02
+T3853,Kalyanam Kadal 2 Ep 9,episode,S062,9,1997,drama,30,36,36,death,3,1,yes,Sahyadri Picture House Pvt Ltd,2025-09-06 to 2028-08-02
+T3732,Kaadhal Nilavu 2 Ep 6,episode,S081,6,2001,drama,48,54,54,death,,0,yes,Krishna Visuals Pvt Ltd,2025-03-01 to 2027-12-31
+T3486,Kaadhal Nilavu 2 Ep 11,episode,S081,11,2001,drama,46,52,52,death,3,0,yes,Krishna Visuals Pvt Ltd,2025-03-01 to 2027-12-31
+T3344,Pookkal Kaadhal 2 Ep 2,episode,S052,2,2000,drama,55,61,61,politics,,0,yes,Deccan Studios Pvt Ltd,2026-03-09 to 2027-04-05
+T3632,Pookkal Kaadhal 2 Ep 3,episode,S052,3,2000,drama,58,64,64,politics,5,2,yes,Deccan Studios Pvt Ltd,2026-03-09 to 2027-04-05
+T2530,Pookkal Kaadhal 2 Ep 4,episode,S052,4,2000,drama,55,61,61,politics,,0,yes,Deccan Studios Pvt Ltd,2026-03-09 to 2027-04-05
+T0518,Pookkal Kaadhal 2 Ep 6,episode,S052,6,2000,drama,53,59,59,politics,,1,yes,Sahyadri Picture House Pvt Ltd,2024-11-25 to 2028-02-25
+T0149,Pookkal Kaadhal 2 Ep 7,episode,S052,7,2000,drama,55,61,61,politics,,0,yes,Sahyadri Picture House Pvt Ltd,2024-11-25 to 2028-02-25
+T1084,Pookkal Kaadhal 2 Ep 8,episode,S052,8,2000,drama,56,62,62,politics,5,1,yes,Sahyadri Picture House Pvt Ltd,2024-11-25 to 2028-02-25
+T0665,Pookkal Kaadhal 2 Ep 9,episode,S052,9,2000,drama,56,62,62,politics,4,1,yes,Sahyadri Picture House Pvt Ltd,2024-11-25 to 2028-02-25
+T1898,Pookkal Kaadhal 2 Ep 10,episode,S052,10,2000,drama,58,64,64,politics,4,0,yes,Deccan Studios Pvt Ltd,2026-03-09 to 2027-04-05
+T0547,Pookkal Kaadhal 2 Ep 12,episode,S052,12,2000,drama,53,59,59,politics,,2,yes,Sahyadri Picture House Pvt Ltd,2024-11-25 to 2028-02-25
+T2661,Pookkal Kaadhal 2 Ep 13,episode,S052,13,2001,drama,53,59,59,politics,,1,yes,Deccan Studios Pvt Ltd,2026-03-09 to 2027-04-05
+T0234,Pookkal Kaadhal 2 Ep 14,episode,S052,14,2001,drama,53,59,59,politics,3,0,yes,Sahyadri Picture House Pvt Ltd,2024-11-25 to 2028-02-25
+T2376,Pookkal Kaadhal 2 Ep 15,episode,S052,15,2001,drama,55,61,61,politics,4,2,yes,Deccan Studios Pvt Ltd,2026-03-09 to 2027-04-05
+T2201,Pookkal Kaadhal 2 Ep 16,episode,S052,16,2001,drama,58,64,64,politics,,0,yes,Deccan Studios Pvt Ltd,2026-03-09 to 2027-04-05
+T2815,Pookkal Kaadhal 2 Ep 17,episode,S052,17,2001,drama,55,61,61,politics,4,0,yes,Deccan Studios Pvt Ltd,2026-03-09 to 2027-04-05
+T3612,Pookkal Kaadhal 2 Ep 18,episode,S052,18,2001,drama,53,59,59,politics,4,1,yes,Deccan Studios Pvt Ltd,2026-03-09 to 2027-04-05
+T2326,Pookkal Kaadhal 2 Ep 19,episode,S052,19,2001,drama,55,61,61,politics,,1,yes,Deccan Studios Pvt Ltd,2026-03-09 to 2027-04-05
+T0955,Kalyanam Mazhai 2 Ep 1,episode,S014,1,2003,drama,45,51,51,casteism,,1,yes,Krishna Visuals Pvt Ltd,2025-07-31 to 2027-07-02
+T2014,Kalyanam Mazhai 2 Ep 2,episode,S014,2,2003,drama,46,52,52,casteism,4,1,yes,Krishna Visuals Pvt Ltd,2025-07-31 to 2027-07-02
+T3130,Kalyanam Mazhai 2 Ep 3,episode,S014,3,2003,drama,45,51,51,casteism,,0,yes,Krishna Visuals Pvt Ltd,2025-07-31 to 2027-07-02
+T0643,Kalyanam Mazhai 2 Ep 5,episode,S014,5,2003,drama,48,54,54,casteism,,0,yes,Malabar Visuals Pvt Ltd,2025-09-28 to 2027-11-10
+T3020,Kalyanam Mazhai 2 Ep 6,episode,S014,6,2003,drama,45,51,51,casteism,,1,yes,Krishna Visuals Pvt Ltd,2025-07-31 to 2027-07-02
+T2650,Kalyanam Mazhai 2 Ep 7,episode,S014,7,2003,drama,46,52,52,casteism,,0,yes,Krishna Visuals Pvt Ltd,2025-07-31 to 2027-07-02
+T1775,Kalyanam Mazhai 2 Ep 8,episode,S014,8,2003,drama,45,51,51,casteism,,1,yes,Krishna Visuals Pvt Ltd,2025-07-31 to 2027-07-02
+T2293,Kalyanam Mazhai 2 Ep 10,episode,S014,10,2003,drama,48,54,54,casteism,4,1,yes,Krishna Visuals Pvt Ltd,2025-07-31 to 2027-07-02
+T1135,Kalyanam Mazhai 2 Ep 11,episode,S014,11,2003,drama,45,51,51,casteism,4,2,yes,Krishna Visuals Pvt Ltd,2025-07-31 to 2027-07-02
+T3141,Kalyanam Mazhai 2 Ep 12,episode,S014,12,2003,drama,46,52,52,casteism,,1,yes,Krishna Visuals Pvt Ltd,2025-07-31 to 2027-07-02
+T3846,Kalyanam Mazhai 2 Ep 15,episode,S014,15,2004,drama,48,54,54,casteism,4,3,yes,Krishna Visuals Pvt Ltd,2025-07-31 to 2027-07-02
+T1276,Kalyanam Mazhai 2 Ep 16,episode,S014,16,2004,drama,43,49,49,casteism,,0,yes,Krishna Visuals Pvt Ltd,2025-07-31 to 2027-07-02
+T2837,Kalyanam Mazhai 2 Ep 17,episode,S014,17,2004,drama,48,54,54,casteism,4,1,yes,Krishna Visuals Pvt Ltd,2025-07-31 to 2027-07-02
+T0531,Kalyanam Mazhai 2 Ep 18,episode,S014,18,2004,drama,43,49,49,casteism,4,0,yes,Malabar Visuals Pvt Ltd,2025-09-28 to 2027-11-10
+T1770,Kalyanam Mazhai 2 Ep 19,episode,S014,19,2004,drama,45,51,51,casteism,4,2,yes,Krishna Visuals Pvt Ltd,2025-07-31 to 2027-07-02
+T2922,Kadal Veeran 2 Ep 1,episode,S067,1,1994,drama,22,28,28,casteism,4,3,yes,Malabar Frames Pvt Ltd,2025-02-05 to 2028-05-16
+T2708,Kadal Veeran 2 Ep 2,episode,S067,2,1994,drama,22,28,28,casteism,4,1,yes,Malabar Frames Pvt Ltd,2025-02-05 to 2028-05-16
+T2892,Kadal Veeran 2 Ep 4,episode,S067,4,1994,drama,25,31,31,casteism,,0,yes,Malabar Frames Pvt Ltd,2025-02-05 to 2028-05-16
+T2253,Kadal Veeran 2 Ep 6,episode,S067,6,1994,drama,22,28,28,casteism,4,0,yes,Malabar Frames Pvt Ltd,2025-02-05 to 2028-05-16
+T0167,Vetri Nanban 2 Ep 2,episode,S084,2,1995,drama,25,31,31,casteism,4,0,yes,Sahyadri Picture House Pvt Ltd,2026-05-06 to 2028-07-16
+T1490,Vetri Nanban 2 Ep 4,episode,S084,4,1995,drama,25,31,31,casteism,,1,yes,Sahyadri Picture House Pvt Ltd,2026-05-06 to 2028-07-16
+T2485,Vetri Nanban 2 Ep 5,episode,S084,5,1995,drama,26,32,32,casteism,4,1,yes,Sahyadri Picture House Pvt Ltd,2026-05-06 to 2028-07-16
+T1394,Vetri Nanban 2 Ep 7,episode,S084,7,1995,drama,28,34,34,casteism,4,0,yes,Sahyadri Picture House Pvt Ltd,2026-05-06 to 2028-07-16
+T0545,Vetri Nanban 2 Ep 8,episode,S084,8,1995,drama,28,34,34,casteism,,0,yes,Sahyadri Picture House Pvt Ltd,2026-05-06 to 2028-07-16
+T1891,Vetri Nanban 2 Ep 9,episode,S084,9,1995,drama,25,31,31,casteism,4,1,yes,Sahyadri Picture House Pvt Ltd,2026-05-06 to 2028-07-16
+T2082,Thangam Kadal 2 Ep 1,episode,S097,1,2007,documentary,25,31,31,television,3,0,no,Malabar Visuals Pvt Ltd,2025-05-04 to 2027-10-24
+T2919,Thangam Kadal 2 Ep 3,episode,S097,3,2007,drama,28,34,34,television,,0,no,Malabar Visuals Pvt Ltd,2025-05-04 to 2027-10-24
+T3421,Thangam Kadal 2 Ep 4,episode,S097,4,2007,drama,25,31,31,television,,1,no,Malabar Visuals Pvt Ltd,2025-05-04 to 2027-10-24
+T0753,Thangam Kadal 2 Ep 6,episode,S097,6,2007,drama,26,32,32,television,4,1,no,Malabar Visuals Pvt Ltd,2025-05-04 to 2027-10-24
+T3058,Thangam Kadal 2 Ep 7,episode,S097,7,2007,drama,25,31,31,television,,0,no,Malabar Visuals Pvt Ltd,2025-05-04 to 2027-10-24
+T2382,Thangam Kadal 2 Ep 9,episode,S097,9,2007,drama,25,31,31,television,,1,no,Malabar Visuals Pvt Ltd,2025-05-04 to 2027-10-24
+T2230,Thangam Kadal 2 Ep 10,episode,S097,10,2007,drama,25,31,31,television,,2,no,Malabar Visuals Pvt Ltd,2025-05-04 to 2027-10-24
+T2208,Thangam Kadal 2 Ep 12,episode,S097,12,2007,drama,28,34,34,television,,1,no,Malabar Visuals Pvt Ltd,2025-05-04 to 2027-10-24
+T0182,Thangam Kadal 2 Ep 13,episode,S097,13,2008,drama,25,31,31,television,4,2,no,Krishna Visuals Pvt Ltd,2024-10-03 to 2028-08-04
+T0984,Thangam Kadal 2 Ep 15,episode,S097,15,2008,drama,25,31,31,television,4,3,no,Malabar Visuals Pvt Ltd,2025-05-04 to 2027-10-24
+T2786,Thangam Kadal 2 Ep 16,episode,S097,16,2008,drama,28,34,34,television,4,2,no,Malabar Visuals Pvt Ltd,2025-05-04 to 2027-10-24
+T3355,Thangam Kadal 2 Ep 17,episode,S097,17,2008,drama,26,32,32,television,4,2,no,Malabar Visuals Pvt Ltd,2025-05-04 to 2027-10-24
+T2881,Thangam Kadal 2 Ep 18,episode,S097,18,2008,drama,28,34,34,television,,1,no,Malabar Visuals Pvt Ltd,2025-05-04 to 2027-10-24
+T3407,Thangam Kadal 2 Ep 19,episode,S097,19,2008,drama,23,29,29,television,4,2,no,Malabar Visuals Pvt Ltd,2025-05-04 to 2027-10-24
+T0139,Thangam Kadal 2 Ep 20,episode,S097,20,2008,drama,25,31,31,television,,0,no,Krishna Visuals Pvt Ltd,2024-10-03 to 2028-08-04
+T0456,Thangam Kadal 2 Ep 22,episode,S097,22,2008,drama,25,31,31,television,4,1,no,Malabar Visuals Pvt Ltd,2025-05-04 to 2027-10-24
+T3739,Mazhai Vetri 2 Ep 3,episode,S100,3,1999,drama,25,31,31,television,4,1,no,Malabar Visuals Pvt Ltd,2024-08-30 to 2027-08-25
+T2279,Pookkal Oor 2 Ep 4,episode,S092,4,1995,family,33,39,39,family,,0,no,Krishna Visuals Pvt Ltd,2026-03-04 to 2028-09-12
+T2519,Pookkal Oor 2 Ep 8,episode,S092,8,1995,family,30,36,36,family,3,0,no,Krishna Visuals Pvt Ltd,2026-03-04 to 2028-09-12
+T0716,Pookkal Oor 2 Ep 10,episode,S092,10,1995,family,28,34,34,family,3,0,no,Krishna Visuals Pvt Ltd,2026-03-04 to 2028-09-12
+T0795,Pookkal Oor 2 Ep 12,episode,S092,12,1995,family,33,39,39,family,3,0,no,Krishna Visuals Pvt Ltd,2026-03-04 to 2028-09-12
+T3109,Pookkal Oor 2 Ep 14,episode,S092,14,1996,family,28,34,34,family,3,0,no,Sahyadri Picture House Pvt Ltd,2026-02-18 to 2027-06-14
+T0062,Vetri Kaadhal 2 Ep 8,episode,S098,8,1992,family,46,52,52,family,3,0,no,Sahyadri Film Works Pvt Ltd,2024-07-06 to 2027-05-23
+T1756,Vetri Kaadhal 2 Ep 9,episode,S098,9,1992,family,49,55,55,family,3,0,no,Sahyadri Film Works Pvt Ltd,2024-07-06 to 2027-05-23
+T0642,Vetri Kaadhal 2 Ep 11,episode,S098,11,1992,family,48,54,54,family,,0,no,Sahyadri Film Works Pvt Ltd,2024-07-06 to 2027-05-23
+T1447,Vetri Kaadhal 2 Ep 14,episode,S098,14,1993,family,46,52,52,family,3,0,no,Sahyadri Film Works Pvt Ltd,2024-07-06 to 2027-05-23
+T1840,Vetri Kaadhal 2 Ep 16,episode,S098,16,1993,family,49,55,55,family,3,0,no,Sahyadri Film Works Pvt Ltd,2024-07-06 to 2027-05-23
+T1884,Vetri Kaadhal 2 Ep 19,episode,S098,19,1993,family,49,55,55,family,3,0,no,Sahyadri Film Works Pvt Ltd,2024-07-06 to 2027-05-23
+T0329,Vetri Kaadhal 2 Ep 22,episode,S098,22,1993,family,48,54,54,family,4,0,no,Sahyadri Film Works Pvt Ltd,2024-07-06 to 2027-05-23
+T1647,Vetri Kaadhal 2 Ep 24,episode,S098,24,1993,family,46,52,52,family,3,0,no,Sahyadri Film Works Pvt Ltd,2024-07-06 to 2027-05-23
+T3365,Vaanam Kalyanam 3 Ep 2,episode,S103,2,2000,family,51,57,57,family,3,0,no,Sahyadri Picture House Pvt Ltd,2025-09-06 to 2028-08-02
+T1426,Vaanam Kalyanam 3 Ep 4,episode,S103,4,2000,family,48,54,54,family,3,0,no,Sahyadri Picture House Pvt Ltd,2025-09-06 to 2028-08-02
+T2660,Vaanam Kalyanam 3 Ep 5,episode,S103,5,2000,family,46,52,52,family,3,0,no,Sahyadri Picture House Pvt Ltd,2025-09-06 to 2028-08-02
+T3259,Vaanam Kalyanam 3 Ep 6,episode,S103,6,2000,family,48,54,54,family,,0,no,Sahyadri Picture House Pvt Ltd,2025-09-06 to 2028-08-02
+T0678,Vaanam Kalyanam 3 Ep 8,episode,S103,8,2000,family,49,55,55,family,3,0,no,Sahyadri Picture House Pvt Ltd,2025-09-06 to 2028-08-02
+T1478,Vaanam Kalyanam 3 Ep 9,episode,S103,9,2000,family,46,52,52,family,3,0,no,Sahyadri Picture House Pvt Ltd,2025-09-06 to 2028-08-02
+T0590,Vaanam Kadal 3 Ep 3,episode,S129,3,1992,family,23,29,29,family,3,0,no,Deccan Studios Pvt Ltd,2026-01-22 to 2027-06-04
+T0293,Vaanam Kadal 3 Ep 5,episode,S129,5,1992,family,22,28,28,family,3,0,no,Deccan Studios Pvt Ltd,2026-01-22 to 2027-06-04
+T1330,Vaanam Kadal 3 Ep 6,episode,S129,6,1992,family,22,28,28,family,,0,no,Deccan Studios Pvt Ltd,2026-01-22 to 2027-06-04
+T0748,Vaanam Kadal 3 Ep 7,episode,S129,7,1992,family,22,28,28,family,3,0,no,Deccan Studios Pvt Ltd,2026-01-22 to 2027-06-04
+T1399,Vaanam Kadal 3 Ep 10,episode,S129,10,1992,family,22,28,28,family,3,0,no,Deccan Studios Pvt Ltd,2026-01-22 to 2027-06-04
+T0368,Vaanam Kadal 3 Ep 12,episode,S129,12,1992,family,22,28,28,family,3,0,no,Deccan Studios Pvt Ltd,2026-01-22 to 2027-06-04
+T0191,Vaanam Kadal 3 Ep 15,episode,S129,15,1993,family,22,28,28,family,3,0,no,Deccan Studios Pvt Ltd,2026-01-22 to 2027-06-04

@@ -1,0 +1,37 @@
+name: trends_write
+version: 1.0.0
+description: trends.csv, the only file the Trends pipeline writes.
+use_when:
+- The records are final.
+not_for:
+- Tagging.
+inputs:
+- name: records
+  type: list[scout.themes.Record]
+  description: ''
+outputs:
+- name: path
+  type: str
+  description: ''
+- name: rows
+  type: int
+  description: ''
+- name: summary
+  type: str
+  description: ''
+data_needed:
+- what the blocks before it hand on
+writes:
+- trends.csv in the chosen folder under data/out
+needs_approval: false
+settings:
+  output_dir:
+    default: data/out
+    description: The folder trends.csv is written to (inside data/out/).
+    type: text
+  file_name:
+    default: trends.csv
+    description: The name of the file.
+    type: text
+use_case_types:
+- decision_intelligence

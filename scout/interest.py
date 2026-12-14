@@ -1,6 +1,6 @@
 """Google search interest for the topics that can become channel themes.
 
-    uv run python -m scout.interest --out data/out/live        # make trends runs it after collecting
+    uv run python -m scout.interest --out data/out/live        # make collect runs it after collecting
 
 Google Trends gives each query a 0-100 curve scaled to its own peak, so two topics asked about separately cannot be
 compared. Topics are therefore asked about five at a time, and every batch carries one common anchor topic: the anchor's

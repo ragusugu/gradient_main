@@ -1,0 +1,32 @@
+name: trends_load_trending
+version: 1.0.0
+description: Google's trending-now lists of the regions (the latest snapshot).
+use_when:
+- Trending-list records are needed.
+not_for:
+- Reading news.
+inputs:
+- name: source_dir
+  type: str
+  description: ''
+- name: regions
+  type: list[str]
+  description: ''
+outputs:
+- name: snapshots
+  type: list[dict[str, str]]
+  description: ''
+- name: summary
+  type: str
+  description: ''
+data_needed:
+- a saved collection folder under data/ (the MCP collection saves it)
+writes: []
+needs_approval: false
+settings:
+  enabled:
+    default: true
+    description: 'Use trending lists. Off: this source adds no records.'
+    type: bool
+use_case_types:
+- decision_intelligence

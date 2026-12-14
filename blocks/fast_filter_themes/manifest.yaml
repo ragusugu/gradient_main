@@ -1,0 +1,91 @@
+name: fast_filter_themes
+version: 1.0.0
+description: 'Stages 1 and 2: the trend themes and the calendar themes (festival, ceremony, national)
+  go through the code filter and then the agent filter.'
+use_when:
+- 'A new run starts: it makes the run''s workspace from a dataset folder.'
+not_for:
+- Matching titles; the next block does that.
+inputs:
+- name: workspace
+  type: str
+  description: The run's workspace from the block before (empty for the first block).
+- name: prompts
+  type: dict[str, str]
+  description: The prompt texts the load_prompts block handed on.
+outputs:
+- name: workspace
+  type: str
+  description: The run's workspace folder.
+- name: channels
+  type: list[str]
+  description: The channels of the chosen language.
+- name: summary
+  type: str
+- name: files
+  type: list[str]
+  description: The files this stage wrote or kept in out/.
+data_needed:
+- the run's in/ folder (a dataset copy)
+writes:
+- the run's out/ folder
+needs_approval: false
+settings:
+  channel_language:
+    default: ta
+    description: The channels of this language are planned (ta Tamil, te Telugu, ml Malayalam, kn Kannada).
+    type: choice
+    group: scope
+    choices:
+    - ta
+    - te
+    - ml
+    - kn
+  event_lookahead_weeks:
+    default: 12
+    description: How many weeks ahead festivals and other events are looked for.
+    type: int
+    group: events
+    min: 1
+    max: 52
+    unit: weeks
+  event_near_days:
+    default: 14
+    description: An event starting within this many days of the launch week makes its theme source 'event';
+      later ones 'predict'.
+    type: int
+    group: events
+    min: 0
+    max: 120
+    unit: days
+  event_lead_days:
+    default: 3
+    description: Days before an event that its theme is already live.
+    type: int
+    group: events
+    min: 0
+    max: 30
+    unit: days
+  dataset_dir:
+    default: data/out/in
+    description: The input dataset folder copied into the run (first block only).
+    type: text
+    group: run
+  run_dir:
+    default: runs/fast/run
+    description: The run's workspace folder, under runs/ (first block only).
+    type: text
+    group: run
+  use_agent:
+    default: true
+    description: 'Let the agent decide. Off: the rules decide alone and no model is called.'
+    type: bool
+    group: run
+  keep_saved:
+    default: true
+    description: Keep a result already in the run's out folder instead of asking the agent again (it keeps
+      a plan the same from run to run).
+    type: bool
+    group: run
+use_case_types:
+- decision_intelligence

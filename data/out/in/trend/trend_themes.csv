@@ -1,0 +1,21 @@
+rank,region,theme,description,score,people,origin,event_kinds,latest_event_date,source
+1,IN-TN,death,"Tributes, trailers and news around deaths and death anniversaries of film people and leaders.",78.0,B. S. Saroja:actor; K. Manikandan:actor; Santhosh Kumar:other,news; youtube; search,release,2026-12-01,trends
+2,IN-TN,piracy,"Film piracy, leaks and the sites behind them.",63.5,TamilRockers:other; Tovino Thomas:actor; Sudhir:other,news; search; youtube,,,trends
+3,IN-TN,politics,"Stories and news about political leaders, parties and power struggles.",60.9,Sharad Pawar:politician; Supriya Sule:politician; Mano Thangaraj:politician,youtube; news,,,trends
+4,IN-TN,censor board,Film certification rows and cuts that make headlines before a release.,60.0,K. Manikandan:actor; Ambedkar:public figure; CBFC:other,news; youtube,release; anniversary,2026-12-05,trends
+5,IN-TN,casteism,Films and public debates about caste discrimination and Dalit identity in Indian cinema.,57.5,K. Manikandan:actor; Ambedkar:public figure; Divya:other,news; youtube,release; anniversary,2026-12-05,trends
+6,IN-TN,birthday,Birthday tributes and teasers around film makers and stars.,55.2,Pa. Ranjith:director; Sobhita Dhulipala:actor; Arya:actor,news; youtube; search,release,2026-11-30,trends
+7,IN-TN,arrest,Arrests of people behind piracy and other film crimes.,53.5,TamilRockers:other; Tovino Thomas:actor; Sudhir:other,news; search; youtube,,,trends
+8,IN-TN,motorcycling,Action dramas featuring motorcycles and daredevil riders in dystopian settings.,52.7,Pa. Ranjith:director; Sobhita Dhulipala:actor; Arya:actor,news; youtube; search,release,2026-11-30,trends
+9,IN-TN,police,"Stories about police officers, investigations and cops facing moral dilemmas.",45.4,K. Manikandan:actor; Santhosh Kumar:other; Pa. Ranjith:director,youtube; news,release,2026-12-01,trends
+10,IN-TN,warren buffett,News about the investor and the fortune he left behind.,36.8,Warren Buffett:public figure,youtube; news,,,trends
+11,IN-TN,television,Tales of television actors and the shows and moments that made them famous.,35.7,Ashok:actor; Cho. Ramasamy:actor; Absar:other,news; youtube; search,,,trends
+12,IN-TN,acting,"Actors, acting careers and the roles that defined them.",34.5,B. S. Saroja:actor; Absar:other; Ashok:actor,news; search; youtube,,,trends
+13,IN-TN,rain,Heavy rain and waterlogging in cities.,34.3,Murasu:other,youtube; news,,,trends
+14,IN-TN,fortune,"Fortunes, wealth and inheritance in the news.",34.3,Warren Buffett:public figure,youtube,,,trends
+15,IN-TN,audio leak,A leaked audio recording that went viral.,34.2,Supriya Sule:politician,youtube,,,trends
+16,IN-TN,temple festival,"Temple festivals, rituals and the disputes around them.",32.6,Vijay:actor,youtube,,,trends
+17,IN-TN,flood,Floods and flooded roads after storms.,32.3,,youtube,,,trends
+18,IN-TN,family,Family stories and personal news.,32.2,Mohamed Absar:other,youtube,,,trends
+19,IN-TN,controversy,Public controversies and rows of the week.,32.2,,youtube,,,trends
+20,IN-TN,cyclone,Cyclones and their landfall along the coast.,31.7,Murasu:other,youtube,,,trends

@@ -1,0 +1,43 @@
+name: fast_predict
+statement: 7
+description: A pipeline of its own. Looks ahead for festivals, ceremonies and national days and suggests which themes each channel should lean
+  on. It reads a finished FAST workspace (the source setting; data/out is the current data) and writes its suggestions into its own run folder.
+blocks_dir: blocks
+data_dir: data/out/in
+graph: null
+outbox: outbox
+steps:
+- id: prompts
+  block: load_prompts
+- id: events
+  block: predict_find_events
+- id: themes
+  block: predict_read_themes
+  inputs:
+    workspace: $events.workspace
+    source: $events.source
+    channels: $events.channels
+- id: rules
+  block: predict_match_rules
+  inputs:
+    events: $events.events
+    themes: $themes.themes
+- id: agent
+  block: predict_ask_agent
+  inputs:
+    events: $events.events
+    themes: $themes.themes
+    prompts: $prompts.prompts
+- id: decide
+  block: predict_decide
+  inputs:
+    first_day: $events.first_day
+    events: $events.events
+    themes: $themes.themes
+    rule_picks: $rules.rule_picks
+    agent_picks: $agent.agent_picks
+- id: write
+  block: predict_write
+  inputs:
+    workspace: $events.workspace
+    rows: $decide.rows

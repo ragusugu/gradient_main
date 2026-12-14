@@ -1,0 +1,60 @@
+name: fast_trends
+statement: 7
+description: 'A pipeline of its own. Builds trends.csv: one record for each thing the regions searched, watched or read, from the news, Google
+  searches, YouTube videos and Google''s trending lists, each with a theme. The sources are read from a saved collection (the MCP collection saves
+  them); records and their tags travel between the blocks in memory and only trends.csv is written.'
+blocks_dir: blocks
+data_dir: data/out/in
+graph: null
+outbox: outbox
+steps:
+- id: prompts
+  block: load_prompts
+- id: topics
+  block: trends_load_topics
+- id: news
+  block: trends_load_news
+  inputs:
+    source_dir: $topics.source_dir
+    regions: $topics.regions
+- id: searches
+  block: trends_load_searches
+  inputs:
+    source_dir: $topics.source_dir
+    regions: $topics.regions
+- id: videos
+  block: trends_load_videos
+  inputs:
+    source_dir: $topics.source_dir
+    regions: $topics.regions
+- id: trending
+  block: trends_load_trending
+  inputs:
+    source_dir: $topics.source_dir
+    regions: $topics.regions
+- id: records
+  block: trends_build_records
+  inputs:
+    regions: $topics.regions
+    topics: $topics.topics
+    sources: $news.sources
+    events: $news.events
+    interest: $searches.interest
+    videos: $videos.videos
+    snapshots: $trending.snapshots
+- id: tag
+  block: trends_tag_records
+  inputs:
+    source_dir: $topics.source_dir
+    records: $records.records
+    prompts: $prompts.prompts
+- id: check
+  block: trends_check_records
+  inputs:
+    regions: $topics.regions
+    records: $tag.records
+    prompts: $prompts.prompts
+- id: write
+  block: trends_write
+  inputs:
+    records: $check.records
