@@ -16,12 +16,12 @@ from dataclasses import replace
 from pathlib import Path
 from typing import Any
 
-from contract.model import make_model
 from scout.logic import COLUMNS, PROJECTS, collect
 from scout.mcp import McpClient, McpConfig
 from scout.spend import ApifyGuard
 from scout.tools import make_callables
 from scout.web import Policy, SafeWeb, make_backend
+from usecase.model_adapters import make_model
 
 
 def merge_snapshots(path: Path, new: list[dict[str, Any]]) -> list[dict[str, Any]]:

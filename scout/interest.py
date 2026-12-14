@@ -27,10 +27,10 @@ from datetime import datetime, timedelta
 from pathlib import Path
 from typing import Any
 
-from contract.model import make_model
 from scout.english import english_names
 from scout.logic import Patience, ToolError, trendzeist_call
 from scout.mcp import McpClient, McpConfig, McpError
+from usecase.model_adapters import make_model
 
 COLUMNS = [
     "topic_id", "query", "geo", "timeframe", "batch", "interest_week", "interest_latest", "interest_mean", "interest_peak",

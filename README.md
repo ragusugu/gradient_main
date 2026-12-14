@@ -187,3 +187,12 @@ make ui                                       # http://localhost:5173, sign in w
 - The agents' answers change from run to run. A saved run (or `keep_saved` in the settings) keeps one answer; `make eval` runs with the
   agent off so it is repeatable.
 - Git hosting rules are in `AGENTS.md`.
+
+## Project adapters and requirement status
+
+The contract inventory uses starter a3a89ee with the layout, manifest, scoring and store changes from GitHub main a093e5d.
+Project-specific Bedrock Converse support lives in usecase/model_adapters.py; the runner delegates
+all standard providers to the supplied contract factory. Optional scout tools ride on ctx.graph
+(usecase/tools.py RuntimeGraph.runtime_tools()), apart from as_tools(), and reach only blocks that set
+`uses_runtime_tools`. Assistant embeddings are demo code under
+demo/assistant/embeddings.py.

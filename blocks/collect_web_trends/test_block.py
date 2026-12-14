@@ -12,8 +12,10 @@ from pydantic import BaseModel
 
 from contract.agent import Tool
 from contract.block import make_context
+from contract.graph import GraphFile
 from contract.model import FakeModel
 from contract.store import Store
+from usecase.tools import RuntimeGraph
 
 from .block import CollectInput, CollectWebTrends
 
@@ -164,7 +166,7 @@ def run(
         store=Store(),
         model=model,
         settings={"languages": ["ta"], "min_views": 100, **(settings or {})},
-        tools=kw.get("tools", tools()),
+        graph=RuntimeGraph(GraphFile(nodes=[]), tools=kw.get("tools", tools())),
     )
     return CollectWebTrends().run(CollectInput(as_of_date=TODAY), ctx), ctx
 

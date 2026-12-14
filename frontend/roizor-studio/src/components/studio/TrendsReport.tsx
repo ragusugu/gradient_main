@@ -54,6 +54,14 @@ export function TrendsReport() {
       </div>
     );
 
+  if (out.rows === 0)
+    return (
+      <div className="mrep-empty">
+        <h2>No trend records</h2>
+        <p>{out.path} contains no rows. Check the saved collection in data/out/live and the selected regions and sources, then run Trends again.</p>
+      </div>
+    );
+
   return (
     <div className="mrep fast">
       <header className="mrep__head">
