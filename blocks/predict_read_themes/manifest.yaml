@@ -1,0 +1,31 @@
+name: predict_read_themes
+version: 1.0.0
+description: The themes each channel holds, with their hours, and which of them the channel plans.
+use_when:
+- The events are known and the themes of each channel must be listed.
+not_for:
+- Changing the schedule.
+inputs:
+- name: workspace
+  type: str
+  description: ''
+- name: source
+  type: str
+  description: ''
+- name: channels
+  type: list[str]
+  description: ''
+outputs:
+- name: themes
+  type: list[ChannelThemes]
+  description: ''
+- name: summary
+  type: str
+  description: ''
+data_needed:
+- the run's in/ folder and a finished FAST workspace's out/ folder
+writes: []
+needs_approval: false
+settings: {}
+use_case_types:
+- decision_intelligence

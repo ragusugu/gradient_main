@@ -59,6 +59,17 @@ explicit_package_bases = true
 mypy_path = "."
 plugins = ["pydantic.mypy"]
 
+# The FAST pipelines' shared code (fastlib/), the Studio API (demo/) and the scripts are not type-checked, like data/ and research/:
+# their own errors are ignored, and a block or test that calls them may call untyped functions.
+[[tool.mypy.overrides]]
+module = ["fastlib.*", "demo.*", "scripts.*", "data.*"]
+ignore_errors = true
+
+[[tool.mypy.overrides]]
+module = ["blocks.*", "tests.*", "scout.*"]
+disallow_untyped_calls = false
+disallow_subclassing_any = false
+
 [[tool.mypy.overrides]]
 module = ["anthropic", "anthropic.*", "openai", "openai.*"]
 ignore_missing_imports = true

@@ -1,0 +1,32 @@
+name: trends_load_searches
+version: 1.0.0
+description: Google Trends interest of each topic in each region.
+use_when:
+- Search records are needed.
+not_for:
+- Reading news.
+inputs:
+- name: source_dir
+  type: str
+  description: ''
+- name: regions
+  type: list[str]
+  description: ''
+outputs:
+- name: interest
+  type: list[dict[str, str]]
+  description: ''
+- name: summary
+  type: str
+  description: ''
+data_needed:
+- a saved collection folder under data/ (the MCP collection saves it)
+writes: []
+needs_approval: false
+settings:
+  enabled:
+    default: true
+    description: 'Use Google searches. Off: this source adds no records.'
+    type: bool
+use_case_types:
+- decision_intelligence

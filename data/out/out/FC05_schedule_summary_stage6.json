@@ -1,0 +1,108 @@
+{
+  "week": {
+    "first_day": "2026-12-13",
+    "days": 7
+  },
+  "planned_themes": [
+    "censor board"
+  ],
+  "week_check": {
+    "ok": false,
+    "errors": [
+      "the week ends at Sat 19 14:43, before the end of the last day"
+    ],
+    "share_percent": {
+      "censor board": 94.4
+    }
+  },
+  "weekend_peak_films": [
+    {
+      "date": "2026-12-13",
+      "title_id": "T0722",
+      "title": "Veeran Nilavu",
+      "theme": "censor board",
+      "starts": "Sun 13 19:00"
+    },
+    {
+      "date": "2026-12-19",
+      "title_id": null,
+      "title": null,
+      "theme": null,
+      "starts": null
+    }
+  ],
+  "days": [
+    {
+      "day": 0,
+      "date": "2026-12-13",
+      "source": "fallback",
+      "agent_attempts": 0,
+      "ok": true,
+      "errors": [],
+      "agent_errors": []
+    },
+    {
+      "day": 1,
+      "date": "2026-12-14",
+      "source": "fallback",
+      "agent_attempts": 0,
+      "ok": true,
+      "errors": [],
+      "agent_errors": []
+    },
+    {
+      "day": 2,
+      "date": "2026-12-15",
+      "source": "fallback",
+      "agent_attempts": 0,
+      "ok": true,
+      "errors": [],
+      "agent_errors": []
+    },
+    {
+      "day": 3,
+      "date": "2026-12-16",
+      "source": "fallback",
+      "agent_attempts": 0,
+      "ok": true,
+      "errors": [],
+      "agent_errors": []
+    },
+    {
+      "day": 4,
+      "date": "2026-12-17",
+      "source": "fallback",
+      "agent_attempts": 0,
+      "ok": true,
+      "errors": [],
+      "agent_errors": []
+    },
+    {
+      "day": 5,
+      "date": "2026-12-18",
+      "source": "fallback",
+      "agent_attempts": 0,
+      "ok": true,
+      "errors": [],
+      "agent_errors": []
+    },
+    {
+      "day": 6,
+      "date": "2026-12-19",
+      "source": "fallback",
+      "agent_attempts": 0,
+      "ok": false,
+      "errors": [
+        "the day ends at Sat 19 14:43, 557 minutes before 24:00; add titles",
+        "on 2026-12-19 a film must start in the first 10 minutes of prime time (Sat 19 19:00)"
+      ],
+      "agent_errors": []
+    }
+  ],
+  "days_by_agent": 0,
+  "days_by_fallback": 7,
+  "all_days_ok": false,
+  "model": null,
+  "model_calls": 0,
+  "model_cost_usd": 0.0
+}

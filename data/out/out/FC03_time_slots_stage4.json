@@ -1,0 +1,551 @@
+{
+  "channel_id": "FC03",
+  "name": "Kollywood Comedy Club",
+  "language": "Tamil",
+  "state": "IN-TN",
+  "period": {
+    "from": "2026-10-26",
+    "to": "2026-12-06",
+    "days": 42
+  },
+  "slots": [
+    {
+      "name": "late night",
+      "from": 0,
+      "to": 5
+    },
+    {
+      "name": "early morning",
+      "from": 5,
+      "to": 9
+    },
+    {
+      "name": "morning",
+      "from": 9,
+      "to": 12
+    },
+    {
+      "name": "afternoon",
+      "from": 12,
+      "to": 16
+    },
+    {
+      "name": "evening",
+      "from": 16,
+      "to": 19
+    },
+    {
+      "name": "prime time",
+      "from": 19,
+      "to": 23
+    },
+    {
+      "name": "night",
+      "from": 23,
+      "to": 24
+    }
+  ],
+  "notes": "Viewing hours are simulated, with a dummy time-of-day demand (in/time_demand.json) common to every channel.",
+  "movies": {
+    "all": {
+      "best_slot": "prime time",
+      "total_hours": 4637395.9,
+      "ranking": [
+        {
+          "slot": "prime time",
+          "from": 19,
+          "to": 23,
+          "hours": 1596423.4,
+          "share_percent": 34.4,
+          "airings": 123,
+          "avg_hours_per_airing": 12979.1,
+          "top_title": "Amma Kaadhal",
+          "top_genre": "comedy"
+        },
+        {
+          "slot": "evening",
+          "from": 16,
+          "to": 19,
+          "hours": 827787.3,
+          "share_percent": 17.9,
+          "airings": 97,
+          "avg_hours_per_airing": 8533.9,
+          "top_title": "Mazhai Iravu",
+          "top_genre": "comedy"
+        },
+        {
+          "slot": "afternoon",
+          "from": 12,
+          "to": 16,
+          "hours": 776684.6,
+          "share_percent": 16.7,
+          "airings": 121,
+          "avg_hours_per_airing": 6418.9,
+          "top_title": "Iravu Kalyanam",
+          "top_genre": "comedy"
+        },
+        {
+          "slot": "early morning",
+          "from": 5,
+          "to": 9,
+          "hours": 453303.7,
+          "share_percent": 9.8,
+          "airings": 121,
+          "avg_hours_per_airing": 3746.3,
+          "top_title": "Mazhai Iravu",
+          "top_genre": "comedy"
+        },
+        {
+          "slot": "morning",
+          "from": 9,
+          "to": 12,
+          "hours": 434318.3,
+          "share_percent": 9.4,
+          "airings": 95,
+          "avg_hours_per_airing": 4571.8,
+          "top_title": "Mazhai Iravu",
+          "top_genre": "comedy"
+        },
+        {
+          "slot": "late night",
+          "from": 0,
+          "to": 5,
+          "hours": 333148.0,
+          "share_percent": 7.2,
+          "airings": 144,
+          "avg_hours_per_airing": 2313.5,
+          "top_title": "Mazhai Iravu",
+          "top_genre": "comedy"
+        },
+        {
+          "slot": "night",
+          "from": 23,
+          "to": 24,
+          "hours": 215730.7,
+          "share_percent": 4.7,
+          "airings": 57,
+          "avg_hours_per_airing": 3784.7,
+          "top_title": "Oor Nilavu",
+          "top_genre": "comedy"
+        }
+      ]
+    },
+    "weekday": {
+      "best_slot": "prime time",
+      "total_hours": 3075721.2,
+      "ranking": [
+        {
+          "slot": "prime time",
+          "from": 19,
+          "to": 23,
+          "hours": 1107642.9,
+          "share_percent": 36.0,
+          "airings": 84,
+          "avg_hours_per_airing": 13186.2,
+          "top_title": "Pookkal Thangam 2",
+          "top_genre": "comedy"
+        },
+        {
+          "slot": "evening",
+          "from": 16,
+          "to": 19,
+          "hours": 519964.9,
+          "share_percent": 16.9,
+          "airings": 68,
+          "avg_hours_per_airing": 7646.5,
+          "top_title": "Kaadhal Kadal",
+          "top_genre": "comedy"
+        },
+        {
+          "slot": "afternoon",
+          "from": 12,
+          "to": 16,
+          "hours": 464574.4,
+          "share_percent": 15.1,
+          "airings": 85,
+          "avg_hours_per_airing": 5465.6,
+          "top_title": "Iravu Kalyanam",
+          "top_genre": "comedy"
+        },
+        {
+          "slot": "early morning",
+          "from": 5,
+          "to": 9,
+          "hours": 307966.0,
+          "share_percent": 10.0,
+          "airings": 89,
+          "avg_hours_per_airing": 3460.3,
+          "top_title": "Pookkal Thangam 2",
+          "top_genre": "comedy"
+        },
+        {
+          "slot": "morning",
+          "from": 9,
+          "to": 12,
+          "hours": 294574.4,
+          "share_percent": 9.6,
+          "airings": 68,
+          "avg_hours_per_airing": 4332.0,
+          "top_title": "Mazhai Iravu",
+          "top_genre": "comedy"
+        },
+        {
+          "slot": "late night",
+          "from": 0,
+          "to": 5,
+          "hours": 231280.8,
+          "share_percent": 7.5,
+          "airings": 104,
+          "avg_hours_per_airing": 2223.9,
+          "top_title": "Mazhai Iravu",
+          "top_genre": "comedy"
+        },
+        {
+          "slot": "night",
+          "from": 23,
+          "to": 24,
+          "hours": 149717.7,
+          "share_percent": 4.9,
+          "airings": 42,
+          "avg_hours_per_airing": 3564.7,
+          "top_title": "Rani Kalyanam",
+          "top_genre": "comedy"
+        }
+      ]
+    },
+    "weekend": {
+      "best_slot": "prime time",
+      "total_hours": 1561674.7,
+      "ranking": [
+        {
+          "slot": "prime time",
+          "from": 19,
+          "to": 23,
+          "hours": 488780.4,
+          "share_percent": 31.3,
+          "airings": 39,
+          "avg_hours_per_airing": 12532.8,
+          "top_title": "Amma Mazhai 2",
+          "top_genre": "comedy"
+        },
+        {
+          "slot": "afternoon",
+          "from": 12,
+          "to": 16,
+          "hours": 312110.2,
+          "share_percent": 20.0,
+          "airings": 36,
+          "avg_hours_per_airing": 8669.7,
+          "top_title": "Kaadhal Amma 2",
+          "top_genre": "comedy"
+        },
+        {
+          "slot": "evening",
+          "from": 16,
+          "to": 19,
+          "hours": 307822.4,
+          "share_percent": 19.7,
+          "airings": 29,
+          "avg_hours_per_airing": 10614.6,
+          "top_title": "Pookkal Thangam 2",
+          "top_genre": "comedy"
+        },
+        {
+          "slot": "early morning",
+          "from": 5,
+          "to": 9,
+          "hours": 145337.7,
+          "share_percent": 9.3,
+          "airings": 32,
+          "avg_hours_per_airing": 4541.8,
+          "top_title": "Mazhai Iravu",
+          "top_genre": "comedy"
+        },
+        {
+          "slot": "morning",
+          "from": 9,
+          "to": 12,
+          "hours": 139743.9,
+          "share_percent": 8.9,
+          "airings": 27,
+          "avg_hours_per_airing": 5175.7,
+          "top_title": "Mazhai Iravu",
+          "top_genre": "comedy"
+        },
+        {
+          "slot": "late night",
+          "from": 0,
+          "to": 5,
+          "hours": 101867.1,
+          "share_percent": 6.5,
+          "airings": 40,
+          "avg_hours_per_airing": 2546.7,
+          "top_title": "Mazhai Iravu",
+          "top_genre": "comedy"
+        },
+        {
+          "slot": "night",
+          "from": 23,
+          "to": 24,
+          "hours": 66012.9,
+          "share_percent": 4.2,
+          "airings": 15,
+          "avg_hours_per_airing": 4400.9,
+          "top_title": "Kaadhal Kadal",
+          "top_genre": "comedy"
+        }
+      ]
+    }
+  },
+  "episodes": {
+    "all": {
+      "best_slot": "prime time",
+      "total_hours": 547985.4,
+      "ranking": [
+        {
+          "slot": "prime time",
+          "from": 19,
+          "to": 23,
+          "hours": 142373.5,
+          "share_percent": 26.0,
+          "airings": 19,
+          "avg_hours_per_airing": 7493.3,
+          "top_title": "Veeran Raja 2 Ep 21",
+          "top_genre": "comedy"
+        },
+        {
+          "slot": "evening",
+          "from": 16,
+          "to": 19,
+          "hours": 111442.4,
+          "share_percent": 20.3,
+          "airings": 17,
+          "avg_hours_per_airing": 6555.4,
+          "top_title": "Veeran Raja 2 Ep 1",
+          "top_genre": "comedy"
+        },
+        {
+          "slot": "afternoon",
+          "from": 12,
+          "to": 16,
+          "hours": 109584.9,
+          "share_percent": 20.0,
+          "airings": 14,
+          "avg_hours_per_airing": 7827.5,
+          "top_title": "Veeran Raja 2 Ep 20",
+          "top_genre": "comedy"
+        },
+        {
+          "slot": "early morning",
+          "from": 5,
+          "to": 9,
+          "hours": 89581.7,
+          "share_percent": 16.3,
+          "airings": 20,
+          "avg_hours_per_airing": 4479.1,
+          "top_title": "Veeran Raja 2 Ep 3",
+          "top_genre": "comedy"
+        },
+        {
+          "slot": "morning",
+          "from": 9,
+          "to": 12,
+          "hours": 48619.9,
+          "share_percent": 8.9,
+          "airings": 14,
+          "avg_hours_per_airing": 3472.9,
+          "top_title": "Pookkal Amma 3 Ep 14",
+          "top_genre": "comedy"
+        },
+        {
+          "slot": "late night",
+          "from": 0,
+          "to": 5,
+          "hours": 32451.9,
+          "share_percent": 5.9,
+          "airings": 24,
+          "avg_hours_per_airing": 1352.2,
+          "top_title": "Veeran Raja 2 Ep 14",
+          "top_genre": "comedy"
+        },
+        {
+          "slot": "night",
+          "from": 23,
+          "to": 24,
+          "hours": 13931.1,
+          "share_percent": 2.5,
+          "airings": 8,
+          "avg_hours_per_airing": 1741.4,
+          "top_title": "Vaanam Vetri 2 Ep 5",
+          "top_genre": "comedy"
+        }
+      ]
+    },
+    "weekday": {
+      "best_slot": "afternoon",
+      "total_hours": 421513.9,
+      "ranking": [
+        {
+          "slot": "afternoon",
+          "from": 12,
+          "to": 16,
+          "hours": 105051.4,
+          "share_percent": 24.9,
+          "airings": 12,
+          "avg_hours_per_airing": 8754.3,
+          "top_title": "Veeran Raja 2 Ep 20",
+          "top_genre": "comedy"
+        },
+        {
+          "slot": "prime time",
+          "from": 19,
+          "to": 23,
+          "hours": 100461.2,
+          "share_percent": 23.8,
+          "airings": 15,
+          "avg_hours_per_airing": 6697.4,
+          "top_title": "Veeran Raja 2 Ep 21",
+          "top_genre": "comedy"
+        },
+        {
+          "slot": "evening",
+          "from": 16,
+          "to": 19,
+          "hours": 93999.6,
+          "share_percent": 22.3,
+          "airings": 14,
+          "avg_hours_per_airing": 6714.3,
+          "top_title": "Vaanam Vetri 2 Ep 2",
+          "top_genre": "comedy"
+        },
+        {
+          "slot": "early morning",
+          "from": 5,
+          "to": 9,
+          "hours": 45154.1,
+          "share_percent": 10.7,
+          "airings": 13,
+          "avg_hours_per_airing": 3473.4,
+          "top_title": "Veeran Raja 2 Ep 9",
+          "top_genre": "comedy"
+        },
+        {
+          "slot": "morning",
+          "from": 9,
+          "to": 12,
+          "hours": 42217.3,
+          "share_percent": 10.0,
+          "airings": 9,
+          "avg_hours_per_airing": 4690.8,
+          "top_title": "Pookkal Amma 3 Ep 14",
+          "top_genre": "comedy"
+        },
+        {
+          "slot": "late night",
+          "from": 0,
+          "to": 5,
+          "hours": 28074.5,
+          "share_percent": 6.7,
+          "airings": 18,
+          "avg_hours_per_airing": 1559.7,
+          "top_title": "Veeran Raja 2 Ep 14",
+          "top_genre": "comedy"
+        },
+        {
+          "slot": "night",
+          "from": 23,
+          "to": 24,
+          "hours": 6555.8,
+          "share_percent": 1.6,
+          "airings": 5,
+          "avg_hours_per_airing": 1311.2,
+          "top_title": "Kalyanam Amma 2 Ep 10",
+          "top_genre": "comedy"
+        }
+      ]
+    },
+    "weekend": {
+      "best_slot": "early morning",
+      "total_hours": 126471.5,
+      "ranking": [
+        {
+          "slot": "early morning",
+          "from": 5,
+          "to": 9,
+          "hours": 44427.6,
+          "share_percent": 35.1,
+          "airings": 7,
+          "avg_hours_per_airing": 6346.8,
+          "top_title": "Kalyanam Amma 2 Ep 4",
+          "top_genre": "comedy"
+        },
+        {
+          "slot": "prime time",
+          "from": 19,
+          "to": 23,
+          "hours": 41912.3,
+          "share_percent": 33.1,
+          "airings": 4,
+          "avg_hours_per_airing": 10478.1,
+          "top_title": "Veeran Raja 2 Ep 2",
+          "top_genre": "comedy"
+        },
+        {
+          "slot": "evening",
+          "from": 16,
+          "to": 19,
+          "hours": 17442.8,
+          "share_percent": 13.8,
+          "airings": 3,
+          "avg_hours_per_airing": 5814.3,
+          "top_title": "Veeran Raja 2 Ep 1",
+          "top_genre": "comedy"
+        },
+        {
+          "slot": "night",
+          "from": 23,
+          "to": 24,
+          "hours": 7375.3,
+          "share_percent": 5.8,
+          "airings": 3,
+          "avg_hours_per_airing": 2458.4,
+          "top_title": "Vaanam Vetri 2 Ep 5",
+          "top_genre": "comedy"
+        },
+        {
+          "slot": "morning",
+          "from": 9,
+          "to": 12,
+          "hours": 6402.6,
+          "share_percent": 5.1,
+          "airings": 5,
+          "avg_hours_per_airing": 1280.5,
+          "top_title": "Veeran Raja 2 Ep 7",
+          "top_genre": "comedy"
+        },
+        {
+          "slot": "afternoon",
+          "from": 12,
+          "to": 16,
+          "hours": 4533.5,
+          "share_percent": 3.6,
+          "airings": 2,
+          "avg_hours_per_airing": 2266.7,
+          "top_title": "Veeran Raja 2 Ep 17",
+          "top_genre": "comedy"
+        },
+        {
+          "slot": "late night",
+          "from": 0,
+          "to": 5,
+          "hours": 4377.4,
+          "share_percent": 3.5,
+          "airings": 6,
+          "avg_hours_per_airing": 729.6,
+          "top_title": "Vaanam Vetri 2 Ep 2",
+          "top_genre": "comedy"
+        }
+      ]
+    }
+  }
+}

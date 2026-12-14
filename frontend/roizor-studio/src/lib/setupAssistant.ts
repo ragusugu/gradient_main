@@ -215,9 +215,9 @@ function thisPage(s: Setup): Reply<SetupAction> {
   if (s.intake.step === 1 || !k)
     return reply({
       intent: "page",
-      text: "This is step 1 of 4: choose where to start. Open the Media FAST launch that is already set up, or start a new use case.",
+      text: "This is step 1 of 4: choose where to start. Open a pipeline that is already set up (FAST channels, Predict or Trends), or start a new use case.",
       points: [
-        "At the top, the Media FAST launch, ready to run: press the card to open it in the Studio. Below, Archive to FAST channel starts a new one from scratch.",
+        "At the top, the pipelines ready to run: press a card to open it in the Studio. Below, FAST channels starts a new one from scratch.",
         "Or describe it: write the use case in a sentence, and Draft it picks the kind and fills in what it can.",
       ],
       actions: k ? [{ type: "step", step: 2, label: "Continue" }] : [],

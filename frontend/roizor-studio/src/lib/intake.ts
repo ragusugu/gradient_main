@@ -173,6 +173,7 @@ export function starterGraph(spec: Pick<Spec, "kind" | "values">): Graph {
   return { nodes: [trigger, approve, rejected, write], edges: [edge(trigger, approve), edge(approve, write), edge(approve, rejected, "fail")] };
 }
 
+
 /** A template's flow, with fresh ids so it can be loaded more than once */
 export function templateGraph(t: Template): Graph {
   const byId = new Map<string, FlowNode>();

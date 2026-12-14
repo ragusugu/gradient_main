@@ -1,6 +1,6 @@
 """The CSV job: Tamil and Telugu trends for the last N days, written as four CSV tables.
 
-    make trends                      # last 10 complete days, written to data/out/live/
+    make collect                     # last 10 complete days, written to data/out/live/
     uv run python -m scout.trends --languages ta te --days 10 --out data/out/live
 
 All the logic is in scout/logic.py. This file only connects it to the world: the safe web layer, the

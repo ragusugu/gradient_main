@@ -4,7 +4,9 @@ __pycache__/
 .ruff_cache/
 .pytest_cache/
 .env
-data/out/
+# The saved collection of the Trends finder and the Trends pipeline's file are generated
+data/out/live/
+data/out/trends.csv
 runs/
 outbox/
 research/results.json
@@ -26,3 +28,4 @@ data/*.db.building
 data/*.duckdb
 data/*.duckdb.*
 data/out_generated_backup/
+backups/

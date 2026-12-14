@@ -1,0 +1,41 @@
+name: trends_check_records
+version: 1.0.0
+description: An agent tries to disprove each record's themes and names against its own text.
+use_when:
+- Tagged records must be checked.
+not_for:
+- Tagging.
+inputs:
+- name: regions
+  type: list[str]
+  description: ''
+- name: records
+  type: list[scout.themes.Record]
+  description: ''
+- name: prompts
+  type: dict[str, str]
+  description: ''
+outputs:
+- name: records
+  type: list[scout.themes.Record]
+  description: ''
+- name: summary
+  type: str
+  description: ''
+data_needed:
+- what the blocks before it hand on
+writes: []
+needs_approval: false
+settings:
+  use_agent:
+    default: true
+    description: 'Run the checker agent. Off: the themes are not checked.'
+    type: bool
+  check_top_themes:
+    default: 15
+    description: Only the records of this many best themes are checked.
+    type: int
+    min: 1
+    max: 100
+use_case_types:
+- decision_intelligence

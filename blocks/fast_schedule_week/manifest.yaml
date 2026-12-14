@@ -1,0 +1,212 @@
+name: fast_schedule_week
+version: 1.0.0
+description: 'Stage 6: the agent plans the 7-day schedule day by day; code checks every rule and a rule-based
+  builder takes a day the agent cannot fix.'
+use_when:
+- The planned themes and the pool are ready.
+not_for:
+- Ads; the next block plans them.
+inputs:
+- name: workspace
+  type: str
+  description: The run's workspace from the block before (empty for the first block).
+- name: prompts
+  type: dict[str, str]
+  description: The prompt texts the load_prompts block handed on.
+outputs:
+- name: workspace
+  type: str
+  description: The run's workspace folder.
+- name: channels
+  type: list[str]
+  description: The channels of the chosen language.
+- name: summary
+  type: str
+- name: files
+  type: list[str]
+  description: The files this stage wrote or kept in out/.
+data_needed:
+- the run's in/ folder (a dataset copy)
+writes:
+- the run's out/ folder
+needs_approval: false
+settings:
+  channel_language:
+    default: ta
+    description: The channels of this language are planned (ta Tamil, te Telugu, ml Malayalam, kn Kannada).
+    type: choice
+    group: scope
+    choices:
+    - ta
+    - te
+    - ml
+    - kn
+  plan_themes:
+    default: 4
+    description: How many themes a week is planned on.
+    type: int
+    group: plan
+    min: 1
+    max: 8
+  min_theme_share_percent:
+    default: 20
+    description: A theme is planned only if its titles fill this share of the week, and each planned theme
+      gets at least this share.
+    type: float
+    group: plan
+    min: 0
+    max: 50
+    unit: '%'
+  recent_days:
+    default: 14
+    description: A film that opens a weekend peak must not have aired for this many days.
+    type: int
+    group: week
+    min: 0
+    max: 60
+    unit: days
+  pad_max_minutes:
+    default: 10
+    description: The most extra ad minutes a pad may add to reach a daypart start.
+    type: int
+    group: week
+    min: 0
+    max: 60
+    unit: min
+  max_spill_minutes:
+    default: 300
+    description: How far a day's last title may run into the next day.
+    type: int
+    group: week
+    min: 0
+    max: 720
+    unit: min
+  episode_block_minutes:
+    default: 120
+    description: The most content of one block of episodes of a series.
+    type: int
+    group: week
+    min: 30
+    max: 360
+    unit: min
+  every_theme_every_day:
+    default: true
+    description: Every planned theme must be on air on every day.
+    type: bool
+    group: week
+  agent_retries:
+    default: 1
+    description: How many times a day is sent back to the agent with its errors before the rule builder
+      takes it.
+    type: int
+    group: agent
+    min: 0
+    max: 5
+  agent_max_steps:
+    default: 25
+    description: Tool calls the agent may use for one attempt at a day.
+    type: int
+    group: agent
+    min: 5
+    max: 60
+  break_default:
+    default: 15/10
+    description: The break rule a film uses unless a daypart has its own.
+    type: choice
+    group: breaks
+    choices:
+    - 15/10
+    - 20/12
+  rule_15_10_segment:
+    default: 15
+    description: 'Rule 15/10: minutes of film between breaks.'
+    type: int
+    group: breaks
+    min: 5
+    max: 60
+    unit: min
+  rule_15_10_break:
+    default: 10
+    description: 'Rule 15/10: minutes of one break.'
+    type: int
+    group: breaks
+    min: 1
+    max: 30
+    unit: min
+  rule_20_12_segment:
+    default: 20
+    description: 'Rule 20/12: minutes of film between breaks.'
+    type: int
+    group: breaks
+    min: 5
+    max: 60
+    unit: min
+  rule_20_12_break:
+    default: 12
+    description: 'Rule 20/12: minutes of one break.'
+    type: int
+    group: breaks
+    min: 1
+    max: 30
+    unit: min
+  spot_seconds:
+    default: 30
+    description: Length of one ad spot.
+    type: int
+    group: breaks
+    min: 5
+    max: 120
+    unit: s
+  dayparts:
+    default:
+    - name: late night
+      from: 0
+      to: 5
+      film: 0.25
+      episode: 0.2
+    - name: early morning
+      from: 5
+      to: 9
+      film: 0.5
+      episode: 0.9
+    - name: morning
+      from: 9
+      to: 12
+      film: 0.7
+      episode: 1.0
+    - name: afternoon
+      from: 12
+      to: 16
+      film: 0.9
+      episode: 1.5
+    - name: evening
+      from: 16
+      to: 19
+      film: 1.2
+      episode: 1.6
+    - name: prime time
+      from: 19
+      to: 23
+      film: 2.2
+      episode: 1.8
+    - name: night
+      from: 23
+      to: 24
+      film: 0.8
+      episode: 0.6
+    description: The dayparts of the day with how much a film and an episode is watched in each (dummy).
+    type: list
+    group: dayparts
+  use_agent:
+    default: true
+    description: 'Let the agent decide. Off: the rules decide alone and no model is called.'
+    type: bool
+    group: run
+  keep_saved:
+    default: true
+    description: Keep a result already in the run's out folder instead of asking the agent again (it keeps
+      a plan the same from run to run).
+    type: bool
+    group: run
+use_case_types:
+- decision_intelligence

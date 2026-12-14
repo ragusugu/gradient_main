@@ -1,0 +1,53 @@
+name: predict_decide
+version: 1.0.0
+description: 'The final suggestion for each event: the agent''s checked answer, else the rule-based match,
+  else none.'
+use_when:
+- The agent and the rules have both answered.
+not_for:
+- Asking the agent.
+inputs:
+- name: first_day
+  type: str
+  description: ''
+- name: events
+  type: list[ChannelEvents]
+  description: ''
+- name: themes
+  type: list[ChannelThemes]
+  description: ''
+- name: rule_picks
+  type: list[ChannelPicks]
+  description: ''
+- name: agent_picks
+  type: list[ChannelPicks]
+  description: ''
+outputs:
+- name: rows
+  type: list[ChannelRows]
+  description: ''
+- name: summary
+  type: str
+  description: ''
+data_needed:
+- what the blocks before it hand on
+writes: []
+needs_approval: false
+settings:
+  predict_max_themes:
+    default: 2
+    description: The most themes suggested for one event.
+    type: int
+    group: predict
+    min: 1
+    max: 3
+  predict_min_word_length:
+    default: 3
+    description: The shortest word the keyword match uses between an event and a theme.
+    type: int
+    group: predict
+    min: 2
+    max: 8
+    unit: letters
+use_case_types:
+- decision_intelligence

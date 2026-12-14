@@ -1,0 +1,485 @@
+{
+  "channel_id": "FC04",
+  "name": "Kollywood Music Mela",
+  "language": "Tamil",
+  "state": "IN-TN",
+  "period": {
+    "from": "2026-10-26",
+    "to": "2026-12-06",
+    "days": 42
+  },
+  "slots": [
+    {
+      "name": "late night",
+      "from": 0,
+      "to": 5
+    },
+    {
+      "name": "early morning",
+      "from": 5,
+      "to": 9
+    },
+    {
+      "name": "morning",
+      "from": 9,
+      "to": 12
+    },
+    {
+      "name": "afternoon",
+      "from": 12,
+      "to": 16
+    },
+    {
+      "name": "evening",
+      "from": 16,
+      "to": 19
+    },
+    {
+      "name": "prime time",
+      "from": 19,
+      "to": 23
+    },
+    {
+      "name": "night",
+      "from": 23,
+      "to": 24
+    }
+  ],
+  "notes": "Viewing hours are simulated, with a dummy time-of-day demand (in/time_demand.json) common to every channel.",
+  "movies": {
+    "all": {
+      "best_slot": "prime time",
+      "total_hours": 5321276.7,
+      "ranking": [
+        {
+          "slot": "prime time",
+          "from": 19,
+          "to": 23,
+          "hours": 1946527.5,
+          "share_percent": 36.6,
+          "airings": 130,
+          "avg_hours_per_airing": 14973.3,
+          "top_title": "Kalyanam Iravu 2",
+          "top_genre": "drama"
+        },
+        {
+          "slot": "afternoon",
+          "from": 12,
+          "to": 16,
+          "hours": 936647.2,
+          "share_percent": 17.6,
+          "airings": 131,
+          "avg_hours_per_airing": 7150.0,
+          "top_title": "Iravu Vetri 2",
+          "top_genre": "drama"
+        },
+        {
+          "slot": "evening",
+          "from": 16,
+          "to": 19,
+          "hours": 902738.0,
+          "share_percent": 17.0,
+          "airings": 106,
+          "avg_hours_per_airing": 8516.4,
+          "top_title": "Kalyanam Iravu 2",
+          "top_genre": "drama"
+        },
+        {
+          "slot": "morning",
+          "from": 9,
+          "to": 12,
+          "hours": 454628.1,
+          "share_percent": 8.5,
+          "airings": 103,
+          "avg_hours_per_airing": 4413.9,
+          "top_title": "Iravu Vetri 2",
+          "top_genre": "drama"
+        },
+        {
+          "slot": "early morning",
+          "from": 5,
+          "to": 9,
+          "hours": 414878.4,
+          "share_percent": 7.8,
+          "airings": 133,
+          "avg_hours_per_airing": 3119.4,
+          "top_title": "Iravu Vetri 2",
+          "top_genre": "drama"
+        },
+        {
+          "slot": "late night",
+          "from": 0,
+          "to": 5,
+          "hours": 363241.7,
+          "share_percent": 6.8,
+          "airings": 148,
+          "avg_hours_per_airing": 2454.3,
+          "top_title": "Iravu Vetri 2",
+          "top_genre": "drama"
+        },
+        {
+          "slot": "night",
+          "from": 23,
+          "to": 24,
+          "hours": 302615.8,
+          "share_percent": 5.7,
+          "airings": 66,
+          "avg_hours_per_airing": 4585.1,
+          "top_title": "Kalyanam Iravu 2",
+          "top_genre": "drama"
+        }
+      ]
+    },
+    "weekday": {
+      "best_slot": "prime time",
+      "total_hours": 3493712.4,
+      "ranking": [
+        {
+          "slot": "prime time",
+          "from": 19,
+          "to": 23,
+          "hours": 1235201.8,
+          "share_percent": 35.4,
+          "airings": 92,
+          "avg_hours_per_airing": 13426.1,
+          "top_title": "Kadal Amma 2",
+          "top_genre": "drama"
+        },
+        {
+          "slot": "afternoon",
+          "from": 12,
+          "to": 16,
+          "hours": 663791.2,
+          "share_percent": 19.0,
+          "airings": 93,
+          "avg_hours_per_airing": 7137.5,
+          "top_title": "Iravu Vetri 2",
+          "top_genre": "drama"
+        },
+        {
+          "slot": "evening",
+          "from": 16,
+          "to": 19,
+          "hours": 595225.3,
+          "share_percent": 17.0,
+          "airings": 77,
+          "avg_hours_per_airing": 7730.2,
+          "top_title": "Kalyanam Iravu 2",
+          "top_genre": "drama"
+        },
+        {
+          "slot": "morning",
+          "from": 9,
+          "to": 12,
+          "hours": 307530.0,
+          "share_percent": 8.8,
+          "airings": 74,
+          "avg_hours_per_airing": 4155.8,
+          "top_title": "Iravu Vetri 2",
+          "top_genre": "drama"
+        },
+        {
+          "slot": "early morning",
+          "from": 5,
+          "to": 9,
+          "hours": 261968.1,
+          "share_percent": 7.5,
+          "airings": 95,
+          "avg_hours_per_airing": 2757.6,
+          "top_title": "Mazhai Rani",
+          "top_genre": "drama"
+        },
+        {
+          "slot": "late night",
+          "from": 0,
+          "to": 5,
+          "hours": 237857.8,
+          "share_percent": 6.8,
+          "airings": 105,
+          "avg_hours_per_airing": 2265.3,
+          "top_title": "Iravu Vetri 2",
+          "top_genre": "drama"
+        },
+        {
+          "slot": "night",
+          "from": 23,
+          "to": 24,
+          "hours": 192138.1,
+          "share_percent": 5.5,
+          "airings": 46,
+          "avg_hours_per_airing": 4176.9,
+          "top_title": "Kalyanam Iravu 2",
+          "top_genre": "drama"
+        }
+      ]
+    },
+    "weekend": {
+      "best_slot": "prime time",
+      "total_hours": 1827564.3,
+      "ranking": [
+        {
+          "slot": "prime time",
+          "from": 19,
+          "to": 23,
+          "hours": 711325.8,
+          "share_percent": 38.9,
+          "airings": 38,
+          "avg_hours_per_airing": 18719.1,
+          "top_title": "Kalyanam Iravu 2",
+          "top_genre": "drama"
+        },
+        {
+          "slot": "evening",
+          "from": 16,
+          "to": 19,
+          "hours": 307512.7,
+          "share_percent": 16.8,
+          "airings": 29,
+          "avg_hours_per_airing": 10603.9,
+          "top_title": "Amma Nilavu",
+          "top_genre": "drama"
+        },
+        {
+          "slot": "afternoon",
+          "from": 12,
+          "to": 16,
+          "hours": 272855.9,
+          "share_percent": 14.9,
+          "airings": 38,
+          "avg_hours_per_airing": 7180.4,
+          "top_title": "Mazhai Iravu 2",
+          "top_genre": "drama"
+        },
+        {
+          "slot": "early morning",
+          "from": 5,
+          "to": 9,
+          "hours": 152910.3,
+          "share_percent": 8.4,
+          "airings": 38,
+          "avg_hours_per_airing": 4024.0,
+          "top_title": "Iravu Vetri 2",
+          "top_genre": "drama"
+        },
+        {
+          "slot": "morning",
+          "from": 9,
+          "to": 12,
+          "hours": 147098.0,
+          "share_percent": 8.0,
+          "airings": 29,
+          "avg_hours_per_airing": 5072.3,
+          "top_title": "Rani Vetri",
+          "top_genre": "drama"
+        },
+        {
+          "slot": "late night",
+          "from": 0,
+          "to": 5,
+          "hours": 125383.8,
+          "share_percent": 6.9,
+          "airings": 43,
+          "avg_hours_per_airing": 2915.9,
+          "top_title": "Iravu Vetri 2",
+          "top_genre": "drama"
+        },
+        {
+          "slot": "night",
+          "from": 23,
+          "to": 24,
+          "hours": 110477.7,
+          "share_percent": 6.0,
+          "airings": 20,
+          "avg_hours_per_airing": 5523.9,
+          "top_title": "Mazhai Iravu 2",
+          "top_genre": "drama"
+        }
+      ]
+    }
+  },
+  "episodes": {
+    "all": {
+      "best_slot": "early morning",
+      "total_hours": 42045.7,
+      "ranking": [
+        {
+          "slot": "early morning",
+          "from": 5,
+          "to": 9,
+          "hours": 14029.3,
+          "share_percent": 33.4,
+          "airings": 2,
+          "avg_hours_per_airing": 7014.6,
+          "top_title": "Kaadhal Nilavu 2 Ep 1",
+          "top_genre": "drama"
+        },
+        {
+          "slot": "morning",
+          "from": 9,
+          "to": 12,
+          "hours": 8565.8,
+          "share_percent": 20.4,
+          "airings": 3,
+          "avg_hours_per_airing": 2855.3,
+          "top_title": "Pookkal Kaadhal 2 Ep 3",
+          "top_genre": "drama"
+        },
+        {
+          "slot": "afternoon",
+          "from": 12,
+          "to": 16,
+          "hours": 6182.7,
+          "share_percent": 14.7,
+          "airings": 1,
+          "avg_hours_per_airing": 6182.7,
+          "top_title": "Pookkal Kaadhal 2 Ep 5",
+          "top_genre": "drama"
+        },
+        {
+          "slot": "prime time",
+          "from": 19,
+          "to": 23,
+          "hours": 6170.6,
+          "share_percent": 14.7,
+          "airings": 1,
+          "avg_hours_per_airing": 6170.6,
+          "top_title": "Pookkal Kaadhal 2 Ep 2",
+          "top_genre": "drama"
+        },
+        {
+          "slot": "evening",
+          "from": 16,
+          "to": 19,
+          "hours": 4603.6,
+          "share_percent": 10.9,
+          "airings": 1,
+          "avg_hours_per_airing": 4603.6,
+          "top_title": "Pookkal Kaadhal 2 Ep 6",
+          "top_genre": "drama"
+        },
+        {
+          "slot": "late night",
+          "from": 0,
+          "to": 5,
+          "hours": 2310.1,
+          "share_percent": 5.5,
+          "airings": 2,
+          "avg_hours_per_airing": 1155.0,
+          "top_title": "Kaadhal Nilavu 2 Ep 2",
+          "top_genre": "drama"
+        },
+        {
+          "slot": "night",
+          "from": 23,
+          "to": 24,
+          "hours": 183.6,
+          "share_percent": 0.4,
+          "airings": 1,
+          "avg_hours_per_airing": 183.6,
+          "top_title": "Kaadhal Nilavu 2 Ep 2",
+          "top_genre": "drama"
+        }
+      ]
+    },
+    "weekday": {
+      "best_slot": "early morning",
+      "total_hours": 42045.7,
+      "ranking": [
+        {
+          "slot": "early morning",
+          "from": 5,
+          "to": 9,
+          "hours": 14029.3,
+          "share_percent": 33.4,
+          "airings": 2,
+          "avg_hours_per_airing": 7014.6,
+          "top_title": "Kaadhal Nilavu 2 Ep 1",
+          "top_genre": "drama"
+        },
+        {
+          "slot": "morning",
+          "from": 9,
+          "to": 12,
+          "hours": 8565.8,
+          "share_percent": 20.4,
+          "airings": 2,
+          "avg_hours_per_airing": 4282.9,
+          "top_title": "Pookkal Kaadhal 2 Ep 3",
+          "top_genre": "drama"
+        },
+        {
+          "slot": "afternoon",
+          "from": 12,
+          "to": 16,
+          "hours": 6182.7,
+          "share_percent": 14.7,
+          "airings": 1,
+          "avg_hours_per_airing": 6182.7,
+          "top_title": "Pookkal Kaadhal 2 Ep 5",
+          "top_genre": "drama"
+        },
+        {
+          "slot": "prime time",
+          "from": 19,
+          "to": 23,
+          "hours": 6170.6,
+          "share_percent": 14.7,
+          "airings": 1,
+          "avg_hours_per_airing": 6170.6,
+          "top_title": "Pookkal Kaadhal 2 Ep 2",
+          "top_genre": "drama"
+        },
+        {
+          "slot": "evening",
+          "from": 16,
+          "to": 19,
+          "hours": 4603.6,
+          "share_percent": 10.9,
+          "airings": 1,
+          "avg_hours_per_airing": 4603.6,
+          "top_title": "Pookkal Kaadhal 2 Ep 6",
+          "top_genre": "drama"
+        },
+        {
+          "slot": "late night",
+          "from": 0,
+          "to": 5,
+          "hours": 2310.1,
+          "share_percent": 5.5,
+          "airings": 2,
+          "avg_hours_per_airing": 1155.0,
+          "top_title": "Kaadhal Nilavu 2 Ep 2",
+          "top_genre": "drama"
+        },
+        {
+          "slot": "night",
+          "from": 23,
+          "to": 24,
+          "hours": 183.6,
+          "share_percent": 0.4,
+          "airings": 1,
+          "avg_hours_per_airing": 183.6,
+          "top_title": "Kaadhal Nilavu 2 Ep 2",
+          "top_genre": "drama"
+        }
+      ]
+    },
+    "weekend": {
+      "best_slot": "morning",
+      "total_hours": 0.0,
+      "ranking": [
+        {
+          "slot": "morning",
+          "from": 9,
+          "to": 12,
+          "hours": 0.0,
+          "share_percent": 0.0,
+          "airings": 1,
+          "avg_hours_per_airing": 0.0,
+          "top_title": "Kaadhal Nilavu 2 Ep 3",
+          "top_genre": "drama"
+        }
+      ]
+    }
+  }
+}

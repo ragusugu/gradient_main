@@ -1,0 +1,42 @@
+name: fast_rights_split
+version: 1.0.0
+description: 'Stage 5: splits the matched titles by channel and checks their rights with the contract
+  tool.'
+use_when:
+- Each channel needs the titles it may legally air.
+not_for:
+- Reading contracts; the contract tool does that.
+inputs:
+- name: workspace
+  type: str
+  description: The run's workspace from the block before (empty for the first block).
+outputs:
+- name: workspace
+  type: str
+  description: The run's workspace folder.
+- name: channels
+  type: list[str]
+  description: The channels of the chosen language.
+- name: summary
+  type: str
+- name: files
+  type: list[str]
+  description: The files this stage wrote or kept in out/.
+data_needed:
+- the run's in/ folder (a dataset copy)
+writes:
+- the run's out/ folder
+needs_approval: false
+settings:
+  channel_language:
+    default: ta
+    description: The channels of this language are planned (ta Tamil, te Telugu, ml Malayalam, kn Kannada).
+    type: choice
+    group: scope
+    choices:
+    - ta
+    - te
+    - ml
+    - kn
+use_case_types:
+- decision_intelligence

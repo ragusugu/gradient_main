@@ -1,0 +1,247 @@
+date,title_id,title,kind,theme,daypart,break_no,start_clock,spots,ads,promos,gold,silver,bronze,revenue,source,mix_source
+2026-12-13,T0441,Kadal Amma,film,birthday,late night,1,Sun 13 00:15,20,6,14,0,2,4,760,agent,agent
+2026-12-13,T0441,Kadal Amma,film,birthday,late night,2,Sun 13 00:40,20,4,16,0,1,3,480,agent,agent
+2026-12-13,T0441,Kadal Amma,film,birthday,late night,3,Sun 13 01:05,20,4,16,0,1,3,480,agent,agent
+2026-12-13,T0441,Kadal Amma,film,birthday,late night,4,Sun 13 01:30,20,4,16,0,1,3,480,agent,agent
+2026-12-13,T0441,Kadal Amma,film,birthday,late night,5,Sun 13 01:55,20,4,16,0,1,3,480,agent,agent
+2026-12-13,T0441,Kadal Amma,film,birthday,late night,6,Sun 13 02:20,20,4,16,0,1,3,480,agent,agent
+2026-12-13,T0441,Kadal Amma,film,birthday,late night,7,Sun 13 02:45,20,2,18,0,1,1,280,agent,agent
+2026-12-13,T2606,Oor Amma,film,casteism,late night,1,Sun 13 03:16,20,6,14,0,2,4,760,agent,agent
+2026-12-13,T2606,Oor Amma,film,casteism,late night,2,Sun 13 03:41,20,4,16,0,1,3,480,agent,agent
+2026-12-13,T2606,Oor Amma,film,casteism,late night,3,Sun 13 04:06,20,4,16,0,1,3,480,agent,agent
+2026-12-13,T2606,Oor Amma,film,casteism,late night,4,Sun 13 04:31,20,4,16,0,1,3,480,agent,agent
+2026-12-13,T2606,Oor Amma,film,casteism,late night,5,Sun 13 04:56,20,4,16,0,1,3,480,agent,agent
+2026-12-13,T2606,Oor Amma,film,casteism,early morning,6,Sun 13 05:21,20,4,16,0,1,3,480,agent,agent
+2026-12-13,T2606,Oor Amma,film,casteism,early morning,7,Sun 13 05:46,20,4,16,0,1,3,480,agent,agent
+2026-12-13,T2606,Oor Amma,film,casteism,early morning,8,Sun 13 06:11,20,2,18,0,1,1,280,agent,agent
+2026-12-13,T0813,Oor Raja 2,film,birthday,afternoon,1,Sun 13 13:17,20,12,8,2,3,7,1840,agent,agent
+2026-12-13,T0813,Oor Raja 2,film,birthday,afternoon,2,Sun 13 13:42,20,10,10,2,3,5,1640,agent,agent
+2026-12-13,T0813,Oor Raja 2,film,birthday,afternoon,3,Sun 13 14:07,20,10,10,2,3,5,1640,agent,agent
+2026-12-13,T0813,Oor Raja 2,film,birthday,afternoon,4,Sun 13 14:32,20,10,10,2,3,5,1640,agent,agent
+2026-12-13,T0813,Oor Raja 2,film,birthday,afternoon,5,Sun 13 14:57,20,5,15,1,1,3,780,agent,agent
+2026-12-13,T1168,Rani Amma,film,death,afternoon,1,Sun 13 15:35,20,12,8,1,4,7,1720,agent,agent
+2026-12-13,T1168,Rani Amma,film,death,evening,2,Sun 13 16:00,20,10,10,6,3,1,2440,agent,plan
+2026-12-13,T1168,Rani Amma,film,death,evening,3,Sun 13 16:25,20,10,10,6,3,1,2440,agent,plan
+2026-12-13,T1168,Rani Amma,film,death,evening,4,Sun 13 16:50,20,10,10,6,3,1,2440,agent,plan
+2026-12-13,T1168,Rani Amma,film,death,evening,5,Sun 13 17:15,20,10,10,6,3,1,2440,agent,plan
+2026-12-13,T1168,Rani Amma,film,death,evening,6,Sun 13 17:40,20,10,10,6,3,1,2440,agent,plan
+2026-12-13,T1168,Rani Amma,film,death,evening,7,Sun 13 18:05,20,10,10,6,3,1,2440,agent,plan
+2026-12-13,T1168,Rani Amma,film,death,evening,8,Sun 13 18:30,20,5,15,3,2,0,1260,agent,plan
+2026-12-13,T3466,Vaanam Nanban 2,film,politics,prime time,1,Sun 13 19:15,20,18,2,13,4,1,4720,agent,agent
+2026-12-13,T3466,Vaanam Nanban 2,film,politics,prime time,2,Sun 13 19:40,20,16,4,11,4,1,4120,agent,agent
+2026-12-13,T3466,Vaanam Nanban 2,film,politics,prime time,3,Sun 13 20:05,20,16,4,11,4,1,4120,agent,agent
+2026-12-13,T3466,Vaanam Nanban 2,film,politics,prime time,4,Sun 13 20:30,20,16,4,11,4,1,4120,agent,agent
+2026-12-13,T3466,Vaanam Nanban 2,film,politics,prime time,5,Sun 13 20:55,20,16,4,11,4,1,4120,agent,agent
+2026-12-13,T3466,Vaanam Nanban 2,film,politics,prime time,6,Sun 13 21:20,20,16,4,11,4,1,4120,agent,agent
+2026-12-13,T3466,Vaanam Nanban 2,film,politics,prime time,7,Sun 13 21:45,20,16,4,11,4,1,4120,agent,agent
+2026-12-13,T3466,Vaanam Nanban 2,film,politics,prime time,8,Sun 13 22:10,20,16,4,11,4,1,4120,agent,agent
+2026-12-13,T3466,Vaanam Nanban 2,film,politics,prime time,9,Sun 13 22:35,20,10,10,7,3,0,2640,agent,agent
+2026-12-13,T3018,Kalyanam Kaadhal 2,film,casteism,night,1,Sun 13 23:01,20,18,2,2,5,11,2600,agent,plan
+2026-12-13,T3018,Kalyanam Kaadhal 2,film,casteism,night,2,Sun 13 23:26,20,15,5,2,4,9,2220,agent,plan
+2026-12-13,T3018,Kalyanam Kaadhal 2,film,casteism,night,3,Sun 13 23:51,20,15,5,2,4,9,2220,agent,plan
+2026-12-13,T3018,Kalyanam Kaadhal 2,film,casteism,late night,4,Mon 14 00:16,20,15,5,2,4,9,2220,agent,plan
+2026-12-13,T3018,Kalyanam Kaadhal 2,film,casteism,late night,5,Mon 14 00:41,20,15,5,2,4,9,2220,agent,plan
+2026-12-13,T3018,Kalyanam Kaadhal 2,film,casteism,late night,6,Mon 14 01:06,20,15,5,2,4,9,2220,agent,plan
+2026-12-13,T3018,Kalyanam Kaadhal 2,film,casteism,late night,7,Mon 14 01:31,20,10,10,1,3,6,1440,agent,plan
+2026-12-14,T0199,Kadal Mazhai,film,death,late night,1,Mon 14 01:57,20,5,15,0,1,4,580,agent,agent
+2026-12-14,T0199,Kadal Mazhai,film,death,late night,2,Mon 14 02:22,20,3,17,0,1,2,380,agent,agent
+2026-12-14,T0199,Kadal Mazhai,film,death,late night,3,Mon 14 02:47,20,3,17,0,1,2,380,agent,agent
+2026-12-14,T0199,Kadal Mazhai,film,death,late night,4,Mon 14 03:12,20,3,17,0,1,2,380,agent,agent
+2026-12-14,T0199,Kadal Mazhai,film,death,late night,5,Mon 14 03:37,20,3,17,0,1,2,380,agent,agent
+2026-12-14,T0199,Kadal Mazhai,film,death,late night,6,Mon 14 04:02,20,3,17,0,1,2,380,agent,agent
+2026-12-14,T0199,Kadal Mazhai,film,death,late night,7,Mon 14 04:27,20,3,17,0,1,2,380,agent,agent
+2026-12-14,T0199,Kadal Mazhai,film,death,late night,8,Mon 14 04:52,20,1,19,0,0,1,100,agent,agent
+2026-12-14,T2829,Veeran Vaanam,film,casteism,afternoon,1,Mon 14 12:31,20,9,11,2,3,4,1540,agent,agent
+2026-12-14,T2829,Veeran Vaanam,film,casteism,afternoon,2,Mon 14 12:56,20,6,14,1,2,3,960,agent,agent
+2026-12-14,T2829,Veeran Vaanam,film,casteism,afternoon,3,Mon 14 13:21,20,6,14,1,2,3,960,agent,agent
+2026-12-14,T2829,Veeran Vaanam,film,casteism,afternoon,4,Mon 14 13:46,20,6,14,1,2,3,960,agent,agent
+2026-12-14,T2829,Veeran Vaanam,film,casteism,afternoon,5,Mon 14 14:11,20,6,14,1,2,3,960,agent,agent
+2026-12-14,T2829,Veeran Vaanam,film,casteism,afternoon,6,Mon 14 14:36,20,3,17,1,1,1,580,agent,agent
+2026-12-14,T0609,Oor Mazhai,film,birthday,afternoon,1,Mon 14 15:11,20,8,12,1,2,5,1160,agent,agent
+2026-12-14,T0609,Oor Mazhai,film,birthday,afternoon,2,Mon 14 15:36,20,6,14,1,2,3,960,agent,agent
+2026-12-14,T0609,Oor Mazhai,film,birthday,evening,3,Mon 14 16:01,20,6,14,3,2,1,1360,agent,plan
+2026-12-14,T0609,Oor Mazhai,film,birthday,evening,4,Mon 14 16:26,20,6,14,3,2,1,1360,agent,plan
+2026-12-14,T0609,Oor Mazhai,film,birthday,evening,5,Mon 14 16:51,20,6,14,3,2,1,1360,agent,plan
+2026-12-14,T0609,Oor Mazhai,film,birthday,evening,6,Mon 14 17:16,20,2,18,1,1,0,480,agent,plan
+2026-12-14,T3356,Pookkal Kadal 2,film,politics,evening,1,Mon 14 17:48,20,18,2,13,4,1,4720,agent,agent
+2026-12-14,T3356,Pookkal Kadal 2,film,politics,evening,2,Mon 14 18:13,20,13,7,9,3,1,3340,agent,agent
+2026-12-14,T3356,Pookkal Kadal 2,film,politics,evening,3,Mon 14 18:38,20,13,7,9,3,1,3340,agent,agent
+2026-12-14,T3356,Pookkal Kadal 2,film,politics,prime time,4,Mon 14 19:03,20,13,7,9,3,1,3340,agent,agent
+2026-12-14,T3356,Pookkal Kadal 2,film,politics,prime time,5,Mon 14 19:28,20,10,10,7,3,0,2640,agent,agent
+2026-12-14,T1972,Mazhai Rani,film,politics,prime time,1,Mon 14 20:00,20,20,0,15,4,1,5320,agent,agent
+2026-12-14,T1972,Mazhai Rani,film,politics,prime time,2,Mon 14 20:25,20,17,3,13,3,1,4540,agent,agent
+2026-12-14,T1972,Mazhai Rani,film,politics,prime time,3,Mon 14 20:50,20,17,3,13,3,1,4540,agent,agent
+2026-12-14,T1972,Mazhai Rani,film,politics,prime time,4,Mon 14 21:15,20,17,3,13,3,1,4540,agent,agent
+2026-12-14,T1972,Mazhai Rani,film,politics,prime time,5,Mon 14 21:40,20,17,3,13,3,1,4540,agent,agent
+2026-12-14,T1972,Mazhai Rani,film,politics,prime time,6,Mon 14 22:05,20,14,6,10,3,1,3640,agent,agent
+2026-12-15,T1168,Rani Amma,film,death,late night,1,Tue 15 00:15,20,3,17,0,1,2,380,agent,agent
+2026-12-15,T1168,Rani Amma,film,death,late night,2,Tue 15 00:40,20,2,18,0,1,1,280,agent,agent
+2026-12-15,T1168,Rani Amma,film,death,late night,3,Tue 15 01:05,20,2,18,0,1,1,280,agent,agent
+2026-12-15,T1168,Rani Amma,film,death,late night,4,Tue 15 01:30,20,2,18,0,1,1,280,agent,agent
+2026-12-15,T1168,Rani Amma,film,death,late night,5,Tue 15 01:55,20,2,18,0,1,1,280,agent,agent
+2026-12-15,T1168,Rani Amma,film,death,late night,6,Tue 15 02:20,20,2,18,0,1,1,280,agent,agent
+2026-12-15,T1168,Rani Amma,film,death,late night,7,Tue 15 02:45,20,2,18,0,1,1,280,agent,agent
+2026-12-15,T1168,Rani Amma,film,death,late night,8,Tue 15 03:10,20,1,19,0,0,1,100,agent,agent
+2026-12-15,T3359,Kalyanam Vaanam 2,film,politics,late night,1,Tue 15 03:50,20,3,17,0,1,2,380,agent,agent
+2026-12-15,T3359,Kalyanam Vaanam 2,film,politics,late night,2,Tue 15 04:15,20,2,18,0,1,1,280,agent,agent
+2026-12-15,T3359,Kalyanam Vaanam 2,film,politics,late night,3,Tue 15 04:40,20,2,18,0,1,1,280,agent,agent
+2026-12-15,T3359,Kalyanam Vaanam 2,film,politics,early morning,4,Tue 15 05:05,20,2,18,0,1,1,280,agent,agent
+2026-12-15,T3359,Kalyanam Vaanam 2,film,politics,early morning,5,Tue 15 05:30,20,2,18,0,1,1,280,agent,agent
+2026-12-15,T3359,Kalyanam Vaanam 2,film,politics,early morning,6,Tue 15 05:55,20,1,19,0,0,1,100,agent,agent
+2026-12-15,T1854,Vaanam Kadal 2,film,politics,early morning,1,Tue 15 07:27,20,4,16,1,1,2,680,agent,agent
+2026-12-15,T1854,Vaanam Kadal 2,film,politics,early morning,2,Tue 15 07:52,20,3,17,0,1,2,380,agent,agent
+2026-12-15,T1854,Vaanam Kadal 2,film,politics,early morning,3,Tue 15 08:17,20,3,17,0,1,2,380,agent,agent
+2026-12-15,T1854,Vaanam Kadal 2,film,politics,early morning,4,Tue 15 08:42,20,3,17,0,1,2,380,agent,agent
+2026-12-15,T1854,Vaanam Kadal 2,film,politics,morning,5,Tue 15 09:07,20,3,17,0,1,2,380,agent,agent
+2026-12-15,T1854,Vaanam Kadal 2,film,politics,morning,6,Tue 15 09:32,20,2,18,0,1,1,280,agent,agent
+2026-12-15,T2332,Nanban Mazhai,film,death,morning,1,Tue 15 10:03,20,5,15,1,2,2,860,agent,agent
+2026-12-15,T2332,Nanban Mazhai,film,death,morning,2,Tue 15 10:28,20,4,16,1,1,2,680,agent,agent
+2026-12-15,T2332,Nanban Mazhai,film,death,morning,3,Tue 15 10:53,20,4,16,1,1,2,680,agent,agent
+2026-12-15,T2332,Nanban Mazhai,film,death,morning,4,Tue 15 11:18,20,4,16,1,1,2,680,agent,agent
+2026-12-15,T2332,Nanban Mazhai,film,death,morning,5,Tue 15 11:43,20,2,18,0,1,1,280,agent,agent
+2026-12-15,T2187,Nanban Nilavu,film,casteism,afternoon,1,Tue 15 12:17,20,5,15,1,2,2,860,agent,agent
+2026-12-15,T2187,Nanban Nilavu,film,casteism,afternoon,2,Tue 15 12:42,20,4,16,1,1,2,680,agent,agent
+2026-12-15,T2187,Nanban Nilavu,film,casteism,afternoon,3,Tue 15 13:07,20,4,16,1,1,2,680,agent,agent
+2026-12-15,T2187,Nanban Nilavu,film,casteism,afternoon,4,Tue 15 13:32,20,4,16,1,1,2,680,agent,agent
+2026-12-15,T2187,Nanban Nilavu,film,casteism,afternoon,5,Tue 15 13:57,20,2,18,0,1,1,280,agent,agent
+2026-12-15,T2606,Oor Amma,film,casteism,afternoon,1,Tue 15 14:29,20,5,15,1,2,2,860,agent,agent
+2026-12-15,T2606,Oor Amma,film,casteism,afternoon,2,Tue 15 14:54,20,4,16,1,1,2,680,agent,agent
+2026-12-15,T2606,Oor Amma,film,casteism,afternoon,3,Tue 15 15:19,20,4,16,1,1,2,680,agent,agent
+2026-12-15,T2606,Oor Amma,film,casteism,afternoon,4,Tue 15 15:44,20,4,16,1,1,2,680,agent,agent
+2026-12-15,T2606,Oor Amma,film,casteism,evening,5,Tue 15 16:09,20,4,16,2,1,1,880,agent,plan
+2026-12-15,T2606,Oor Amma,film,casteism,evening,6,Tue 15 16:34,20,4,16,2,1,1,880,agent,plan
+2026-12-15,T2606,Oor Amma,film,casteism,evening,7,Tue 15 16:59,20,4,16,2,1,1,880,agent,plan
+2026-12-15,T2606,Oor Amma,film,casteism,evening,8,Tue 15 17:24,20,2,18,1,1,0,480,agent,plan
+2026-12-15,T2584,Nilavu Vaanam,film,birthday,evening,1,Tue 15 17:54,20,16,4,10,4,2,3920,agent,agent
+2026-12-15,T2584,Nilavu Vaanam,film,birthday,evening,2,Tue 15 18:19,20,12,8,8,3,1,3040,agent,agent
+2026-12-15,T2584,Nilavu Vaanam,film,birthday,evening,3,Tue 15 18:44,20,12,8,8,3,1,3040,agent,agent
+2026-12-15,T2584,Nilavu Vaanam,film,birthday,prime time,4,Tue 15 19:09,20,12,8,8,3,1,3040,agent,agent
+2026-12-15,T2584,Nilavu Vaanam,film,birthday,prime time,5,Tue 15 19:34,20,8,12,5,2,1,1960,agent,agent
+2026-12-15,T1506,Nanban Iravu 2,film,birthday,prime time,1,Tue 15 20:11,20,19,1,13,4,2,4820,agent,agent
+2026-12-15,T1506,Nanban Iravu 2,film,birthday,prime time,2,Tue 15 20:36,20,15,5,11,3,1,3940,agent,agent
+2026-12-15,T1506,Nanban Iravu 2,film,birthday,prime time,3,Tue 15 21:01,20,15,5,11,3,1,3940,agent,agent
+2026-12-15,T1506,Nanban Iravu 2,film,birthday,prime time,4,Tue 15 21:26,20,15,5,11,3,1,3940,agent,agent
+2026-12-15,T1506,Nanban Iravu 2,film,birthday,prime time,5,Tue 15 21:51,20,15,5,11,3,1,3940,agent,agent
+2026-12-15,T1506,Nanban Iravu 2,film,birthday,prime time,6,Tue 15 22:16,20,15,5,11,3,1,3940,agent,agent
+2026-12-15,T1506,Nanban Iravu 2,film,birthday,prime time,7,Tue 15 22:41,20,15,5,11,3,1,3940,agent,agent
+2026-12-15,T1506,Nanban Iravu 2,film,birthday,night,8,Tue 15 23:06,20,10,10,1,3,6,1440,agent,plan
+2026-12-15,T0813,Oor Raja 2,film,birthday,night,1,Tue 15 23:46,20,4,16,1,1,2,680,agent,agent
+2026-12-15,T0813,Oor Raja 2,film,birthday,late night,2,Wed 16 00:11,20,3,17,0,1,2,380,agent,agent
+2026-12-15,T0813,Oor Raja 2,film,birthday,late night,3,Wed 16 00:36,20,3,17,0,1,2,380,agent,agent
+2026-12-15,T0813,Oor Raja 2,film,birthday,late night,4,Wed 16 01:01,20,3,17,0,1,2,380,agent,agent
+2026-12-15,T0813,Oor Raja 2,film,birthday,late night,5,Wed 16 01:26,20,2,18,0,1,1,280,agent,agent
+2026-12-16,T0144,Raja Vetri 2,film,birthday,morning,1,Wed 16 09:38,20,11,9,1,3,7,1540,agent,agent
+2026-12-16,T0144,Raja Vetri 2,film,birthday,morning,2,Wed 16 10:03,20,9,11,0,3,6,1140,agent,agent
+2026-12-16,T0144,Raja Vetri 2,film,birthday,morning,3,Wed 16 10:28,20,9,11,0,3,6,1140,agent,agent
+2026-12-16,T0144,Raja Vetri 2,film,birthday,morning,4,Wed 16 10:53,20,9,11,0,3,6,1140,agent,agent
+2026-12-16,T0144,Raja Vetri 2,film,birthday,morning,5,Wed 16 11:18,20,9,11,0,3,6,1140,agent,agent
+2026-12-16,T0144,Raja Vetri 2,film,birthday,morning,6,Wed 16 11:43,20,9,11,0,3,6,1140,agent,agent
+2026-12-16,T0144,Raja Vetri 2,film,birthday,afternoon,7,Wed 16 12:08,20,9,11,0,3,6,1140,agent,agent
+2026-12-16,T0144,Raja Vetri 2,film,birthday,afternoon,8,Wed 16 12:33,20,9,11,0,3,6,1140,agent,agent
+2026-12-16,T0144,Raja Vetri 2,film,birthday,afternoon,9,Wed 16 12:58,20,4,16,0,1,3,480,agent,agent
+2026-12-16,T0441,Kadal Amma,film,birthday,afternoon,1,Wed 16 13:34,20,11,9,1,3,7,1540,agent,agent
+2026-12-16,T0441,Kadal Amma,film,birthday,afternoon,2,Wed 16 13:59,20,10,10,1,3,6,1440,agent,agent
+2026-12-16,T0441,Kadal Amma,film,birthday,afternoon,3,Wed 16 14:24,20,10,10,1,3,6,1440,agent,agent
+2026-12-16,T0441,Kadal Amma,film,birthday,afternoon,4,Wed 16 14:49,20,10,10,1,3,6,1440,agent,agent
+2026-12-16,T0441,Kadal Amma,film,birthday,afternoon,5,Wed 16 15:14,20,10,10,1,3,6,1440,agent,agent
+2026-12-16,T0441,Kadal Amma,film,birthday,afternoon,6,Wed 16 15:39,20,10,10,1,3,6,1440,agent,agent
+2026-12-16,T0441,Kadal Amma,film,birthday,evening,7,Wed 16 16:04,20,4,16,2,1,1,880,agent,plan
+2026-12-16,T0555,Kadal Iravu 2,film,birthday,evening,1,Wed 16 16:35,20,15,5,10,4,1,3820,agent,agent
+2026-12-16,T0555,Kadal Iravu 2,film,birthday,evening,2,Wed 16 17:00,20,14,6,10,3,1,3640,agent,agent
+2026-12-16,T0555,Kadal Iravu 2,film,birthday,evening,3,Wed 16 17:25,20,14,6,10,3,1,3640,agent,agent
+2026-12-16,T0555,Kadal Iravu 2,film,birthday,evening,4,Wed 16 17:50,20,14,6,10,3,1,3640,agent,agent
+2026-12-16,T0555,Kadal Iravu 2,film,birthday,evening,5,Wed 16 18:15,20,14,6,10,3,1,3640,agent,agent
+2026-12-16,T0555,Kadal Iravu 2,film,birthday,evening,6,Wed 16 18:40,20,9,11,6,2,1,2260,agent,agent
+2026-12-16,T0609,Oor Mazhai,film,birthday,prime time,1,Wed 16 19:13,20,14,6,8,4,2,3320,agent,agent
+2026-12-16,T0609,Oor Mazhai,film,birthday,prime time,2,Wed 16 19:38,20,13,7,7,4,2,3020,agent,agent
+2026-12-16,T0609,Oor Mazhai,film,birthday,prime time,3,Wed 16 20:03,20,13,7,7,4,2,3020,agent,agent
+2026-12-16,T0609,Oor Mazhai,film,birthday,prime time,4,Wed 16 20:28,20,13,7,7,4,2,3020,agent,agent
+2026-12-16,T0609,Oor Mazhai,film,birthday,prime time,5,Wed 16 20:53,20,13,7,7,4,2,3020,agent,agent
+2026-12-16,T0609,Oor Mazhai,film,birthday,prime time,6,Wed 16 21:18,20,8,12,4,3,1,1840,agent,agent
+2026-12-16,T2584,Nilavu Vaanam,film,birthday,prime time,1,Wed 16 21:50,20,18,2,13,4,1,4720,agent,agent
+2026-12-16,T2584,Nilavu Vaanam,film,birthday,prime time,2,Wed 16 22:15,20,17,3,12,4,1,4420,agent,agent
+2026-12-16,T2584,Nilavu Vaanam,film,birthday,prime time,3,Wed 16 22:40,20,17,3,12,4,1,4420,agent,agent
+2026-12-16,T2584,Nilavu Vaanam,film,birthday,night,4,Wed 16 23:05,20,17,3,2,5,10,2500,agent,plan
+2026-12-16,T2584,Nilavu Vaanam,film,birthday,night,5,Wed 16 23:30,20,12,8,1,4,7,1720,agent,plan
+2026-12-17,T3356,Pookkal Kadal 2,film,politics,late night,1,Thu 17 00:15,20,6,14,1,2,3,960,agent,agent
+2026-12-17,T3356,Pookkal Kadal 2,film,politics,late night,2,Thu 17 00:40,20,4,16,1,1,2,680,agent,agent
+2026-12-17,T3356,Pookkal Kadal 2,film,politics,late night,3,Thu 17 01:05,20,4,16,1,1,2,680,agent,agent
+2026-12-17,T3356,Pookkal Kadal 2,film,politics,late night,4,Thu 17 01:30,20,4,16,1,1,2,680,agent,agent
+2026-12-17,T3356,Pookkal Kadal 2,film,politics,late night,5,Thu 17 01:55,20,2,18,0,1,1,280,agent,agent
+2026-12-17,T1103,Nanban Vetri 2,film,death,late night,1,Thu 17 02:27,20,6,14,1,2,3,960,agent,agent
+2026-12-17,T1103,Nanban Vetri 2,film,death,late night,2,Thu 17 02:52,20,5,15,1,1,3,780,agent,agent
+2026-12-17,T1103,Nanban Vetri 2,film,death,late night,3,Thu 17 03:17,20,5,15,1,1,3,780,agent,agent
+2026-12-17,T1103,Nanban Vetri 2,film,death,late night,4,Thu 17 03:42,20,5,15,1,1,3,780,agent,agent
+2026-12-17,T1103,Nanban Vetri 2,film,death,late night,5,Thu 17 04:07,20,2,18,0,1,1,280,agent,agent
+2026-12-17,T2187,Nanban Nilavu,film,casteism,late night,1,Thu 17 04:40,20,7,13,0,2,5,860,agent,agent
+2026-12-17,T2187,Nanban Nilavu,film,casteism,early morning,2,Thu 17 05:05,20,4,16,0,1,3,480,agent,agent
+2026-12-17,T2187,Nanban Nilavu,film,casteism,early morning,3,Thu 17 05:30,20,4,16,0,1,3,480,agent,agent
+2026-12-17,T2187,Nanban Nilavu,film,casteism,early morning,4,Thu 17 05:55,20,4,16,0,1,3,480,agent,agent
+2026-12-17,T2187,Nanban Nilavu,film,casteism,early morning,5,Thu 17 06:20,20,2,18,0,1,1,280,agent,agent
+2026-12-17,T1470,Kadal Vetri,film,birthday,evening,1,Thu 17 17:29,20,18,2,10,6,2,4280,agent,agent
+2026-12-17,T1470,Kadal Vetri,film,birthday,evening,2,Thu 17 17:54,20,15,5,8,5,2,3500,agent,agent
+2026-12-17,T1470,Kadal Vetri,film,birthday,evening,3,Thu 17 18:19,20,15,5,8,5,2,3500,agent,agent
+2026-12-17,T1470,Kadal Vetri,film,birthday,evening,4,Thu 17 18:44,20,15,5,8,5,2,3500,agent,agent
+2026-12-17,T1470,Kadal Vetri,film,birthday,prime time,5,Thu 17 19:09,20,15,5,8,5,2,3500,agent,agent
+2026-12-17,T1470,Kadal Vetri,film,birthday,prime time,6,Thu 17 19:34,20,15,5,8,5,2,3500,agent,agent
+2026-12-17,T1470,Kadal Vetri,film,birthday,prime time,7,Thu 17 19:59,20,10,10,6,3,1,2440,agent,agent
+2026-12-17,T0637,Rani Thangam,film,casteism,prime time,1,Thu 17 20:36,20,20,0,14,5,1,5200,agent,agent
+2026-12-17,T0637,Rani Thangam,film,casteism,prime time,2,Thu 17 21:01,20,17,3,12,4,1,4420,agent,agent
+2026-12-17,T0637,Rani Thangam,film,casteism,prime time,3,Thu 17 21:26,20,17,3,12,4,1,4420,agent,agent
+2026-12-17,T0637,Rani Thangam,film,casteism,prime time,4,Thu 17 21:51,20,17,3,12,4,1,4420,agent,agent
+2026-12-17,T0637,Rani Thangam,film,casteism,prime time,5,Thu 17 22:16,20,17,3,12,4,1,4420,agent,agent
+2026-12-17,T0637,Rani Thangam,film,casteism,prime time,6,Thu 17 22:41,20,17,3,12,4,1,4420,agent,agent
+2026-12-17,T0637,Rani Thangam,film,casteism,night,7,Thu 17 23:06,20,12,8,1,4,7,1720,agent,plan
+2026-12-18,T0144,Raja Vetri 2,film,birthday,afternoon,1,Fri 18 13:24,20,14,6,2,4,8,2120,agent,agent
+2026-12-18,T0144,Raja Vetri 2,film,birthday,afternoon,2,Fri 18 13:49,20,12,8,1,4,7,1720,agent,agent
+2026-12-18,T0144,Raja Vetri 2,film,birthday,afternoon,3,Fri 18 14:14,20,12,8,1,4,7,1720,agent,agent
+2026-12-18,T0144,Raja Vetri 2,film,birthday,afternoon,4,Fri 18 14:39,20,12,8,1,4,7,1720,agent,agent
+2026-12-18,T0144,Raja Vetri 2,film,birthday,afternoon,5,Fri 18 15:04,20,12,8,1,4,7,1720,agent,agent
+2026-12-18,T0144,Raja Vetri 2,film,birthday,afternoon,6,Fri 18 15:29,20,12,8,1,4,7,1720,agent,agent
+2026-12-18,T0144,Raja Vetri 2,film,birthday,afternoon,7,Fri 18 15:54,20,12,8,1,4,7,1720,agent,agent
+2026-12-18,T0144,Raja Vetri 2,film,birthday,evening,8,Fri 18 16:19,20,12,8,7,4,1,2920,agent,plan
+2026-12-18,T0144,Raja Vetri 2,film,birthday,evening,9,Fri 18 16:44,20,6,14,3,2,1,1360,agent,plan
+2026-12-18,T0843,Kadal Raja 2,film,politics,evening,1,Fri 18 17:20,20,17,3,10,5,2,4100,agent,agent
+2026-12-18,T0843,Kadal Raja 2,film,politics,evening,2,Fri 18 17:45,20,15,5,9,4,2,3620,agent,agent
+2026-12-18,T0843,Kadal Raja 2,film,politics,evening,3,Fri 18 18:10,20,15,5,9,4,2,3620,agent,agent
+2026-12-18,T0843,Kadal Raja 2,film,politics,evening,4,Fri 18 18:35,20,15,5,9,4,2,3620,agent,agent
+2026-12-18,T0843,Kadal Raja 2,film,politics,prime time,5,Fri 18 19:00,20,15,5,9,4,2,3620,agent,agent
+2026-12-18,T0843,Kadal Raja 2,film,politics,prime time,6,Fri 18 19:25,20,15,5,9,4,2,3620,agent,agent
+2026-12-18,T0843,Kadal Raja 2,film,politics,prime time,7,Fri 18 19:50,20,15,5,9,4,2,3620,agent,agent
+2026-12-18,T0843,Kadal Raja 2,film,politics,prime time,8,Fri 18 20:15,20,15,5,9,4,2,3620,agent,agent
+2026-12-18,T0843,Kadal Raja 2,film,politics,prime time,9,Fri 18 20:40,20,10,10,6,3,1,2440,agent,agent
+2026-12-18,T3356,Pookkal Kadal 2,film,politics,prime time,1,Fri 18 21:17,20,19,1,13,4,2,4820,agent,agent
+2026-12-18,T3356,Pookkal Kadal 2,film,politics,prime time,2,Fri 18 21:42,20,18,2,13,4,1,4720,agent,agent
+2026-12-18,T3356,Pookkal Kadal 2,film,politics,prime time,3,Fri 18 22:07,20,18,2,13,4,1,4720,agent,agent
+2026-12-18,T3356,Pookkal Kadal 2,film,politics,prime time,4,Fri 18 22:32,20,18,2,13,4,1,4720,agent,agent
+2026-12-18,T3356,Pookkal Kadal 2,film,politics,prime time,5,Fri 18 22:57,20,12,8,8,3,1,3040,agent,agent
+2026-12-19,T3046,Mazhai Oor,film,birthday,early morning,1,Sat 19 07:44,20,8,12,1,2,5,1160,agent,agent
+2026-12-19,T3046,Mazhai Oor,film,birthday,early morning,2,Sat 19 08:09,20,5,15,0,2,3,660,agent,agent
+2026-12-19,T3046,Mazhai Oor,film,birthday,early morning,3,Sat 19 08:34,20,5,15,0,2,3,660,agent,agent
+2026-12-19,T3046,Mazhai Oor,film,birthday,early morning,4,Sat 19 08:59,20,5,15,0,2,3,660,agent,agent
+2026-12-19,T3046,Mazhai Oor,film,birthday,morning,5,Sat 19 09:24,20,5,15,0,2,3,660,agent,agent
+2026-12-19,T3046,Mazhai Oor,film,birthday,morning,6,Sat 19 09:49,20,5,15,0,2,3,660,agent,agent
+2026-12-19,T3046,Mazhai Oor,film,birthday,morning,7,Sat 19 10:14,20,2,18,0,1,1,280,agent,agent
+2026-12-19,T1053,Oor Kadal 2,film,politics,morning,1,Sat 19 10:44,20,10,10,1,3,6,1440,agent,agent
+2026-12-19,T1053,Oor Kadal 2,film,politics,morning,2,Sat 19 11:09,20,6,14,1,2,3,960,agent,agent
+2026-12-19,T1053,Oor Kadal 2,film,politics,morning,3,Sat 19 11:34,20,6,14,1,2,3,960,agent,agent
+2026-12-19,T1053,Oor Kadal 2,film,politics,morning,4,Sat 19 11:59,20,6,14,1,2,3,960,agent,agent
+2026-12-19,T1053,Oor Kadal 2,film,politics,afternoon,5,Sat 19 12:24,20,6,14,1,2,3,960,agent,agent
+2026-12-19,T1053,Oor Kadal 2,film,politics,afternoon,6,Sat 19 12:49,20,3,17,0,1,2,380,agent,agent
+2026-12-19,T1287,Rani Kadal 2,film,politics,afternoon,1,Sat 19 13:15,20,12,8,2,4,6,1920,agent,agent
+2026-12-19,T1287,Rani Kadal 2,film,politics,afternoon,2,Sat 19 13:40,20,8,12,1,3,4,1240,agent,agent
+2026-12-19,T1287,Rani Kadal 2,film,politics,afternoon,3,Sat 19 14:05,20,8,12,1,3,4,1240,agent,agent
+2026-12-19,T1287,Rani Kadal 2,film,politics,afternoon,4,Sat 19 14:30,20,8,12,1,3,4,1240,agent,agent
+2026-12-19,T1287,Rani Kadal 2,film,politics,afternoon,5,Sat 19 14:55,20,8,12,1,3,4,1240,agent,agent
+2026-12-19,T1287,Rani Kadal 2,film,politics,afternoon,6,Sat 19 15:20,20,8,12,1,3,4,1240,agent,agent
+2026-12-19,T1287,Rani Kadal 2,film,politics,afternoon,7,Sat 19 15:45,20,8,12,1,3,4,1240,agent,agent
+2026-12-19,T1287,Rani Kadal 2,film,politics,evening,8,Sat 19 16:10,20,8,12,5,2,1,1960,agent,plan
+2026-12-19,T1287,Rani Kadal 2,film,politics,evening,9,Sat 19 16:35,20,4,16,2,1,1,880,agent,plan
+2026-12-19,T1853,Amma Nanban,film,death,prime time,1,Sat 19 19:15,20,18,2,13,4,1,4720,agent,agent
+2026-12-19,T1853,Amma Nanban,film,death,prime time,2,Sat 19 19:40,20,16,4,11,4,1,4120,agent,agent
+2026-12-19,T1853,Amma Nanban,film,death,prime time,3,Sat 19 20:05,20,16,4,11,4,1,4120,agent,agent
+2026-12-19,T1853,Amma Nanban,film,death,prime time,4,Sat 19 20:30,20,16,4,11,4,1,4120,agent,agent
+2026-12-19,T1853,Amma Nanban,film,death,prime time,5,Sat 19 20:55,20,16,4,11,4,1,4120,agent,agent
+2026-12-19,T1853,Amma Nanban,film,death,prime time,6,Sat 19 21:20,20,16,4,11,4,1,4120,agent,agent
+2026-12-19,T1853,Amma Nanban,film,death,prime time,7,Sat 19 21:45,20,16,4,11,4,1,4120,agent,agent
+2026-12-19,T1853,Amma Nanban,film,death,prime time,8,Sat 19 22:10,20,8,12,6,2,0,2160,agent,agent

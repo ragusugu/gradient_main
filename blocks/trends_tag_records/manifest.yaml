@@ -1,0 +1,44 @@
+name: trends_tag_records
+version: 1.0.0
+description: A theme, a film and names for each record, by a model, with saved answers and the avoid list.
+use_when:
+- Records must get themes.
+not_for:
+- Checking.
+inputs:
+- name: source_dir
+  type: str
+  description: ''
+- name: records
+  type: list[scout.themes.Record]
+  description: ''
+- name: prompts
+  type: dict[str, str]
+  description: ''
+outputs:
+- name: records
+  type: list[scout.themes.Record]
+  description: ''
+- name: summary
+  type: str
+  description: ''
+data_needed:
+- what the blocks before it hand on
+writes: []
+needs_approval: false
+settings:
+  use_cache:
+    default: true
+    description: Take the saved answer for a record seen before (theme_cache.json in the collection's
+      folder).
+    type: bool
+  use_agent:
+    default: true
+    description: 'Ask the model about records with no saved answer. Off: only saved answers are used.'
+    type: bool
+  avoid_file:
+    default: config/theme_avoid.json
+    description: Theme words and phrases to keep out (inside config/).
+    type: text
+use_case_types:
+- decision_intelligence

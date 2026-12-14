@@ -1,0 +1,47 @@
+{
+  "accepted": [
+    {
+      "theme": "death",
+      "rank": 1,
+      "on_air_hours": 64.2,
+      "share_percent": 38.2
+    },
+    {
+      "theme": "politics",
+      "rank": 3,
+      "on_air_hours": 54.2,
+      "share_percent": 32.2
+    },
+    {
+      "theme": "casteism",
+      "rank": 5,
+      "on_air_hours": 55.2,
+      "share_percent": 32.8
+    },
+    {
+      "theme": "birthday",
+      "rank": 6,
+      "on_air_hours": 56.5,
+      "share_percent": 33.6
+    }
+  ],
+  "skipped": [
+    {
+      "theme": "censor board",
+      "rank": 4,
+      "on_air_hours": 16.1,
+      "share_percent": 9.6,
+      "reason": "10% of the week, below the 20% needed"
+    }
+  ],
+  "open_slot_percent": 0.0,
+  "channel": "FC01",
+  "week_hours": 168,
+  "min_share_percent": 20.0,
+  "themes_wanted": 4,
+  "break_rule": {
+    "name": "15/10",
+    "segment_minutes": 15,
+    "break_minutes": 10
+  }
+}

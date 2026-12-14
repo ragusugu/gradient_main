@@ -1,0 +1,117 @@
+day,date,weekday,start,end,start_clock,end_clock,daypart,kind,title_id,title,theme,series_id,episode_no,content_min,ad_min,breaks,break_rule,source
+0,2026-12-13,Sunday,0,31.0,Sun 13 00:00,Sun 13 00:31,late night,episode,T2255,Rani Iravu 2 Ep 1,death,S049,1,28.0,3.0,1,block,agent
+0,2026-12-13,Sunday,31.0,59.0,Sun 13 00:31,Sun 13 00:59,late night,episode,T2267,Rani Iravu 2 Ep 2,death,S049,2,25.0,3.0,1,block,agent
+0,2026-12-13,Sunday,59.0,87.0,Sun 13 00:59,Sun 13 01:27,late night,episode,T1026,Rani Iravu 2 Ep 3,death,S049,3,25.0,3.0,1,block,agent
+0,2026-12-13,Sunday,87.0,113.0,Sun 13 01:27,Sun 13 01:53,late night,episode,T2374,Rani Iravu 2 Ep 4,death,S049,4,23.0,3.0,1,block,agent
+0,2026-12-13,Sunday,113.0,247.0,Sun 13 01:53,Sun 13 04:07,late night,film,T2332,Nanban Mazhai,death,,,84.0,50.0,5,15/10,agent
+0,2026-12-13,Sunday,247.0,272.0,Sun 13 04:07,Sun 13 04:32,late night,episode,T2922,Kadal Veeran 2 Ep 1,casteism,S067,1,22.0,3.0,1,block,agent
+0,2026-12-13,Sunday,272.0,297.0,Sun 13 04:32,Sun 13 04:57,late night,episode,T2708,Kadal Veeran 2 Ep 2,casteism,S067,2,22.0,3.0,1,block,agent
+0,2026-12-13,Sunday,297.0,501.0,Sun 13 04:57,Sun 13 08:21,late night,film,T0799,Nanban Oor,death,,,124.0,80.0,8,15/10,agent
+0,2026-12-13,Sunday,501.0,552.0,Sun 13 08:21,Sun 13 09:12,early morning,episode,T0955,Kalyanam Mazhai 2 Ep 1,casteism,S014,1,45.0,6.0,1,block,agent
+0,2026-12-13,Sunday,552.0,604.0,Sun 13 09:12,Sun 13 10:04,morning,episode,T2014,Kalyanam Mazhai 2 Ep 2,casteism,S014,2,46.0,6.0,1,block,agent
+0,2026-12-13,Sunday,604.0,744.0,Sun 13 10:04,Sun 13 12:24,morning,film,T3636,Thangam Nilavu,death,,,90.0,50.0,5,15/10,agent
+0,2026-12-13,Sunday,744.0,805.0,Sun 13 12:24,Sun 13 13:25,afternoon,episode,T3344,Pookkal Kaadhal 2 Ep 2,politics,S052,2,55.0,6.0,1,block,agent
+0,2026-12-13,Sunday,805.0,869.0,Sun 13 13:25,Sun 13 14:29,afternoon,episode,T3632,Pookkal Kaadhal 2 Ep 3,politics,S052,3,58.0,6.0,1,block,agent
+0,2026-12-13,Sunday,869.0,1027.0,Sun 13 14:29,Sun 13 17:07,afternoon,film,T0555,Kadal Iravu 2,birthday,,,98.0,60.0,6,15/10,agent
+0,2026-12-13,Sunday,1027.0,1064.0,Sun 13 17:07,Sun 13 17:44,evening,episode,T3771,Kalyanam Kadal 2 Ep 1,death,S062,1,33.0,4.0,1,block,agent
+0,2026-12-13,Sunday,1064.0,1099.0,Sun 13 17:44,Sun 13 18:19,evening,episode,T3282,Kalyanam Kadal 2 Ep 2,death,S062,2,31.0,4.0,1,block,agent
+0,2026-12-13,Sunday,1099.0,1131.0,Sun 13 18:19,Sun 13 18:51,evening,episode,T2927,Kalyanam Kadal 2 Ep 3,death,S062,3,28.0,4.0,1,block,agent
+0,2026-12-13,Sunday,1131.0,1140.0,Sun 13 18:51,Sun 13 19:00,evening,pad,,,,,,0.0,9.0,0,,agent
+0,2026-12-13,Sunday,1140.0,1303.0,Sun 13 19:00,Sun 13 21:43,prime time,film,T1972,Mazhai Rani,politics,,,103.0,60.0,6,15/10,agent
+0,2026-12-13,Sunday,1303.0,1539.0,Sun 13 21:43,Mon 14 01:39,prime time,film,T0144,Raja Vetri 2,birthday,,,146.0,90.0,9,15/10,agent
+1,2026-12-14,Monday,1539.0,1744.0,Mon 14 01:39,Mon 14 05:04,late night,film,T0199,Kadal Mazhai,death,,,125.0,80.0,8,15/10,agent
+1,2026-12-14,Monday,1744.0,1909.0,Mon 14 05:04,Mon 14 07:49,early morning,film,T1015,Raja Iravu,death,,,105.0,60.0,6,15/10,agent
+1,2026-12-14,Monday,1909.0,1960.0,Mon 14 07:49,Mon 14 08:40,early morning,episode,T3130,Kalyanam Mazhai 2 Ep 3,casteism,S014,3,45.0,6.0,1,block,agent
+1,2026-12-14,Monday,1960.0,2014.0,Mon 14 08:40,Mon 14 09:34,early morning,episode,T0643,Kalyanam Mazhai 2 Ep 5,casteism,S014,5,48.0,6.0,1,block,agent
+1,2026-12-14,Monday,2014.0,2251.0,Mon 14 09:34,Mon 14 13:31,morning,film,T0843,Kadal Raja 2,politics,,,147.0,90.0,9,15/10,agent
+1,2026-12-14,Monday,2251.0,2432.0,Mon 14 13:31,Mon 14 16:32,afternoon,film,T0441,Kadal Amma,birthday,,,111.0,70.0,7,15/10,agent
+1,2026-12-14,Monday,2432.0,2460.0,Mon 14 16:32,Mon 14 17:00,evening,episode,T2892,Kadal Veeran 2 Ep 4,casteism,S067,4,25.0,3.0,1,block,agent
+1,2026-12-14,Monday,2460.0,2485.0,Mon 14 17:00,Mon 14 17:25,evening,episode,T2253,Kadal Veeran 2 Ep 6,casteism,S067,6,22.0,3.0,1,block,agent
+1,2026-12-14,Monday,2485.0,2495.0,Mon 14 17:25,Mon 14 17:35,evening,pad,,,,,,0.0,10.0,0,,agent
+1,2026-12-14,Monday,2495.0,2730.0,Mon 14 17:35,Mon 14 21:30,evening,film,T1677,Amma Pookkal,death,,,145.0,90.0,9,15/10,agent
+1,2026-12-14,Monday,2730.0,2881.0,Mon 14 21:30,Tue 15 00:01,prime time,film,T1053,Oor Kadal 2,politics,,,91.0,60.0,6,15/10,agent
+2,2026-12-15,Tuesday,2881.0,3096.0,Tue 15 00:01,Tue 15 03:36,late night,film,T1168,Rani Amma,death,,,135.0,80.0,8,15/10,agent
+2,2026-12-15,Tuesday,3096.0,3228.0,Tue 15 03:36,Tue 15 05:48,late night,film,T3356,Pookkal Kadal 2,politics,,,82.0,50.0,5,15/10,agent
+2,2026-12-15,Tuesday,3228.0,3360.0,Tue 15 05:48,Tue 15 08:00,early morning,film,T2187,Nanban Nilavu,casteism,,,82.0,50.0,5,15/10,agent
+2,2026-12-15,Tuesday,3360.0,3497.0,Tue 15 08:00,Tue 15 10:17,early morning,film,T2584,Nilavu Vaanam,birthday,,,87.0,50.0,5,15/10,agent
+2,2026-12-15,Tuesday,3497.0,3660.0,Tue 15 10:17,Tue 15 13:00,morning,film,T1488,Vaanam Oor 2,birthday,,,103.0,60.0,6,15/10,agent
+2,2026-12-15,Tuesday,3660.0,3823.0,Tue 15 13:00,Tue 15 15:43,afternoon,film,T1972,Mazhai Rani,politics,,,103.0,60.0,6,15/10,agent
+2,2026-12-15,Tuesday,3823.0,3851.0,Tue 15 15:43,Tue 15 16:11,afternoon,episode,T2125,Rani Iravu 2 Ep 5,death,S049,5,25.0,3.0,1,block,agent
+2,2026-12-15,Tuesday,3851.0,3879.0,Tue 15 16:11,Tue 15 16:39,evening,episode,T2753,Rani Iravu 2 Ep 6,death,S049,6,25.0,3.0,1,block,agent
+2,2026-12-15,Tuesday,3879.0,3907.0,Tue 15 16:39,Tue 15 17:07,evening,episode,T1240,Rani Iravu 2 Ep 7,death,S049,7,25.0,3.0,1,block,agent
+2,2026-12-15,Tuesday,3907.0,3935.0,Tue 15 17:07,Tue 15 17:35,evening,episode,T0853,Rani Iravu 2 Ep 8,death,S049,8,25.0,3.0,1,block,agent
+2,2026-12-15,Tuesday,3935.0,4172.0,Tue 15 17:35,Tue 15 21:32,evening,film,T2470,Thangam Iravu 2,death,,,147.0,90.0,9,15/10,agent
+2,2026-12-15,Tuesday,4172.0,4312.0,Tue 15 21:32,Tue 15 23:52,prime time,film,T3636,Thangam Nilavu,death,,,90.0,50.0,5,15/10,agent
+2,2026-12-15,Tuesday,4312.0,4320.0,Tue 15 23:52,Wed 16 00:00,night,pad,,,,,,0.0,8.0,0,,agent
+3,2026-12-16,Wednesday,4320.0,4453.0,Wed 16 00:00,Wed 16 02:13,late night,film,T1103,Nanban Vetri 2,death,,,83.0,50.0,5,15/10,agent
+3,2026-12-16,Wednesday,4453.0,4618.0,Wed 16 02:13,Wed 16 04:58,late night,film,T1015,Raja Iravu,death,,,105.0,60.0,6,15/10,agent
+3,2026-12-16,Wednesday,4618.0,4679.0,Wed 16 04:58,Wed 16 05:59,late night,episode,T2530,Pookkal Kaadhal 2 Ep 4,politics,S052,4,55.0,6.0,1,block,agent
+3,2026-12-16,Wednesday,4679.0,4738.0,Wed 16 05:59,Wed 16 06:58,early morning,episode,T0518,Pookkal Kaadhal 2 Ep 6,politics,S052,6,53.0,6.0,1,block,agent
+3,2026-12-16,Wednesday,4738.0,4799.0,Wed 16 06:58,Wed 16 07:59,early morning,episode,T0149,Pookkal Kaadhal 2 Ep 7,politics,S052,7,55.0,6.0,1,block,agent
+3,2026-12-16,Wednesday,4799.0,4861.0,Wed 16 07:59,Wed 16 09:01,early morning,episode,T1084,Pookkal Kaadhal 2 Ep 8,politics,S052,8,56.0,6.0,1,block,agent
+3,2026-12-16,Wednesday,4861.0,4923.0,Wed 16 09:01,Wed 16 10:03,morning,episode,T0665,Pookkal Kaadhal 2 Ep 9,politics,S052,9,56.0,6.0,1,block,agent
+3,2026-12-16,Wednesday,4923.0,4987.0,Wed 16 10:03,Wed 16 11:07,morning,episode,T1898,Pookkal Kaadhal 2 Ep 10,politics,S052,10,58.0,6.0,1,block,agent
+3,2026-12-16,Wednesday,4987.0,5038.0,Wed 16 11:07,Wed 16 11:58,morning,episode,T3020,Kalyanam Mazhai 2 Ep 6,casteism,S014,6,45.0,6.0,1,block,agent
+3,2026-12-16,Wednesday,5038.0,5090.0,Wed 16 11:58,Wed 16 12:50,morning,episode,T2650,Kalyanam Mazhai 2 Ep 7,casteism,S014,7,46.0,6.0,1,block,agent
+3,2026-12-16,Wednesday,5090.0,5141.0,Wed 16 12:50,Wed 16 13:41,afternoon,episode,T1775,Kalyanam Mazhai 2 Ep 8,casteism,S014,8,45.0,6.0,1,block,agent
+3,2026-12-16,Wednesday,5141.0,5195.0,Wed 16 13:41,Wed 16 14:35,afternoon,episode,T2293,Kalyanam Mazhai 2 Ep 10,casteism,S014,10,48.0,6.0,1,block,agent
+3,2026-12-16,Wednesday,5195.0,5246.0,Wed 16 14:35,Wed 16 15:26,afternoon,episode,T1135,Kalyanam Mazhai 2 Ep 11,casteism,S014,11,45.0,6.0,1,block,agent
+3,2026-12-16,Wednesday,5246.0,5298.0,Wed 16 15:26,Wed 16 16:18,afternoon,episode,T3141,Kalyanam Mazhai 2 Ep 12,casteism,S014,12,46.0,6.0,1,block,agent
+3,2026-12-16,Wednesday,5298.0,5436.0,Wed 16 16:18,Wed 16 18:36,evening,film,T0813,Oor Raja 2,birthday,,,88.0,50.0,5,15/10,agent
+3,2026-12-16,Wednesday,5436.0,5593.0,Wed 16 18:36,Wed 16 21:13,evening,film,T0609,Oor Mazhai,birthday,,,97.0,60.0,6,15/10,agent
+3,2026-12-16,Wednesday,5593.0,5730.0,Wed 16 21:13,Wed 16 23:30,prime time,film,T2584,Nilavu Vaanam,birthday,,,87.0,50.0,5,15/10,agent
+3,2026-12-16,Wednesday,5730.0,5888.0,Wed 16 23:30,Thu 17 02:08,night,film,T0555,Kadal Iravu 2,birthday,,,98.0,60.0,6,15/10,agent
+4,2026-12-17,Thursday,5888.0,6028.0,Thu 17 02:08,Thu 17 04:28,late night,film,T3636,Thangam Nilavu,death,,,90.0,50.0,5,15/10,agent
+4,2026-12-17,Thursday,6028.0,6082.0,Thu 17 04:28,Thu 17 05:22,late night,episode,T3846,Kalyanam Mazhai 2 Ep 15,casteism,S014,15,48.0,6.0,1,block,agent
+4,2026-12-17,Thursday,6082.0,6131.0,Thu 17 05:22,Thu 17 06:11,early morning,episode,T1276,Kalyanam Mazhai 2 Ep 16,casteism,S014,16,43.0,6.0,1,block,agent
+4,2026-12-17,Thursday,6131.0,6185.0,Thu 17 06:11,Thu 17 07:05,early morning,episode,T2837,Kalyanam Mazhai 2 Ep 17,casteism,S014,17,48.0,6.0,1,block,agent
+4,2026-12-17,Thursday,6185.0,6234.0,Thu 17 07:05,Thu 17 07:54,early morning,episode,T0531,Kalyanam Mazhai 2 Ep 18,casteism,S014,18,43.0,6.0,1,block,agent
+4,2026-12-17,Thursday,6234.0,6285.0,Thu 17 07:54,Thu 17 08:45,early morning,episode,T1770,Kalyanam Mazhai 2 Ep 19,casteism,S014,19,45.0,6.0,1,block,agent
+4,2026-12-17,Thursday,6285.0,6448.0,Thu 17 08:45,Thu 17 11:28,early morning,film,T1972,Mazhai Rani,politics,,,103.0,60.0,6,15/10,agent
+4,2026-12-17,Thursday,6448.0,6581.0,Thu 17 11:28,Thu 17 13:41,morning,film,T1103,Nanban Vetri 2,death,,,83.0,50.0,5,15/10,agent
+4,2026-12-17,Thursday,6581.0,6758.0,Thu 17 13:41,Thu 17 16:38,afternoon,film,T3602,Nanban Raja,birthday,,,107.0,70.0,7,15/10,agent
+4,2026-12-17,Thursday,6758.0,6890.0,Thu 17 16:38,Thu 17 18:50,evening,film,T2187,Nanban Nilavu,casteism,,,82.0,50.0,5,15/10,agent
+4,2026-12-17,Thursday,6890.0,6900.0,Thu 17 18:50,Thu 17 19:00,evening,pad,,,,,,0.0,10.0,0,,agent
+4,2026-12-17,Thursday,6900.0,7136.0,Thu 17 19:00,Thu 17 22:56,prime time,film,T0144,Raja Vetri 2,birthday,,,146.0,90.0,9,15/10,agent
+4,2026-12-17,Thursday,7136.0,7195.0,Thu 17 22:56,Thu 17 23:55,prime time,episode,T0547,Pookkal Kaadhal 2 Ep 12,politics,S052,12,53.0,6.0,1,block,agent
+4,2026-12-17,Thursday,7195.0,7254.0,Thu 17 23:55,Fri 18 00:54,night,episode,T2661,Pookkal Kaadhal 2 Ep 13,politics,S052,13,53.0,6.0,1,block,agent
+5,2026-12-18,Friday,7254.0,7313.0,Fri 18 00:54,Fri 18 01:53,late night,episode,T0234,Pookkal Kaadhal 2 Ep 14,politics,S052,14,53.0,6.0,1,block,agent
+5,2026-12-18,Friday,7313.0,7374.0,Fri 18 01:53,Fri 18 02:54,late night,episode,T2376,Pookkal Kaadhal 2 Ep 15,politics,S052,15,55.0,6.0,1,block,agent
+5,2026-12-18,Friday,7374.0,7438.0,Fri 18 02:54,Fri 18 03:58,late night,episode,T2201,Pookkal Kaadhal 2 Ep 16,politics,S052,16,58.0,6.0,1,block,agent
+5,2026-12-18,Friday,7438.0,7499.0,Fri 18 03:58,Fri 18 04:59,late night,episode,T2815,Pookkal Kaadhal 2 Ep 17,politics,S052,17,55.0,6.0,1,block,agent
+5,2026-12-18,Friday,7499.0,7528.0,Fri 18 04:59,Fri 18 05:28,late night,episode,T3720,Rani Iravu 2 Ep 9,death,S049,9,25.0,4.0,1,block,agent
+5,2026-12-18,Friday,7528.0,7555.0,Fri 18 05:28,Fri 18 05:55,early morning,episode,T1771,Rani Iravu 2 Ep 10,death,S049,10,23.0,4.0,1,block,agent
+5,2026-12-18,Friday,7555.0,7582.0,Fri 18 05:55,Fri 18 06:22,early morning,episode,T2467,Rani Iravu 2 Ep 11,death,S049,11,23.0,4.0,1,block,agent
+5,2026-12-18,Friday,7582.0,7633.0,Fri 18 06:22,Fri 18 07:13,early morning,episode,T0955,Kalyanam Mazhai 2 Ep 1,casteism,S014,1,45.0,6.0,1,block,agent
+5,2026-12-18,Friday,7633.0,7685.0,Fri 18 07:13,Fri 18 08:05,early morning,episode,T2014,Kalyanam Mazhai 2 Ep 2,casteism,S014,2,46.0,6.0,1,block,agent
+5,2026-12-18,Friday,7685.0,7736.0,Fri 18 08:05,Fri 18 08:56,early morning,episode,T3130,Kalyanam Mazhai 2 Ep 3,casteism,S014,3,45.0,6.0,1,block,agent
+5,2026-12-18,Friday,7736.0,7790.0,Fri 18 08:56,Fri 18 09:50,early morning,episode,T0643,Kalyanam Mazhai 2 Ep 5,casteism,S014,5,48.0,6.0,1,block,agent
+5,2026-12-18,Friday,7790.0,7979.0,Fri 18 09:50,Fri 18 12:59,morning,film,T0637,Rani Thangam,casteism,,,119.0,70.0,7,15/10,agent
+5,2026-12-18,Friday,7979.0,8116.0,Fri 18 12:59,Fri 18 15:16,afternoon,film,T2584,Nilavu Vaanam,birthday,,,87.0,50.0,5,15/10,agent
+5,2026-12-18,Friday,8116.0,8294.0,Fri 18 15:16,Fri 18 18:14,afternoon,film,T0803,Nilavu Vetri,casteism,,,108.0,70.0,7,15/10,agent
+5,2026-12-18,Friday,8294.0,8353.0,Fri 18 18:14,Fri 18 19:13,evening,episode,T3612,Pookkal Kaadhal 2 Ep 18,politics,S052,18,53.0,6.0,1,block,agent
+5,2026-12-18,Friday,8353.0,8414.0,Fri 18 19:13,Fri 18 20:14,prime time,episode,T2326,Pookkal Kaadhal 2 Ep 19,politics,S052,19,55.0,6.0,1,block,agent
+5,2026-12-18,Friday,8414.0,8445.0,Fri 18 20:14,Fri 18 20:45,prime time,episode,T2843,Kalyanam Kadal 2 Ep 4,death,S062,4,28.0,3.0,1,block,agent
+5,2026-12-18,Friday,8445.0,8479.0,Fri 18 20:45,Fri 18 21:19,prime time,episode,T0378,Kalyanam Kadal 2 Ep 5,death,S062,5,31.0,3.0,1,block,agent
+5,2026-12-18,Friday,8479.0,8665.0,Fri 18 21:19,Sat 19 00:25,prime time,film,T1206,Kalyanam Veeran 2,casteism,,,116.0,70.0,7,15/10,agent
+6,2026-12-19,Saturday,8665.0,8816.0,Sat 19 00:25,Sat 19 02:56,late night,film,T1053,Oor Kadal 2,politics,,,91.0,60.0,6,15/10,agent
+6,2026-12-19,Saturday,8816.0,8867.0,Sat 19 02:56,Sat 19 03:47,late night,episode,T3020,Kalyanam Mazhai 2 Ep 6,casteism,S014,6,45.0,6.0,1,block,agent
+6,2026-12-19,Saturday,8867.0,8919.0,Sat 19 03:47,Sat 19 04:39,late night,episode,T2650,Kalyanam Mazhai 2 Ep 7,casteism,S014,7,46.0,6.0,1,block,agent
+6,2026-12-19,Saturday,8919.0,8929.0,Sat 19 04:39,Sat 19 04:49,late night,pad,,,,,,0.0,10.0,0,,agent
+6,2026-12-19,Saturday,8929.0,9109.0,Sat 19 04:49,Sat 19 07:49,late night,film,T3046,Mazhai Oor,birthday,,,110.0,70.0,7,15/10,agent
+6,2026-12-19,Saturday,9109.0,9141.0,Sat 19 07:49,Sat 19 08:21,early morning,episode,T2255,Rani Iravu 2 Ep 1,death,S049,1,28.0,4.0,1,block,agent
+6,2026-12-19,Saturday,9141.0,9170.0,Sat 19 08:21,Sat 19 08:50,early morning,episode,T2267,Rani Iravu 2 Ep 2,death,S049,2,25.0,4.0,1,block,agent
+6,2026-12-19,Saturday,9170.0,9199.0,Sat 19 08:50,Sat 19 09:19,early morning,episode,T1026,Rani Iravu 2 Ep 3,death,S049,3,25.0,4.0,1,block,agent
+6,2026-12-19,Saturday,9199.0,9250.0,Sat 19 09:19,Sat 19 10:10,morning,episode,T1775,Kalyanam Mazhai 2 Ep 8,casteism,S014,8,45.0,6.0,1,block,agent
+6,2026-12-19,Saturday,9250.0,9304.0,Sat 19 10:10,Sat 19 11:04,morning,episode,T2293,Kalyanam Mazhai 2 Ep 10,casteism,S014,10,48.0,6.0,1,block,agent
+6,2026-12-19,Saturday,9304.0,9343.0,Sat 19 11:04,Sat 19 11:43,morning,episode,T1875,Kalyanam Kadal 2 Ep 6,death,S062,6,33.0,6.0,1,block,agent
+6,2026-12-19,Saturday,9343.0,9352.0,Sat 19 11:43,Sat 19 11:52,morning,pad,,,,,,0.0,9.0,0,,agent
+6,2026-12-19,Saturday,9352.0,9513.0,Sat 19 11:52,Sat 19 14:33,morning,film,T3549,Rani Nanban,casteism,,,101.0,60.0,6,15/10,agent
+6,2026-12-19,Saturday,9513.0,9739.0,Sat 19 14:33,Sat 19 18:19,afternoon,film,T1287,Rani Kadal 2,politics,,,136.0,90.0,9,15/10,agent
+6,2026-12-19,Saturday,9739.0,9770.0,Sat 19 18:19,Sat 19 18:50,evening,episode,T0167,Vetri Nanban 2 Ep 2,casteism,S084,2,25.0,6.0,1,block,agent
+6,2026-12-19,Saturday,9770.0,9780.0,Sat 19 18:50,Sat 19 19:00,evening,pad,,,,,,0.0,10.0,0,,agent
+6,2026-12-19,Saturday,9780.0,9985.0,Sat 19 19:00,Sat 19 22:25,prime time,film,T2606,Oor Amma,casteism,,,125.0,80.0,8,15/10,agent
+6,2026-12-19,Saturday,9985.0,10012.0,Sat 19 22:25,Sat 19 22:52,prime time,episode,T2374,Rani Iravu 2 Ep 4,death,S049,4,23.0,4.0,1,block,agent
+6,2026-12-19,Saturday,10012.0,10041.0,Sat 19 22:52,Sat 19 23:21,prime time,episode,T2125,Rani Iravu 2 Ep 5,death,S049,5,25.0,4.0,1,block,agent
+6,2026-12-19,Saturday,10041.0,10070.0,Sat 19 23:21,Sat 19 23:50,night,episode,T2753,Rani Iravu 2 Ep 6,death,S049,6,25.0,4.0,1,block,agent
+6,2026-12-19,Saturday,10070.0,10080.0,Sat 19 23:50,Sun 20 00:00,night,pad,,,,,,0.0,10.0,0,,agent

@@ -43,6 +43,13 @@ class SettingSpec(BaseModel):
 
     default: Any
     description: str = ""
+    # Optional hints for a setup page: how to draw the control and what the bounds are.
+    type: str | None = None  # int, float, bool, choice, list or map
+    group: str | None = None
+    min: float | None = None
+    max: float | None = None
+    unit: str | None = None
+    choices: list[str] | None = None
 
 
 class Manifest(BaseModel):

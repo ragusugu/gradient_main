@@ -1,0 +1,518 @@
+{
+  "channel_id": "FC01",
+  "name": "Kollywood Classics",
+  "language": "Tamil",
+  "state": "IN-TN",
+  "period": {
+    "from": "2026-10-26",
+    "to": "2026-12-06",
+    "days": 42
+  },
+  "slots": [
+    {
+      "name": "late night",
+      "from": 0,
+      "to": 5
+    },
+    {
+      "name": "early morning",
+      "from": 5,
+      "to": 9
+    },
+    {
+      "name": "morning",
+      "from": 9,
+      "to": 12
+    },
+    {
+      "name": "afternoon",
+      "from": 12,
+      "to": 16
+    },
+    {
+      "name": "evening",
+      "from": 16,
+      "to": 19
+    },
+    {
+      "name": "prime time",
+      "from": 19,
+      "to": 23
+    },
+    {
+      "name": "night",
+      "from": 23,
+      "to": 24
+    }
+  ],
+  "notes": "Viewing hours are simulated, with a dummy time-of-day demand (in/time_demand.json) common to every channel.",
+  "movies": {
+    "all": {
+      "best_slot": "prime time",
+      "total_hours": 4703563.7,
+      "ranking": [
+        {
+          "slot": "prime time",
+          "from": 19,
+          "to": 23,
+          "hours": 1655967.3,
+          "share_percent": 35.2,
+          "airings": 124,
+          "avg_hours_per_airing": 13354.6,
+          "top_title": "Amma Iravu",
+          "top_genre": "drama"
+        },
+        {
+          "slot": "evening",
+          "from": 16,
+          "to": 19,
+          "hours": 855470.6,
+          "share_percent": 18.2,
+          "airings": 106,
+          "avg_hours_per_airing": 8070.5,
+          "top_title": "Mazhai Raja",
+          "top_genre": "drama"
+        },
+        {
+          "slot": "afternoon",
+          "from": 12,
+          "to": 16,
+          "hours": 768013.1,
+          "share_percent": 16.3,
+          "airings": 126,
+          "avg_hours_per_airing": 6095.3,
+          "top_title": "Mazhai Raja",
+          "top_genre": "drama"
+        },
+        {
+          "slot": "morning",
+          "from": 9,
+          "to": 12,
+          "hours": 451692.5,
+          "share_percent": 9.6,
+          "airings": 102,
+          "avg_hours_per_airing": 4428.4,
+          "top_title": "Kalyanam Iravu 2",
+          "top_genre": "drama"
+        },
+        {
+          "slot": "early morning",
+          "from": 5,
+          "to": 9,
+          "hours": 419032.7,
+          "share_percent": 8.9,
+          "airings": 124,
+          "avg_hours_per_airing": 3379.3,
+          "top_title": "Amma Iravu",
+          "top_genre": "drama"
+        },
+        {
+          "slot": "late night",
+          "from": 0,
+          "to": 5,
+          "hours": 345289.0,
+          "share_percent": 7.3,
+          "airings": 143,
+          "avg_hours_per_airing": 2414.6,
+          "top_title": "Amma Iravu",
+          "top_genre": "drama"
+        },
+        {
+          "slot": "night",
+          "from": 23,
+          "to": 24,
+          "hours": 208098.5,
+          "share_percent": 4.4,
+          "airings": 60,
+          "avg_hours_per_airing": 3468.3,
+          "top_title": "Amma Iravu",
+          "top_genre": "drama"
+        }
+      ]
+    },
+    "weekday": {
+      "best_slot": "prime time",
+      "total_hours": 3154447.8,
+      "ranking": [
+        {
+          "slot": "prime time",
+          "from": 19,
+          "to": 23,
+          "hours": 1153277.9,
+          "share_percent": 36.6,
+          "airings": 89,
+          "avg_hours_per_airing": 12958.2,
+          "top_title": "Amma Iravu",
+          "top_genre": "drama"
+        },
+        {
+          "slot": "evening",
+          "from": 16,
+          "to": 19,
+          "hours": 545456.3,
+          "share_percent": 17.3,
+          "airings": 74,
+          "avg_hours_per_airing": 7371.0,
+          "top_title": "Mazhai Raja",
+          "top_genre": "drama"
+        },
+        {
+          "slot": "afternoon",
+          "from": 12,
+          "to": 16,
+          "hours": 516003.5,
+          "share_percent": 16.4,
+          "airings": 93,
+          "avg_hours_per_airing": 5548.4,
+          "top_title": "Mazhai Raja",
+          "top_genre": "drama"
+        },
+        {
+          "slot": "morning",
+          "from": 9,
+          "to": 12,
+          "hours": 285885.6,
+          "share_percent": 9.1,
+          "airings": 72,
+          "avg_hours_per_airing": 3970.6,
+          "top_title": "Raja Mazhai 2",
+          "top_genre": "drama"
+        },
+        {
+          "slot": "early morning",
+          "from": 5,
+          "to": 9,
+          "hours": 271200.1,
+          "share_percent": 8.6,
+          "airings": 86,
+          "avg_hours_per_airing": 3153.5,
+          "top_title": "Amma Iravu",
+          "top_genre": "drama"
+        },
+        {
+          "slot": "late night",
+          "from": 0,
+          "to": 5,
+          "hours": 225839.9,
+          "share_percent": 7.2,
+          "airings": 103,
+          "avg_hours_per_airing": 2192.6,
+          "top_title": "Amma Iravu",
+          "top_genre": "drama"
+        },
+        {
+          "slot": "night",
+          "from": 23,
+          "to": 24,
+          "hours": 156784.6,
+          "share_percent": 5.0,
+          "airings": 44,
+          "avg_hours_per_airing": 3563.3,
+          "top_title": "Amma Iravu",
+          "top_genre": "drama"
+        }
+      ]
+    },
+    "weekend": {
+      "best_slot": "prime time",
+      "total_hours": 1549115.9,
+      "ranking": [
+        {
+          "slot": "prime time",
+          "from": 19,
+          "to": 23,
+          "hours": 502689.4,
+          "share_percent": 32.5,
+          "airings": 35,
+          "avg_hours_per_airing": 14362.6,
+          "top_title": "Kalyanam Rani",
+          "top_genre": "drama"
+        },
+        {
+          "slot": "evening",
+          "from": 16,
+          "to": 19,
+          "hours": 310014.3,
+          "share_percent": 20.0,
+          "airings": 32,
+          "avg_hours_per_airing": 9687.9,
+          "top_title": "Raja Mazhai 2",
+          "top_genre": "drama"
+        },
+        {
+          "slot": "afternoon",
+          "from": 12,
+          "to": 16,
+          "hours": 252009.6,
+          "share_percent": 16.3,
+          "airings": 33,
+          "avg_hours_per_airing": 7636.7,
+          "top_title": "Raja Mazhai 2",
+          "top_genre": "drama"
+        },
+        {
+          "slot": "morning",
+          "from": 9,
+          "to": 12,
+          "hours": 165806.9,
+          "share_percent": 10.7,
+          "airings": 30,
+          "avg_hours_per_airing": 5526.9,
+          "top_title": "Amma Iravu",
+          "top_genre": "drama"
+        },
+        {
+          "slot": "early morning",
+          "from": 5,
+          "to": 9,
+          "hours": 147832.6,
+          "share_percent": 9.5,
+          "airings": 38,
+          "avg_hours_per_airing": 3890.3,
+          "top_title": "Mazhai Iravu 2",
+          "top_genre": "drama"
+        },
+        {
+          "slot": "late night",
+          "from": 0,
+          "to": 5,
+          "hours": 119449.2,
+          "share_percent": 7.7,
+          "airings": 40,
+          "avg_hours_per_airing": 2986.2,
+          "top_title": "Amma Iravu",
+          "top_genre": "drama"
+        },
+        {
+          "slot": "night",
+          "from": 23,
+          "to": 24,
+          "hours": 51313.9,
+          "share_percent": 3.3,
+          "airings": 16,
+          "avg_hours_per_airing": 3207.1,
+          "top_title": "Amma Iravu",
+          "top_genre": "drama"
+        }
+      ]
+    }
+  },
+  "episodes": {
+    "all": {
+      "best_slot": "evening",
+      "total_hours": 138035.8,
+      "ranking": [
+        {
+          "slot": "evening",
+          "from": 16,
+          "to": 19,
+          "hours": 55720.8,
+          "share_percent": 40.4,
+          "airings": 5,
+          "avg_hours_per_airing": 11144.2,
+          "top_title": "Vaanam Kalyanam 3 Ep 3",
+          "top_genre": "family"
+        },
+        {
+          "slot": "prime time",
+          "from": 19,
+          "to": 23,
+          "hours": 25914.1,
+          "share_percent": 18.8,
+          "airings": 5,
+          "avg_hours_per_airing": 5182.8,
+          "top_title": "Vaanam Kalyanam 3 Ep 2",
+          "top_genre": "drama"
+        },
+        {
+          "slot": "afternoon",
+          "from": 12,
+          "to": 16,
+          "hours": 21992.5,
+          "share_percent": 15.9,
+          "airings": 5,
+          "avg_hours_per_airing": 4398.5,
+          "top_title": "Pookkal Oor 2 Ep 1",
+          "top_genre": "family"
+        },
+        {
+          "slot": "morning",
+          "from": 9,
+          "to": 12,
+          "hours": 16170.2,
+          "share_percent": 11.7,
+          "airings": 5,
+          "avg_hours_per_airing": 3234.0,
+          "top_title": "Vaanam Kadal 3 Ep 8",
+          "top_genre": "drama"
+        },
+        {
+          "slot": "early morning",
+          "from": 5,
+          "to": 9,
+          "hours": 11911.9,
+          "share_percent": 8.6,
+          "airings": 4,
+          "avg_hours_per_airing": 2978.0,
+          "top_title": "Vaanam Kadal 3 Ep 3",
+          "top_genre": "family"
+        },
+        {
+          "slot": "late night",
+          "from": 0,
+          "to": 5,
+          "hours": 5590.8,
+          "share_percent": 4.1,
+          "airings": 7,
+          "avg_hours_per_airing": 798.7,
+          "top_title": "Vaanam Kadal 3 Ep 1",
+          "top_genre": "family"
+        },
+        {
+          "slot": "night",
+          "from": 23,
+          "to": 24,
+          "hours": 735.5,
+          "share_percent": 0.5,
+          "airings": 2,
+          "avg_hours_per_airing": 367.7,
+          "top_title": "Pookkal Kaadhal 2 Ep 1",
+          "top_genre": "drama"
+        }
+      ]
+    },
+    "weekday": {
+      "best_slot": "evening",
+      "total_hours": 116437.0,
+      "ranking": [
+        {
+          "slot": "evening",
+          "from": 16,
+          "to": 19,
+          "hours": 50850.4,
+          "share_percent": 43.7,
+          "airings": 4,
+          "avg_hours_per_airing": 12712.6,
+          "top_title": "Vaanam Kalyanam 3 Ep 3",
+          "top_genre": "family"
+        },
+        {
+          "slot": "afternoon",
+          "from": 12,
+          "to": 16,
+          "hours": 17935.3,
+          "share_percent": 15.4,
+          "airings": 4,
+          "avg_hours_per_airing": 4483.8,
+          "top_title": "Pookkal Oor 2 Ep 1",
+          "top_genre": "family"
+        },
+        {
+          "slot": "morning",
+          "from": 9,
+          "to": 12,
+          "hours": 16170.2,
+          "share_percent": 13.9,
+          "airings": 5,
+          "avg_hours_per_airing": 3234.0,
+          "top_title": "Vaanam Kadal 3 Ep 8",
+          "top_genre": "drama"
+        },
+        {
+          "slot": "prime time",
+          "from": 19,
+          "to": 23,
+          "hours": 16099.2,
+          "share_percent": 13.8,
+          "airings": 3,
+          "avg_hours_per_airing": 5366.4,
+          "top_title": "Vaanam Kalyanam 3 Ep 2",
+          "top_genre": "family"
+        },
+        {
+          "slot": "early morning",
+          "from": 5,
+          "to": 9,
+          "hours": 11911.9,
+          "share_percent": 10.2,
+          "airings": 4,
+          "avg_hours_per_airing": 2978.0,
+          "top_title": "Vaanam Kadal 3 Ep 3",
+          "top_genre": "family"
+        },
+        {
+          "slot": "late night",
+          "from": 0,
+          "to": 5,
+          "hours": 2734.5,
+          "share_percent": 2.3,
+          "airings": 4,
+          "avg_hours_per_airing": 683.6,
+          "top_title": "Vaanam Kadal 3 Ep 1",
+          "top_genre": "drama"
+        },
+        {
+          "slot": "night",
+          "from": 23,
+          "to": 24,
+          "hours": 735.5,
+          "share_percent": 0.6,
+          "airings": 2,
+          "avg_hours_per_airing": 367.7,
+          "top_title": "Pookkal Kaadhal 2 Ep 1",
+          "top_genre": "drama"
+        }
+      ]
+    },
+    "weekend": {
+      "best_slot": "prime time",
+      "total_hours": 21598.8,
+      "ranking": [
+        {
+          "slot": "prime time",
+          "from": 19,
+          "to": 23,
+          "hours": 9814.9,
+          "share_percent": 45.4,
+          "airings": 2,
+          "avg_hours_per_airing": 4907.4,
+          "top_title": "Vetri Nanban 2 Ep 6",
+          "top_genre": "drama"
+        },
+        {
+          "slot": "evening",
+          "from": 16,
+          "to": 19,
+          "hours": 4870.4,
+          "share_percent": 22.5,
+          "airings": 1,
+          "avg_hours_per_airing": 4870.4,
+          "top_title": "Vaanam Kadal 3 Ep 5",
+          "top_genre": "family"
+        },
+        {
+          "slot": "afternoon",
+          "from": 12,
+          "to": 16,
+          "hours": 4057.2,
+          "share_percent": 18.8,
+          "airings": 1,
+          "avg_hours_per_airing": 4057.2,
+          "top_title": "Vaanam Kalyanam 3 Ep 4",
+          "top_genre": "family"
+        },
+        {
+          "slot": "late night",
+          "from": 0,
+          "to": 5,
+          "hours": 2856.3,
+          "share_percent": 13.2,
+          "airings": 3,
+          "avg_hours_per_airing": 952.1,
+          "top_title": "Vaanam Kadal 3 Ep 2",
+          "top_genre": "family"
+        }
+      ]
+    }
+  }
+}

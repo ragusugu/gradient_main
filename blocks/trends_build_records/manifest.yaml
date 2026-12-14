@@ -1,0 +1,52 @@
+name: trends_build_records
+version: 1.0.0
+description: One record for each thing searched, watched or read, from the five tables.
+use_when:
+- The sources are loaded.
+not_for:
+- Tagging.
+inputs:
+- name: regions
+  type: list[str]
+  description: ''
+- name: topics
+  type: list[dict[str, str]]
+  description: ''
+- name: sources
+  type: list[dict[str, str]]
+  description: ''
+- name: events
+  type: list[dict[str, str]]
+  description: ''
+- name: interest
+  type: list[dict[str, str]]
+  description: ''
+- name: videos
+  type: list[dict[str, str]]
+  description: ''
+- name: snapshots
+  type: list[dict[str, str]]
+  description: ''
+outputs:
+- name: regions
+  type: list[str]
+  description: ''
+- name: records
+  type: list[scout.themes.Record]
+  description: ''
+- name: summary
+  type: str
+  description: ''
+data_needed:
+- what the blocks before it hand on
+writes: []
+needs_approval: false
+settings:
+  max_records:
+    default: 1000
+    description: The most records kept for one region (the newest ones first).
+    type: int
+    min: 10
+    max: 20000
+use_case_types:
+- decision_intelligence

@@ -6,17 +6,9 @@ This folder preserves the product and project details supplied by the user, alon
 
 | Document | Purpose |
 | --- | --- |
-| [Final Media implementation report](media/MEDIA_FINAL_IMPLEMENTATION_REPORT.md) | Shared-template feature mapping, screenshot fix, live Kimi integration, current verification and remaining submission gates. |
 | [Canonical organiser Media schema](references/Statement_7_Media_SCHEMA.md) | Newly supplied version-1 shared layout, copied byte-for-byte; authoritative after the statement. |
 | [Ready-made schema guidance](references/GRADIENT_SCHEMA_GUIDANCE.md) | Organiser defaults, allowed alternatives, freeze/version rules, and current verify-only scope. |
-| [Connected Media implementation](media/MEDIA_IMPLEMENTATION.md) | Current API/worker/UI behavior, startup commands, local identity, approval and verification limits. |
-| [Media implementation live log](media/MEDIA_IMPLEMENTATION_LOG.md) | Timestamped implementation steps, failures, reruns and results. |
-| [Initial canonical Media schema/data audit](media/MEDIA_CANONICAL_SCHEMA_AUDIT.md) | Historical 47/3 comparison; current implementation recheck is 49/1 with human labels still pending. |
-| [Media Decision Intelligence architecture and UI flow](media/README.md) | Media-only implementation plan with actual Studio screenshots and backend integration design. |
-| [Media requirements and edge-case audit](media/MEDIA_ARCHITECTURE_AUDIT.md) | Both-PDF coverage, 12 correction groups, 84 edge cases, and focused local scorer evidence. |
-| [All Media flow requirements](media/MEDIA_FLOW_REQUIREMENTS.md) | 26 end-to-end flows and their normal/failure scenarios, with expected behavior and acceptance checks. |
-| [Actual Media data audit](media/MEDIA_DATA_REQUIREMENTS_AUDIT.md) | Validates the existing `data/out` dataset against the statement, schema and templates, with an offline compatibility run. |
-| [Root environment setup](media/ENVIRONMENT_SETUP.md) | Root `.venv`, installed locked dependencies, frontend separation and usage instructions. |
+| [The FAST pipelines](fast-pipelines.md) | The three pipelines (FAST channels, Predict, Trends): blocks, data, settings, prompts and commands. |
 | [ROIzor Studio — End-to-End UI Reference](ROIZOR_STUDIO_UI.md) | Current frontend screens, navigation, blocks, interactions, state, mock behavior, and backend integration points. |
 | [Gradient process and judging reference](GRADIENT_PROCESS_REFERENCE.md) | The user's supplied Generator/System/Eval process, deliverables, self-checklist, and judging description. |
 | [Statement 7 — Media PDF](references/Statement_7_Media.pdf) | Original statement supplied by the user, copied without modification. Consult the PDF for its specific cases, exact counts, research comparisons, and pass test. |

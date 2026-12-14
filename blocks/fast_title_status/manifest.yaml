@@ -1,0 +1,78 @@
+name: fast_title_status
+version: 1.0.0
+description: 'The ladder: a title that performs poorly is paused, tried again, and retired if still poor.'
+use_when:
+- Poorly performing titles should rest before the week is planned.
+not_for:
+- Planning a week.
+inputs:
+- name: workspace
+  type: str
+  description: The run's workspace from the block before (empty for the first block).
+outputs:
+- name: workspace
+  type: str
+  description: The run's workspace folder.
+- name: channels
+  type: list[str]
+  description: The channels of the chosen language.
+- name: summary
+  type: str
+- name: files
+  type: list[str]
+  description: The files this stage wrote or kept in out/.
+data_needed:
+- the run's in/ folder (a dataset copy)
+writes:
+- the run's out/ folder
+needs_approval: false
+settings:
+  channel_language:
+    default: ta
+    description: The channels of this language are planned (ta Tamil, te Telugu, ml Malayalam, kn Kannada).
+    type: choice
+    group: scope
+    choices:
+    - ta
+    - te
+    - ml
+    - kn
+  poor_share:
+    default: 0.4
+    description: A title is poor when its airings got less than this share of the viewing hours expected.
+    type: float
+    group: ladder
+    min: 0.05
+    max: 1
+  poor_min_airings:
+    default: 3
+    description: Airings judged together, and needed before a title can be called poor.
+    type: int
+    group: ladder
+    min: 1
+    max: 10
+  pause_weeks:
+    default: 3
+    description: Weeks a poor title rests before another try.
+    type: int
+    group: ladder
+    min: 1
+    max: 12
+    unit: weeks
+  strikes_to_retire:
+    default: 2
+    description: Poor results after which a title is retired for good.
+    type: int
+    group: ladder
+    min: 1
+    max: 5
+  expected_model:
+    default: ml
+    description: 'How expected viewing hours are found: ml (a regression on the history) or median.'
+    type: choice
+    group: ladder
+    choices:
+    - ml
+    - median
+use_case_types:
+- decision_intelligence
