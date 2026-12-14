@@ -16,6 +16,7 @@ from pathlib import Path
 from pydantic import BaseModel
 
 from contract.agent import Tool
+from contract.graph import Graph, GraphFile
 from scout.mcp import McpClient, McpConfig
 from scout.spend import ApifyGuard
 from scout.tools import TOOL_NAMES, build_tools
@@ -96,3 +97,38 @@ def build_toolbox(
             mcp.close()
 
     return {**{n: tools[n] for n in names}, **extra}, close
+
+
+class RuntimeGraph(Graph):
+    """A Graph that also carries the runner's tools, apart from its own.
+
+    as_tools() stays the contract's graph_* tools only, so an agent handed the graph's tools never
+    gains web access by accident. A block that needs the runner's tools (it sets
+    `uses_runtime_tools = True`) reads them from runtime_tools(); the runner gives this carrier only
+    to such blocks.
+    """
+
+    def __init__(
+        self, data: GraphFile, *, tools: dict[str, Tool] | None = None
+    ) -> None:
+        super().__init__(data)
+        self._runtime_tools: dict[str, Tool] = {}
+        self.set_tools(tools or {})
+
+    def set_tools(self, tools: dict[str, Tool]) -> None:
+        reserved = {tool.name for tool in super().as_tools()}
+        if reserved.intersection(tools):
+            raise ValueError("runtime tools cannot replace graph tools")
+        if any(name != tool.name for name, tool in tools.items()):
+            raise ValueError("runtime tool keys must match their names")
+        self._runtime_tools = dict(tools)
+
+    def runtime_tools(self) -> dict[str, Tool]:
+        """The tools the runner built from the use case's `tools:` list."""
+        return dict(self._runtime_tools)
+
+
+def runtime_tools(graph: Graph | None) -> dict[str, Tool]:
+    """The runner's tools carried by a block's ctx.graph, or none."""
+    get = getattr(graph, "runtime_tools", None)
+    return get() if callable(get) else {}

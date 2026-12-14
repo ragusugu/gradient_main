@@ -2,7 +2,7 @@
 
 No network, no files, no environment here. Everything outside reaches this module through three
 callables, so the same code runs from the CSV job (scout/trends.py) and from the collect_web_trends
-block (through ctx.tools):
+block (through usecase.tools.runtime_tools(ctx.graph)):
 
     get(url)            -> (status, body)   Wikimedia APIs and news feeds, behind the safe web layer
     trendzeist(tool, a) -> text              Google Trends / News through the Trendzeist MCP server

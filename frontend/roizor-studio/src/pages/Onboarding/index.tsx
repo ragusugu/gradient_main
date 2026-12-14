@@ -21,7 +21,6 @@ import { Select } from "@/components/ui/select";
 import { Separator } from "@/components/ui/separator";
 import { TextArea } from "@/components/ui/text-area";
 import { Tooltip } from "@/components/ui/tooltip";
-import { AssistantPanel, type AssistantEngine, type Message } from "@/components/studio/AssistantPanel";
 import { Icon } from "@/components/studio/Icon";
 import { FieldHead, SpecField } from "@/components/studio/SpecFields";
 import { IconRail } from "@/components/studio/IconRail";
@@ -32,10 +31,13 @@ import { ArrowRightIcon, CalendarIcon, CircleCheckIcon, CircleDashedIcon, Circle
 import { countStates, draftFromText, fieldsFor, groupFields, resolvedValues, starterGraph, statusOf, suggestedSubjects, titleFrom, valueOf } from "@/lib/intake";
 import { navigate } from "@/lib/router";
 import { useRailOpen } from "@/lib/rail";
-import { answerSetup, exampleDescription, setupSuggestions, type SetupAction } from "@/lib/setupAssistant";
 import { useMedia } from "@/lib/useMedia";
 import { mediaApi, type MediaObject } from "@/lib/mediaApi";
 import { useSession } from "@/lib/session";
+import { ScopedAssistantPanel } from "@/components/studio/ScopedAssistantPanel";
+import { draftPreview } from "@/lib/useRagAssistant";
+import type { AssistantEngine } from "@/components/studio/AssistantPanel";
+import { answerSetup, exampleDescription, setupSuggestions, type SetupAction } from "@/lib/setupAssistant";
 import { emptyIntake, setIntake, startUseCase, useUseCase, type Intake, type Spec } from "@/lib/spec";
 
 /** The sample use case: the weekly gross margin report, already composed */
@@ -375,9 +377,8 @@ export default function OnboardingPage() {
   /** Narrow (or zoomed in), the Assistant opens over the page, and the rail starts closed (icons only) */
   const narrow = useMedia("(max-width: 1100px)");
   const [railOpen, toggleRail] = useRailOpen(!narrow);
-  /** Open from the start when there's room for it beside the steps */
   const [assistantOpen, setAssistantOpen] = useState(() => window.matchMedia("(min-width: 1280px)").matches);
-  const [chat, setChat] = useState<Message<SetupAction>[]>([]);
+  /** Open from the start when there's room for it beside the steps */
 
   const go = (step: 1 | 2) => setIntake((i) => (i ? { ...i, step } : i));
   const finish = () => {
@@ -406,49 +407,8 @@ export default function OnboardingPage() {
     });
     navigate("/");
   };
-  const openSample = () => {
-    startUseCase(sampleSpec());
-    navigate("/");
-  };
-
   const counts = kind ? countStates(kind, intake.values, intake.touched, area) : null;
   const neededCount = (counts?.needed ?? 0) + (area ? 0 : 1);
-
-  /** Applies what the person picked from an answer */
-  const applySetup = (a: SetupAction): boolean => {
-    switch (a.type) {
-      case "kind":
-        setIntake((i) => (i ? { ...i, kind: a.kind } : i));
-        return true;
-      case "draft":
-        if (a.mode === "fill" && kind) fillFrom(a.text, kind, !!area);
-        else startDraft(a.text);
-        return true;
-      case "area":
-        setIntake((i) => (i ? { ...i, area: a.area } : i));
-        return true;
-      case "field":
-        setIntake((i) => (i ? { ...i, values: { ...i.values, [a.key]: a.value }, touched: [...new Set([...i.touched, a.key])] } : i));
-        return true;
-      case "accept": {
-        if (!kind) return false;
-        const keys = kind.fields.filter((f) => statusOf(f, intake.values, intake.touched, area) === "proposed").map((f) => f.key);
-        setIntake((i) => (i ? { ...i, values: { ...i.values, ...Object.fromEntries(kind.fields.filter((f) => keys.includes(f.key)).map((f) => [f.key, valueOf(f, i.values, area)])) }, touched: [...new Set([...i.touched, ...keys])] } : i));
-        return true;
-      }
-      case "step":
-        if (a.step === 2 && !kind) return false;
-        go(a.step);
-        return true;
-      case "finish":
-        if (!kind || !area) return false;
-        finish();
-        return true;
-      case "sample":
-        openSample();
-        return true;
-    }
-  };
 
   const engine: AssistantEngine<SetupAction> = {
     answer: (q) => answerSetup(q, intake),
@@ -468,7 +428,12 @@ export default function OnboardingPage() {
   };
   const assistant = assistantOpen && (
     <aside className={narrow ? "surface onb__assistant studio__overlay" : "surface onb__assistant"} aria-label="Assistant">
-      <AssistantPanel engine={engine} messages={chat} onMessages={setChat} onAction={applySetup} onClose={() => setAssistantOpen(false)} />
+      <ScopedAssistantPanel
+        base={engine}
+        selection={{ business_area_id: intake.area ?? "product", screen: "setup" }}
+        preview={draftPreview("New use case", null, { ...intake.values, kind: intake.kind, description: intake.described })}
+        onClose={() => setAssistantOpen(false)}
+      />
     </aside>
   );
 
@@ -486,7 +451,7 @@ export default function OnboardingPage() {
         <span />
         <div className="app-header__end">
           <Tooltip content={assistantOpen ? "Close the assistant" : "Assistant"} side="bottom" delay={400}>
-            <IconButton variant="ghost" icon={SparklesIcon} label="Assistant" aria-expanded={assistantOpen} pressed={assistantOpen} onClick={() => setAssistantOpen((o) => !o)} />
+            <IconButton variant="ghost" icon={SparklesIcon} label="Assistant" aria-expanded={assistantOpen} pressed={assistantOpen} onClick={() => setAssistantOpen((open) => !open)} />
           </Tooltip>
           {spec && (
             <Button variant="ghost" size="sm" iconRight={<Icon icon={ArrowRightIcon} />} onClick={() => navigate("/")}>

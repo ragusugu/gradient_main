@@ -76,7 +76,8 @@ const has = (q: string, re: RegExp) => re.test(q);
 /** Reads a description into a kind, a business area and field values. Whatever it can't tell stays for you */
 export function draftFromText(text: string): { kind: KindId; area: string | null; values: Record<string, IntakeValue>; found: string[] } {
   const q = text.toLowerCase();
-  const kind: KindId = has(q, /\b(optimi[sz]e|tune|tuning|towards? (a |the )?target|lift|maximi[sz]e|minimi[sz]e)\b/)
+  const media = /\b(?:media\s+(?:and|&)\s+entertainment|fast[ -]channels?|fast[ -]scheduling)\b/.test(q);
+  const kind: KindId = media ? "decision" : has(q, /\b(optimi[sz]e|tune|tuning|towards? (a |the )?target|lift|maximi[sz]e|minimi[sz]e)\b/)
     ? "process-optimization"
     : has(q, /\b(automatically|re-?order|execute|update the|apply the|set the price|unattended)\b/)
       ? "process-automation"
@@ -84,6 +85,7 @@ export function draftFromText(text: string): { kind: KindId; area: string | null
         ? "decision"
         : "analytics";
   const area =
+    (media && "media") ||
     (has(q, /\b(campaign|roas|cac|ad spend|marketing|email|open rate|bounce|traffic|loyalty|social|promo)/) && "marketing") ||
     (has(q, /\b(stock|sell-?through|cover|transfer|markdown|merchandis|assortment)/) && "merchandising") ||
     (has(q, /\b(margin|p&l|finance|revenue|payment|budget variance)/) && "finance") ||

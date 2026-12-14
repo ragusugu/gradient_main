@@ -100,6 +100,14 @@ export function TrendsReport() {
   const top = themes[0];
   const shownThemes = allThemes ? themes : themes.slice(0, THEMES_SHOWN);
 
+  if (out.rows === 0)
+    return (
+      <div className="mrep-empty">
+        <h2>No trend records</h2>
+        <p>{out.path} contains no rows. Check the saved collection in data/out/live and the selected regions and sources, then run Trends again.</p>
+      </div>
+    );
+
   return (
     <div className="fr" ref={reportRef}>
       <header className="fr-head">

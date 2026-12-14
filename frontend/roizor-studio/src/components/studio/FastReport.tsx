@@ -75,7 +75,7 @@ type Theme = {
 type Airing = Record<string, string>;
 type Detail = {
   plan: { accepted: { theme: string; on_air_hours: number; share_percent: number }[]; skipped: { theme: string; reason: string }[]; open_slot_percent: number; min_share_percent?: number; break_rule?: { name: string } } | null;
-  week: { weekend_peak_films: { date: string; title_id: string | null; title: string | null; theme: string | null; starts: string | null }[]; days: { day: number; date: string; source: string; ok: boolean }[]; week_check: { ok: boolean; share_percent: Record<string, number> } } | null;
+  week: { weekend_peak_films: { date: string; title_id: string | null; title: string | null; theme: string | null; starts: string | null }[]; days: { day: number; date: string; source: string; ok: boolean }[]; week_check: { ok: boolean; errors?: string[]; share_percent: Record<string, number> } } | null;
   slots: { movies: { all: { best_slot: string } }; episodes: { all: { best_slot: string } } } | null;
   ads: { by_daypart: Record<string, { ads: number; gold: number; silver: number; bronze: number; revenue: number }>; tiers: Record<string, number>; ads: number; promos: number; revenue_usd_dummy: number } | null;
 };
@@ -168,6 +168,7 @@ export function FastReport({ preferred = "" }: { preferred?: string }) {
   const kn = useGet<Overview>(`/fast/${WS}/overview?language=kn`);
   const overviews: Record<string, Overview | null> = { ta: ta.data, te: te.data, ml: ml.data, kn: kn.data };
   const overview = overviews[language];
+  const errors: Record<string, string> = { ta: ta.error, te: te.error, ml: ml.error, kn: kn.error };
   const hasData = (code: string) => !!overviews[code]?.channels.some((c) => c.planned_themes.length > 0);
 
   const themes = useGet<Theme[]>(`/fast/${WS}/themes?language=${language}`);
@@ -280,7 +281,7 @@ export function FastReport({ preferred = "" }: { preferred?: string }) {
           {languages.map((l) => (
             <button key={l.code} type="button" role="tab" aria-selected={l.code === language} className="fr-lang" data-empty={!hasData(l.code) || undefined} onClick={() => setLanguage(l.code)}>
               <span>{l.name}</span>
-              <small>{hasData(l.code) ? `${overviews[l.code]?.channels.length ?? 0} channels` : "No data"}</small>
+              <small>{errors[l.code] ? "Unavailable" : !overviews[l.code] ? "Loading…" : hasData(l.code) ? `${overviews[l.code]?.channels.length ?? 0} channels` : "No data"}</small>
             </button>
           ))}
         </div></div>
@@ -292,7 +293,7 @@ export function FastReport({ preferred = "" }: { preferred?: string }) {
         )}
       </div>
 
-      {!hasData(language) && overview ? (
+      {errors[language] ? <p role="alert">{errors[language]}</p> : !hasData(language) && overview ? (
         <div className="fr-empty">
           <Icon icon={ClapperboardIcon} size={22} />
           <h2>No {langName} data yet</h2>

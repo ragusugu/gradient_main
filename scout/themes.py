@@ -42,9 +42,10 @@ from typing import Any
 from pydantic import BaseModel, Field
 
 from contract.agent import Agent, Tool
-from contract.model import Model, ModelError, make_model
+from contract.model import Model, ModelError
 from scout.english import is_latin
 from scout.search_score import parse_traffic
+from usecase.model_adapters import make_model
 
 REGIONS = {
     "Tamil Nadu": "IN-TN", "Telangana": "IN-TG", "Andhra Pradesh": "IN-AP", "Karnataka": "IN-KA", "Kerala": "IN-KL",

@@ -7,6 +7,21 @@ __pycache__/
 # The saved collection of the Trends finder and the Trends pipeline's file are generated
 data/out/live/
 data/out/trends.csv
+# Legacy flat sample generator output. Keep Studio's in/, out/ and predict/ visible.
+/data/out/_key/
+/data/out/contracts/
+/data/out/meta.json
+/data/out/ad_demand_weekly.csv
+/data/out/contracts.csv
+/data/out/costs.csv
+/data/out/events.csv
+/data/out/rights_queue.csv
+/data/out/territories.csv
+/data/out/title_contracts.csv
+/data/out/titles.csv
+/data/out/topics.csv
+/data/out/trends_weekly.csv
+/data/out/viewing_monthly.csv
 runs/
 outbox/
 research/results.json
@@ -14,11 +29,15 @@ research/scorecard.md
 research/testset/disagreements.md
 .DS_Store
 
+# Local Azure deployment artifacts and environment-specific configuration.
+.azure/
+
 # Local browser automation output and documentation audit scratch files.
 .playwright-cli/
 tmp/
 .local-tests/
 output/playwright/
+/output/review-tests-*/
 
 frontend/roizor-studio/node_modules/
 frontend/roizor-studio/dist/

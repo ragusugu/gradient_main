@@ -27,7 +27,7 @@ import { displayTitle } from "@/lib/blockInfo";
 import { KindTile } from "./StepNode";
 
 /** A side panel's header: the thing's icon on a tile, its name and a quiet line, then actions */
-export function PanelHead({ icon, tile, title, subtitle, actions }: { icon: IconData; tile?: ReactNode; title: string; subtitle?: ReactNode; actions?: ReactNode }) {
+export function PanelHead({ icon, tile, title, titleBadge, subtitle, actions }: { icon: IconData; tile?: ReactNode; title: string; titleBadge?: ReactNode; subtitle?: ReactNode; actions?: ReactNode }) {
   return (
     <header className="phead">
 {tile ?? (
@@ -36,7 +36,7 @@ export function PanelHead({ icon, tile, title, subtitle, actions }: { icon: Icon
         </span>
       )}
       <div className="phead__text">
-        <h2 className="panel__title" title={title}>{title}</h2>
+        <div className="phead__title-row"><h2 className="panel__title" title={title}>{title}</h2>{titleBadge}</div>
         {subtitle && <p className="muted small phead__sub">{subtitle}</p>}
       </div>
       {actions && <div className="toolbar__group toolbar__group--tight">{actions}</div>}

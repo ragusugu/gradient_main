@@ -17,7 +17,7 @@ from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any, Literal
 
-from contract.model import Model, make_model
+from contract.model import Model
 from contract.scoring import (
     AnswerKey,
     Results,
@@ -30,6 +30,7 @@ from contract.scoring import (
     load_results,
     precision_recall,
 )
+from usecase.model_adapters import make_model
 from usecase.run import ROOT, run_usecase
 
 HERE = Path(__file__).resolve().parent

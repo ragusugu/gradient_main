@@ -929,7 +929,7 @@ function TemplatesMenu({ onPick, catalog = templates }: { onPick: (t: Template) 
           <div className="templates__head">
             <span className="templates__title">Start from a template</span>
             <span className="templates__note">
-              It replaces the canvas. <kbd className="kbd">⌘Z</kbd> brings yours back.
+              It selects the template's business context and replaces the canvas. <kbd className="kbd">⌘Z</kbd> brings yours back.
             </span>
           </div>
           {groups.map((g) => (

@@ -6,6 +6,10 @@ This folder preserves the product and project details supplied by the user, alon
 
 | Document | Purpose |
 | --- | --- |
+| [RAG Assistant implementation plan](media/MEDIA_ASSISTANT_RAG_IMPLEMENTATION_PLAN.md) | Separate scoped assistant/indexer; Blob content, Foundry-preferred deduplicated embeddings with quota findings, PostgreSQL vectors, advanced RAG/filtering, dynamic knowledge, contextual questions, and English-only output. |
+| [Assistant backend implementation and validation](media/MEDIA_ASSISTANT_BACKEND_STATUS.md) | Implemented APIs, explicit Foundry chat profiles and embeddings, private Blob and vector schema, local operation, test/live evidence, and remaining release gates. |
+| [Foundry DeepSeek switch and comparison](media/MEDIA_ASSISTANT_DEEPSEEK_COMPARISON.md) | Current DeepSeek configuration, six-request live allowance, measured speed, saved-data/citation checks, corrected knowledge/routing findings and the validation-limited case. |
+| [Assistant plan task-requirements review](media/MEDIA_ASSISTANT_TASK_REQUIREMENTS_REVIEW.md) | Complete Handbook/Statement 7 requirement checklist with PDF pages, assistant-plan compatibility findings, exact Media pass criteria, research, engineering gates, and hand-in deliverables. |
 | [Canonical organiser Media schema](references/Statement_7_Media_SCHEMA.md) | Newly supplied version-1 shared layout, copied byte-for-byte; authoritative after the statement. |
 | [Ready-made schema guidance](references/GRADIENT_SCHEMA_GUIDANCE.md) | Organiser defaults, allowed alternatives, freeze/version rules, and current verify-only scope. |
 | [The FAST pipelines](fast-pipelines.md) | The three pipelines (FAST channels, Predict, Trends): blocks, data, settings, prompts and commands. |
