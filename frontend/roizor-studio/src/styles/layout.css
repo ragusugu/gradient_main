@@ -271,10 +271,11 @@ h1, h2, h3, h4 { margin: 0; }
 /* Run order: a vertical stepper – numbered dots joined by a line, the name and its state beside each */
 .flow-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
 .flow-row { position: relative; }
-.flow-row:not(:last-child)::before { content: ""; position: absolute; left: 15px; top: 32px; bottom: -6px; width: 2px; border-radius: 1px; background: var(--page-line); }
+.flow-row:not(:last-child)::before { content: ""; position: absolute; z-index: 0; left: 15px; top: 30px; bottom: -6px; width: 2px; border-radius: 1px; background: var(--page-dot); }
+.flow-row[data-state="ready"]:not(:last-child)::before { background: color-mix(in srgb, var(--chip-ok-fg) 35%, var(--page-line)); }
 .flow-row__label {
-  all: unset; box-sizing: border-box; display: grid; grid-template-columns: 24px minmax(0, 1fr); align-items: start; gap: 10px;
-  width: 100%; padding: 6px 8px 6px 4px; border-radius: 8px; cursor: pointer;
+  all: unset; box-sizing: border-box; display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; align-items: center; gap: 10px;
+  width: 100%; padding: 5px 10px 5px 4px; border-radius: 8px; cursor: pointer;
 }
 .flow-row__label:hover { background: var(--details-bg); }
 .flow-row__label:focus-visible { outline: 2px solid var(--page-focus); outline-offset: 0; }
@@ -286,8 +287,10 @@ h1, h2, h3, h4 { margin: 0; }
 .flow-row[data-state="ready"] .flow-row__n { background: var(--chip-ok-bg); color: var(--chip-ok-fg); box-shadow: inset 0 0 0 1.5px var(--chip-ok-fg); }
 .flow-row[data-state="needs"] .flow-row__n { background: var(--chip-gold-bg); color: var(--chip-gold-fg); box-shadow: inset 0 0 0 1.5px var(--chip-gold-fg); }
 .flow-row[data-current] .flow-row__n { background: var(--stepper-current-bg); color: #ffffff; box-shadow: none; }
-.flow-row__text { display: grid; gap: 1px; min-width: 0; padding-top: 2px; }
-.flow-row__title { font-size: 14.5px; line-height: 21px; font-weight: 500; color: var(--page-ink); overflow-wrap: anywhere; }
+.flow-row__text { display: grid; gap: 1px; min-width: 0; }
+.flow-row__ok { display: inline-flex; color: var(--chip-ok-fg); opacity: 0.8; }
+.flow-list { gap: 4px; }
+.flow-row__title { font-size: 14px; line-height: 20px; font-weight: 500; color: var(--page-ink); overflow-wrap: anywhere; }
 .flow-row[data-current] .flow-row__title { font-weight: 600; color: var(--brand-select); }
 .flow-row__state { font-size: 13px; line-height: 17px; color: var(--page-muted); }
 .flow-row[data-state="needs"] .flow-row__state { color: var(--chip-gold-fg); }
@@ -685,7 +688,7 @@ h1, h2, h3, h4 { margin: 0; }
 
 /* Step 1: the featured Ready card, a divider, then the new-use-case card and Describe it side by side.
    Every card is the action itself: it lifts on hover and its arrow slides, so it reads as clickable */
-.onb-start { display: grid; gap: 20px; }
+.onb-start { display: grid; gap: 28px; }
 .onb-start__new { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; align-items: stretch; }
 
 .onb-hero, .onb-card {
@@ -755,6 +758,110 @@ h1, h2, h3, h4 { margin: 0; }
 /* Dividing the featured card from the rest */
 .onb-divider { display: flex; align-items: center; gap: 14px; margin: 8px 0 0 !important; font-size: 13px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--page-muted); }
 .onb-divider::before, .onb-divider::after { content: ""; flex: 1; height: 1px; background: var(--page-line); }
+
+/* Step 1: the ready pipelines, cards of one style on a two-column grid: header (icon, title), one line, chips, and
+   a footer with the last run and a visible Open button. FAST channels is the highlighted card.
+   Narrow, the grid is one column */
+.onb-sec { display: grid; gap: 14px; }
+.onb-sec + .onb-sec { margin-top: 8px; }
+.onb-sec__title { margin: 0; font-size: 12.5px; line-height: 18px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--page-muted); }
+.onb-sec__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; align-items: stretch; }
+@container (max-width: 640px) { .onb-sec__grid { grid-template-columns: minmax(0, 1fr); } }
+
+.onb-pc {
+  position: relative; min-width: 0; cursor: pointer;
+  display: flex; flex-direction: column; gap: 14px; padding: 24px 24px 18px;
+  border: 1px solid var(--page-line); border-radius: 16px; background: var(--page-surface);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.04);
+  transition: border-color 140ms ease, box-shadow 180ms ease, transform 180ms ease;
+}
+.onb-pc:hover { border-color: color-mix(in srgb, var(--brand-select) 45%, var(--page-line)); transform: translateY(-2px); box-shadow: 0 12px 28px -16px rgb(0 0 0 / 0.28); }
+/* Keyboard: the card shows the focus of its Open button */
+.onb-pc:has(:focus-visible) { outline: 2px solid var(--page-focus); outline-offset: 3px; }
+/* Each card sizes its own footer: narrow, the run count goes (it stays in the tooltip) */
+.onb-pc { container-type: inline-size; container-name: onb-pc; }
+@container onb-pc (max-width: 290px) { .onb-pc__runs { display: none; } }
+.onb-pc__head { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.onb-pc__icon { display: inline-grid; place-items: center; flex: none; width: 38px; height: 38px; border-radius: 10px; background: var(--chip-ai-bg); color: var(--brand-select); }
+.onb-pc__title { margin: 0; font-size: 16px; line-height: 22px; font-weight: 600; letter-spacing: -0.005em; color: var(--page-ink); }
+/* Two lines on a wide card; it wraps rather than cutting the text off when the card is narrow. The cards in a
+   row keep one height, and their footers line up at the bottom */
+.onb-pc__line { margin: 0; font-size: 14px; line-height: 20px; min-height: 40px; color: var(--page-muted); text-wrap: pretty; }
+
+.onb-pc__chips { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 4px; }
+.onb-pc__chips-label { font-size: 12.5px; color: var(--page-muted); margin-right: 2px; }
+.onb-pc__chip {
+  display: inline-flex; align-items: center; gap: 5px; height: 24px; padding: 0 8px; border-radius: 999px; white-space: nowrap;
+  font-size: 12.5px; font-weight: 600; color: var(--brand-select); background: var(--chip-ai-bg); border: 1px solid transparent;
+  transition: background 140ms ease, color 140ms ease, border-color 140ms ease;
+}
+.onb-pc__chip--plain { color: var(--page-ink); background: var(--page-surface); border-color: var(--page-line); font-weight: 500; }
+.onb-pc__chip--plain svg { color: var(--brand-select); }
+.onb-pc__chip--plain[data-lit] { border-color: var(--brand-select); color: var(--brand-select); background: var(--chip-ai-bg); }
+.onb-pc__chip--plain[data-lit] svg { color: var(--brand-select); }
+
+/* Footer: the last run on the left, the Open button on the right */
+.onb-pc__foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: auto; padding-top: 16px; border-top: 1px solid var(--page-line); }
+.onb-pc__run { display: inline-flex; align-items: center; gap: 6px; min-width: 0; font-size: 13px; line-height: 18px; color: var(--page-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.onb-pc__foot > .ui-button { flex: none; }
+.onb-pc__run strong { font-weight: 600; color: var(--page-ink); }
+.onb-pc__run svg { flex: none; }
+.onb-pc__runs { color: var(--page-muted); }
+[data-tone="good"] > svg:first-child { color: var(--aui-green, #17723f); }
+[data-tone="bad"] > svg:first-child { color: #c4320a; }
+[data-tone="busy"] > svg:first-child { color: var(--brand-select); }
+.onb-pc__run--loading { width: 150px; height: 12px; border-radius: 6px; background: var(--page-line); animation: onb-pulse 1.2s ease-in-out infinite; }
+@keyframes onb-pulse { 50% { opacity: 0.45; } }
+
+/* The content sits above the main card's corner circles */
+.onb-pc { overflow: hidden; isolation: isolate; }
+.onb-pc > * { position: relative; z-index: 1; }
+
+/* The feeding cards: a soft gradient icon tile, and a brand edge on hover */
+.onb-pc:not(.onb-pc--main) .onb-pc__icon {
+  background: linear-gradient(135deg, color-mix(in srgb, var(--brand-select) 16%, var(--page-surface)), color-mix(in srgb, var(--brand-select) 6%, var(--page-surface)));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--brand-select) 14%, transparent);
+}
+.onb-pc:not(.onb-pc--main):hover { border-color: color-mix(in srgb, var(--brand-select) 55%, var(--page-line)); box-shadow: 0 0 0 3px color-mix(in srgb, var(--brand-select) 7%, transparent), 0 12px 28px -16px rgb(0 0 0 / 0.25); }
+.onb-pc:not(.onb-pc--main) .onb-pc__chip--plain { color: var(--brand-select); border-color: color-mix(in srgb, var(--brand-select) 25%, var(--page-line)); }
+
+/* The main card, highlighted: a light brand gradient, two corner circles, a brand edge and ring */
+.onb-pc--main {
+  border: 1px solid color-mix(in srgb, var(--brand-select) 28%, var(--page-line));
+  background: linear-gradient(135deg, color-mix(in srgb, var(--brand-select) 13%, var(--page-surface)) 0%, color-mix(in srgb, var(--brand-select) 5%, var(--page-surface)) 55%, var(--page-surface) 100%);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--brand-select) 4%, transparent), 0 12px 28px -16px color-mix(in srgb, var(--brand-select) 35%, transparent);
+}
+.onb-pc--main:hover { border-color: color-mix(in srgb, var(--brand-select) 50%, var(--page-line)); box-shadow: 0 0 0 4px color-mix(in srgb, var(--brand-select) 7%, transparent), 0 18px 36px -16px color-mix(in srgb, var(--brand-select) 55%, transparent); }
+/* Two still circles of different sizes, each centred on a corner of the card (so a quarter shows): a large one on
+   the top-right corner, a small one on the bottom-left corner */
+.onb-pc--main::before, .onb-pc--main::after { content: ""; position: absolute; z-index: 0; border-radius: 50%; pointer-events: none; background: var(--brand-select); }
+.onb-pc--main::before { width: 170px; height: 170px; top: -85px; right: -85px; opacity: 0.06; }
+.onb-pc--main::after { width: 110px; height: 110px; left: -55px; bottom: -55px; opacity: 0.05; }
+.onb-pc--main .onb-pc__icon { background: var(--brand-select); color: var(--page-surface); box-shadow: 0 6px 14px -6px color-mix(in srgb, var(--brand-select) 70%, transparent); }
+.onb-pc--main .onb-pc__title { font-size: 17px; }
+.onb-pc--main .onb-pc__chip--plain { background: color-mix(in srgb, var(--page-surface) 80%, transparent); backdrop-filter: blur(4px); }
+.onb-pc--main .onb-pc__foot { border-top-color: color-mix(in srgb, var(--brand-select) 20%, var(--page-line)); }
+
+/* The other cards' Open button: brand outline, filled on hover */
+.onb-pc:not(.onb-pc--main) .onb-pc__foot > .ui-button {
+  background: transparent; border-color: var(--brand-select); color: var(--brand-select); box-shadow: none;
+}
+.onb-pc:not(.onb-pc--main) .onb-pc__foot > .ui-button:hover:not(:disabled),
+.onb-pc:not(.onb-pc--main):hover .onb-pc__foot > .ui-button {
+  background: var(--brand-select); color: var(--page-surface);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .onb-pc, .onb-pc__chip { transition: none; }
+  .onb-pc:hover { transform: none; }
+  .onb-pc__run--loading { animation: none; }
+}
+
+/* Describe it, full width under the pipelines: the head is one row */
+.onb-start .onb-describe--wide { gap: 12px; }
+.onb-start .onb-describe--wide .onb-describe__head { display: flex; align-items: center; gap: 12px; }
+.onb-start .onb-describe--wide .onb-describe__head .onb-tile { margin: 0; }
+.onb-start .onb-describe--wide .onb-describe__head > span:last-child { display: grid; gap: 2px; }
 
 @media (prefers-reduced-motion: reduce) {
   .onb-hero, .onb-card, .onb-hero__cta svg, .onb-card__cta svg { transition: none; }
@@ -1225,15 +1332,44 @@ h1, h2, h3, h4 { margin: 0; }
 :root .ui-pop__desc { font-size: 13px; line-height: 18px; }
 :root .ui-crd__title { font-size: 15px; line-height: 21px; }
 :root .ui-crd__desc { font-size: 13.5px; line-height: 20px; }
-.palette-group__reads { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; margin: 0 0 8px; } .palette-group__reads .palette-group__tables { margin: 0; }
+/* A subject area's head on a soft well, set apart from its block list: the name, then the tables it reads */
+.palette-group__head {
+  display: grid; gap: 10px; margin: 4px 0 16px; padding: 12px;
+  border: 1px solid var(--page-line); border-radius: 12px;
+  background: color-mix(in srgb, var(--brand-select) 4%, var(--page-bg));
+}
+.palette-group__name { display: flex; align-items: center; gap: 8px; margin: 0; min-width: 0; }
+.palette-group__icon { display: inline-grid; place-items: center; flex: none; width: 26px; height: 26px; border-radius: 8px; background: var(--chip-ai-bg); color: var(--brand-select); }
+.palette-group__label { font-size: 14px; line-height: 20px; font-weight: 600; color: var(--page-ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.palette-group__reads { display: grid; gap: 6px; padding-top: 10px; border-top: 1px solid var(--page-line); }
+.palette-group__reads-label { font-size: 11.5px; line-height: 15px; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; color: var(--page-muted); }
+.palette-group__reads .palette-group__tables { margin: 0; }
+.palette-group__head .palette-group__tables > li { background: var(--page-surface); }
+/* The list's own label: "Blocks 9 · Drag onto the canvas" */
+.palette-group__sub { display: flex; align-items: center; gap: 6px; white-space: nowrap; margin: 0 2px 8px; font-size: 11.5px; line-height: 16px; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; color: var(--page-muted); }
+.palette-group__count { min-width: 18px; height: 18px; padding: 0 5px; display: inline-grid; place-items: center; border-radius: 999px; font-size: 11px; letter-spacing: 0; background: var(--page-bg); border: 1px solid var(--page-line); color: var(--page-ink); }
+/* Data and Outline tabs: the same parts as Blocks (a head on a soft well, a labelled list), with room between */
+.data-sec { display: grid; padding: 12px 12px 4px; }
+.data-sec + .data-sec { margin-top: 8px; padding-top: 16px; border-top: 1px solid var(--page-line); }
+.data-sec > .palette-group__head { margin-top: 0; }
+.data-sec__hint { margin: 0; font-size: 12.5px; line-height: 18px; color: var(--page-muted); }
+.kpi-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.kpi-row { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: start; gap: 10px; padding: 10px; border: 1px solid var(--page-line); border-radius: 10px; background: var(--page-surface); }
+.kpi-row__icon { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 8px; background: var(--chip-ai-bg); color: var(--brand-select); }
+.kpi-row__text { display: grid; gap: 1px; min-width: 0; }
+.kpi-row__name { font-size: 14px; line-height: 19px; font-weight: 600; color: var(--page-ink); }
+.kpi-row__from { font-size: 12.5px; line-height: 17px; color: var(--page-muted); }
+.kpi-row__id { margin-top: 3px; font-size: 11.5px; line-height: 16px; color: var(--mono-ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.outline-sec__head { display: grid; gap: 0; margin-bottom: 10px; }
+.outline-sec__head .palette-group__sub { margin-bottom: 8px; }
+.palette-group__drag { margin-left: auto; font-weight: 500; letter-spacing: 0; text-transform: none; font-size: 12px; }
 
-<<<<<<< HEAD
 /* ---------- Step card: status ribbon (top-right corner) and the inputs row ---------- */
 .step .ui-crd__card { overflow: hidden; }
 .step__ribbon {
-  position: absolute; top: 0; right: 0; z-index: 1; display: inline-flex; align-items: center; gap: 5px;
-  height: 22px; padding: 0 10px; font-size: 11px; font-weight: 600; letter-spacing: 0.02em; white-space: nowrap;
-  border-bottom-left-radius: 8px;
+  position: absolute; top: 0; right: 0; z-index: 1; display: inline-flex; align-items: center; gap: 4px;
+  height: 18px; padding: 0 8px; font-size: 10px; font-weight: 600; letter-spacing: 0.02em; white-space: nowrap;
+  border-bottom-left-radius: 7px;
   background: var(--rb-bg); color: var(--rb-ink); font-variant-numeric: tabular-nums;
 }
 .step__ribbon-icon { display: inline-flex; flex: none; }
@@ -1265,7 +1401,7 @@ h1, h2, h3, h4 { margin: 0; }
 :root .ui-button[data-variant="primary"] { box-shadow: inset 0 0 0 1px var(--ui-btn-ring), 0 1px 2px var(--ui-btn-dark-shadow); }
 /* Sparkline area: a soft fill under the line, like the trend chart's area */
 .report__spark .report__spark-area { stroke: none; fill: color-mix(in srgb, var(--report-line) 14%, transparent); }
-=======
+
 /* The Trends finder's setup (Data tab) and run payload */
 .setup__list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
 .setup__item { display: grid; gap: 3px; }
@@ -1291,4 +1427,7 @@ h1, h2, h3, h4 { margin: 0; }
 .tr__ok { color: var(--aui-green, #178a5c); }
 .tr__row--top { grid-template-columns: 34px minmax(0, 1.6fr) 64px minmax(0, 1.3fr) 66px 60px 70px minmax(0, 3.2fr); }
 .tr__row--search { grid-template-columns: 70px 34px minmax(0, 1.6fr) 70px minmax(0, 3fr) minmax(0, 1.4fr); }
->>>>>>> origin/main
+
+/* Tabs and segmented controls: the white pill alone marks the active option, so the purple focus ring is left off it
+   (the pill already shows where the arrow keys are) */
+:root .ui-seg__opt[data-active]:focus-visible { outline: none; }
