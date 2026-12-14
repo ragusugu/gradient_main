@@ -30,10 +30,11 @@ from pathlib import Path
 
 from pydantic import BaseModel
 
-from contract.model import Model, ModelError, make_model  # noqa: E402
+from contract.model import Model, ModelError  # noqa: E402
 from fastlib import calendar_themes  # noqa: E402
 from fastlib.prompt_loader import fill_prompt, load_prompt  # noqa: E402
 from fastlib.schedule_settings import load_settings  # noqa: E402
+from usecase.model_adapters import make_model  # noqa: E402
 
 HERE = Path(__file__).parent
 DATA = HERE.parent / "data" / "out"

@@ -33,12 +33,12 @@ from datetime import datetime, timedelta
 from pathlib import Path
 from typing import Any
 
-from contract.model import make_model
 from scout.apify_run import run_actor
 from scout.interest import Item, collect, pick_items
 from scout.logic import Patience, ToolError, trendzeist_call
 from scout.mcp import McpClient, McpConfig, McpError
 from scout.spend import ApifyGuard, SpendError
+from usecase.model_adapters import make_model
 
 COLUMNS = [
     "topic_id", "name", "region", "google", "google_name", "trending_rank", "trending_traffic", "youtube_views",

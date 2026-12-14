@@ -1,0 +1,639 @@
+{
+  "schema_version": "1.0",
+  "source": "frontend/roizor-studio/src/data/taxonomy.ts",
+  "source_hash": "c4c65a2fb673d1232724bc22057cdd3a9045a485a3c713a97a4258645e8b8c47",
+  "business_areas": [
+    {
+      "id": "media",
+      "name": "Media and Entertainment",
+      "approverRole": "Programming head",
+      "breakdowns": [
+        "territory",
+        "genre",
+        "launch week"
+      ],
+      "subjectAreas": [
+        {
+          "id": "media-trends",
+          "name": "Trends",
+          "goldTables": [
+            "trend_topics",
+            "trend_events",
+            "trend_videos",
+            "trend_interest",
+            "trend_snapshots"
+          ],
+          "kpis": [
+            "Trend uplift"
+          ],
+          "blocks": [
+            {
+              "id": "load_prompts",
+              "name": "Load the prompts",
+              "type": "read",
+              "description": "The agents' instructions (prompts/*.md), as one step: the texts go on to the blocks that ask an agent, and a run may use its own text."
+            },
+            {
+              "id": "trends_load_topics",
+              "name": "Load the topics",
+              "type": "read",
+              "description": "The topics the saved collection found, for the chosen regions."
+            },
+            {
+              "id": "trends_load_news",
+              "name": "Load the news",
+              "type": "read",
+              "description": "Articles that explain why a topic trends, and the events they belong to."
+            },
+            {
+              "id": "trends_load_searches",
+              "name": "Load the Google searches",
+              "type": "read",
+              "description": "How much each region searched each topic on Google."
+            },
+            {
+              "id": "trends_load_videos",
+              "name": "Load the YouTube videos",
+              "type": "read",
+              "description": "The videos the regions' topics bring up, with their views."
+            },
+            {
+              "id": "trends_load_trending",
+              "name": "Load the trending lists",
+              "type": "read",
+              "description": "Google's trending-now lines for each region."
+            },
+            {
+              "id": "trends_build_records",
+              "name": "Build the records",
+              "type": "aggregate",
+              "description": "One record for each thing searched, watched or read."
+            },
+            {
+              "id": "trends_tag_records",
+              "name": "Tag the records",
+              "type": "ai",
+              "description": "A model gives each record a theme, a film and names; saved answers and the avoid list apply."
+            },
+            {
+              "id": "trends_check_records",
+              "name": "Check the tags (agent)",
+              "type": "check",
+              "description": "An agent drops any theme or name the record's own text does not support."
+            },
+            {
+              "id": "trends_write",
+              "name": "Write trends.csv",
+              "type": "deliver",
+              "description": "The only file the pipeline writes."
+            }
+          ]
+        },
+        {
+          "id": "media-fast",
+          "name": "FAST channels",
+          "goldTables": [
+            "channels",
+            "telecast_history",
+            "trend_themes",
+            "events"
+          ],
+          "kpis": [
+            "Slot hours",
+            "Revenue"
+          ],
+          "blocks": [
+            {
+              "id": "load_prompts",
+              "name": "Load the prompts",
+              "type": "read",
+              "description": "The agents' instructions (prompts/*.md), as one step: the texts go on to the blocks that ask an agent, and a run may use its own text."
+            },
+            {
+              "id": "fast_filter_themes",
+              "name": "Filter the themes",
+              "type": "ai",
+              "description": "Trend themes and festival themes go through the code filter and then the agent filter."
+            },
+            {
+              "id": "fast_split_movies",
+              "name": "Split the movies",
+              "type": "aggregate",
+              "description": "Matches titles to the kept themes by genre, story words and people."
+            },
+            {
+              "id": "fast_time_slots",
+              "name": "Find the time slots",
+              "type": "aggregate",
+              "description": "Which part of the day films and episodes are watched most on each channel."
+            },
+            {
+              "id": "fast_rights_split",
+              "name": "Split by channel and rights",
+              "type": "check",
+              "description": "Which titles each channel may air, checked with the contract tool."
+            },
+            {
+              "id": "fast_title_status",
+              "name": "Pause poor titles",
+              "type": "check",
+              "description": "A title that performs poorly rests, is tried again, and is retired if still poor."
+            },
+            {
+              "id": "fast_schedule_pool",
+              "name": "Choose the themes",
+              "type": "aggregate",
+              "description": "The usable titles of each channel and the themes planned by the 20% rule."
+            },
+            {
+              "id": "fast_schedule_week",
+              "name": "Plan the week",
+              "type": "ai",
+              "description": "The agent plans each day; code checks every rule."
+            },
+            {
+              "id": "fast_ad_plan",
+              "name": "Plan the ads",
+              "type": "ai",
+              "description": "Ads, promos and the gold, silver and bronze mix of every break."
+            }
+          ]
+        },
+        {
+          "id": "media-predict",
+          "name": "Coming events",
+          "goldTables": [
+            "events",
+            "channels"
+          ],
+          "kpis": [
+            "Trend uplift"
+          ],
+          "blocks": [
+            {
+              "id": "load_prompts",
+              "name": "Load the prompts",
+              "type": "read",
+              "description": "The agents' instructions (prompts/*.md), as one step: the texts go on to the blocks that ask an agent, and a run may use its own text."
+            },
+            {
+              "id": "predict_find_events",
+              "name": "Find the coming events",
+              "type": "read",
+              "description": "The festivals, ceremonies and national days ahead for each channel's language and state."
+            },
+            {
+              "id": "predict_read_themes",
+              "name": "Read the channel themes",
+              "type": "read",
+              "description": "The themes each channel holds, with their hours, and which it plans."
+            },
+            {
+              "id": "predict_match_rules",
+              "name": "Match by the rules",
+              "type": "aggregate",
+              "description": "Which themes share words with each event (the checked baseline)."
+            },
+            {
+              "id": "predict_ask_agent",
+              "name": "Ask the agent",
+              "type": "ai",
+              "description": "The agent says which themes fit each event; code checks every answer."
+            },
+            {
+              "id": "predict_decide",
+              "name": "Decide the themes",
+              "type": "check",
+              "description": "The agent's checked answer, else the rule match, else none."
+            },
+            {
+              "id": "predict_write",
+              "name": "Write the results",
+              "type": "deliver",
+              "description": "One file for each channel in the run's folder."
+            }
+          ]
+        }
+      ],
+      "capability": "connected"
+    },
+    {
+      "id": "marketing",
+      "name": "Marketing",
+      "approverRole": "Marketing manager",
+      "breakdowns": [
+        "channel",
+        "campaign",
+        "week"
+      ],
+      "subjectAreas": [
+        {
+          "id": "campaign-performance",
+          "name": "Campaign performance",
+          "goldTables": [
+            "campaign_daily",
+            "ad_spend_daily"
+          ],
+          "kpis": [
+            "ROAS",
+            "CAC",
+            "Spend vs budget"
+          ],
+          "blocks": [
+            {
+              "id": "attribution-compare",
+              "name": "Attribution compare",
+              "type": "compare",
+              "description": "Credit across touchpoints"
+            },
+            {
+              "id": "spend-threshold",
+              "name": "Spend threshold guard",
+              "type": "check",
+              "description": "Stop when spend runs over budget"
+            },
+            {
+              "id": "budget-approval",
+              "name": "Budget approval",
+              "type": "approval",
+              "description": "A manager signs off on spend"
+            }
+          ]
+        },
+        {
+          "id": "channel-traffic",
+          "name": "Channel & traffic",
+          "goldTables": [
+            "traffic_daily",
+            "sessions"
+          ],
+          "kpis": [
+            "Bounce rate",
+            "Conversion by channel"
+          ],
+          "blocks": [
+            {
+              "id": "channel-mix",
+              "name": "Channel mix aggregate",
+              "type": "aggregate",
+              "description": "Traffic and sales by channel"
+            },
+            {
+              "id": "anomaly-flag",
+              "name": "Anomaly flag",
+              "type": "check",
+              "description": "Flag days outside the usual range"
+            }
+          ]
+        },
+        {
+          "id": "customer-loyalty",
+          "name": "Customer & loyalty",
+          "goldTables": [
+            "customers",
+            "orders",
+            "loyalty_members"
+          ],
+          "kpis": [
+            "Repeat rate",
+            "CLV",
+            "Churn risk"
+          ],
+          "blocks": [
+            {
+              "id": "cohort-aggregate",
+              "name": "Cohort aggregate",
+              "type": "aggregate",
+              "description": "Customers by first-order month"
+            },
+            {
+              "id": "uplift-control",
+              "name": "Uplift vs control",
+              "type": "compare",
+              "description": "Against a hold-out group"
+            }
+          ]
+        },
+        {
+          "id": "promotions-offers",
+          "name": "Promotions & offers",
+          "goldTables": [
+            "promos",
+            "redemptions"
+          ],
+          "kpis": [
+            "Redemption rate",
+            "Promo uplift"
+          ],
+          "blocks": [
+            {
+              "id": "cannibalization",
+              "name": "Cannibalization compare",
+              "type": "compare",
+              "description": "Did the promo steal sales?"
+            },
+            {
+              "id": "offer-fatigue",
+              "name": "Offer-fatigue guard",
+              "type": "check",
+              "description": "Too many offers to one customer"
+            }
+          ]
+        },
+        {
+          "id": "email-lifecycle",
+          "name": "Email & lifecycle",
+          "goldTables": [
+            "email_sends",
+            "email_events"
+          ],
+          "kpis": [
+            "Open rate",
+            "CTR",
+            "Unsubscribe rate"
+          ],
+          "blocks": [
+            {
+              "id": "send-time-optimizer",
+              "name": "Send-time optimizer",
+              "type": "ai",
+              "description": "Recommends a send time per customer"
+            },
+            {
+              "id": "lifecycle-aggregate",
+              "name": "Lifecycle aggregate",
+              "type": "aggregate",
+              "description": "Sends and events by lifecycle stage"
+            },
+            {
+              "id": "fatigue-guard",
+              "name": "Fatigue guard",
+              "type": "check",
+              "description": "Caps sends per customer"
+            }
+          ]
+        },
+        {
+          "id": "content-social",
+          "name": "Content & social",
+          "goldTables": [
+            "posts_daily",
+            "engagement_daily"
+          ],
+          "kpis": [
+            "Engagement rate",
+            "Share of voice"
+          ],
+          "blocks": [
+            {
+              "id": "content-compare",
+              "name": "Content performance compare",
+              "type": "compare",
+              "description": "Post against post"
+            },
+            {
+              "id": "trend-flag",
+              "name": "Trend flag",
+              "type": "check",
+              "description": "Spots a rising topic"
+            }
+          ]
+        }
+      ],
+      "capability": "prototype"
+    },
+    {
+      "id": "merchandising",
+      "name": "Merchandising",
+      "approverRole": "Merchandiser",
+      "breakdowns": [
+        "product",
+        "store",
+        "week"
+      ],
+      "subjectAreas": [
+        {
+          "id": "sales-stock-cover",
+          "name": "Sales & stock cover",
+          "goldTables": [
+            "sales_weekly",
+            "stock_weekly"
+          ],
+          "kpis": [
+            "Weekly sell-through",
+            "Weeks of cover"
+          ],
+          "blocks": [
+            {
+              "id": "load-sales-stock",
+              "name": "Load sales & stock",
+              "type": "read",
+              "description": "Weekly sales and stock by store"
+            },
+            {
+              "id": "cover-threshold",
+              "name": "Cover threshold guard",
+              "type": "check",
+              "description": "Flag stock with too many weeks of cover"
+            },
+            {
+              "id": "sell-through-agg",
+              "name": "Sell-through aggregate",
+              "type": "aggregate",
+              "description": "Sell-through by product and store"
+            }
+          ]
+        },
+        {
+          "id": "transfers-logistics",
+          "name": "Transfers & logistics",
+          "goldTables": [
+            "transfer_costs",
+            "planned_receipts"
+          ],
+          "kpis": [
+            "Ship + pick cost",
+            "Days in transit"
+          ],
+          "blocks": [
+            {
+              "id": "transfer-feasibility",
+              "name": "Transfer feasibility check",
+              "type": "check",
+              "description": "Can it move in time, at a cost?"
+            },
+            {
+              "id": "transfer-gain",
+              "name": "Transfer-gain compare",
+              "type": "compare",
+              "description": "Margin gained against the cost"
+            }
+          ]
+        },
+        {
+          "id": "pricing-promotions",
+          "name": "Pricing & promotions",
+          "goldTables": [
+            "promotions",
+            "products",
+            "stores"
+          ],
+          "kpis": [
+            "Margin %",
+            "Discount depth",
+            "Price response"
+          ],
+          "blocks": [
+            {
+              "id": "discount-solver",
+              "name": "Discount-depth solver",
+              "type": "ai",
+              "description": "Recommends the smallest discount that sells"
+            },
+            {
+              "id": "promo-conflict",
+              "name": "Promotion-conflict guard",
+              "type": "check",
+              "description": "No two promotions on one product"
+            }
+          ]
+        },
+        {
+          "id": "demand-context",
+          "name": "Demand context",
+          "goldTables": [
+            "weather_weekly",
+            "local_events",
+            "store_status"
+          ],
+          "kpis": [
+            "Footfall multiplier",
+            "Refit status"
+          ],
+          "blocks": [
+            {
+              "id": "demand-forecast",
+              "name": "Demand forecast (AI)",
+              "type": "ai",
+              "description": "Next weeks' demand per store"
+            },
+            {
+              "id": "false-alarm",
+              "name": "False-alarm guards",
+              "type": "check",
+              "description": "Refits, closures, weather"
+            }
+          ]
+        }
+      ],
+      "capability": "prototype"
+    },
+    {
+      "id": "inventory",
+      "name": "Inventory & supply chain",
+      "approverRole": "Supply planner",
+      "subjectAreas": [],
+      "capability": "prototype"
+    },
+    {
+      "id": "pricing",
+      "name": "Pricing",
+      "approverRole": "Pricing manager",
+      "subjectAreas": [],
+      "capability": "prototype"
+    },
+    {
+      "id": "stores",
+      "name": "Store operations",
+      "approverRole": "Area manager",
+      "subjectAreas": [],
+      "capability": "prototype"
+    },
+    {
+      "id": "ecommerce",
+      "name": "E-commerce",
+      "approverRole": "E-commerce lead",
+      "subjectAreas": [],
+      "capability": "prototype"
+    },
+    {
+      "id": "finance",
+      "name": "Finance",
+      "approverRole": "Finance lead",
+      "breakdowns": [
+        "category",
+        "channel"
+      ],
+      "subjectAreas": [
+        {
+          "id": "margin-sales",
+          "name": "Margin & sales",
+          "goldTables": [
+            "sales_daily",
+            "margin_by_category"
+          ],
+          "kpis": [
+            "Gross margin %",
+            "Net sales"
+          ],
+          "blocks": [
+            {
+              "id": "margin-breakdown",
+              "name": "Margin breakdown",
+              "type": "aggregate",
+              "description": "Margin by category and channel"
+            }
+          ]
+        },
+        {
+          "id": "plan-forecast",
+          "name": "Plan & forecast",
+          "goldTables": [
+            "plan_weekly",
+            "forecast_weekly"
+          ],
+          "kpis": [
+            "Margin vs plan",
+            "Sales vs forecast"
+          ],
+          "blocks": [
+            {
+              "id": "plan-variance",
+              "name": "Plan variance compare",
+              "type": "compare",
+              "description": "Actuals against plan"
+            }
+          ]
+        },
+        {
+          "id": "payments",
+          "name": "Payments",
+          "goldTables": [
+            "payments_daily",
+            "refunds_daily"
+          ],
+          "kpis": [
+            "Payment success rate",
+            "Refund rate"
+          ],
+          "blocks": [
+            {
+              "id": "payment-anomaly",
+              "name": "Payment anomaly flag",
+              "type": "check",
+              "description": "Flag a drop in payment success"
+            }
+          ]
+        }
+      ],
+      "capability": "prototype"
+    },
+    {
+      "id": "workforce",
+      "name": "Workforce",
+      "approverRole": "HR business partner",
+      "subjectAreas": [],
+      "capability": "prototype"
+    }
+  ]
+}

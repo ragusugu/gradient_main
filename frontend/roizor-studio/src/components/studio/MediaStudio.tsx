@@ -16,11 +16,6 @@ import { CodeBlock } from "@/components/ui/code-block";
 import { TopBar, type Mode } from "./TopBar";
 import { LibraryPanel } from "./LibraryPanel";
 import { PanelSection, PropertiesPanel } from "./PropertiesPanel";
-import {
-  AssistantPanel,
-  type Message,
-  type AssistantEngine,
-} from "./AssistantPanel";
 import { MediaStudioFrame } from "./MediaStudioFrame";
 import type { Template } from "@/data/taxonomy";
 import { Button } from "@/components/ui/button";
@@ -30,6 +25,11 @@ import { ScopeContext, scopeOf } from "@/lib/intake";
 import { useFlow } from "@/lib/useFlow";
 import { setSpec, type Spec } from "@/lib/spec";
 import { useSession } from "@/lib/session";
+import { contextVersion } from "@/lib/useRagAssistant";
+import type { AssistantSelection } from "@/lib/assistantApi";
+import type { AssistantEngine } from "./AssistantPanel";
+import { ScopedAssistantPanel } from "@/components/studio/ScopedAssistantPanel";
+import { draftPreview } from "@/lib/useRagAssistant";
 import {
   mediaApi,
   MediaApiError,
@@ -228,12 +228,11 @@ export default function MediaStudio({ spec }: { spec: Spec }) {
   const [events, setEvents] = useState<MediaEvent[]>([]);
   const proposals: MediaObject[] = [];
   const [evidence, setEvidence] = useState<any>(null);
+  const [assistantOpen, setAssistantOpen] = useState(false);
   const [mode, setMode] = useState<Mode>("design");
   const [section, setSection] = useState("blocks");
   const [runOpen, setRunOpen] = useState(false);
   const [runTab, setRunTab] = useState<RunTab>("runs");
-  const [assistantOpen, setAssistantOpen] = useState(false);
-  const [messages, setMessages] = useState<Message<{ label: string }>[]>([]);
   const [stepOutput, setStepOutput] = useState<unknown>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
@@ -278,7 +277,9 @@ export default function MediaStudio({ spec }: { spec: Spec }) {
       ? Object.fromEntries(Object.entries(v).sort(([a], [b]) => a.localeCompare(b)))
       : v);
   const layoutOf = (graph: Graph) => Object.fromEntries(graph.nodes.map((n) => [n.id, { x: n.x, y: n.y }]));
+  const wrongPipeline = !!savedDraft && !!catalog && savedDraft.body.workflow?.name !== catalog.workflow.name;
   const dirty = !!savedDraft && !!draft && !!catalog && (
+    wrongPipeline ||
     draft.body.title !== savedDraft.body.title ||
     graphSignature !== signatureOf(graphOf(catalog, savedDraft.body.layout)) ||
     stable(definitionOf(spec)) !== stable(savedDraft.body.setup ?? {}) ||
@@ -318,7 +319,9 @@ export default function MediaStudio({ spec }: { spec: Spec }) {
       setBusy(false);
     }
   };
+  const workspaceLoad = useRef(0);
   const load = async () => {
+    const generation = ++workspaceLoad.current;
     const who = await mediaApi("/session", "POST", {
       email: studioSession?.email ?? spec.owner,
     });
@@ -345,9 +348,13 @@ export default function MediaStudio({ spec }: { spec: Spec }) {
         : newestArchive) ??
       (await mediaApi<MediaObject>("/specs", "POST", {
         title: spec.title,
+        workflow: cat.workflow,
         client_key: { fast: "fast-channels", predict: "predict-events", trends: "trends-pipeline" }[pipeline], // one spec per person and pipeline
         setup: definitionOf(spec),
       }));
+    // A superseded/StrictMode load must not reset a selection made after the
+    // current workspace became visible.
+    if (generation !== workspaceLoad.current) return;
     setActor(who);
     setCatalog(cat);
     setDraft(current);
@@ -358,7 +365,7 @@ export default function MediaStudio({ spec }: { spec: Spec }) {
         ? requiredGraph
         : { nodes: [], edges: [] },
     );
-    const relevantRuns = runs.filter((r) => r.body.spec_id === current.id);
+    const relevantRuns = runs.filter((r) => r.body.spec_id === current.id && (r.body.pipeline ?? "fast") === pipeline);
     // The pipeline's input is data/out/in: register it now (it is the same snapshot if nothing changed), so a run needs no manual step.
     // A failure here is not fatal: the Data tab still lets you register by hand and says why.
     let why = "";
@@ -366,6 +373,7 @@ export default function MediaStudio({ spec }: { spec: Spec }) {
       why = e.message; // in development the screen loads twice at once: the second registration can lose the race, which is harmless
       return null;
     });
+    if (generation !== workspaceLoad.current) return;
     if (!auto && why && !data.length) setNotice(`data/out/in was not registered: ${why}`);
     if (auto) {
       data = [auto, ...data.filter((d) => d.id !== auto.id)];
@@ -393,10 +401,14 @@ export default function MediaStudio({ spec }: { spec: Spec }) {
     );
   };
   useEffect(() => {
-    load().catch((e) => {
+    const pending = load();
+    const generation = workspaceLoad.current;
+    pending.catch((e) => {
+      if (generation !== workspaceLoad.current) return;
       if (!(e instanceof MediaApiError && e.status === 401))
         setError(e.message);
     });
+    return () => { workspaceLoad.current += 1; };
   }, [studioSession?.email]);
   useEffect(() => {
     if (!actor || !activeId) {
@@ -481,15 +493,18 @@ export default function MediaStudio({ spec }: { spec: Spec }) {
     checkGraph();
     if (dirty) throw new Error("Save your changes before starting a new run.");
     if (!datasetId) throw new Error("Register and choose a dataset first");
+    setNotice("Starting test run…");
     const job = await mediaApi<MediaObject>(
       `/specs/${draft!.id}/runs`,
       "POST",
       {
         revision: draft!.revision,
         dataset_id: datasetId,
-        request_key: crypto.randomUUID(),
+        request_key: contextVersion(),
       },
     );
+    setNotice("");
+    setJobs((list) => [job, ...list.filter((r) => r.id !== job.id)]);
     setActiveId(job.id);
     setActive(job);
     setRunOpen(true);
@@ -588,6 +603,16 @@ export default function MediaStudio({ spec }: { spec: Spec }) {
       checks: [],
       followUps: ["Where is the dataset?", "How does approval work?"],
     }),
+  };
+  const assistantRun = mode === "report" || mode === "runs" ? active : currentExecution ? active : null;
+  const assistantSelection: AssistantSelection = {
+    business_area_id: "media", screen: mode === "design" && section === "data" ? "data" : mode,
+    subject_ids: [`media-${pipeline}`],
+    spec_id: (assistantRun?.body.spec_id as string | undefined) ?? draft?.id,
+    run_id: assistantRun?.id,
+    dataset_id: (assistantRun?.body.dataset_id as string | undefined) ?? (datasetId || undefined),
+    step_id: mode === "design" ? selected?.id : undefined,
+
   };
   const dataKpis: FlowKpi[] = [
     ["Rights clearance", "rights_counts.cleared / queue_pairs", "Rights and contracts"],
@@ -723,7 +748,7 @@ export default function MediaStudio({ spec }: { spec: Spec }) {
             </button>
           );
         })}
-        {!jobs.length && <p className="muted small">No runs yet. Press Test run on the canvas to start one.</p>}
+        {!jobs.length && !busy && <p className="muted small">No runs yet. Press Test run on the canvas to start one.</p>}
       </aside>
       <section className="surface media-run-detail">
         {!active ? (
@@ -903,7 +928,7 @@ export default function MediaStudio({ spec }: { spec: Spec }) {
             else flow.select(id);
           }}
           assistantOpen={assistantOpen}
-          onAssistant={() => setAssistantOpen((x) => !x)}
+          onAssistant={() => setAssistantOpen((open) => !open)}
           share={
             draft
               ? {
@@ -953,7 +978,8 @@ export default function MediaStudio({ spec }: { spec: Spec }) {
               {error}
             </div>
           )}
-          {notice && (
+          {wrongPipeline && <p role="alert">This draft has a different workflow. The owner must save the {pipelineTitle} draft before validating or running it.</p>}
+          {notice && !error && (
             <div className="media-message" role="status">
               {notice}
             </div>
@@ -1066,19 +1092,14 @@ export default function MediaStudio({ spec }: { spec: Spec }) {
                   />
                 )
               }
-              assistant={
-                <AssistantPanel
-                  engine={guide}
-                  messages={messages}
-                  onMessages={setMessages}
-                  onAction={() => false}
-                  onShowStep={(id) => {
-                    setMode("design");
-                    flow.select(id);
-                  }}
-                  onClose={() => setAssistantOpen(false)}
-                />
-              }
+              assistant={assistantOpen && <ScopedAssistantPanel
+                base={guide}
+                selection={assistantSelection}
+                preview={draftPreview(spec.title, flow.graph, spec.values)}
+                revision={`${draft?.revision ?? ""}:${assistantRun?.state ?? ""}:${assistantRun?.body.revision ?? ""}`}
+                onClose={() => setAssistantOpen(false)}
+                onShowStep={(id) => { setMode("design"); flow.select(id); }}
+              />}
               assistantOpen={assistantOpen}
               view={view}
               runPanel={

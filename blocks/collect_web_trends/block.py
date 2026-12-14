@@ -1,6 +1,6 @@
 """collect_web_trends: what is trending now for Tamil and Telugu readers, with a place and a reason.
 
-The block gets its web access only through ctx.tools (the runner builds them, behind an allow-list, caps
+The block gets its web access only through ctx.graph.runtime_tools() (the runner builds them, behind an allow-list, caps
 and a cache), and its model through ctx.model. The work itself is in scout/logic.py, which has no
 network, file or environment access: it receives three functions and returns tables.
 
@@ -54,6 +54,8 @@ class CollectWebTrends(Block[CollectInput, CollectOutput]):
     input_model = CollectInput
     output_model = CollectOutput
     settings_model = CollectSettings
+    # The runner hands this block the use case's web tools (see usecase/tools.py)
+    uses_runtime_tools = True
 
     def run(
         self, inputs: CollectInput, ctx: BlockContext
@@ -64,13 +66,16 @@ class CollectWebTrends(Block[CollectInput, CollectOutput]):
             raise ValueError(
                 f"unknown languages {unknown}; supported: {sorted(PROJECTS)}"
             )
+        # The runner's tools ride on ctx.graph (usecase/tools.py RuntimeGraph), apart from its graph_* tools
+        get_tools = getattr(ctx.graph, "runtime_tools", None)
+        tools = get_tools() if callable(get_tools) else {}
         for needed in ("web_get", "list_feeds"):
-            if needed not in ctx.tools:
+            if needed not in tools:
                 raise ValueError(
                     f"collect_web_trends needs the {needed} tool: list web_get and list_feeds "
                     "(and trendzeist, web_search) under tools: in the use case"
                 )
-        web_get, list_feeds = ctx.tools["web_get"], ctx.tools["list_feeds"]
+        web_get, list_feeds = tools["web_get"], tools["list_feeds"]
 
         def get(url: str) -> tuple[int, str]:
             try:
@@ -83,8 +88,8 @@ class CollectWebTrends(Block[CollectInput, CollectOutput]):
             str(k): str(v)
             for k, v in json.loads(str(list_feeds.fn(list_feeds.args_model()))).items()
         }
-        tz_tool = ctx.tools.get("trendzeist")
-        search_tool = ctx.tools.get("web_search")
+        tz_tool = tools.get("trendzeist")
+        search_tool = tools.get("web_search")
 
         def trendzeist(tool: str, args: dict[str, Any]) -> str:
             assert tz_tool is not None

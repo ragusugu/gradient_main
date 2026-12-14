@@ -10,9 +10,7 @@ import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { useMedia } from "@/lib/useMedia";
 import MediaStudio from "@/components/studio/MediaStudio";
 
-import { SegmentedControl } from "@/components/ui/segmented-control";
 import { ResizableHandle, ResizablePanel, ResizablePanelGroup } from "@/components/ui/resizable";
-import { AssistantPanel, flowEngine, type Message } from "@/components/studio/AssistantPanel";
 import { Canvas, type Checks } from "@/components/studio/Canvas";
 import { IconRail, type RailId } from "@/components/studio/IconRail";
 import { useRailOpen } from "@/lib/rail";
@@ -24,15 +22,18 @@ import { ReportView } from "@/components/studio/ReportView";
 import { RunsView } from "@/components/studio/RunsView";
 import { ManageView } from "@/components/studio/ManageView";
 import { blockersOf, stageOf } from "@/lib/lifecycle";
-import type { AssistantAction } from "@/lib/assistant";
 import type { RunState } from "@/components/studio/StepNode";
-import { needInputText, needsOf, runOrder } from "@/lib/flow";
+import { needInputText, needsOf, runOrder, type Graph } from "@/lib/flow";
 import { useFlow } from "@/lib/useFlow";
-import { ScopeContext, kpisOf, scopeOf, templateGraph } from "@/lib/intake";
-import { setSpec, useUseCase, type Spec } from "@/lib/spec";
-import type { Template } from "@/data/taxonomy";
 import { useSession } from "@/lib/session";
+import { ScopeContext, kpisOf, scopeOf, templateGraph, resolvedValues } from "@/lib/intake";
+import { setSpec, useUseCase, type Spec } from "@/lib/spec";
+import { areaOf, kindOf, type Template } from "@/data/taxonomy";
 import { useTestRuns } from "@/lib/useTestRuns";
+import { ScopedAssistantPanel } from "@/components/studio/ScopedAssistantPanel";
+import { draftPreview } from "@/lib/useRagAssistant";
+import { flowEngine } from "@/components/studio/AssistantPanel";
+import { SegmentedControl } from "@/components/ui/segmented-control";
 
 /** Panel widths in px (library includes its 48px rail), as % of the row the first time the screen opens.
  *  They start slim; drag the line between panes to widen them. */
@@ -67,6 +68,13 @@ function focusWhenReady(selectors: string[]) {
   requestAnimationFrame(tick);
 }
 
+/** What loading a template sets: the use case's name and goal, its kind, business area, values and subjects */
+type TemplateFields = { spec: Pick<Spec, "title" | "kind" | "area" | "values" | "touched" | "subjects" | "subjectsPicked">; useCase: Pick<UseCase, "title" | "goal"> };
+const templateFields = (spec: Spec, useCase: UseCase): TemplateFields => ({
+  spec: { title: spec.title, kind: spec.kind, area: spec.area, values: spec.values, touched: spec.touched, subjects: spec.subjects, subjectsPicked: spec.subjectsPicked },
+  useCase: { title: useCase.title, goal: useCase.goal },
+});
+
 /** The Studio opens the use case set up on the start screen (App sends you there when there's none) */
 export default function StudioPage() {
   const { spec } = useUseCase();
@@ -78,12 +86,10 @@ function Studio({ spec }: { spec: Spec }) {
   const [rail, setRail] = useState("blocks");
   const [validated, setValidated] = useState(false);
   /** The run panel under the canvas, and its tab */
-  const [runOpen, setRunOpen] = useState(false);
-  const [runTab, setRunTab] = useState<RunTab>("runs");
-  /** The right side holds the selected step's properties and the Assistant, one at a time */
   const [assistantOpen, setAssistantOpen] = useState(false);
   const [rightTab, setRightTab] = useState<"step" | "assistant">("step");
-  const [chat, setChat] = useState<Message[]>([]);
+  const [runOpen, setRunOpen] = useState(false);
+  const [runTab, setRunTab] = useState<RunTab>("runs");
   const [useCase, setUseCase] = useState<UseCase>(() => ({ title: spec.title, goal: typeof spec.values.goal === "string" ? spec.values.goal : "", owner: spec.owner }));
   const narrow = useMedia(NARROW);
   /** The navigation rail: closed (icons) until you open it, so the canvas keeps its room */
@@ -103,6 +109,21 @@ function Studio({ spec }: { spec: Spec }) {
   // Whoever opens the use case owns it until they name someone else
   useEffect(() => { if (session?.email) setUseCase((u) => (u.owner ? u : { ...u, owner: session.email })); }, [session?.email]);
   const flow = useFlow(spec.graph);
+  /** Each template load, with the template-related fields on either side of it. Undo across the load puts the
+   *  earlier template's fields back, redo the loaded one's; anything else (the owner, the stage, the history, later
+   *  renames) is left as it is now */
+  const templateLoads = useRef<{ before: Graph; after: Graph; was: TemplateFields; now: TemplateFields }[]>([]);
+  const shownGraph = useRef(flow.graph);
+  useEffect(() => {
+    const previous = shownGraph.current;
+    shownGraph.current = flow.graph;
+    if (previous === flow.graph) return;
+    const load = templateLoads.current.findLast((l) => (l.after === previous && l.before === flow.graph) || (l.before === previous && l.after === flow.graph));
+    if (!load) return;
+    const fields = load.after === flow.graph ? load.now : load.was;
+    setSpec((s) => ({ ...s, ...fields.spec, graph: flow.graph }));
+    setUseCase((u) => ({ ...u, ...fields.useCase }));
+  }, [flow.graph]);
   // The spec follows every change: the flow, the name, the goal and the owner, kept as a draft in this browser
   useEffect(() => setSpec((s) => ({ ...s, graph: flow.graph })), [flow.graph]);
   useEffect(() => setSpec((s) => ({ ...s, title: useCase.title, owner: useCase.owner, values: { ...s.values, goal: useCase.goal } })), [useCase]);
@@ -114,10 +135,21 @@ function Studio({ spec }: { spec: Spec }) {
   const toSandbox = () => setSpec((s) => ({ ...s, stage: "sandbox", sandboxAt: Date.now(), history: logged("Promoted to the sandbox: replayed the last six scheduled runs on real data") }));
   const pause = (paused: boolean) => setSpec((s) => ({ ...s, paused, history: logged(paused ? "Paused" : "Resumed") }));
   const switchOff = () => setSpec((s) => ({ ...s, stage: "draft", paused: false, liveAt: undefined, sandboxAt: undefined, history: logged("Switched off: back to a draft") }));
-  /** A template fills the canvas; its main subject area becomes the use case's when it's for the same business area */
+  /** A template's graph and business context are selected together. */
   const loadTemplate = (t: Template) => {
-    flow.replace(templateGraph(t));
-    if (t.area === spec.area) setSpec((s) => ({ ...s, subjects: t.subjectAreas.slice(0, 1), subjectsPicked: true }));
+    const nextGraph = templateGraph(t);
+    const values = { ...resolvedValues(kindOf(t.kind), {}, areaOf(t.area)), goal: t.description };
+    const nextUseCase = { ...useCase, title: t.title, goal: t.description };
+    const nextSpec: Spec = { ...spec, title: t.title, kind: t.kind, area: t.area, values,
+      touched: ["goal"], subjects: t.subjectAreas.slice(0, 1), subjectsPicked: true,
+      stage: "draft", sandboxAt: undefined, liveAt: undefined, paused: false,
+      graph: nextGraph,
+    };
+    templateLoads.current.push({ before: flow.graph, after: nextGraph, was: templateFields(spec, useCase), now: templateFields(nextSpec, nextUseCase) });
+    flow.replace(nextGraph);
+    setUseCase(nextUseCase);
+    setSpec(() => nextSpec);
+    setValidated(false);
   };
   // A test run walks the flow's steps with sample data
   const tests = useTestRuns(flow.graph);
@@ -129,25 +161,11 @@ function Studio({ spec }: { spec: Spec }) {
     if (s.status === "done" && s.ms != null) runMs[id] = s.ms;
   }
   const selectedNode = flow.graph.nodes.find((n) => n.id === flow.selected) ?? null;
-  // Picking a step shows its properties – but a step the Assistant just added keeps you in the Assistant
-  const keepAssistant = useRef(false);
-  const stayInAssistant = () => {
-    keepAssistant.current = true;
-    // In case the selection doesn't change after all
-    window.setTimeout(() => (keepAssistant.current = false), 100);
-  };
-  useEffect(() => {
-    if (keepAssistant.current) keepAssistant.current = false;
-    else if (flow.selected) setRightTab("step");
-  }, [flow.selected]);
-  const right: "step" | "assistant" | null =
-    selectedNode && assistantOpen ? rightTab : selectedNode ? "step" : assistantOpen ? "assistant" : null;
+  useEffect(() => { if (flow.selected) setRightTab("step"); }, [flow.selected]);
+  const right = selectedNode && assistantOpen ? rightTab : selectedNode ? "step" : assistantOpen ? "assistant" : null;
   const toggleAssistant = () => {
     if (assistantOpen && right === "assistant") setAssistantOpen(false);
-    else {
-      setAssistantOpen(true);
-      setRightTab("assistant");
-    }
+    else { setAssistantOpen(true); setRightTab("assistant"); }
   };
   // Everything that's on counts, the trigger too: the same list Go live and the Assistant use
   const waiting = flow.graph.nodes.filter((n) => !n.off && needsOf(n, flow.graph).length > 0);
@@ -198,76 +216,24 @@ function Studio({ spec }: { spec: Spec }) {
   const onRail = (id: RailId) => (id === "optimization" ? setMode("design") : undefined);
   const railActive: RailId = "optimization";
 
-  /** A change the person applied from an Assistant answer. False when it no longer fits (the step is gone) */
-  const applyAction = (a: AssistantAction): boolean => {
-    const exists = (id: string) => flow.graph.nodes.some((n) => n.id === id);
-    switch (a.type) {
-      case "setConfig":
-        if (!exists(a.step)) return false;
-        flow.setConfig(a.step, a.key, a.value);
-        return true;
-      case "connect":
-        if (!exists(a.from) || !exists(a.to)) return false;
-        flow.connect(a.from, a.to);
-        return true;
-      case "addAfter":
-        stayInAssistant();
-        flow.addAfter(a.block, a.after && exists(a.after) ? a.after : null);
-        return true;
-      case "remove":
-        if (!exists(a.step)) return false;
-        flow.remove(a.step);
-        return true;
-      case "setOff":
-        if (!exists(a.step)) return false;
-        flow.setOff(a.step, a.off);
-        return true;
-      case "owner":
-        setUseCase((u) => ({ ...u, owner: a.value }));
-        return true;
-      case "rename":
-        setUseCase((u) => ({ ...u, title: a.value }));
-        return true;
-      case "select":
-        if (!exists(a.step)) return false;
-        setMode("design");
-        flow.select(a.step);
-        return true;
-      case "validate":
-        stayInAssistant();
-        validate();
-        return true;
-      case "simulate":
-        testRun();
-        return true;
-      case "golive":
-        if (blockersOf(flow.graph, useCase.owner, spec).length) return false;
-        goLive();
-        return true;
-    }
-  };
-
   const onCanvas = mode === "design";
-  /** The Assistant, on every page. One conversation: it keeps its answers as you move between Design, Report, Runs
-   *  and Manage. On the canvas it reads the selected step too */
   const assistant = assistantOpen && (
-    <AssistantPanel
-      engine={flowEngine({
-        graph: flow.graph,
-        title: useCase.title,
-        owner: useCase.owner,
-        selected: onCanvas ? selectedNode : null,
-        page: mode,
-        live,
+    <ScopedAssistantPanel
+      base={flowEngine({
+        graph: flow.graph, title: useCase.title, owner: useCase.owner,
+        selected: onCanvas ? selectedNode : null, page: mode, live,
         blockers: blockersOf(flow.graph, useCase.owner, spec).map((b) => b.text.replace(/^Spec: /, "the spec: ")),
-        writes: scope.kind.changesSystem,
-        kpis: kpisOf(spec).map((k) => ({ id: k.id, title: k.name })),
+        writes: scope.kind.changesSystem, kpis: kpisOf(spec).map((k) => ({ id: k.id, title: k.name })),
       })}
-      onAction={applyAction}
-      messages={chat}
-      onMessages={setChat}
-      onShowStep={(id) => (onCanvas ? flow.select(id) : showFix(id))}
+      selection={{
+        business_area_id: spec.area ?? "product",
+        screen: onCanvas && rail === "data" ? "data" : mode,
+        subject_ids: spec.subjects,
+        step_id: onCanvas ? selectedNode?.id : undefined,
+      }}
+      preview={draftPreview(useCase.title, flow.graph, spec.values)}
       onClose={() => setAssistantOpen(false)}
+      onShowStep={(id) => { setMode("design"); flow.select(id); }}
     />
   );
 
@@ -350,7 +316,7 @@ function Studio({ spec }: { spec: Spec }) {
         onGoLive={goLive}
         onShowStep={showFix}
         assistantOpen={onCanvas ? right === "assistant" : assistantOpen}
-        onAssistant={() => (onCanvas ? toggleAssistant() : assistantOpen ? setAssistantOpen(false) : (setAssistantOpen(true), setRightTab("assistant")))}
+        onAssistant={() => (onCanvas ? toggleAssistant() : setAssistantOpen((open) => !open))}
       />
       <div className="studio__frame">
       {mode === "report" ? (

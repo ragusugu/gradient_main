@@ -26,13 +26,14 @@ from pathlib import Path
 from pydantic import BaseModel
 
 from contract.agent import Agent  # noqa: E402
-from contract.model import Model, make_model  # noqa: E402
+from contract.model import Model  # noqa: E402
 from fastlib.agent_brief import build_prompt  # noqa: E402
 from fastlib.break_plan import ad_spots  # noqa: E402
 from fastlib.channels import CHANNEL_HELP, pick
 from fastlib.schedule_tools import load_week, make_tools  # noqa: E402
 from fastlib.theme_filter import load_env  # noqa: E402
 from fastlib.week_clock import DAY, Week, clock_text, daypart_of, layout  # noqa: E402
+from usecase.model_adapters import make_model  # noqa: E402
 
 HERE = Path(__file__).parent
 DATA = HERE.parent / "data" / "out"

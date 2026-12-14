@@ -24,10 +24,11 @@ from pathlib import Path
 from pydantic import BaseModel
 
 from contract.agent import Agent  # noqa: E402
-from contract.model import Model, make_model  # noqa: E402
+from contract.model import Model  # noqa: E402
 from fastlib.channels import CHANNEL_HELP, pick  # noqa: E402
 from fastlib.prompt_loader import fill_prompt, load_prompt  # noqa: E402
 from fastlib.theme_filter import load_env  # noqa: E402
+from usecase.model_adapters import make_model  # noqa: E402
 
 HERE = Path(__file__).parent
 DATA = HERE.parent / "data" / "out"

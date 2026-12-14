@@ -1,4 +1,4 @@
-param([switch]$WithModel, [int]$Port = 8000)
+param([switch]$WithModel, [int]$Port = 8010)
 
 $ErrorActionPreference = 'Stop'
 $repoRoot = Split-Path -Parent $PSScriptRoot
@@ -20,5 +20,5 @@ if ($WithModel) {
 } else {
     $env:MEDIA_ENABLE_MODEL = '0'
 }
-& (Join-Path $repoRoot '.venv/Scripts/python.exe') -m uvicorn demo.media_api.app:app --host 127.0.0.1 --port $Port
+& (Join-Path $repoRoot '.venv/Scripts/python.exe') -m demo.media_api.server --port $Port
 exit $LASTEXITCODE

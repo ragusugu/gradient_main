@@ -60,9 +60,9 @@ if str(ROOT) not in sys.path:
 
 from contract.agent import Tool  # noqa: E402
 from contract.block import Block, BlockContext  # noqa: E402
-from contract.graph import Graph  # noqa: E402
+from contract.graph import Graph, GraphFile  # noqa: E402
 from contract.manifest import Manifest, load_manifest  # noqa: E402
-from contract.model import Model, make_model  # noqa: E402
+from contract.model import Model  # noqa: E402
 from contract.record import (  # noqa: E402
     ApprovalRecord,
     RunRecord,
@@ -72,7 +72,8 @@ from contract.record import (  # noqa: E402
 )
 from contract.scoring import ResultRecord, Results, write_results  # noqa: E402
 from contract.store import Outbox, Store  # noqa: E402
-from usecase.tools import build_toolbox  # noqa: E402
+from usecase.model_adapters import make_model  # noqa: E402
+from usecase.tools import RuntimeGraph, build_toolbox  # noqa: E402
 
 ApproveMode = Literal["auto", "ask"]
 
@@ -109,7 +110,7 @@ class UseCase(BaseModel):
     runs_dir: str = "runs"
     steps: list[Step] = Field(default_factory=list)
     results: dict[str, str] = Field(default_factory=dict)
-    # Tools handed to blocks as ctx.tools (see usecase/tools.py): read_feed, fetch_page, ...
+    # Tools for blocks that set uses_runtime_tools (usecase.tools.runtime_tools): web_get, list_feeds, ...
     tools: list[str] = Field(default_factory=list)
 
 
@@ -324,11 +325,15 @@ def run_usecase(
         record.error = f"data dir {problem}: {data_dir}"
         return _finish(result, usecase, runs_dir, write_record, log, total=0)
     graph = None
+    graph_data = None
     if usecase.graph:
         graph_path = Path(usecase.graph.format(data_dir=data_dir))
         graph_path = graph_path if graph_path.is_absolute() else ROOT / graph_path
         if graph_path.exists():
-            graph = Graph.load(graph_path)
+            graph_data = GraphFile.model_validate_json(
+                graph_path.read_text(encoding="utf-8")
+            )
+            graph = Graph(graph_data)
             log(f"Graph: {graph_path} ({len(graph)} nodes)")
         else:
             # Another team's data may not include a graph file: run without one.
@@ -338,6 +343,12 @@ def run_usecase(
         tools, result.close_tools = build_toolbox(
             usecase.tools, cache_dir=ROOT / "runs" / "scout" / "raw"
         )
+
+    # The runner's tools ride on a graph, but only blocks that declare `uses_runtime_tools` get it:
+    # every other block keeps the real graph, or None when there is no graph file.
+    tool_graph = (
+        RuntimeGraph(graph_data or GraphFile(nodes=[]), tools=tools) if tools else None
+    )
 
     if not usecase.steps:
         log("No steps yet: add blocks to the steps list in your usecase.yaml.")
@@ -428,15 +439,15 @@ def run_usecase(
                     for key, value in step.inputs.items()
                 }
             )
+            wants_tools = getattr(loaded_block.block, "uses_runtime_tools", False)
             ctx = BlockContext(
                 store=store,
-                graph=graph,
+                graph=tool_graph if wants_tools and tool_graph is not None else graph,
                 model=model,
                 settings=settings,
                 dry_run=dry_run,
                 log=_prefixed(log, f"    {step.block}: "),
                 outbox=outbox,
-                tools=tools,
                 block_name=manifest.name,
                 block_version=manifest.version,
             )

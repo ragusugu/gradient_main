@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0",
+  "documents": [
+    {
+      "path": "docs/ROIZOR_STUDIO_UI.md",
+      "area": "product",
+      "id": "product:ui-reference",
+      "title": "Studio screens and product reference",
+      "kind": "product_reference",
+      "authority": "Documented UI reference. Current API capability exports take precedence; prototype descriptions do not establish a connected service. Simulation-only passages describe other starter prototypes, not the connected Media Test run. Current Media API/block contracts and the current product guide take precedence."
+    },
+    {
+      "path": "docs/fast-pipelines.md",
+      "area": "media",
+      "id": "media:dataset-schema",
+      "title": "FAST, Predict and Trends pipelines and inputs",
+      "kind": "dataset_schema",
+      "authority": "Dataset field definitions. Current selected dataset metadata and validated run artifacts take precedence for actual values."
+    }
+  ]
+}

@@ -22,8 +22,19 @@ bedrock = [
 ]
 
 [dependency-groups]
+assistant = [
+    "azure-identity>=1.19",
+    "azure-storage-blob>=12.24",
+    "httpx>=0.28",
+    "langdetect>=1.0.9",
+    "pgvector>=0.3",
+    "psycopg[binary,pool]>=3.2",
+    "python-dotenv>=1.0",
+]
 demo = [
     "fastapi>=0.166.0",
+    "psycopg[binary,pool]>=3.2",
+    "python-dotenv>=1.0",
     "uvicorn[standard]>=0.56.0",
 ]
 dev = [

@@ -29,6 +29,7 @@ export type AssistantAction =
 export type Inspection = { name: string; summary: string; args?: unknown; result?: unknown };
 
 export type Reply<A = AssistantAction> = {
+  citations?: { sourceId: string; title: string; uri: string; version: string; excerpt?: string }[];
   /** What it understood the question to be about */
   intent: string;
   text: string;

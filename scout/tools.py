@@ -1,4 +1,4 @@
-"""The tools the runner hands to blocks (ctx.tools): read a feed, read a page, check a Wikipedia
+"""The tools the runner hands to blocks (usecase.tools.runtime_tools(ctx.graph)): read a feed, read a page, check a Wikipedia
 article, get its weekly page views. Every one goes through SafeWeb, so the allow list, the caps
 and the cache apply. Text that came from the web is wrapped as untrusted data."""
 

@@ -1,12 +1,14 @@
 # ROIzor Studio — End-to-End UI Reference
 
-**Scope update, 9 December 2026:** this reference documents the starter UI inspected before Media integration. The connected Media path is now described in [Media implementation](media/MEDIA_IMPLEMENTATION.md); other starter paths retain their prototype behavior.
+This reference covers the connected Media Studio and the retained starter prototypes. The supported Media pipelines are FAST channels, Trends and Predict. Their inputs and outputs are described in [FAST pipelines](fast-pipelines.md). Other business areas retain their browser-based workflow simulations.
 
-Reviewed: 8 December 2026. Scope: the frontend prototype in `frontend/roizor-studio`.
+The Assistant in setup and Studio uses a separate Foundry-backed service with authorized retrieved knowledge and supported live records. Section 12 describes its side panel, business area label, History and local fallback.
+
+The original prototype walkthrough was reviewed on 8 December 2026. Onboarding, Media execution, templates and Assistant guidance were updated from the owning source files on 14 December 2026. The frontend is in `frontend/roizor-studio`.
 
 This document describes the current UI, the complete user journey, the controls and states on each screen, the underlying frontend structure, and the areas a team will need to connect to a backend. It is a reference for building our project on top of this Studio.
 
-Evidence comes from inspecting the running application in a separate browser context and reading the owning source files. Runtime observations and source-derived behavior are distinguished where that matters. All business data, AI responses, approvals, sandbox activity, and live activity remain simulated. Labels that mention real data describe the intended product experience; they do not establish a working integration.
+Evidence comes from inspecting the running application in a separate browser context and reading the owning source files. Runtime observations and source-derived behavior are distinguished where that matters. The original starter's sample business data, approvals and sandbox/live previews remain prototype examples. Connected Media behavior is documented separately, and the current Assistant uses real Foundry model inference as described in Section 12. Sample labels and figures do not establish connected business execution.
 
 ## Contents
 
@@ -38,26 +40,28 @@ ROIzor Studio lets someone define a business use case and compose the work as co
 | Concept | Meaning in this UI |
 | --- | --- |
 | Kind | Whether the use case reports, recommends a decision, automates an action, or optimizes a process. Determines setup fields and canvas stage names. |
-| Business area | The function accountable for the outcome: Marketing, Merchandising, or Finance. |
+| Business area | The function accountable for the outcome, including Media and Entertainment, Marketing, Merchandising and Finance. |
 | Subject area | A data domain within the business area, with its own gold tables, KPIs, and specialist blocks. |
 | Spec | The goal, scope, owner, cadence, recipients, safety settings, and other kind-specific fields. |
 | Block type | A reusable definition: title, kind, description, icon, and editable settings. |
 | Step / node | One instance of a block placed on the canvas. |
 | Connection / edge | A directed link between nodes, including an optional failure path. |
-| Run | A simulated traversal of the current graph, or a generated sandbox/live preview. |
+| Run | Media submits a backend job against a saved revision and dataset. Other starter prototypes simulate the graph or generate sandbox/live previews. |
 | Lifecycle | Draft, a derived Tested presentation, Sandbox, and Live; live use cases can be paused or switched off locally. |
 
 ```mermaid
 flowchart TD
     A[Open Studio] --> B[Sign in with email]
     B --> C{Existing use case?}
-    C -->|No| D[Pick kind and business area]
-    D --> E[Define the use case]
+    C -->|No| D[New use case]
+    D -->|Start from scratch or Draft it| E[Define kind and business area]
     E --> F[Choose subject area]
     C -->|Yes| G[Design: edit blocks and connections]
     F --> G
-    D -->|Open sample| G
-    G --> H[Validate and test on sample data]
+    D -->|FAST channels, Trends or Predict| N[Media Studio]
+    N --> O[Validate and submit backend Test run]
+    O --> P[Inspect run records and output files]
+    G --> H[Validate and simulate starter workflow]
     H --> I[Report: inspect output preview]
     H --> J[Runs: inspect execution]
     G --> K[Manage: owner and readiness]
@@ -65,7 +69,7 @@ flowchart TD
     L --> M[Live state preview]
 ```
 
-All stages after sign-in still execute entirely in the frontend. No scheduling, external reads, notifications, target-system writes, or model inference are performed by this prototype.
+Media Test run executes backend blocks against a registered dataset. Model calls depend on the execution configuration. The Assistant uses its separate model service. Other starter workflow tests, sandbox previews and live-stage changes use browser simulation. Media pipeline outputs remain local files.
 
 ## 2. Entry routes and sign-in
 
@@ -80,7 +84,7 @@ The app uses a small browser-history router. Design, Report, Runs, and Manage ar
 
 The sign-in screen contains the ROIzor logo, the heading **Sign in to ROIzor Studio**, a **Work email** field, **Continue with email**, and a theme toggle. Empty or malformed emails produce inline feedback. Submission shows a short signing-in state, stores the normalized address locally, and derives an account name from the address.
 
-There is no password, OAuth flow, identity verification, server session, or authorization check. **Log out** removes the local session and returns to sign-in. It does not explicitly delete the saved use-case draft.
+The prototype uses an email-only browser identity. Connected Media and Assistant requests also use a backend session cookie with an expiry time and resource ownership checks. **Log out** revokes the Media session, removes the browser identity and returns to sign-in. The saved use-case draft remains in browser storage.
 
 Sources: [App](../frontend/roizor-studio/src/App.tsx), [router](../frontend/roizor-studio/src/lib/router.tsx), [Login](../frontend/roizor-studio/src/pages/Login/index.tsx), [session](../frontend/roizor-studio/src/lib/session.ts).
 
@@ -99,7 +103,15 @@ Only the first two are setup form pages. The final two milestones belong to the 
 
 ### 3.2 Pick a kind
 
-Four radio-style cards explain what each kind does, what it changes, and who is intended to switch it on.
+The New use case screen offers three ready-made Media pipelines. Each has an **Open in Studio** action.
+
+| Ready-made pipeline | Purpose |
+| --- | --- |
+| **FAST channels** | Plan a week of programming and ads for channels of one language, using themes, titles, rights and schedules. |
+| **Trends** | Build `trends.csv` from a saved collection of regional news, search, video and trending topics. |
+| **Predict** | Match upcoming festivals, ceremonies and national days to channel themes, using a finished FAST run or current data. |
+
+The Archive pipeline has been removed. Under **Or start something new**, the **FAST channels** card opens its definition form through **Start from scratch**. **Describe it** and **Draft it** can also create a draft from a sentence. The following table describes the broader kind taxonomy.
 
 | Kind | Intended behavior | Canvas stages | Activation role shown in setup |
 | --- | --- | --- | --- |
@@ -110,7 +122,7 @@ Four radio-style cards explain what each kind does, what it changes, and who is 
 
 These role descriptions communicate the intended policy; the prototype does not enforce identities or roles.
 
-The **Or describe it** input and **Draft it** action can infer a kind and draft fields from a sentence. This is local keyword matching. **Continue** opens the second setup page. **Skip – open the sample use case** creates the sample weekly gross-margin use case and enters the Studio.
+The **Describe it** input and **Draft it** action infer a kind and draft fields from a sentence using local matching. Choosing **Start from scratch** opens the definition form. Choosing **Open in Studio** on FAST channels, Trends or Predict loads that pipeline directly.
 
 ### 3.3 Define it
 
@@ -134,7 +146,7 @@ The form uses text fields, expanding text areas, tag inputs, and selects. For ex
 | Default | A built-in initial value is available and can be changed. |
 | Set | The user entered or accepted the value. |
 
-**Continue to the Studio** requires a kind and business area. Other missing fields may be deferred to the Studio; a nearby message explains that the use case cannot validate until they are filled. Finishing setup creates a spec, starts an appropriate graph from the entered values, suggests a subject area, and asks for confirmation of that subject area in the library. The initial owner is empty.
+**Continue to the Studio** requires a kind and business area. Other missing fields may be deferred to the Studio; a nearby message explains that the use case cannot validate until they are filled. Finishing setup creates a spec, starts an appropriate graph from the entered values, suggests a subject area, and asks for confirmation of that subject area in the library. The initial owner is the signed-in user.
 
 Opening `/new` can coexist with an existing saved use case; completing a new setup or opening the sample replaces the single saved spec. There is no multi-use-case project list in this prototype.
 
@@ -306,7 +318,9 @@ This canvas action is narrower than the complete lifecycle checklist. Spec field
 
 ### 8.2 Test run
 
-Test run opens the lower panel and walks the graph using a sample payload. Steps show queued, running, done, or skipped states, with simulated durations. AI steps deliberately take longer. No block implementation, database operation, model call, or outgoing delivery executes.
+**Connected Media** uses the backend success state `complete`. Test run submits a backend job using the saved revision and registered dataset snapshot. It executes the selected FAST channels, Trends or Predict blocks, with model calls controlled by execution configuration. Validate checks configuration and prerequisites. FAST channels and Predict write into their run folders. Trends writes `data/out/trends.csv`. These pipelines run without a programming-head approval step and produce local files.
+
+**Other starter prototype templates:** Test run opens the lower panel and walks the graph using a sample payload with simulated durations. That browser-only prototype does not execute Media's connected block implementations.
 
 Skip rules from the current source:
 
@@ -419,19 +433,25 @@ Sources: [ManageView](../frontend/roizor-studio/src/components/studio/ManageView
 
 The sparkle/Assistant action is available during setup and throughout the Studio. In Design it shares the right side with the selected step's properties; where both are available, **Step / Assistant** switches the content. Narrow layouts overlay the panel instead of allocating a permanent third pane.
 
-The panel includes conversation messages, contextual suggestions, a text composer, Ask, and proposed-action buttons. It can display inspection/tool-style cards and application feedback. Enter submits; Shift+Enter creates a new line.
+The panel includes conversation messages, contextual suggested questions, a text composer, Ask, source links and inspection cards. It shows real request progress and validated English answers. Enter submits; Shift+Enter creates a new line. The existing layout and styling are preserved.
+
+The business area label beside **Assistant** follows the selected business area. Selecting another area updates the label and scopes subsequent questions to that area. **History** opens saved conversations for the signed-in account and selected area inside the same side panel. Opening a saved conversation displays its questions, answers and available citations. **Chat** returns to the active conversation. **New chat**, shown as a plus icon, starts a fresh conversation. Closing and reopening the panel also starts a fresh conversation. Requests after a backend session renewal start a new conversation. History remains separately available.
 
 | Context | Example capabilities |
 | --- | --- |
-| Setup | Explain kinds/business areas/fields, draft recognized values, suggest missing input, open the sample. |
-| Design | Explain the graph or selected step, find missing values, propose configuration or graph edits, validate, and suggest approval placement. |
-| Report / Runs / Manage | Explain the current page and readiness or direct the user to relevant graph/spec information. |
+| Setup | Explain kinds, business areas, subject areas and fields; identify missing context and suggest relevant questions. |
+| Design | Explain the graph, dependencies, selected step and saved versus unsaved configuration using authorized evidence. |
+| Report / Runs / Manage | Explain documented processes and supported current records. Actual results, approval readiness and report values require the appropriate live reader. |
 
-Suggestions include **What's on this page?**, **Which steps need input?**, **Fix what's missing**, **Explain this flow**, and **Is it ready to go live?** Contextual questions can refer to the selected node.
+Suggestions are based on the current screen and authorized knowledge. Examples include **How do business areas and subject areas relate?**, **How do workflow dependencies work?**, and **What must be checked before an output is approved?** Contextual questions can refer to the selected node.
 
-The current engines use local keyword/phrase matching and graph inspection. They do not call an LLM. Proposed changes are applied through explicit user actions; graph edits can be undone. Capability text and responses should be revisited when connecting a real model so that the UI reflects actual tool results.
+The current application Assistant calls the product gateway and separate RAG backend. It uses a configured Foundry language model, scoped hybrid retrieval, current authorized source snapshots and supported live readers. Answers and follow-up questions are checked for English, allowed citations and numeric consistency before display. The user, business area, selection and context version are checked; changing context cancels stale replies. Unsaved previews are labeled unverified and do not establish saved or executed behavior.
 
-Sources: [AssistantPanel](../frontend/roizor-studio/src/components/studio/AssistantPanel.tsx), [Studio assistant engine](../frontend/roizor-studio/src/lib/assistant.ts), [setup assistant engine](../frontend/roizor-studio/src/lib/setupAssistant.ts).
+**Open full source** checks the version used by the cited answer. If the source has changed, the panel explains the change and keeps the original excerpt visible. When the service is unavailable, a read-only local guide can explain the current page and labels the answer as local guidance. Session, permission, validation and rate-limit errors show their respective messages. Generation failures show a retry message.
+
+The RAG Assistant is read-only. It can explain requirements and recommend what the user should review, but it does not apply graph/configuration edits, validate or execute a workflow on the user's behalf, approve a proposal, publish or emit outputs. RAG replies do not contain apply-action buttons. Users perform edits, validation, execution and approval through the existing product controls. Legacy local assistant helpers remain in the source for compatibility but are not the current setup/Studio chat engine.
+
+Sources: [AssistantPanel](../frontend/roizor-studio/src/components/studio/AssistantPanel.tsx), [scoped panel](../frontend/roizor-studio/src/components/studio/ScopedAssistantPanel.tsx), [History](../frontend/roizor-studio/src/components/studio/AssistantHistory.tsx), [RAG connection](../frontend/roizor-studio/src/lib/useRagAssistant.ts), [API client](../frontend/roizor-studio/src/lib/assistantApi.ts), [product gateway](../demo/assistant/gateway.py), [RAG service](../demo/assistant/service.py).
 
 ## 13. Templates
 
@@ -445,7 +465,7 @@ Sources: [AssistantPanel](../frontend/roizor-studio/src/components/studio/Assist
 | Stuck stock: transfer, discount or wait | Decision Intelligence | Merchandising |
 | Email send-time tuning | Process Optimization | Marketing |
 
-Using a template replaces the graph; undo restores the previous canvas. It does not constitute a new saved project or a guaranteed update of the whole spec. The current Studio loader updates subject-area selection when the template belongs to the spec's business area, while preserving the surrounding spec/kind. Cross-kind template availability therefore needs deliberate product decisions when adapting this prototype.
+In the starter Studio, using a template replaces the graph and selects the template's title, goal, kind, business area, default field values and first subject area. It resets the local lifecycle to Draft and clears validation. Undo across a template load restores the captured graph and template-related fields. Redo reapplies them. The current owner is preserved. Media Studio uses its selected pipeline's required stages.
 
 Sources: [template definitions](../frontend/roizor-studio/src/data/taxonomy.ts), [Canvas template picker](../frontend/roizor-studio/src/components/studio/Canvas.tsx), [Studio template loading](../frontend/roizor-studio/src/pages/Studio/index.tsx).
 
@@ -488,8 +508,8 @@ Source: [Components page](../frontend/roizor-studio/src/pages/Components/index.t
 | Theme override | `localStorage`, `roizor-theme` | Appearance persists for the origin unless following system. |
 | Rail preference | `localStorage`, `roizor-rail` | Open/closed choice persists. |
 | Current mode, selection, undo/redo | React state | Does not form durable editing history across reloads. |
-| Test runs and Tested presentation | React state | Lost when Studio unmounts/reloads. |
-| Assistant chat | React state | No server conversation history. |
+| Test runs and Tested presentation | Starter simulations use React state. Media jobs and events use the backend repository. | Starter test history clears on unmount. Media run records can be loaded again for their owner. |
+| Assistant chat | Active messages in React; saved answered conversations in the assistant backend | Opening the side panel starts a fresh chat. History displays saved turns for the account and business area. Source versions are checked when reopening citations. |
 | Dismissed notices | Component state | No durable notification-read record. |
 | Sandbox/live stage and stage history | Saved spec | Survives reload, but only as local prototype data. |
 | Approval-card decisions | Component state | No durable approval record or external write. |
@@ -506,7 +526,7 @@ Sources: [spec store](../frontend/roizor-studio/src/lib/spec.ts), [session store
 | --- | --- |
 | `src/App.tsx`, `src/lib/router.tsx` | Entry routing and session/spec guards. |
 | `src/pages/Login/` | Email-only sign-in. |
-| `src/pages/Onboarding/` | Kind selection, definition form, sample entry. |
+| `src/pages/Onboarding/` | FAST channels, Trends and Predict starters, draft descriptions and definition forms. |
 | `src/pages/Studio/` | Composes modes, graph state, tests, Assistant actions, and lifecycle updates. |
 | `src/pages/Components/` | Component reference. |
 | `src/components/studio/` | Canvas, library, properties, top bar, rail, reports, runs, management, and Assistant UI. |
@@ -518,7 +538,9 @@ Sources: [spec store](../frontend/roizor-studio/src/lib/spec.ts), [session store
 | `src/lib/useTestRuns.ts` | Timed sample execution simulation. |
 | `src/lib/report.ts` | Sample figures, report composition, sandbox previews. |
 | `src/lib/lifecycle.ts` | Blockers, checklist, stage labels, trigger schedule. |
-| `src/lib/assistant.ts`, `src/lib/setupAssistant.ts` | Local conversational matching and suggested actions. |
+| `src/lib/useRagAssistant.ts`, `src/lib/assistantApi.ts` | Current setup/Studio RAG requests, context, cancellation, source links and follow-ups. |
+| `src/components/studio/ScopedAssistantPanel.tsx`, `AssistantHistory.tsx` | Business area label, fresh chats and scoped server history inside the side panel. |
+| `src/lib/assistant.ts`, `src/lib/setupAssistant.ts` | Legacy local helpers; the connected application wraps their presentation with the RAG adapter. |
 | `src/styles/tokens.css` | Light/dark color tokens and semantic styles. |
 | `src/styles/layout.css` | Layout, spacing, and responsive rules. |
 | `scripts/` | affectUI component-import tooling. |
@@ -529,7 +551,7 @@ Do not edit generated `src/components/ui/` primitives for feature-specific behav
 
 ## 18. Backend integration map
 
-The following are proposed integration responsibilities, not existing endpoints or completed work.
+The table maps UI surfaces to integration responsibilities. Media already has backend sessions, saved revisions, dataset registration, execution jobs and artifacts. The Assistant has a separate backend for answers and scoped history. The other starter workflow surfaces retain their prototype behavior.
 
 | UI surface | Backend capability needed | Integration starting point |
 | --- | --- | --- |
@@ -544,7 +566,7 @@ The following are proposed integration responsibilities, not existing endpoints 
 | Runs | Paginated execution history, logs, timing, retries/cancellation | RunsView and run data model |
 | Manage/Go live | Authoritative readiness checks, scheduler/deployment lifecycle | lifecycle rules and Studio actions |
 | Target writes | Dry-run outbox, approved execution, idempotency and result reporting | Write block and output contracts |
-| Assistant | Model-backed reasoning, constrained tools, explicit edit proposals | Assistant engines and action dispatcher |
+| Assistant | Connected read-only Foundry RAG, scoped sources and supported live readers; product controls own mutations | RAG adapter, Assistant panel and product gateway |
 | Share | Resolve a saved use case with access-controlled links | SharePanel |
 | Alerts/History | User-specific notifications and durable audit events | IconRail notices and Manage history |
 
@@ -554,15 +576,15 @@ The backend must be authoritative for permissions, approval order, graph validit
 
 ## 19. Current gaps and behavior to preserve or revisit
 
-1. **Sample data throughout.** There are no backend calls, model calls, actual approvals, scheduled runs, or external writes. Live/sandbox copy can sound operational even though it remains sample output.
+1. **Starter simulations and connected Media.** Media runs backend blocks using configured inputs and optional model calls. Other business-area workflow previews use sample output. Check the selected Media job and its artifacts when assessing execution.
 2. **Single local workspace.** There is one saved spec per browser origin, without user-account partitioning, project browsing, collaboration, or server persistence.
 3. **Known incomplete sample configuration.** The sample spec requests a Monday schedule, but its trigger starts unset. Compares and Deliver also need configuration. Keep this distinction visible when demonstrating validation.
 4. **Readiness wording differs from execution truth.** A completed test with skips currently sets the derived tested flag; Manage can then say a test passed. A clean successful execution and a completed simulation are different outcomes.
 5. **Go-live policy is incomplete.** Checklist and blocker calculations are separate; roles and production safety rules are not enforced. Some required-looking checklist failures do not independently block the top-bar action.
 6. **Graph checks are basic.** A non-trigger incoming edge and populated required fields do not establish reachability, acyclicity, type compatibility, or correct approval dominance over every write path.
 7. **Spec/node configuration can diverge.** The sample and later edits can show planned spec values that differ from executable node settings; the report already calls out the trigger example.
-8. **Templates replace graphs, not the whole business definition.** Cross-kind/area template behavior needs decisions before supporting arbitrary combinations.
-9. **Temporary UI state.** Test history, undo/redo, conversation history, and approval-card interactions do not survive like a server record would.
+8. **Template context changes.** Starter template selection updates the graph and business fields together. Review the new values before validation. Media templates use the selected pipeline's canonical stages.
+9. **State lifetimes.** Starter simulations, undo/redo and approval-card interactions remain temporary. Media job records and answered Assistant conversations are stored by their respective backends. History can display earlier Assistant turns.
 10. **Placeholder surfaces.** Wider-app rail destinations are disabled; account Settings has no screen; Share does not load a shared draft; source and upload blocks only edit sample settings.
 11. **Mock contracts and units.** Output examples, KPI IDs, field options, dates, currency, and domain figures need reconciliation with our real schema. Keep exact identifiers/types stable when implementing that mapping.
 12. **Build size.** The setup build passed with the documented warning about a JavaScript chunk over 500 kB. Component reference loading and vendor chunk separation exist, but the app chunk still exceeds the warning threshold.
@@ -603,7 +625,7 @@ Browser exploration used an isolated context for the sample flow, separate from 
 10. Open Runs; inspect test history and sandbox/live empty states or sample previews.
 11. Open Manage; review the checklist, owner, and history.
 12. Inspect Go live blockers; treat any subsequent activation as a local preview.
-13. Ask the Assistant a contextual question and review a proposed action before applying it.
+13. Ask the Assistant a contextual question, inspect its citations and follow-ups, and perform any changes through the existing product controls.
 14. Try a template, undo replacement, and check light/dark behavior.
 15. Reload to distinguish saved draft/lifecycle state from temporary test/chat state.
 

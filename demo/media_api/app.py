@@ -10,6 +10,7 @@ import secrets
 import subprocess
 import sys
 import time
+from contextlib import asynccontextmanager
 from datetime import date, timedelta
 from pathlib import Path
 from typing import Any, Literal
@@ -141,7 +142,15 @@ def digest(value):
 def create_app(state_dir: Path | None = None, launch_workers=True):
     state_dir = (state_dir or ROOT / "runs/media-studio").resolve()
     repo = Repository(state_dir)
-    app = FastAPI(title="ROIzor Media Studio", version="1.0.0")
+
+    @asynccontextmanager
+    async def lifespan(_app):
+        try:
+            yield
+        finally:
+            repo.close()
+
+    app = FastAPI(title="ROIzor Media Studio", version="1.0.0", lifespan=lifespan)
     app.state.repo = repo
     @app.middleware("http")
     async def local_origin(request: Request, call_next):
@@ -228,6 +237,7 @@ def create_app(state_dir: Path | None = None, launch_workers=True):
             if os.environ.get("MEDIA_ENABLE_MODEL") == "1"
             else "offline-safe-fallback",
             "schema_version": 1,
+            "database_backend": repo.backend,
         }
 
     def issue_session(email, role, response, identity_mode):
@@ -633,6 +643,20 @@ def create_app(state_dir: Path | None = None, launch_workers=True):
         return FileResponse(state_dir / "jobs" / ident / name, filename=name)
 
     fast_routes.register(app, session)
+
+    from demo.assistant.gateway import install_routes
+
+    def job_results(job):
+        raw = (state_dir / "jobs" / job["id"] / "results.json").read_bytes()
+        if hashlib.sha256(raw).hexdigest() != job["body"].get("results_sha256"):
+            raise HTTPException(409, "Run artifacts changed; run again")
+        return json.loads(raw)
+
+    install_routes(
+        app, root=ROOT, repo=repo, session=session,
+        catalog=lambda actor, pipeline="fast": catalog(pipeline=pipeline, actor=actor),
+        results_reader=job_results,
+    )
     return app
 
 
