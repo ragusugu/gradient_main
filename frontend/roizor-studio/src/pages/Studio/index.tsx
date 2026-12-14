@@ -93,7 +93,7 @@ function Studio({ spec }: { spec: Spec }) {
   const [useCase, setUseCase] = useState<UseCase>(() => ({ title: spec.title, goal: typeof spec.values.goal === "string" ? spec.values.goal : "", owner: spec.owner }));
   const narrow = useMedia(NARROW);
   /** The navigation rail: closed (icons) until you open it, so the canvas keeps its room */
-  const [railOpen, toggleRail] = useRailOpen(false);
+  const [railOpen, toggleRail] = useRailOpen(false, { remember: false });
   const railW = railOpen ? RAIL_PX.open : RAIL_PX.closed;
   // Narrow, the library keeps its real width (up to 45%) rather than a share of a wider screen. The left panel holds
   // the rail too, so it's wider while the rail is open
