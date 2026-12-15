@@ -7,11 +7,12 @@ import { Badge } from "@/components/ui/badge";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Select } from "@/components/ui/select";
 import { displayTitle } from "@/lib/blockInfo";
-import { CalendarIcon, CircleCheckIcon, ClapperboardIcon, HistoryIcon, SparklesIcon, TrendingUpIcon } from "@/lib/icons";
+import { CalendarIcon, CircleCheckIcon, ClapperboardIcon, HistoryIcon, HourglassIcon, SparklesIcon, TrendingUpIcon } from "@/lib/icons";
 import { mediaApi } from "@/lib/mediaApi";
 import { Icon } from "./Icon";
 import { Loading } from "./Loading";
 import { DownloadMenu, ReportKpi, ReportSection, downloadCsv, printReport, useStuck } from "./reportKit";
+import { Placeholder } from "./Placeholder";
 
 type EventRow = { event_id: string; event: string; kind: string; date: string; days_ahead: string; launch_week: string; theme: string; in_plan: string; hours_held: string; source: string; why: string };
 type Result = { as_of: string | null; launch_week: string[] | null; channels: { channel_id: string; name: string; genres: string; events: EventRow[]; run: boolean }[] };
@@ -103,15 +104,11 @@ export function PredictReport({ preferred = "" }: { preferred?: string }) {
       </div>
 
       {result.error ? (
-        <p className="muted">{result.error}</p>
+        <Placeholder kind="error" title="The predictions couldn't load" text={result.error} />
       ) : !result.data ? (
         <Loading kind="cards" label="Loading the events…" />
       ) : !ran.length ? (
-        <div className="fr-empty">
-          <Icon icon={ClapperboardIcon} size={22} />
-          <h2>No {langName} prediction yet</h2>
-          <p>Run the Predict pipeline on a finished FAST run for the {langName} channels. Its suggestions appear here.</p>
-        </div>
+        <Placeholder icon={ClapperboardIcon} title={`No ${langName} prediction yet`} text={`Run the Predict pipeline on a finished FAST run for the ${langName} channels. Its suggestions appear here.`} />
       ) : (
         <>
           <div className="fr-kpis">
@@ -135,9 +132,9 @@ export function PredictReport({ preferred = "" }: { preferred?: string }) {
                     <p className="fr-block__lead">{c.genres.split("|").map(cap).join(" · ")}</p>
                   </header>
                   {!c.run ? (
-                    <p className="fr-empty-line">Not predicted yet for this channel.</p>
+                    <Placeholder icon={HourglassIcon} size="sm" title="Not predicted yet" text="Run Predict to see the events ahead for this channel." />
                   ) : !c.events.length ? (
-                    <p className="fr-empty-line">No event is ahead for this channel.</p>
+                    <Placeholder icon={CalendarIcon} size="sm" title="No event ahead" text="Nothing on the calendar is coming up for this channel." />
                   ) : (
                     <div className="fr-table-wrap">
                       <table className="fr-table">

@@ -10,6 +10,7 @@ import { Icon } from "@/components/studio/Icon";
 import { displayTitle } from "@/lib/blockInfo";
 import { ChevronRightIcon } from "@/lib/icons";
 import { mediaApi, type MediaObject } from "@/lib/mediaApi";
+import { Placeholder } from "./Placeholder";
 
 type Setting = {
   name: string;
@@ -121,7 +122,7 @@ export function FastSetup({
   }, [datasetId, pipeline]);
   useEffect(() => setEdits({}), [draft?.id, draft?.revision]);
 
-  if (error) return <p className="muted small" role="alert">{error}</p>;
+  if (error) return <Placeholder kind="error" size="sm" title="The FAST setup couldn't load" text={error} />;
   if (!setup) return <p className="muted small">Loading the FAST setup…</p>;
 
   const valueOf = (step: Step, s: Setting) => edits[step.id]?.[s.name] ?? saved[step.id]?.[s.name] ?? s.default;

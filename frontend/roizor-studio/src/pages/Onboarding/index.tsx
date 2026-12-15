@@ -374,11 +374,12 @@ export default function OnboardingPage() {
   const area = areaOf(intake.area);
   const [tried, setTried] = useState(false);
   const first = session?.name.split(" ")[0];
-  /** Narrow (or zoomed in), the Assistant opens over the page, and the rail starts closed (icons only) */
+  /** Narrow (or zoomed in), the Assistant opens over the page */
   const narrow = useMedia("(max-width: 1100px)");
-  const [railOpen, toggleRail] = useRailOpen(!narrow);
-  const [assistantOpen, setAssistantOpen] = useState(() => window.matchMedia("(min-width: 1280px)").matches);
-  /** Open from the start when there's room for it beside the steps */
+  /** The landing page opens with the left menu open (icons and names) and the Assistant closed: it's one click away
+   *  on the sparkle button. Only a phone-sized window starts with the menu closed, so it doesn't cover the page */
+  const [railOpen, toggleRail] = useRailOpen(!window.matchMedia("(max-width: 700px)").matches, { remember: false });
+  const [assistantOpen, setAssistantOpen] = useState(false);
 
   const go = (step: 1 | 2) => setIntake((i) => (i ? { ...i, step } : i));
   const finish = () => {
