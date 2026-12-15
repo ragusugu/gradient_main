@@ -1,0 +1,72 @@
+{
+  "breaks": 295,
+  "spots": 5900,
+  "ads": 3506,
+  "promos": 2394,
+  "tiers": {
+    "gold": 1211,
+    "silver": 1091,
+    "bronze": 1204
+  },
+  "revenue_usd_dummy": 680080,
+  "by_daypart": {
+    "late night": {
+      "ads": 685,
+      "gold": 90,
+      "silver": 219,
+      "bronze": 376,
+      "revenue": 104020
+    },
+    "early morning": {
+      "ads": 283,
+      "gold": 35,
+      "silver": 89,
+      "bronze": 159,
+      "revenue": 42420
+    },
+    "morning": {
+      "ads": 153,
+      "gold": 17,
+      "silver": 44,
+      "bronze": 92,
+      "revenue": 22220
+    },
+    "afternoon": {
+      "ads": 380,
+      "gold": 30,
+      "silver": 118,
+      "bronze": 232,
+      "revenue": 53440
+    },
+    "evening": {
+      "ads": 642,
+      "gold": 366,
+      "silver": 198,
+      "bronze": 78,
+      "revenue": 153240
+    },
+    "prime time": {
+      "ads": 1108,
+      "gold": 647,
+      "silver": 343,
+      "bronze": 118,
+      "revenue": 267640
+    },
+    "night": {
+      "ads": 255,
+      "gold": 26,
+      "silver": 80,
+      "bronze": 149,
+      "revenue": 37100
+    }
+  },
+  "ads_by_theme": {
+    "birthday": 849,
+    "casteism": 813,
+    "censor board": 878,
+    "death": 966
+  },
+  "breaks_by_agent": 0,
+  "mix_by_agent": 0,
+  "model_cost_usd": 0.0
+}

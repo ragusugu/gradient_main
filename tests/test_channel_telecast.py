@@ -94,7 +94,8 @@ def test_demand_makes_prime_time_and_weekends_count_for_more() -> None:
 
     demand = json.loads(
         (
-            Path(__file__).resolve().parent.parent / "data/out/in/time_demand.json"
+            Path(__file__).resolve().parent.parent
+            / "data/out/settings/time_demand.json"
         ).read_text()
     )
     weekday_night = demand_factor(

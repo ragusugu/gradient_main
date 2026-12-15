@@ -1,0 +1,61 @@
+name: predict_scan_moments
+version: 1.0.0
+description: Asks the model once for moments the festival table misses (big sports, elections, school
+  holidays, award shows) and adds the new ones to events.csv, each with its reason. Off by default; with
+  the model off events.csv is left as it is.
+use_when:
+- The Predict events should include moments a festival table does not hold.
+not_for:
+- Choosing themes.
+inputs: []
+outputs:
+- name: added
+  type: int
+  description: ''
+- name: path
+  type: str
+  description: ''
+- name: summary
+  type: str
+  description: ''
+data_needed:
+- what the blocks before it hand on
+writes: []
+needs_approval: false
+settings:
+  data_dir:
+    default: data/out
+    description: 'The data folder: in/ (meta.json is read) and predict/ (events.csv is read and added
+      to).'
+    type: text
+  use_model:
+    default: false
+    description: 'Ask the model for the extra moments. Off: events.csv is left as it is.'
+    type: bool
+  weeks_ahead:
+    default: 12
+    description: How many weeks after the launch week the model is asked about.
+    type: int
+    min: 1
+    max: 52
+  refresh:
+    default: false
+    description: 'Ask the model again. Off: the saved list (predict/moments_model.csv) is used, so every
+      run adds the same moments. Edit or delete rows there to correct them.'
+    type: bool
+  max_moments:
+    default: 10
+    description: The most moments added in one run.
+    type: int
+    min: 1
+    max: 50
+  language:
+    default: ta
+    description: Language code of the channels.
+    type: text
+  state:
+    default: IN-TN
+    description: State code of the channels.
+    type: text
+use_case_types:
+- decision_intelligence

@@ -271,3 +271,15 @@ def test_a_short_name_joins_the_fullest_form_of_the_same_name() -> None:
         "K. Manikandan Rao",
         "Arya",
     ]
+
+
+def test_a_cached_answer_without_an_english_title_is_asked_again() -> None:
+    from scout.themes import Record, _key, apply_cache
+
+    r = Record(
+        record="Y-1", region="IN-TN", source="youtube", title="வணக்கம்", text="வணக்கம்"
+    )
+    cache = {_key(r): {"themes": ["x"], "title_en": "", "movie": "", "names": []}}
+    assert apply_cache([r], cache) == [r]
+    cache[_key(r)]["title_en"] = "Hello"
+    assert apply_cache([r], cache) == []

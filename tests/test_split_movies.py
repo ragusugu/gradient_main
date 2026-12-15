@@ -1,6 +1,6 @@
 """split_movies: titles are listed under a theme from 3 points up, and each says which theme is its best one."""
 
-from fastlib.split_movies import split_movies  # noqa: E402
+from blocks.fast_split_movies.split_movies import split_movies  # noqa: E402
 
 
 def _theme(

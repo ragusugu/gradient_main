@@ -1,0 +1,40 @@
+event_id,date,end_date,name,kind,language,state,suggested_note
+E001,2026-12-21,2026-12-21,Ezhil Velu death anniversary,ceremony,ta,IN-TN,film tribute
+E002,2026-12-25,2026-12-25,Christmas,festival,all,all,family and celebration
+E003,2026-12-31,2027-01-01,New Year,festival,all,all,celebration and countdown
+E004,2027-01-13,2027-01-13,Bhogi,festival,ta,IN-TN,start of Pongal
+E005,2027-01-14,2027-01-17,Pongal,festival,ta,IN-TN,harvest and family
+E006,2027-01-14,2027-01-16,Sankranti,festival,te,IN-AP,harvest and family
+E007,2027-01-26,2027-01-26,Republic Day,national,all,all,patriotic films
+E008,2027-02-20,2027-02-20,Filmfare South awards night,ceremony,all,all,award winners
+E009,2027-03-06,2027-03-06,Ugadi,festival,te,IN-AP,new year and tradition
+E010,2027-03-06,2027-03-06,Ugadi,festival,kn,IN-KA,new year and tradition
+E011,2027-03-22,2027-03-22,Bharath Chozhan birthday,ceremony,ta,IN-TN,film tribute
+E012,2027-04-01,2027-04-01,Dinesh Annamalai birthday,ceremony,ta,IN-TN,film tribute
+E013,2027-04-03,2027-04-03,Arul Chozhan birthday,ceremony,ta,IN-TN,film tribute
+E014,2027-04-13,2027-04-13,Deepa Thirumal birthday,ceremony,ta,IN-TN,film tribute
+E015,2027-04-14,2027-04-14,Tamil New Year,festival,ta,IN-TN,new year and family
+E016,2027-04-14,2027-04-14,Vishu,festival,ml,IN-KL,new year and family
+E017,2027-05-23,2027-05-23,Parthi Annamalai birthday,ceremony,ta,IN-TN,film tribute
+E018,2027-06-04,2027-06-04,Gokul Chozhan death anniversary,ceremony,ta,IN-TN,film tribute
+E019,2027-06-12,2027-06-12,Hari Kumaran birthday,ceremony,ta,IN-TN,film tribute
+E020,2027-06-13,2027-06-13,Bharath Selvam birthday,ceremony,ta,IN-TN,film tribute
+E021,2027-06-14,2027-06-14,Kavin Chozhan birthday,ceremony,ta,IN-TN,film tribute
+E022,2027-07-02,2027-07-02,Meena Rajan death anniversary,ceremony,ta,IN-TN,film tribute
+E023,2027-07-22,2027-07-22,Lakshmi Annamalai birthday,ceremony,ta,IN-TN,film tribute
+E024,2027-07-24,2027-07-24,Hari Maran death anniversary,ceremony,ta,IN-TN,film tribute
+E025,2027-08-19,2027-08-19,Parthi Murugan birthday,ceremony,ta,IN-TN,film tribute
+E026,2027-08-25,2027-09-05,Onam,festival,ml,IN-KL,harvest and family
+E027,2027-08-26,2027-08-26,Kavin Selvam death anniversary,ceremony,ta,IN-TN,film tribute
+E028,2027-09-07,2027-09-07,Kalai Rajan death anniversary,ceremony,ta,IN-TN,film tribute
+E029,2027-09-13,2027-09-13,Gayathri Selvam birthday,ceremony,ta,IN-TN,film tribute
+E030,2027-09-14,2027-09-14,Dinesh Rajan birthday,ceremony,ta,IN-TN,film tribute
+E031,2027-10-07,2027-10-07,Janani Kumaran birthday,ceremony,ta,IN-TN,film tribute
+E032,2027-10-09,2027-10-17,Dasara,festival,kn,IN-KA,devotion and victory
+E033,2027-10-26,2027-10-26,Ilan Thirumal death anniversary,ceremony,ta,IN-TN,film tribute
+E034,2027-10-26,2027-10-26,Kalai Pandian birthday,ceremony,ta,IN-TN,film tribute
+E035,2027-11-01,2027-11-01,Karnataka Rajyotsava,festival,kn,IN-KA,state pride
+E036,2027-11-05,2027-11-05,Deepavali,festival,all,all,family and light
+E037,2027-11-05,2027-11-05,Gayathri Chozhan birthday,ceremony,ta,IN-TN,film tribute
+E038,2027-11-19,2027-11-19,Mani Maran birthday,ceremony,ta,IN-TN,film tribute
+E039,2027-12-03,2027-12-03,Anitha Murugan death anniversary,ceremony,ta,IN-TN,film tribute

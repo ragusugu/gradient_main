@@ -1,7 +1,7 @@
 """schedule_tools: the agent's tools over a channel's real files (FC01)."""
 
-from fastlib.break_plan import on_air_minutes  # noqa: E402
-from fastlib.schedule_tools import (
+from blocks.fast_schedule_pool.break_plan import on_air_minutes  # noqa: E402
+from blocks.fast_schedule_week.schedule_tools import (
     BreakPlan,
     CheckDay,
     FillGap,
@@ -39,8 +39,8 @@ def test_titles_are_listed_only_for_planned_themes() -> None:
     assert films and all(f["kind"] == "film" and f["theme"] == theme for f in films)
     assert (
         "not a planned theme"
-        in TOOLS["list_titles"](ListTitles(theme="censor board"))["error"]
-    )  # skipped by the 20% rule
+        in TOOLS["list_titles"](ListTitles(theme="no such theme"))["error"]
+    )  # a theme the week does not plan
 
 
 def test_a_series_gives_its_episodes_in_order_and_the_next_one() -> None:

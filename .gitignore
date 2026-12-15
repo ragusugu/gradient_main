@@ -36,8 +36,7 @@ research/testset/disagreements.md
 .playwright-cli/
 tmp/
 .local-tests/
-output/playwright/
-/output/review-tests-*/
+output/
 
 frontend/roizor-studio/node_modules/
 frontend/roizor-studio/dist/

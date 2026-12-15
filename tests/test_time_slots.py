@@ -3,7 +3,7 @@
 import json
 from pathlib import Path
 
-from fastlib.time_slots import analyse, main, span, split_by_slot  # noqa: E402
+from blocks.fast_time_slots.time_slots import analyse, main, span, split_by_slot  # noqa: E402
 
 SLOTS = [{"name": "night", "from": 0, "to": 12}, {"name": "day", "from": 12, "to": 24}]
 
@@ -65,7 +65,9 @@ def test_the_json_is_written_for_a_channel_and_a_channel_with_only_films_has_no_
 ) -> None:
     src = Path(__file__).resolve().parent.parent / "data/out/in"
     docs = main(["FC15"], src, tmp_path)
-    saved = json.loads((tmp_path / "FC15_time_slots_stage4.json").read_text())
+    saved = json.loads(
+        (tmp_path / "stage4_slots/FC15_time_slots_stage4.json").read_text()
+    )
     assert (
         saved == docs["FC15"]
         and saved["episodes"]["all"]["best_slot"] is None

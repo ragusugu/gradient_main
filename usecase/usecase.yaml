@@ -6,6 +6,8 @@ blocks_dir: blocks
 data_dir: data/out/in
 graph: null
 outbox: outbox
+# The most model calls one step may make; a step past it falls back to its rules (MODEL_BUDGET_USD caps the money).
+max_model_calls_per_step: 100
 steps:
 - id: prompts
   block: load_prompts
@@ -43,3 +45,11 @@ steps:
   inputs:
     workspace: $week.workspace
     prompts: $prompts.prompts
+- id: approve
+  type: approval
+  message: "Programming head: approve the launch of the channels whose week passed every check?"
+- id: launch
+  block: fast_launch_request
+  inputs:
+    workspace: $ads.workspace
+    channels: $ads.channels

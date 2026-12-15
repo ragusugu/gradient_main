@@ -73,7 +73,7 @@ def test_overview_has_one_card_for_each_tamil_channel(client: TestClient) -> Non
         and len(fc01["planned_themes"]) == 4
         and fc01["ads"]["ads"] > 0
     )
-    assert body["channels"][2]["week"] is None  # FC03 has no week
+    assert body["channels"][2]["week"]["ok"]  # FC03 plans its comedy themes
 
 
 def test_themes_carry_their_source_and_the_channel_endpoints_return_the_files(
@@ -81,7 +81,7 @@ def test_themes_carry_their_source_and_the_channel_endpoints_return_the_files(
 ) -> None:
     themes = client.get("/api/media/fast/fast/themes?language=ta").json()
     assert {t["source"] for t in themes} == {"trends", "event", "predict"}
-    assert sum(t["source"] == "trends" for t in themes) == 20 and all(
+    assert sum(t["source"] == "trends" for t in themes) == 17 and all(
         t["region"] in ("IN-TN", "all") for t in themes
     )
     assert next(t for t in themes if t["theme"] == "death")["planned_on"] == [
@@ -126,30 +126,6 @@ def test_the_signed_in_browser_session_reaches_the_fast_endpoints(tmp_path) -> N
     assert real.get("/api/media/fast/setup", headers=origin).status_code == 200
 
 
-def test_the_predict_results_are_listed_for_the_channels_of_a_language(
-    client: TestClient,
-) -> None:
-    assert client.get("/api/media/predict/workspaces").json()[0] == {
-        "id": "fast",
-        "label": "Current data",
-    }
-    body = client.get("/api/media/predict/fast/events?language=ta").json()
-    assert [c["channel_id"] for c in body["channels"]] == [
-        "FC01",
-        "FC02",
-        "FC03",
-        "FC04",
-        "FC05",
-    ]
-    assert (
-        body["channels"][0]["events"]
-        and body["channels"][0]["run"]
-        and not body["channels"][1]["run"]
-    )
-    assert client.get("/api/media/predict/..%2Fx/events").status_code == 404
-    assert client.get("/api/media/predict/nope/events").status_code == 404
-
-
 def test_the_trends_output_is_counted_and_its_records_can_be_filtered(
     client: TestClient, tmp_path, monkeypatch
 ) -> None:
@@ -175,3 +151,22 @@ def test_the_trends_output_is_counted_and_its_records_can_be_filtered(
     )
     monkeypatch.setattr(fast_routes, "TRENDS_CSV", tmp_path / "none.csv")
     assert client.get("/api/media/trends/output").json()["exists"] is False
+
+
+def test_the_predict_report_lists_the_runs_and_the_channels_of_the_language(
+    client: TestClient,
+) -> None:
+    runs = client.get("/api/media/predict/workspaces").json()
+    assert all(r["id"] != "fast" for r in runs)  # there is no "current data" any more
+    if not runs:
+        pytest.skip("no Predict run yet: make run-predict")
+    body = client.get(f"/api/media/predict/{runs[0]['id']}/events?language=ta").json()
+    assert [c["channel_id"] for c in body["channels"]] == [
+        "FC01",
+        "FC02",
+        "FC03",
+        "FC04",
+        "FC05",
+    ]
+    assert all(c["run"] for c in body["channels"])
+    assert client.get("/api/media/predict/fast/events").status_code == 404

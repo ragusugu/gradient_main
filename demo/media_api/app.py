@@ -104,11 +104,21 @@ def pipeline_of(workflow) -> str:
     return PIPELINE_OF_NAME.get((workflow or {}).get("name", ""), "fast")
 
 
+def check_shapes(values):
+    """Shape checks a type cannot do: tier maps keep their keys, mixes add up to 1, fill rates are shares."""
+    for name in ("peak_mix", "offpeak_mix", "tier_prices"):
+        if name in values and set(values[name]) != {"gold", "silver", "bronze"}:
+            raise ValueError(f"{name} needs exactly gold, silver and bronze")
+    for name in ("peak_mix", "offpeak_mix"):
+        if name in values and abs(sum(values[name].values()) - 1) > 0.01:
+            raise ValueError(f"{name} must add up to 1")
+    if "fill_rate" in values and not all(0 <= x <= 1 for x in values["fill_rate"].values()):
+        raise ValueError("fill_rate values are shares between 0 and 1")
+
+
 def compile_workflow(value):
     """The FAST pipeline with the settings the draft carries. Steps, blocks and their order are fixed; a setting may change when
     the block's settings model accepts it (type and bounds) and the shapes that need more than a type (mixes add up to 1) hold."""
-    from fastlib import settings_spec
-
     baseline = canonical(pipeline_of(value))
     spec = UseCase.model_validate(value)
     if [s.id for s in spec.steps] != [s["id"] for s in baseline["steps"]]:
@@ -124,7 +134,7 @@ def compile_workflow(value):
         if stage.block:
             block = load_block(ROOT / "blocks", stage.block)
             block.block.settings_model.model_validate(stage.settings)
-            settings_spec.validate(stage.settings)
+            check_shapes(stage.settings)
         steps.append({**expected, "settings": dict(stage.settings)} if stage.settings else dict(expected))
     if spec.blocks_dir != "blocks":
         raise ValueError("The installed block directory is required")

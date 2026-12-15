@@ -2,7 +2,8 @@
 
 from pathlib import Path
 
-from fastlib.schedule_pool import build_pool, choose_plan, rescue  # noqa: E402
+from blocks.fast_launch_request.stages import stage_path  # noqa: E402
+from blocks.fast_schedule_pool.schedule_pool import build_pool, choose_plan, rescue  # noqa: E402
 
 RULE = {"name": "15/10", "segment_minutes": 15, "break_minutes": 10}
 
@@ -140,12 +141,14 @@ def test_the_brief_states_the_rules_the_plan_and_the_break_calculation() -> None
     import csv
     import json
 
-    from fastlib.agent_brief import build_brief, build_prompt
+    from blocks.fast_schedule_week.agent_brief import build_brief, build_prompt
 
     text = build_brief("FC01")
-    out = Path(__file__).resolve().parent.parent / "data/out/out"
-    pool = list(csv.DictReader((out / "FC01_schedule_pool_stage6.csv").open()))
-    plan = json.loads((out / "FC01_plan_themes_stage6.json").read_text())
+    out = Path(__file__).resolve().parent.parent / "data/out/output"
+    pool = list(
+        csv.DictReader((stage_path(out, "FC01_schedule_pool_stage6.csv")).open())
+    )
+    plan = json.loads((stage_path(out, "FC01_plan_themes_stage6.json")).read_text())
     assert (
         "exactly ONE theme" in text
         and "Weekend peak" in text

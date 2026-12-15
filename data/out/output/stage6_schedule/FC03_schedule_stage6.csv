@@ -1,0 +1,91 @@
+day,date,weekday,start,end,start_clock,end_clock,daypart,kind,title_id,title,theme,series_id,episode_no,content_min,ad_min,breaks,break_rule,source
+0,2026-12-13,Sunday,0,182.0,Sun 13 00:00,Sun 13 03:02,late night,film,T3272,Nilavu Iravu,mistaken identity,,,112.0,70.0,7,15/10,fallback
+0,2026-12-13,Sunday,182.0,321.0,Sun 13 03:02,Sun 13 05:21,late night,film,T0992,Thangam Vaanam 2,office clerk,,,89.0,50.0,5,15/10,fallback
+0,2026-12-13,Sunday,321.0,529.0,Sun 13 05:21,Sun 13 08:49,early morning,film,T1224,Nanban Veeran 2,talking parrot,,,128.0,80.0,8,15/10,fallback
+0,2026-12-13,Sunday,529.0,583.0,Sun 13 08:49,Sun 13 09:43,early morning,episode,T0844,Veeran Kalyanam 2 Ep 1,office clerk,S040,1,48.0,6.0,1,block,fallback
+0,2026-12-13,Sunday,583.0,637.0,Sun 13 09:43,Sun 13 10:37,morning,episode,T0142,Kalyanam Amma 2 Ep 4,mistaken identity,S042,4,48.0,6.0,1,block,fallback
+0,2026-12-13,Sunday,637.0,673.0,Sun 13 10:37,Sun 13 11:13,morning,episode,T0398,Vaanam Vetri 2 Ep 3,office clerk,S108,3,30.0,6.0,1,block,fallback
+0,2026-12-13,Sunday,673.0,874.0,Sun 13 11:13,Sun 13 14:34,morning,film,T0173,Thangam Kaadhal,talking parrot,,,121.0,80.0,8,15/10,fallback
+0,2026-12-13,Sunday,874.0,1076.0,Sun 13 14:34,Sun 13 17:56,afternoon,film,T3774,Vetri Vaanam 2,mistaken identity,,,122.0,80.0,8,15/10,fallback
+0,2026-12-13,Sunday,1076.0,1130.0,Sun 13 17:56,Sun 13 18:50,evening,episode,T2691,Veeran Kalyanam 2 Ep 2,office clerk,S040,2,48.0,6.0,1,block,fallback
+0,2026-12-13,Sunday,1130.0,1140.0,Sun 13 18:50,Sun 13 19:00,evening,pad,,,,,,0.0,10.0,0,,fallback
+0,2026-12-13,Sunday,1140.0,1366.0,Sun 13 19:00,Sun 13 22:46,prime time,film,T0607,Amma Vaanam 2,office clerk,,,136.0,90.0,9,15/10,fallback
+0,2026-12-13,Sunday,1366.0,1527.0,Sun 13 22:46,Mon 14 01:27,prime time,film,T0746,Amma Kaadhal,talking parrot,,,101.0,60.0,6,15/10,fallback
+1,2026-12-14,Monday,1527.0,1757.0,Mon 14 01:27,Mon 14 05:17,late night,film,T3688,Amma Mazhai 2,mistaken identity,,,140.0,90.0,9,15/10,fallback
+1,2026-12-14,Monday,1757.0,1811.0,Mon 14 05:17,Mon 14 06:11,early morning,episode,T3219,Veeran Kalyanam 2 Ep 4,office clerk,S040,4,48.0,6.0,1,block,fallback
+1,2026-12-14,Monday,1811.0,1863.0,Mon 14 06:11,Mon 14 07:03,early morning,episode,T2544,Veeran Kalyanam 2 Ep 5,office clerk,S040,5,46.0,6.0,1,block,fallback
+1,2026-12-14,Monday,1863.0,2043.0,Mon 14 07:03,Mon 14 10:03,early morning,film,T3596,Mazhai Amma 2,talking parrot,,,110.0,70.0,7,15/10,fallback
+1,2026-12-14,Monday,2043.0,2079.0,Mon 14 10:03,Mon 14 10:39,morning,episode,T1743,Vaanam Vetri 2 Ep 4,office clerk,S108,4,30.0,6.0,1,block,fallback
+1,2026-12-14,Monday,2079.0,2133.0,Mon 14 10:39,Mon 14 11:33,morning,episode,T0735,Veeran Kalyanam 2 Ep 6,office clerk,S040,6,48.0,6.0,1,block,fallback
+1,2026-12-14,Monday,2133.0,2184.0,Mon 14 11:33,Mon 14 12:24,morning,episode,T1508,Veeran Raja 2 Ep 2,mistaken identity,S091,2,45.0,6.0,1,block,fallback
+1,2026-12-14,Monday,2184.0,2239.0,Mon 14 12:24,Mon 14 13:19,afternoon,episode,T3745,Veeran Kalyanam 2 Ep 7,office clerk,S040,7,49.0,6.0,1,block,fallback
+1,2026-12-14,Monday,2239.0,2287.0,Mon 14 13:19,Mon 14 14:07,afternoon,episode,T2313,Pookkal Amma 3 Ep 1,mistaken identity,S134,1,42.0,6.0,1,block,fallback
+1,2026-12-14,Monday,2287.0,2426.0,Mon 14 14:07,Mon 14 16:26,afternoon,film,T0818,Kaadhal Amma 2,talking parrot,,,89.0,50.0,5,15/10,fallback
+1,2026-12-14,Monday,2426.0,2578.0,Mon 14 16:26,Mon 14 18:58,evening,film,T2918,Thangam Iravu,office clerk,,,92.0,60.0,6,15/10,fallback
+1,2026-12-14,Monday,2578.0,2715.0,Mon 14 18:58,Mon 14 21:15,evening,film,T2162,Iravu Kadal,mistaken identity,,,87.0,50.0,5,15/10,fallback
+1,2026-12-14,Monday,2715.0,2948.0,Mon 14 21:15,Tue 15 01:08,prime time,film,T1803,Kaadhal Kadal,talking parrot,,,143.0,90.0,9,15/10,fallback
+2,2026-12-15,Tuesday,2948.0,3150.0,Tue 15 01:08,Tue 15 04:30,late night,film,T3774,Vetri Vaanam 2,mistaken identity,,,122.0,80.0,8,15/10,fallback
+2,2026-12-15,Tuesday,3150.0,3333.0,Tue 15 04:30,Tue 15 07:33,late night,film,T2683,Raja Veeran,office clerk,,,113.0,70.0,7,15/10,fallback
+2,2026-12-15,Tuesday,3333.0,3370.0,Tue 15 07:33,Tue 15 08:10,early morning,episode,T0418,Vaanam Vetri 2 Ep 5,office clerk,S108,5,31.0,6.0,1,block,fallback
+2,2026-12-15,Tuesday,3370.0,3424.0,Tue 15 08:10,Tue 15 09:04,early morning,episode,T0107,Veeran Raja 2 Ep 3,mistaken identity,S091,3,48.0,6.0,1,block,fallback
+2,2026-12-15,Tuesday,3424.0,3632.0,Tue 15 09:04,Tue 15 12:32,morning,film,T1224,Nanban Veeran 2,talking parrot,,,128.0,80.0,8,15/10,fallback
+2,2026-12-15,Tuesday,3632.0,3671.0,Tue 15 12:32,Tue 15 13:11,afternoon,episode,T1507,Vaanam Vetri 2 Ep 6,office clerk,S108,6,33.0,6.0,1,block,fallback
+2,2026-12-15,Tuesday,3671.0,3725.0,Tue 15 13:11,Tue 15 14:05,afternoon,episode,T1239,Veeran Raja 2 Ep 4,mistaken identity,S091,4,48.0,6.0,1,block,fallback
+2,2026-12-15,Tuesday,3725.0,3761.0,Tue 15 14:05,Tue 15 14:41,afternoon,episode,T1738,Vaanam Vetri 2 Ep 7,office clerk,S108,7,30.0,6.0,1,block,fallback
+2,2026-12-15,Tuesday,3761.0,3815.0,Tue 15 14:41,Tue 15 15:35,afternoon,episode,T2419,Veeran Kalyanam 2 Ep 8,office clerk,S040,8,48.0,6.0,1,block,fallback
+2,2026-12-15,Tuesday,3815.0,3869.0,Tue 15 15:35,Tue 15 16:29,afternoon,episode,T0142,Kalyanam Amma 2 Ep 4,mistaken identity,S042,4,48.0,6.0,1,block,fallback
+2,2026-12-15,Tuesday,3869.0,4095.0,Tue 15 16:29,Tue 15 20:15,evening,film,T0607,Amma Vaanam 2,office clerk,,,136.0,90.0,9,15/10,fallback
+2,2026-12-15,Tuesday,4095.0,4233.0,Tue 15 20:15,Tue 15 22:33,prime time,film,T2991,Mazhai Iravu,mistaken identity,,,88.0,50.0,5,15/10,fallback
+2,2026-12-15,Tuesday,4233.0,4372.0,Tue 15 22:33,Wed 16 00:52,prime time,film,T0818,Kaadhal Amma 2,talking parrot,,,89.0,50.0,5,15/10,fallback
+3,2026-12-16,Wednesday,4372.0,4509.0,Wed 16 00:52,Wed 16 03:09,late night,film,T2162,Iravu Kadal,mistaken identity,,,87.0,50.0,5,15/10,fallback
+3,2026-12-16,Wednesday,4509.0,4710.0,Wed 16 03:09,Wed 16 06:30,late night,film,T0173,Thangam Kaadhal,talking parrot,,,121.0,80.0,8,15/10,fallback
+3,2026-12-16,Wednesday,4710.0,4765.0,Wed 16 06:30,Wed 16 07:25,early morning,episode,T1035,Veeran Kalyanam 2 Ep 9,office clerk,S040,9,49.0,6.0,1,block,fallback
+3,2026-12-16,Wednesday,4765.0,4817.0,Wed 16 07:25,Wed 16 08:17,early morning,episode,T3724,Veeran Kalyanam 2 Ep 10,office clerk,S040,10,46.0,6.0,1,block,fallback
+3,2026-12-16,Wednesday,4817.0,4866.0,Wed 16 08:17,Wed 16 09:06,early morning,episode,T0532,Veeran Raja 2 Ep 5,mistaken identity,S091,5,43.0,6.0,1,block,fallback
+3,2026-12-16,Wednesday,4866.0,4920.0,Wed 16 09:06,Wed 16 10:00,morning,episode,T1174,Veeran Raja 2 Ep 6,mistaken identity,S091,6,48.0,6.0,1,block,fallback
+3,2026-12-16,Wednesday,4920.0,4956.0,Wed 16 10:00,Wed 16 10:36,morning,episode,T1804,Vaanam Vetri 2 Ep 9,office clerk,S108,9,30.0,6.0,1,block,fallback
+3,2026-12-16,Wednesday,4956.0,5010.0,Wed 16 10:36,Wed 16 11:30,morning,episode,T3698,Veeran Kalyanam 2 Ep 11,office clerk,S040,11,48.0,6.0,1,block,fallback
+3,2026-12-16,Wednesday,5010.0,5061.0,Wed 16 11:30,Wed 16 12:21,morning,episode,T2890,Veeran Raja 2 Ep 7,mistaken identity,S091,7,45.0,6.0,1,block,fallback
+3,2026-12-16,Wednesday,5061.0,5241.0,Wed 16 12:21,Wed 16 15:21,afternoon,film,T3596,Mazhai Amma 2,talking parrot,,,110.0,70.0,7,15/10,fallback
+3,2026-12-16,Wednesday,5241.0,5293.0,Wed 16 15:21,Wed 16 16:13,afternoon,episode,T3513,Veeran Kalyanam 2 Ep 13,office clerk,S040,13,46.0,6.0,1,block,fallback
+3,2026-12-16,Wednesday,5293.0,5477.0,Wed 16 16:13,Wed 16 19:17,evening,film,T2250,Kadal Nanban,mistaken identity,,,114.0,70.0,7,15/10,fallback
+3,2026-12-16,Wednesday,5477.0,5633.0,Wed 16 19:17,Wed 16 21:53,prime time,film,T3652,Rani Kalyanam,office clerk,,,96.0,60.0,6,15/10,fallback
+3,2026-12-16,Wednesday,5633.0,5794.0,Wed 16 21:53,Thu 17 00:34,prime time,film,T0746,Amma Kaadhal,talking parrot,,,101.0,60.0,6,15/10,fallback
+4,2026-12-17,Thursday,5794.0,5933.0,Thu 17 00:34,Thu 17 02:53,late night,film,T3634,Kaadhal Kadal 2,mistaken identity,,,89.0,50.0,5,15/10,fallback
+4,2026-12-17,Thursday,5933.0,6116.0,Thu 17 02:53,Thu 17 05:56,late night,film,T2683,Raja Veeran,office clerk,,,113.0,70.0,7,15/10,fallback
+4,2026-12-17,Thursday,6116.0,6324.0,Thu 17 05:56,Thu 17 09:24,early morning,film,T1224,Nanban Veeran 2,talking parrot,,,128.0,80.0,8,15/10,fallback
+4,2026-12-17,Thursday,6324.0,6375.0,Thu 17 09:24,Thu 17 10:15,morning,episode,T3577,Pookkal Amma 3 Ep 2,mistaken identity,S134,2,45.0,6.0,1,block,fallback
+4,2026-12-17,Thursday,6375.0,6429.0,Thu 17 10:15,Thu 17 11:09,morning,episode,T0142,Kalyanam Amma 2 Ep 4,mistaken identity,S042,4,48.0,6.0,1,block,fallback
+4,2026-12-17,Thursday,6429.0,6484.0,Thu 17 11:09,Thu 17 12:04,morning,episode,T2970,Veeran Kalyanam 2 Ep 14,office clerk,S040,14,49.0,6.0,1,block,fallback
+4,2026-12-17,Thursday,6484.0,6532.0,Thu 17 12:04,Thu 17 12:52,afternoon,episode,T0693,Pookkal Amma 3 Ep 3,mistaken identity,S134,3,42.0,6.0,1,block,fallback
+4,2026-12-17,Thursday,6532.0,6586.0,Thu 17 12:52,Thu 17 13:46,afternoon,episode,T0844,Veeran Kalyanam 2 Ep 1,office clerk,S040,1,48.0,6.0,1,block,fallback
+4,2026-12-17,Thursday,6586.0,6634.0,Thu 17 13:46,Thu 17 14:34,afternoon,episode,T0540,Pookkal Amma 3 Ep 4,mistaken identity,S134,4,42.0,6.0,1,block,fallback
+4,2026-12-17,Thursday,6634.0,6688.0,Thu 17 14:34,Thu 17 15:28,afternoon,episode,T2691,Veeran Kalyanam 2 Ep 2,office clerk,S040,2,48.0,6.0,1,block,fallback
+4,2026-12-17,Thursday,6688.0,6889.0,Thu 17 15:28,Thu 17 18:49,afternoon,film,T0173,Thangam Kaadhal,talking parrot,,,121.0,80.0,8,15/10,fallback
+4,2026-12-17,Thursday,6889.0,7048.0,Thu 17 18:49,Thu 17 21:28,evening,film,T2585,Thangam Kalyanam,mistaken identity,,,99.0,60.0,6,15/10,fallback
+4,2026-12-17,Thursday,7048.0,7274.0,Thu 17 21:28,Fri 18 01:14,prime time,film,T0007,Kalyanam Vetri 2,office clerk,,,136.0,90.0,9,15/10,fallback
+5,2026-12-18,Friday,7274.0,7456.0,Fri 18 01:14,Fri 18 04:16,late night,film,T3272,Nilavu Iravu,mistaken identity,,,112.0,70.0,7,15/10,fallback
+5,2026-12-18,Friday,7456.0,7636.0,Fri 18 04:16,Fri 18 07:16,late night,film,T3596,Mazhai Amma 2,talking parrot,,,110.0,70.0,7,15/10,fallback
+5,2026-12-18,Friday,7636.0,7669.0,Fri 18 07:16,Fri 18 07:49,early morning,episode,T0398,Vaanam Vetri 2 Ep 3,office clerk,S108,3,30.0,3.0,1,block,fallback
+5,2026-12-18,Friday,7669.0,7702.0,Fri 18 07:49,Fri 18 08:22,early morning,episode,T1743,Vaanam Vetri 2 Ep 4,office clerk,S108,4,30.0,3.0,1,block,fallback
+5,2026-12-18,Friday,7702.0,7756.0,Fri 18 08:22,Fri 18 09:16,early morning,episode,T3219,Veeran Kalyanam 2 Ep 4,office clerk,S040,4,48.0,6.0,1,block,fallback
+5,2026-12-18,Friday,7756.0,7810.0,Fri 18 09:16,Fri 18 10:10,morning,episode,T2038,Veeran Raja 2 Ep 10,mistaken identity,S091,10,48.0,6.0,1,block,fallback
+5,2026-12-18,Friday,7810.0,7862.0,Fri 18 10:10,Fri 18 11:02,morning,episode,T2544,Veeran Kalyanam 2 Ep 5,office clerk,S040,5,46.0,6.0,1,block,fallback
+5,2026-12-18,Friday,7862.0,8095.0,Fri 18 11:02,Fri 18 14:55,morning,film,T1803,Kaadhal Kadal,talking parrot,,,143.0,90.0,9,15/10,fallback
+5,2026-12-18,Friday,8095.0,8149.0,Fri 18 14:55,Fri 18 15:49,afternoon,episode,T2358,Veeran Raja 2 Ep 12,mistaken identity,S091,12,48.0,6.0,1,block,fallback
+5,2026-12-18,Friday,8149.0,8186.0,Fri 18 15:49,Fri 18 16:26,afternoon,episode,T0418,Vaanam Vetri 2 Ep 5,office clerk,S108,5,31.0,6.0,1,block,fallback
+5,2026-12-18,Friday,8186.0,8373.0,Fri 18 16:26,Fri 18 19:33,evening,film,T2329,Nanban Rani,mistaken identity,,,117.0,70.0,7,15/10,fallback
+5,2026-12-18,Friday,8373.0,8556.0,Fri 18 19:33,Fri 18 22:36,prime time,film,T2683,Raja Veeran,office clerk,,,113.0,70.0,7,15/10,fallback
+5,2026-12-18,Friday,8556.0,8764.0,Fri 18 22:36,Sat 19 02:04,prime time,film,T1224,Nanban Veeran 2,talking parrot,,,128.0,80.0,8,15/10,fallback
+6,2026-12-19,Saturday,8764.0,8916.0,Sat 19 02:04,Sat 19 04:36,late night,film,T2918,Thangam Iravu,office clerk,,,92.0,60.0,6,15/10,fallback
+6,2026-12-19,Saturday,8916.0,9106.0,Sat 19 04:36,Sat 19 07:46,late night,film,T2962,Kaadhal Thangam,mistaken identity,,,120.0,70.0,7,15/10,fallback
+6,2026-12-19,Saturday,9106.0,9145.0,Sat 19 07:46,Sat 19 08:25,early morning,episode,T1507,Vaanam Vetri 2 Ep 6,office clerk,S108,6,33.0,6.0,1,block,fallback
+6,2026-12-19,Saturday,9145.0,9346.0,Sat 19 08:25,Sat 19 11:46,early morning,film,T0173,Thangam Kaadhal,talking parrot,,,121.0,80.0,8,15/10,fallback
+6,2026-12-19,Saturday,9346.0,9400.0,Sat 19 11:46,Sat 19 12:40,morning,episode,T0142,Kalyanam Amma 2 Ep 4,mistaken identity,S042,4,48.0,6.0,1,block,fallback
+6,2026-12-19,Saturday,9400.0,9454.0,Sat 19 12:40,Sat 19 13:34,afternoon,episode,T0735,Veeran Kalyanam 2 Ep 6,office clerk,S040,6,48.0,6.0,1,block,fallback
+6,2026-12-19,Saturday,9454.0,9503.0,Sat 19 13:34,Sat 19 14:23,afternoon,episode,T0120,Pookkal Amma 3 Ep 5,mistaken identity,S134,5,43.0,6.0,1,block,fallback
+6,2026-12-19,Saturday,9503.0,9642.0,Sat 19 14:23,Sat 19 16:42,afternoon,film,T0818,Kaadhal Amma 2,talking parrot,,,89.0,50.0,5,15/10,fallback
+6,2026-12-19,Saturday,9642.0,9777.0,Sat 19 16:42,Sat 19 18:57,evening,film,T3760,Nanban Vetri,mistaken identity,,,85.0,50.0,5,15/10,fallback
+6,2026-12-19,Saturday,9777.0,9780.0,Sat 19 18:57,Sat 19 19:00,evening,pad,,,,,,0.0,3.0,0,,fallback
+6,2026-12-19,Saturday,9780.0,9940.0,Sat 19 19:00,Sat 19 21:40,prime time,film,T3500,Vaanam Kalyanam 2,office clerk,,,100.0,60.0,6,15/10,fallback
+6,2026-12-19,Saturday,9940.0,10080,Sat 19 21:40,Sun 20 00:00,prime time,film,T3652,Rani Kalyanam,office clerk,,,96.0,60.0,6,15/10,fallback

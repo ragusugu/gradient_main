@@ -1,0 +1,18 @@
+rank,region,theme,description,score,people,origin,event_kinds,latest_event_date,source
+1,IN-TN,piracy,News and public interest around illegal movie piracy sites and the arrests of people running them.,69.6,TamilRockers:other; Tovino:other; Sudhir:other,news; search; youtube,,2026-12-09,trends
+2,IN-TN,arrest,"Coverage of people being taken into police custody, especially in connection with criminal cases.",59.8,TamilRockers:other; Tovino:other; Sudhir:other,news; search; youtube,,2026-12-09,trends
+3,IN-TN,death,Reports and tributes marking the passing of notable public figures and artists.,53.3,B. S. Saroja:actor; Manikandan:other; Santhosh Kumar:other,news; youtube; search,release,2026-12-05,trends
+4,IN-TN,censor board,Controversies and decisions involving the film certification body and its demands on filmmakers.,51.3,K. Manikandan:actor; Ambedkar:other; Pa. Ranjith:other,news; youtube,anniversary; release,2026-12-04,trends
+5,IN-TN,birthday,Celebrations and teaser releases timed around a film personality's birthday.,50.0,Pa Ranjith:other; Sobhita Dhulipala:other; Arya:other,news; youtube; search,anniversary; release,2026-12-03,trends
+6,IN-TN,casteism,This theme concerns stories about caste-based discrimination and the struggles against oppressive social hierarchies.,49.7,K. Manikandan:actor; Ambedkar:other; Pa. Ranjith:other,news; youtube,anniversary; release,2026-12-04,trends
+7,IN-TN,politics,"This theme is about political figures, party rivalries, and the personal and professional dynamics of public life.",49.5,Sharad Govindrao Pawar:other; Supriya Sule:politician; Narendra Damodardas Modi:other,youtube; news,anniversary,2026-12-03,trends
+8,IN-TN,motorcycling,This theme centers on stories involving motorcycle riders and their journeys or races.,49.1,Pa Ranjith:other; Sobhita Dhulipala:other; Arya:other,news; youtube; search,release,2026-11-30,trends
+9,IN-TN,police,This theme follows police officers and inspectors as they pursue criminals and navigate dangerous cases.,42.9,Manikandan:other; Santhosh Kumar:other; Pa. Ranjith:other,youtube; news,release,2026-12-05,trends
+10,IN-TN,television,This theme involves television actors and the behind-the-scenes world of broadcasting and screen performances.,39.4,Cho.Ramasamy:other; Ashok:other; Absar:other,news; youtube; search,,2026-11-30,trends
+11,IN-TN,mistaken identity,A case of mistaken identity and the comic trouble it brings,36.4,,archive,,,trends
+12,IN-TN,office clerk,A hapless clerk caught in office and everyday trouble,34.4,,archive,,,trends
+13,IN-TN,prank,Silly pranks and bets that get out of hand,32.4,,archive,,,trends
+14,IN-TN,talking parrot,A talking parrot that gives the plot away,30.4,,archive,,,trends
+15,IN-TN,wedding mix-up,Wedding preparations and the mix-ups around them,28.4,,archive,,,trends
+16,IN-TN,slapstick chase,Slapstick and chases through town,26.4,,archive,,,trends
+17,IN-TN,neighbourly feud,Neighbours and old rivalries that flare up,24.4,,archive,,,trends

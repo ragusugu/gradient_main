@@ -12,9 +12,14 @@ SAMPLE_DATA_DIR ?= $(SAMPLE)/data/out
 FAST_IN ?= data/out/in
 ARGS ?=
 
-.PHONY: help setup check format eval collect run-fast run-predict run-trends blocks media-api ui sample-data sample-eval sample-demo clean
+.PHONY: help setup check format data refresh-fast args check-blocks eval collect run-fast run-predict run-trends blocks media-api ui sample-data sample-eval sample-demo demo clean
 
 help:
+	@echo "make data SEED=42    rebuild the archive tables of data/out/in from a seed (see data/generate_in.py)"
+	@echo "make refresh-fast   rerun FAST with the agent off and refresh data/out/output (the current results)"
+	@echo "make args          every argument each step passes to its block (no run)"
+	@echo "make check-blocks  the connection rule: inputs wired, settings valid, no shared library"
+	@echo "make demo         data check, the three pipelines, the checks, then the website (leaves the data as it was)"
 	@echo "make setup         create .venv and install everything (uv)"
 	@echo "make check         format check, lint, types, tests (run before you push)"
 	@echo "make format        apply ruff formatting and safe lint fixes"
@@ -49,6 +54,21 @@ format:
 	uv run ruff format .
 	uv run ruff check --fix .
 
+data:  # rebuilds the archive tables of data/out/in from the seed (SEED=42 gives the committed ones)
+	uv run python data/generate_in.py --seed $(SEED)
+
+demo:
+	@sh scripts/demo.sh
+
+refresh-fast:  # the current results of data/out/output, with the agent off
+	uv run python -m scripts.refresh_fast
+
+args:  # every argument each step passes to its block
+	uv run python -m scripts.show_args
+
+check-blocks:  # the rule that connects every block
+	uv run python -m scripts.check_blocks
+
 eval:
 	uv run python -m research.eval $(ARGS)
 
@@ -56,13 +76,13 @@ run-fast:
 	uv run python -m usecase.run usecase/usecase.yaml --dry-run --data-dir $(FAST_IN)
 
 run-predict:
+	rm -rf runs/predict/run  # a run folder keeps its copy of the input, so start fresh
 	uv run python -m usecase.run usecase/predict.yaml --dry-run --data-dir $(FAST_IN)
 
 run-trends:
 	uv run python -m usecase.run usecase/trends.yaml --dry-run --data-dir $(FAST_IN)
 
 blocks:
-	uv run python -m fastlib.settings_spec --write-defaults
 	uv run python scripts/make_blocks.py
 
 # The Studio's backend (the macOS/Linux version of scripts/start-media-api.ps1).
@@ -70,7 +90,7 @@ MEDIA_PORT ?= 8010
 media-api:
 	set -a; . config/media-local.env.example; set +a; \
 	MEDIA_ENABLE_MODEL=$(if $(filter 1,$(MEDIA_MODEL)),1,0) \
-	uv run --group demo python -m demo.media_api.server --port $(MEDIA_PORT)
+	uv run --group demo --group assistant python -m demo.media_api.server --port $(MEDIA_PORT)
 
 ui:
 	cd frontend/roizor-studio && npm install && SPOC_MEDIA_API=http://127.0.0.1:$(MEDIA_PORT) npm run dev

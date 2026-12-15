@@ -553,6 +553,11 @@ h1, h2, h3, h4 { margin: 0; }
    on the selected step and on focus; every in dot shows while you drag a new connection, as somewhere to drop it */
 .flow-node__in:not([data-linked]) { opacity: 0; transition: opacity 120ms; }
 .flow-viewport[data-wiring] .flow-node__in { opacity: 1; }
+/* While a wire is dragged: green where the link is allowed, red where the rule refuses it */
+.flow-node__in[data-link="ok"] { background: #1a9d5b; border-color: #1a9d5b; }
+.flow-node__in[data-link="no"] { background: #d23b3b; border-color: #d23b3b; }
+.flow-fields { background: var(--page-surface); color: var(--page-text-muted, #666); border: 1px solid var(--page-edge); border-radius: 6px; padding: 1px 6px; font-size: 11px; white-space: nowrap; }
+.flow-why { background: #d23b3b; color: #fff; border-radius: 6px; padding: 3px 8px; font-size: 12px; white-space: nowrap; pointer-events: none; }
 .flow-node__out:not([data-linked]) { opacity: 0; transition: opacity 120ms; }
 .flow-node:hover .flow-node__out, .flow-node[data-selected] .flow-node__out, .flow-node__out:focus-visible { opacity: 1; }
 .flow-node__out:focus-visible { outline: 2px solid var(--page-focus); outline-offset: 2px; }

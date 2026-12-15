@@ -20,6 +20,8 @@ from collections import defaultdict
 from datetime import date
 from pathlib import Path
 
+from blocks.fast_launch_request.stages import stage_path
+
 HERE = Path(__file__).parent
 DATA = HERE.parent / "data" / "out"
 MIN_HOURS = 24
@@ -78,9 +80,9 @@ def short_themes(stage5: list[dict[str, str]]) -> set[str]:
 
 
 def main(
-    channel: str, src: Path = DATA / "in/rights", out: Path = DATA / "out"
+    channel: str, src: Path = DATA / "in/rights", out: Path = DATA / "output"
 ) -> list[dict[str, str]]:
-    _, stage5 = read(out / f"{channel}_theme_movies_stage5.csv")
+    _, stage5 = read(stage_path(out, f"{channel}_theme_movies_stage5.csv"))
     scope_head, scope = read(src / "contract_scope.csv")
     dec_head, decisions = read(src / "rights_decisions.csv")
     by_id = {c["contract_id"]: c for c in scope}

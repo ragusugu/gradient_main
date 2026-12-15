@@ -1,0 +1,70 @@
+{
+  "breaks": 298,
+  "spots": 5960,
+  "ads": 3414,
+  "promos": 2546,
+  "tiers": {
+    "gold": 1142,
+    "silver": 1062,
+    "bronze": 1210
+  },
+  "revenue_usd_dummy": 654760,
+  "by_daypart": {
+    "late night": {
+      "ads": 566,
+      "gold": 75,
+      "silver": 181,
+      "bronze": 310,
+      "revenue": 86080
+    },
+    "early morning": {
+      "ads": 384,
+      "gold": 47,
+      "silver": 119,
+      "bronze": 218,
+      "revenue": 57320
+    },
+    "afternoon": {
+      "ads": 357,
+      "gold": 29,
+      "silver": 110,
+      "bronze": 218,
+      "revenue": 50300
+    },
+    "evening": {
+      "ads": 549,
+      "gold": 324,
+      "silver": 168,
+      "bronze": 57,
+      "revenue": 133140
+    },
+    "prime time": {
+      "ads": 1055,
+      "gold": 615,
+      "silver": 327,
+      "bronze": 113,
+      "revenue": 254660
+    },
+    "night": {
+      "ads": 344,
+      "gold": 36,
+      "silver": 108,
+      "bronze": 200,
+      "revenue": 50240
+    },
+    "morning": {
+      "ads": 159,
+      "gold": 16,
+      "silver": 49,
+      "bronze": 94,
+      "revenue": 23020
+    }
+  },
+  "ads_by_theme": {
+    "censor board": 1513,
+    "motorcycling": 1901
+  },
+  "breaks_by_agent": 0,
+  "mix_by_agent": 0,
+  "model_cost_usd": 0.0
+}

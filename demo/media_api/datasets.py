@@ -13,21 +13,11 @@ ROOT = Path(__file__).resolve().parents[2]
 # Files a FAST input folder must have (paths inside the folder). Anything else in it is copied too.
 REQUIRED = (
     "meta.json",
-    "schedule_settings.json",
-    "break_rules.json",
-    "ad_demand.json",
-    "ad_tiers.json",
-    "time_demand.json",
-    "drop_categories.json",
     "titles.csv",
     "titles_regional.csv",
     "viewing_monthly.csv",
     "channel/channels.csv",
     "channel/telecast_history.csv",
-    "trend/trend_themes.csv",
-    "trend/theme_mapping.csv",
-    "trend/trends.csv",
-    "calendar/events.csv",
     "rights/rights_decisions.csv",
     "rights/title_rights_scope.csv",
     "rights/contract_scope.csv",
@@ -64,7 +54,7 @@ def code_fingerprint() -> str:
     files = [ROOT / "usecase/tools.py", ROOT / "usecase/usecase.yaml", ROOT / "usecase/run.py"]
     files += sorted((ROOT / "blocks").glob("*/block.py")) + sorted((ROOT / "blocks").glob("*/manifest.yaml"))
     files += [ROOT / "usecase/predict.yaml", ROOT / "usecase/trends.yaml"]
-    files += sorted((ROOT / "fastlib").glob("*.py")) + sorted((ROOT / "prompts").glob("*.md")) + [ROOT / "fastlib/defaults.json"]
+    files += sorted((ROOT / "blocks").glob("*/*.py")) + sorted((ROOT / "prompts").glob("*.md"))
     files += sorted((ROOT / "contract").glob("*.py")) + sorted((ROOT / "demo/media_api").glob("*.py")) + [ROOT / "uv.lock"]
     for file in files:
         digest.update(file.relative_to(ROOT).as_posix().encode())

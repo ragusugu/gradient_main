@@ -1,6 +1,6 @@
 from datetime import date
 
-from fastlib import calendar_themes as ct  # noqa: E402
+from blocks.fast_filter_themes import calendar_themes as ct  # noqa: E402
 
 
 def ev(
@@ -59,7 +59,7 @@ def test_a_calendar_theme_is_live_only_for_events_of_the_channels_own_language_a
 def test_a_live_calendar_theme_is_planned_first_and_a_dead_one_is_not_planned_at_all() -> (
     None
 ):
-    from fastlib import schedule_pool as sp
+    from blocks.fast_schedule_pool import schedule_pool as sp
 
     stage2 = [
         {"rank": "1", "theme": "death", "final": "keep", "source": "trends"},

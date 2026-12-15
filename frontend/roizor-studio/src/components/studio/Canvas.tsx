@@ -158,10 +158,14 @@ export type CanvasProps = {
   emptyState?: {title:string;text:string;label:string;onStart:()=>void};
   availableTemplates?: Template[];
   onTemplate?: (t: Template) => void;
+  /** Why a connection from one step to another is refused, or null when it is allowed (green while a wire is dragged) */
+  linkRule?: (from: string, to: string) => string | null;
+  /** The fields a connection carries, written on its arrow */
+  linkFields?: (from: string, to: string) => string[];
 };
 
 /** The canvas: summary chips on top, the flow, the minimap and the toolbar floating over it */
-export function Canvas({ flow, run = {}, runMs = {}, checks = null, simulated, onValidate, onSimulate, simulating, onTemplate, availableTemplates, runDisabled, runWhy, emptyState }: CanvasProps) {
+export function Canvas({ flow, run = {}, runMs = {}, checks = null, simulated, onValidate, onSimulate, simulating, onTemplate, availableTemplates, runDisabled, runWhy, emptyState, linkRule, linkFields }: CanvasProps) {
   const { graph, selected } = flow;
   const { stages: stageNames, needed: specNeeded, kind: scopeKind } = useScope();
   const kindChanges = scopeKind.changesSystem;
@@ -176,7 +180,7 @@ export function Canvas({ flow, run = {}, runMs = {}, checks = null, simulated, o
   const [dropping, setDropping] = useState(false);
   const [panning, setPanning] = useState(false);
   const [spaceDown, setSpaceDown] = useState(false);
-  const [wire, setWire] = useState<{ from: string; x: number; y: number } | null>(null);
+  const [wire, setWire] = useState<{ from: string; x: number; y: number; over?: string } | null>(null);
   const [tool, setTool] = useState<Tool>("select");
   const toolRef = useRef(tool);
   toolRef.current = tool;
@@ -492,7 +496,7 @@ export function Canvas({ flow, run = {}, runMs = {}, checks = null, simulated, o
     const startX = e.clientX, startY = e.clientY;
     const move = (ev: PointerEvent) => {
       if (Math.abs(ev.clientX - startX) + Math.abs(ev.clientY - startY) > 4) moved = true;
-      if (moved) setWire({ from: node.id, ...toWorld(ev.clientX, ev.clientY) });
+      if (moved) setWire({ from: node.id, ...toWorld(ev.clientX, ev.clientY), over: document.elementFromPoint(ev.clientX, ev.clientY)?.closest<HTMLElement>("[data-node-id]")?.dataset.nodeId });
     };
     const up = (ev: PointerEvent) => {
       target.removeEventListener("pointermove", move);
@@ -505,7 +509,7 @@ export function Canvas({ flow, run = {}, runMs = {}, checks = null, simulated, o
       }
       const hit = document.elementFromPoint(ev.clientX, ev.clientY)?.closest<HTMLElement>("[data-node-id]");
       const to = hit?.dataset.nodeId;
-      if (to && to !== node.id) flowRef.current.connect(node.id, to);
+      if (to && to !== node.id && !linkRule?.(node.id, to)) flowRef.current.connect(node.id, to);
     };
     target.addEventListener("pointermove", move);
     target.addEventListener("pointerup", up);
@@ -629,6 +633,24 @@ export function Canvas({ flow, run = {}, runMs = {}, checks = null, simulated, o
             )}
           </svg>
 
+          {linkFields &&
+            edges
+              .filter(({ edge }) => edge.port === "out")
+              .map(({ edge, geo }) => {
+                const fields = linkFields(edge.from, edge.to);
+                return fields.length ? (
+                  <div key={`fields-${edge.id}`} className="flow-label flow-fields" style={{ transform: `translate(${geo.mid[0]}px, ${geo.mid[1]}px)` }}>
+                    {fields.join(", ")}
+                  </div>
+                ) : null;
+              })}
+
+          {wire?.over && linkRule?.(wire.from, wire.over) && (
+            <div className="flow-label flow-why" style={{ transform: `translate(${wire.x + 14}px, ${wire.y + 14}px)` }}>
+              {linkRule(wire.from, wire.over)}
+            </div>
+          )}
+
           {edges
             .filter(({ edge }) => edge.port === "fail")
             .map(({ edge, geo }) => (
@@ -682,7 +704,13 @@ export function Canvas({ flow, run = {}, runMs = {}, checks = null, simulated, o
                     flow.select(node.id);
                   }}
                 />
-                <span className="flow-node__in" data-linked={linkedIn.has(node.id) || undefined} style={{ top: ANCHOR_Y }} aria-hidden />
+                <span
+                  className="flow-node__in"
+                  data-linked={linkedIn.has(node.id) || undefined}
+                  data-link={wire && linkRule && node.id !== wire.from ? (linkRule(wire.from, node.id) ? "no" : "ok") : undefined}
+                  style={{ top: ANCHOR_Y }}
+                  aria-hidden
+                />
                 <button
                   type="button"
                   className="flow-node__out"

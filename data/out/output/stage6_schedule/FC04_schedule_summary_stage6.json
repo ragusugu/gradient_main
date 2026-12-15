@@ -1,0 +1,109 @@
+{
+  "week": {
+    "first_day": "2026-12-13",
+    "days": 7
+  },
+  "planned_themes": [
+    "casteism",
+    "censor board",
+    "death",
+    "politics"
+  ],
+  "week_check": {
+    "ok": true,
+    "errors": [],
+    "share_percent": {
+      "casteism": 24.8,
+      "censor board": 24.5,
+      "death": 24.3,
+      "politics": 26.2
+    }
+  },
+  "weekend_peak_films": [
+    {
+      "date": "2026-12-13",
+      "title_id": "T3636",
+      "title": "Thangam Nilavu",
+      "theme": "death",
+      "starts": "Sun 13 19:00"
+    },
+    {
+      "date": "2026-12-19",
+      "title_id": "T1072",
+      "title": "Amma Kalyanam",
+      "theme": "casteism",
+      "starts": "Sat 19 19:00"
+    }
+  ],
+  "days": [
+    {
+      "day": 0,
+      "date": "2026-12-13",
+      "source": "fallback",
+      "agent_attempts": 0,
+      "ok": true,
+      "errors": [],
+      "agent_errors": []
+    },
+    {
+      "day": 1,
+      "date": "2026-12-14",
+      "source": "fallback",
+      "agent_attempts": 0,
+      "ok": true,
+      "errors": [],
+      "agent_errors": []
+    },
+    {
+      "day": 2,
+      "date": "2026-12-15",
+      "source": "fallback",
+      "agent_attempts": 0,
+      "ok": true,
+      "errors": [],
+      "agent_errors": []
+    },
+    {
+      "day": 3,
+      "date": "2026-12-16",
+      "source": "fallback",
+      "agent_attempts": 0,
+      "ok": true,
+      "errors": [],
+      "agent_errors": []
+    },
+    {
+      "day": 4,
+      "date": "2026-12-17",
+      "source": "fallback",
+      "agent_attempts": 0,
+      "ok": true,
+      "errors": [],
+      "agent_errors": []
+    },
+    {
+      "day": 5,
+      "date": "2026-12-18",
+      "source": "fallback",
+      "agent_attempts": 0,
+      "ok": true,
+      "errors": [],
+      "agent_errors": []
+    },
+    {
+      "day": 6,
+      "date": "2026-12-19",
+      "source": "fallback",
+      "agent_attempts": 0,
+      "ok": true,
+      "errors": [],
+      "agent_errors": []
+    }
+  ],
+  "days_by_agent": 0,
+  "days_by_fallback": 7,
+  "all_days_ok": true,
+  "model": null,
+  "model_calls": 0,
+  "model_cost_usd": 0.0
+}

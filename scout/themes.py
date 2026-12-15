@@ -340,7 +340,7 @@ def write_trends_csv(records: list[Record], path: Path) -> int:
                 w.writerow(
                     {
                         "record": r.record, "region": r.region, "source": r.source, "theme": "; ".join(r.themes),
-                        "title": (r.title_en or (r.title if is_latin(r.title) else ""))[:200], "movie": r.movie, "names": "; ".join(r.names),
+                        "title": (r.title_en or r.title)[:200], "movie": r.movie, "names": "; ".join(r.names),
                         "views": r.views or "", "interest": r.interest or "", "searches": r.searches or "", "date": r.date, "check": r.check,
                         "origin": "real",
                     }
@@ -388,7 +388,8 @@ def apply_cache(records: list[Record], cache: dict[str, Any]) -> list[Record]:
     todo = []
     for x in records:
         hit = cache.get(_key(x))
-        if hit is None:
+        # an answer without an English title for a non-Latin title is asked again
+        if hit is None or (not hit.get("title_en") and not is_latin(x.title)):
             todo.append(x)
         else:
             x.raw_themes, x.title_en, x.movie, x.names = (

@@ -29,8 +29,8 @@ same shape as yours: data generator, graph, six blocks, use case, eval, decision
 |---|---|
 | `contract/` | the block contract, model adapters, store, graph, agent loop, scoring. Read it; do not change it. |
 | `blocks/` | the blocks, one folder each: `block.py`, `manifest.yaml`, `test_block.py` |
-| `fastlib/` | the code the FAST blocks share: the stages, the run folders, the settings table. `prompts/` holds the agents' instructions; `scripts/` the block generator |
-| `data/` | `out/in` is the dummy input of the FAST pipelines (in git); `out/out`, `out/predict` their current results; `out/live` the saved trend collection. Small tools that edit the dummy data. See `data/README.md` |
+| `blocks/` | each block holds its own code, settings and tests; only `usecase/*.yaml` connects them. `prompts/` holds the agents' instructions; `scripts/` the build and check tools. |
+| `data/` | `out/in` is the dummy input of the FAST pipelines (in git); `out/output`, `out/predict` their current results; `out/trend` and `out/calendar` the trend files and the festival table; `out/live` the saved trend collection. Small tools that edit the dummy data. See `data/README.md` |
 | `graph/` | notes on `graph.json`; a hand-written graph lives here |
 | `usecase/` | `usecase.yaml` (FAST channels), `predict.yaml`, `trends.yaml`: one chain of blocks each; `run.py` is the runner |
 | `research/` | `eval.py`: `make eval` runs the three pipelines, checks their rules and writes `results.json` and `scorecard.md` here |
@@ -45,7 +45,8 @@ same shape as yours: data generator, graph, six blocks, use case, eval, decision
 | `make check` | `ruff format --check`, `ruff check`, `mypy` (strict), `pytest` incl. contract tests | from the first commit, before every push |
 | `make run-fast`, `run-predict`, `run-trends`, `make collect` | the three pipelines from the command line; `collect` is the live MCP collection into `data/out/live` | when you change a block |
 | `make eval` | runs the three pipelines on the dummy data, checks their rules, writes `research/results.json` and `scorecard.md` (`ARGS=--agent` lets the agent decide) | before every push that changes a pipeline |
-| `make blocks` | writes the manifests and defaults of the blocks again after a change in `fastlib/settings_spec.py` | after such a change |
+| `make demo` | checks `data/out/in` is the seed-42 data, runs the three pipelines and `make eval` with the agent off, runs `make check-blocks`, then starts the API and the Studio. It puts `data/out/trend` and `data/out/predict` back as they were. The Assistant chat still needs Postgres over the VPN | to show the whole product |
+| `make blocks` | writes the manifests and defaults of the blocks again after a change in a block's `settings.py` | after such a change |
 
 `make sample-data`, `sample-eval`, `sample-demo` do the same for the sample and work
 from a fresh clone with no keys.
@@ -182,7 +183,7 @@ make ui                                       # http://localhost:5173, sign in w
 - Registering a dataset fingerprints file names and contents of the whole input folder; a changed setting is written into the run's own
   copy of the input and never into `data/out/in`.
 - A later block's untouched default never undoes an earlier block's choice: only a value changed from the shipped default is written.
-- A run of FAST or Predict writes into `runs/fast/<id>` or `runs/predict/<id>`; `data/out/out` and `data/out/predict` are the current data
+- A run of FAST or Predict writes into `runs/fast/<id>` or `runs/predict/<id>`; `data/out/output` and `data/out/predict` are the current data
   the report shows until a run is opened.
 - The agents' answers change from run to run. A saved run (or `keep_saved` in the settings) keeps one answer; `make eval` runs with the
   agent off so it is repeatable.
@@ -196,3 +197,27 @@ all standard providers to the supplied contract factory. Optional scout tools ri
 (usecase/tools.py RuntimeGraph.runtime_tools()), apart from as_tools(), and reach only blocks that set
 `uses_runtime_tools`. Assistant embeddings are demo code under
 demo/assistant/embeddings.py.
+
+
+## Where an agent is used, its cap and what happens without it
+
+No block needs a model. Each agent step has a switch, and with the switch off, no model configured, a failed call or a used-up cap, the rules decide and the run finishes (`tests/test_model_cap.py` runs all three pipelines with a model that always fails).
+Two caps apply: `MODEL_BUDGET_USD` (money, per run, default 2.00) and `max_model_calls_per_step` (calls, set at the top of each `usecase/*.yaml`, default 100).
+
+| Block (step) | Switch | What the agent decides | Without it |
+|---|---|---|---|
+| `fast_filter_themes` (filter) | `use_agent` | which themes a channel keeps | the theme rules |
+| `fast_schedule_week` (week) | `use_agent` | the week's plan where the rules leave a choice | the rule-based plan |
+| `fast_ad_plan` (ads) | `use_agent` | the ad mix of each film | the rule-based mix |
+| `predict_scan_moments` (scan) | `use_model` (off) | moments the festival table misses, saved to `data/out/predict/moments_model.csv` and reused until `refresh` | `events.csv` as built |
+| `predict_ask_agent` (agent) | `use_agent` | the theme for each event | the rule match |
+| `trends_tag_records` (tag) | `use_agent` | themes, English title, film and names of records with no saved answer | saved answers only |
+| `trends_check_records` (check) | `use_agent` | checks the top themes | the themes are not checked |
+| `trends_build_themes` (themes) | `use_agent` | the description of each theme | the saved description |
+
+## How the system improves from run to run
+
+- **Titles are judged by their airings.** `fast_title_status` compares what a title's airings drew with what was expected. A title that drew less than `poor_share` of it over `poor_min_airings` airings is rested for `pause_weeks`; after `strikes_to_retire` poor results it is retired. Next week's plan starts from that status, so poor titles leave the schedule.
+- **Removed themes are remembered.** `fast_filter_themes` appends every theme it removes, with the evidence and the date, to `history.csv`, so a run can be compared with the one before.
+- **Trends keep their answers.** `trends_tag_records` saves the model's answer for each record (`theme_cache.json`). A rerun asks the model only about new records, so the tags stay stable and each run costs less. Answers with no English title for a non-Latin title are asked again.
+- **Predict keeps its reviewed list.** `predict_scan_moments` saves the model's moments in `moments_model.csv` and reuses them until `refresh`, so a person can correct them and the correction stays.

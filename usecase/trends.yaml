@@ -1,12 +1,14 @@
 name: fast_trends
 statement: 7
-description: 'A pipeline of its own. Builds trends.csv: one record for each thing the regions searched, watched or read, from the news, Google
+description: 'A pipeline of its own. Builds trends.csv and trend_themes.csv: one record for each thing the regions searched, watched or read, from the news, Google
   searches, YouTube videos and Google''s trending lists, each with a theme. The sources are read from a saved collection (the MCP collection saves
-  them); records and their tags travel between the blocks in memory and only trends.csv is written.'
+  them); records and their tags travel between the blocks in memory, and trends.csv and trend_themes.csv are written to data/out/trend.'
 blocks_dir: blocks
 data_dir: data/out/in
 graph: null
 outbox: outbox
+# The most model calls one step may make; a step past it falls back to its rules (MODEL_BUDGET_USD caps the money).
+max_model_calls_per_step: 100
 steps:
 - id: prompts
   block: load_prompts
@@ -51,9 +53,16 @@ steps:
 - id: check
   block: trends_check_records
   inputs:
-    regions: $topics.regions
+    regions: $records.regions
     records: $tag.records
     prompts: $prompts.prompts
+- id: themes
+  block: trends_build_themes
+  inputs:
+    regions: $records.regions
+    records: $check.records
+    topics: $topics.topics
+    events: $news.events
 - id: write
   block: trends_write
   inputs:

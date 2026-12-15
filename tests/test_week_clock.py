@@ -2,7 +2,7 @@
 
 from datetime import date
 
-from fastlib.week_clock import DAY, Week, layout  # noqa: E402
+from blocks.fast_schedule_week.week_clock import DAY, Week, layout  # noqa: E402
 
 SLOTS = [
     {"name": "day", "from": 0, "to": 19},

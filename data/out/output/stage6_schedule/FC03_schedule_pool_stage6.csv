@@ -1,0 +1,85 @@
+title_id,title,kind,series_id,episode_no,year,genre,duration_min,slot_minutes,on_air_minutes,theme,theme_score,other_themes_dropped,in_plan,rights_holder,window
+T0174,Raja Nanban,film,,,2002,comedy,95,107,155,mistaken identity,4,2,yes,Sahyadri Talkies Pvt Ltd,2024-07-02 to 2027-06-11
+T1193,Veeran Pookkal,film,,,1997,comedy,94,106,154,mistaken identity,4,2,yes,Malabar Visuals Pvt Ltd,2024-11-14 to 2027-08-06
+T1740,Mazhai Nanban 2,film,,,2006,comedy,132,150,212,mistaken identity,4,3,yes,Sahyadri Talkies Pvt Ltd,2025-10-07 to 2028-01-11
+T2162,Iravu Kadal,film,,,1993,comedy,87,99,137,mistaken identity,4,2,yes,Malabar Visuals Pvt Ltd,2025-03-03 to 2028-05-11
+T2250,Kadal Nanban,film,,,2002,comedy,114,126,184,mistaken identity,3,1,yes,Sahyadri Talkies Pvt Ltd,2025-10-07 to 2028-01-11
+T2329,Nanban Rani,film,,,2005,comedy,117,129,187,mistaken identity,4,2,yes,Krishna Visuals Pvt Ltd,2025-08-25 to 2027-05-20
+T2341,Nanban Rani 2,film,,,2007,comedy,89,101,139,mistaken identity,4,4,yes,Sahyadri Talkies Pvt Ltd,2025-10-07 to 2028-01-11
+T2585,Thangam Kalyanam,film,,,2008,comedy,99,111,159,mistaken identity,4,2,yes,Malabar Visuals Pvt Ltd,2024-11-04 to 2028-10-12
+T2962,Kaadhal Thangam,film,,,2009,comedy,120,132,190,mistaken identity,4,2,yes,Deccan Studios Pvt Ltd,2025-12-01 to 2028-06-11
+T2991,Mazhai Iravu,film,,,1992,comedy,88,100,138,mistaken identity,4,2,yes,Malabar Visuals Pvt Ltd,2024-11-04 to 2028-10-12
+T3025,Kadal Iravu,film,,,1998,comedy,102,114,162,mistaken identity,4,1,yes,Deccan Studios Pvt Ltd,2025-12-21 to 2027-12-31
+T3272,Nilavu Iravu,film,,,1998,comedy,112,124,182,mistaken identity,4,3,yes,Deccan Studios Pvt Ltd,2025-12-06 to 2028-04-02
+T3531,Kalyanam Veeran,film,,,2008,comedy,124,142,204,mistaken identity,4,2,yes,Krishna Visuals Pvt Ltd,2026-03-04 to 2028-09-12
+T3559,Pookkal Nanban 2,film,,,1998,comedy,97,109,157,mistaken identity,3,1,yes,Sahyadri Talkies Pvt Ltd,2025-01-03 to 2027-08-15
+T3634,Kaadhal Kadal 2,film,,,2003,comedy,89,101,139,mistaken identity,4,2,yes,Sahyadri Talkies Pvt Ltd,2024-12-28 to 2028-01-21
+T3688,Amma Mazhai 2,film,,,1994,comedy,140,158,230,mistaken identity,3,1,yes,Malabar Visuals Pvt Ltd,2025-12-07 to 2027-08-29
+T3760,Nanban Vetri,film,,,2009,comedy,85,97,135,mistaken identity,3,1,yes,Malabar Frames Pvt Ltd,2025-09-01 to 2028-07-07
+T3774,Vetri Vaanam 2,film,,,1999,comedy,122,140,202,mistaken identity,4,2,yes,Deccan Studios Pvt Ltd,2024-07-17 to 2028-07-15
+T0007,Kalyanam Vetri 2,film,,,2004,comedy,136,154,226,office clerk,4,2,yes,Sahyadri Film Works Pvt Ltd,2026-03-23 to 2027-05-06
+T0607,Amma Vaanam 2,film,,,1995,comedy,136,154,226,office clerk,4,4,yes,Sahyadri Picture House Pvt Ltd,2024-10-25 to 2028-02-17
+T0992,Thangam Vaanam 2,film,,,2004,comedy,89,101,139,office clerk,4,1,yes,Sahyadri Picture House Pvt Ltd,2026-02-18 to 2027-06-14
+T2683,Raja Veeran,film,,,2000,comedy,113,125,183,office clerk,4,2,yes,Sahyadri Picture House Pvt Ltd,2024-08-11 to 2027-08-19
+T2918,Thangam Iravu,film,,,1993,comedy,92,104,152,office clerk,4,2,yes,Deccan Studios Pvt Ltd,2025-12-01 to 2028-06-11
+T3500,Vaanam Kalyanam 2,film,,,2000,comedy,100,112,160,office clerk,4,3,yes,Sahyadri Picture House Pvt Ltd,2024-08-11 to 2027-08-19
+T3652,Rani Kalyanam,film,,,2008,comedy,96,108,156,office clerk,4,1,yes,Krishna Visuals Pvt Ltd,2025-11-19 to 2028-07-13
+T0173,Thangam Kaadhal,film,,,2001,comedy,121,139,201,talking parrot,4,2,yes,Malabar Frames Pvt Ltd,2025-09-21 to 2028-05-27
+T0746,Amma Kaadhal,film,,,1993,comedy,101,113,161,talking parrot,4,2,yes,Krishna Visuals Pvt Ltd,2025-03-01 to 2027-12-31
+T0818,Kaadhal Amma 2,film,,,1995,comedy,89,101,139,talking parrot,4,2,yes,Sahyadri Picture House Pvt Ltd,2026-02-18 to 2027-06-14
+T1224,Nanban Veeran 2,film,,,1995,comedy,128,146,208,talking parrot,4,2,yes,Deccan Studios Pvt Ltd,2024-11-04 to 2027-12-31
+T1803,Kaadhal Kadal,film,,,2001,comedy,143,161,233,talking parrot,4,2,yes,Krishna Visuals Pvt Ltd,2025-03-01 to 2027-12-31
+T3596,Mazhai Amma 2,film,,,1999,comedy,110,122,180,talking parrot,4,2,yes,Malabar Visuals Pvt Ltd,2024-06-22 to 2028-09-01
+T0442,Vetri Vaanam,film,,,2000,comedy,146,164,236,slapstick chase,4,2,no,Malabar Visuals Pvt Ltd,2024-11-14 to 2027-08-06
+T0977,Iravu Kadal 2,film,,,2008,comedy,129,147,209,slapstick chase,4,2,no,Sahyadri Talkies Pvt Ltd,2025-10-07 to 2028-01-11
+T0142,Kalyanam Amma 2 Ep 4,episode,S042,4,1994,comedy,48,54,54,mistaken identity,4,3,yes,Malabar Visuals Pvt Ltd,2024-11-14 to 2027-08-06
+T1508,Veeran Raja 2 Ep 2,episode,S091,2,2001,comedy,45,51,51,mistaken identity,3,1,yes,Krishna Visuals Pvt Ltd,2025-12-10 to 2028-08-09
+T0107,Veeran Raja 2 Ep 3,episode,S091,3,2001,comedy,48,54,54,mistaken identity,,3,yes,Malabar Frames Pvt Ltd,2025-11-07 to 2028-02-01
+T1239,Veeran Raja 2 Ep 4,episode,S091,4,2001,comedy,48,54,54,mistaken identity,,2,yes,Krishna Visuals Pvt Ltd,2025-12-10 to 2028-08-09
+T0532,Veeran Raja 2 Ep 5,episode,S091,5,2001,comedy,43,49,49,mistaken identity,4,3,yes,Malabar Frames Pvt Ltd,2025-11-07 to 2028-02-01
+T1174,Veeran Raja 2 Ep 6,episode,S091,6,2001,comedy,48,54,54,mistaken identity,4,2,yes,Malabar Frames Pvt Ltd,2025-11-07 to 2028-02-01
+T2890,Veeran Raja 2 Ep 7,episode,S091,7,2001,comedy,45,51,51,mistaken identity,4,2,yes,Krishna Visuals Pvt Ltd,2025-12-10 to 2028-08-09
+T2038,Veeran Raja 2 Ep 10,episode,S091,10,2001,comedy,48,54,54,mistaken identity,,3,yes,Krishna Visuals Pvt Ltd,2025-12-10 to 2028-08-09
+T2358,Veeran Raja 2 Ep 12,episode,S091,12,2001,comedy,48,54,54,mistaken identity,,1,yes,Krishna Visuals Pvt Ltd,2025-12-10 to 2028-08-09
+T2345,Veeran Raja 2 Ep 13,episode,S091,13,2002,comedy,43,49,49,mistaken identity,4,2,yes,Krishna Visuals Pvt Ltd,2025-12-10 to 2028-08-09
+T0947,Veeran Raja 2 Ep 14,episode,S091,14,2002,comedy,43,49,49,mistaken identity,3,1,yes,Malabar Frames Pvt Ltd,2025-11-07 to 2028-02-01
+T2651,Veeran Raja 2 Ep 15,episode,S091,15,2002,comedy,45,51,51,mistaken identity,,2,yes,Krishna Visuals Pvt Ltd,2025-12-10 to 2028-08-09
+T1832,Veeran Raja 2 Ep 16,episode,S091,16,2002,comedy,48,54,54,mistaken identity,4,2,yes,Krishna Visuals Pvt Ltd,2025-12-10 to 2028-08-09
+T3065,Veeran Raja 2 Ep 18,episode,S091,18,2002,comedy,48,54,54,mistaken identity,,2,yes,Krishna Visuals Pvt Ltd,2025-12-10 to 2028-08-09
+T3033,Veeran Raja 2 Ep 19,episode,S091,19,2002,comedy,46,52,52,mistaken identity,4,2,yes,Krishna Visuals Pvt Ltd,2025-12-10 to 2028-08-09
+T2313,Pookkal Amma 3 Ep 1,episode,S134,1,1994,comedy,42,48,48,mistaken identity,,2,yes,Sahyadri Talkies Pvt Ltd,2024-07-02 to 2027-06-11
+T3577,Pookkal Amma 3 Ep 2,episode,S134,2,1994,comedy,45,51,51,mistaken identity,,3,yes,Sahyadri Talkies Pvt Ltd,2024-07-02 to 2027-06-11
+T0693,Pookkal Amma 3 Ep 3,episode,S134,3,1994,comedy,42,48,48,mistaken identity,,2,yes,Sahyadri Talkies Pvt Ltd,2024-07-02 to 2027-06-11
+T0540,Pookkal Amma 3 Ep 4,episode,S134,4,1994,comedy,42,48,48,mistaken identity,,4,yes,Sahyadri Talkies Pvt Ltd,2024-07-02 to 2027-06-11
+T0120,Pookkal Amma 3 Ep 5,episode,S134,5,1994,comedy,43,49,49,mistaken identity,,2,yes,Sahyadri Picture House Pvt Ltd,2025-05-13 to 2028-06-12
+T2025,Pookkal Amma 3 Ep 6,episode,S134,6,1994,comedy,45,51,51,mistaken identity,4,3,yes,Sahyadri Talkies Pvt Ltd,2024-07-02 to 2027-06-11
+T1725,Pookkal Amma 3 Ep 7,episode,S134,7,1994,comedy,43,49,49,mistaken identity,4,2,yes,Sahyadri Talkies Pvt Ltd,2024-07-02 to 2027-06-11
+T3382,Pookkal Amma 3 Ep 8,episode,S134,8,1994,comedy,40,46,46,mistaken identity,4,1,yes,Sahyadri Talkies Pvt Ltd,2024-07-02 to 2027-06-11
+T1930,Pookkal Amma 3 Ep 9,episode,S134,9,1994,comedy,43,49,49,mistaken identity,,2,yes,Sahyadri Talkies Pvt Ltd,2024-07-02 to 2027-06-11
+T2490,Pookkal Amma 3 Ep 10,episode,S134,10,1994,comedy,43,49,49,mistaken identity,,2,yes,Sahyadri Talkies Pvt Ltd,2024-07-02 to 2027-06-11
+T1128,Pookkal Amma 3 Ep 11,episode,S134,11,1994,comedy,42,48,48,mistaken identity,,2,yes,Sahyadri Talkies Pvt Ltd,2024-07-02 to 2027-06-11
+T0936,Pookkal Amma 3 Ep 12,episode,S134,12,1994,comedy,43,49,49,mistaken identity,4,2,yes,Sahyadri Talkies Pvt Ltd,2024-07-02 to 2027-06-11
+T1988,Pookkal Amma 3 Ep 13,episode,S134,13,1995,comedy,40,46,46,mistaken identity,4,2,yes,Sahyadri Talkies Pvt Ltd,2024-07-02 to 2027-06-11
+T2343,Pookkal Amma 3 Ep 14,episode,S134,14,1995,comedy,43,49,49,mistaken identity,4,2,yes,Sahyadri Talkies Pvt Ltd,2024-07-02 to 2027-06-11
+T0227,Pookkal Amma 3 Ep 15,episode,S134,15,1995,comedy,43,49,49,mistaken identity,,3,yes,Sahyadri Picture House Pvt Ltd,2025-05-13 to 2028-06-12
+T0049,Pookkal Amma 3 Ep 16,episode,S134,16,1995,comedy,42,48,48,mistaken identity,,3,yes,Sahyadri Picture House Pvt Ltd,2025-05-13 to 2028-06-12
+T1113,Pookkal Amma 3 Ep 17,episode,S134,17,1995,comedy,45,51,51,mistaken identity,,2,yes,Sahyadri Talkies Pvt Ltd,2024-07-02 to 2027-06-11
+T1000,Pookkal Amma 3 Ep 18,episode,S134,18,1995,comedy,42,48,48,mistaken identity,4,3,yes,Sahyadri Talkies Pvt Ltd,2024-07-02 to 2027-06-11
+T0844,Veeran Kalyanam 2 Ep 1,episode,S040,1,2001,comedy,48,54,54,office clerk,,2,yes,Sahyadri Talkies Pvt Ltd,2025-12-01 to 2028-03-23
+T2691,Veeran Kalyanam 2 Ep 2,episode,S040,2,2001,comedy,48,54,54,office clerk,4,4,yes,Sahyadri Talkies Pvt Ltd,2025-12-01 to 2028-03-23
+T3219,Veeran Kalyanam 2 Ep 4,episode,S040,4,2001,comedy,48,54,54,office clerk,4,2,yes,Sahyadri Talkies Pvt Ltd,2025-12-01 to 2028-03-23
+T2544,Veeran Kalyanam 2 Ep 5,episode,S040,5,2001,comedy,46,52,52,office clerk,4,3,yes,Sahyadri Talkies Pvt Ltd,2025-12-01 to 2028-03-23
+T0735,Veeran Kalyanam 2 Ep 6,episode,S040,6,2001,comedy,48,54,54,office clerk,4,2,yes,Sahyadri Talkies Pvt Ltd,2025-12-01 to 2028-03-23
+T3745,Veeran Kalyanam 2 Ep 7,episode,S040,7,2001,comedy,49,55,55,office clerk,4,2,yes,Sahyadri Film Works Pvt Ltd,2025-06-03 to 2028-05-17
+T2419,Veeran Kalyanam 2 Ep 8,episode,S040,8,2001,comedy,48,54,54,office clerk,4,3,yes,Sahyadri Talkies Pvt Ltd,2025-12-01 to 2028-03-23
+T1035,Veeran Kalyanam 2 Ep 9,episode,S040,9,2001,comedy,49,55,55,office clerk,4,2,yes,Sahyadri Talkies Pvt Ltd,2025-12-01 to 2028-03-23
+T3724,Veeran Kalyanam 2 Ep 10,episode,S040,10,2001,comedy,46,52,52,office clerk,4,2,yes,Sahyadri Film Works Pvt Ltd,2025-06-03 to 2028-05-17
+T3698,Veeran Kalyanam 2 Ep 11,episode,S040,11,2001,comedy,48,54,54,office clerk,4,3,yes,Sahyadri Film Works Pvt Ltd,2025-06-03 to 2028-05-17
+T3513,Veeran Kalyanam 2 Ep 13,episode,S040,13,2002,comedy,46,52,52,office clerk,,2,yes,Sahyadri Talkies Pvt Ltd,2025-12-01 to 2028-03-23
+T2970,Veeran Kalyanam 2 Ep 14,episode,S040,14,2002,comedy,49,55,55,office clerk,4,3,yes,Sahyadri Talkies Pvt Ltd,2025-12-01 to 2028-03-23
+T0398,Vaanam Vetri 2 Ep 3,episode,S108,3,2001,comedy,30,36,36,office clerk,,1,yes,Malabar Frames Pvt Ltd,2025-09-01 to 2028-07-07
+T1743,Vaanam Vetri 2 Ep 4,episode,S108,4,2001,comedy,30,36,36,office clerk,,2,yes,Malabar Frames Pvt Ltd,2025-09-01 to 2028-07-07
+T0418,Vaanam Vetri 2 Ep 5,episode,S108,5,2001,comedy,31,37,37,office clerk,4,2,yes,Malabar Frames Pvt Ltd,2025-09-01 to 2028-07-07
+T1507,Vaanam Vetri 2 Ep 6,episode,S108,6,2001,comedy,33,39,39,office clerk,,2,yes,Malabar Frames Pvt Ltd,2025-09-01 to 2028-07-07
+T1738,Vaanam Vetri 2 Ep 7,episode,S108,7,2001,comedy,30,36,36,office clerk,4,3,yes,Malabar Frames Pvt Ltd,2025-09-01 to 2028-07-07
+T1804,Vaanam Vetri 2 Ep 9,episode,S108,9,2001,comedy,30,36,36,office clerk,4,1,yes,Malabar Frames Pvt Ltd,2025-09-01 to 2028-07-07

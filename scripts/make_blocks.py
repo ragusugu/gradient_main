@@ -1,6 +1,6 @@
-"""Writes blocks/fast_*/ (block.py, manifest.yaml, test_block.py) from the table below and fastlib/settings_spec.py.
+"""Writes the manifest.yaml of every block from the table below and the block's own models (inputs, outputs, settings with their bounds).
 
-Run it again after changing a variable in settings_spec.py (then fastlib/defaults.json with `python -m fastlib.settings_spec --write-defaults`):
+Run it again after changing a block's Settings model:
 
     python scripts/make_blocks.py
 """
@@ -15,7 +15,6 @@ import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from fastlib.runtime import manifest_settings  # noqa: E402
 
 PROMPT_STAGES = {
     "filter",
@@ -126,6 +125,22 @@ CUSTOM = [
         "Changing the schedule.",
     ),
     (
+        "predict_find_films",
+        set(),
+        (),
+        "For an actor's birthday or death anniversary, the films of that actor a channel holds, with the theme each one earned.",
+        "An event names an actor and the channel's films of that actor are wanted.",
+        "Choosing themes.",
+    ),
+    (
+        "fast_launch_request",
+        set(),
+        (),
+        "The launch JSON of every channel that passed its checks (a valid week, a film opening each weekend, revenue above cost), written to the outbox once the launch is approved.",
+        "The week and the ads of the channels are final and the programming head must approve the launch.",
+        "Changing the schedule or the ads.",
+    ),
+    (
         "predict_match_rules",
         {"predict"},
         (),
@@ -160,6 +175,18 @@ CUSTOM = [
 ]
 # The Trends pipeline: blocks with their own Settings model; the manifest takes its settings from that model.
 TRENDS = [
+    (
+        "predict_scan_moments",
+        "Asks the model once for moments the festival table misses (big sports, elections, school holidays, award shows) and adds the new ones to events.csv, each with its reason. Off by default; with the model off events.csv is left as it is.",
+        "The Predict events should include moments a festival table does not hold.",
+        "Choosing themes.",
+    ),
+    (
+        "predict_build_events",
+        "The calendar of coming events, built from the festival table and the archive's actors and written as data/out/predict/events.csv. Starts the Predict pipeline.",
+        "The Predict pipeline starts and its events must be built, not typed.",
+        "Choosing themes.",
+    ),
     (
         "load_prompts",
         "Connects the agent prompts (prompts/*.md) to a pipeline: the texts go on to the blocks that ask an agent, and a run may use its own text.",
@@ -215,6 +242,12 @@ TRENDS = [
         "Tagging.",
     ),
     (
+        "trends_build_themes",
+        "trend_themes.csv, the themes the FAST pipeline reads: each region's best themes that are rows of theme_mapping.csv, with people, sources, events and a description.",
+        "The records are checked and the FAST pipeline needs its trend themes.",
+        "Writing the records.",
+    ),
+    (
         "trends_write",
         "trends.csv, the only file the Trends pipeline writes.",
         "The records are final.",
@@ -236,71 +269,13 @@ OUTPUTS = [
     },
 ]
 
-BLOCK_PY = '''"""{name}: {description}"""
-
-from __future__ import annotations
-
-import sys
-from pathlib import Path
-
-from contract.block import Block, BlockContext, BlockResult
-
-from fastlib.runtime import FastIn, FastOut, FastPromptIn, run_stage, settings_for  # noqa: F401
-
-GROUPS = {groups!r}
-RUN = {run!r}
-Settings = settings_for(GROUPS, RUN)
-
-
-class {cls}(Block[{inp}, FastOut]):
-    name = "{name}"
-    input_model = {inp}
-    output_model = FastOut
-    settings_model = Settings
-
-    def run(self, inputs: {inp}, ctx: BlockContext) -> BlockResult[FastOut]:
-        return run_stage("{stage}", inputs, ctx, Settings.model_validate(ctx.settings))
-'''
-
-TEST_PY = """from __future__ import annotations
-
-from contract.block import make_context
-
-from .block import {cls}, Settings
-
-
-def test_the_settings_have_defaults_and_bounds() -> None:
-    s = Settings()
-    assert s.model_dump()  # every variable of this block has a default
-
-
-def test_an_input_outside_the_workspace_is_refused() -> None:
-    import pytest
-
-    from fastlib.runtime import FastIn
-
-    ctx = make_context(settings={{"run_dir": "/tmp/x"}} if "run_dir" in Settings.model_fields else {{}})
-    with pytest.raises((ValueError, FileNotFoundError)):
-        {cls}().run(FastIn(workspace="../../etc"), ctx)
-"""
-
 
 def main() -> None:
-    for name, stage, groups, run, cls, desc, use, notfor in BLOCKS:
+    import importlib
+
+    for name, stage, _groups, _run, cls, desc, use, notfor in BLOCKS:
         folder = ROOT / "blocks" / name
-        folder.mkdir(exist_ok=True)
-        (folder / "block.py").write_text(
-            BLOCK_PY.format(
-                name=name,
-                description=desc,
-                groups=set(sorted(groups)) and groups,
-                run=run,
-                cls=cls,
-                stage=stage,
-                inp="FastPromptIn" if stage in PROMPT_STAGES else "FastIn",
-            ),
-            encoding="utf-8",
-        )
+        block = importlib.import_module(f"blocks.{name}.block")
         manifest = {
             "name": name,
             "version": "1.0.0",
@@ -346,15 +321,12 @@ def main() -> None:
             "data_needed": ["the run's in/ folder (a dataset copy)"],
             "writes": ["the run's out/ folder"],
             "needs_approval": False,
-            "settings": manifest_settings(groups, run),
+            "settings": model_settings(getattr(block, cls).settings_model),
             "use_case_types": ["decision_intelligence"],
         }
         (folder / "manifest.yaml").write_text(
             yaml.safe_dump(manifest, sort_keys=False, width=100), encoding="utf-8"
         )
-        test = folder / "test_block.py"
-        if not test.exists():
-            test.write_text(TEST_PY.format(cls=cls), encoding="utf-8")
         print("wrote", folder.relative_to(ROOT))
 
 
@@ -377,20 +349,27 @@ def ports(model) -> list[dict]:
 
 
 def model_settings(model) -> dict:
-    """The settings entries of a manifest, from a pydantic settings model."""
+    """The settings entries of a manifest, from a block's own pydantic settings model."""
     kinds = {int: "int", float: "float", bool: "bool", str: "text", list: "list"}
     out = {}
     for name, f in model.model_fields.items():
+        extra = f.json_schema_extra if isinstance(f.json_schema_extra, dict) else {}
         a = getattr(f.annotation, "__origin__", f.annotation)
         spec = {
             "default": f.get_default(call_default_factory=True),
             "description": f.description or "",
-            "type": kinds.get(a, "text"),
+            "type": extra.get("kind") or kinds.get(a, "text"),
         }
+        if "group" in extra:
+            spec["group"] = extra["group"]
         for m in f.metadata:
             for key, field in (("ge", "min"), ("le", "max")):
                 if getattr(m, key, None) is not None:
                     spec[field] = getattr(m, key)
+        if extra.get("unit"):
+            spec["unit"] = extra["unit"]
+        if extra.get("choices"):
+            spec["choices"] = list(extra["choices"])
         out[name] = spec
     return out
 
@@ -421,7 +400,7 @@ def trends() -> None:
 def custom() -> None:
     import importlib
 
-    for name, groups, run, desc, use, notfor in CUSTOM:
+    for name, _groups, _run, desc, use, notfor in CUSTOM:
         block = importlib.import_module(f"blocks.{name}.block")
         cls = next(
             v
@@ -431,9 +410,9 @@ def custom() -> None:
         manifest = {
             "name": name, "version": "1.0.0", "description": desc, "use_when": [use], "not_for": [notfor],
             "inputs": ports(cls.input_model), "outputs": ports(cls.output_model),
-            "data_needed": ["the run's in/ folder and a finished FAST workspace's out/ folder"] if name == "predict_read_themes" else ["what the blocks before it hand on"],
-            "writes": ["the run's predict/ folder"] if name == "predict_write" else [], "needs_approval": False,
-            "settings": manifest_settings(groups, run) if (groups or run) else {}, "use_case_types": ["decision_intelligence"],
+            "data_needed": ["the run's in/ folder and a finished FAST workspace's out/ folder"] if name == "predict_read_themes" else ["the stage 6 and 7 files of the workspace"] if name == "fast_launch_request" else ["what the blocks before it hand on"],
+            "writes": ["the run's predict/ folder"] if name == "predict_write" else ["outbox/launch_<workspace>_<channel>_<first day>.json"] if name == "fast_launch_request" else [], "needs_approval": name == "fast_launch_request",
+            "settings": model_settings(cls.settings_model) if cls.settings_model.model_fields else {}, "use_case_types": ["decision_intelligence"],
         }  # fmt: skip
         path = ROOT / "blocks" / name / "manifest.yaml"
         path.write_text(

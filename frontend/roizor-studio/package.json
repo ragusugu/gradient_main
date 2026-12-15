@@ -12,6 +12,7 @@
     "preview": "vite preview",
     "typecheck": "tsc -b",
     "test:assistant": "node --test scripts/test-assistant.mjs",
+    "test:wiring": "node --test scripts/test-wiring.mjs",
     "ui:add": "node scripts/ui-add.mjs"
   },
   "dependencies": {

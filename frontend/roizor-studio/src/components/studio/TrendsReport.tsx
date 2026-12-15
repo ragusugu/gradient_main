@@ -1,5 +1,5 @@
 /*
- * The Trends report: what the Trends pipeline wrote to data/out/trends.csv, from /api/media/trends/*.
+ * The Trends report: what the Trends pipeline wrote to data/out/trend/trends.csv, from /api/media/trends/*.
  * Same report language as the FAST report: header, figures (sources double as filters), numbered sections with
  * the themes and the records; PDF and CSV downloads.
  */
@@ -20,7 +20,7 @@ type Output = {
   rows: number;
   by_source: Record<string, number>;
   by_region: Record<string, number>;
-  themes: { theme: string; records: number; views: number; sources: string[]; latest: string }[];
+  themes: { theme: string; records: number; views: number; sources: string[]; latest: string; description?: string; score?: number | null }[];
 };
 type Rec = { record: string; region: string; source: string; theme: string; title: string; movie: string; names: string; views: string; interest: string; searches: string; date: string; check: string };
 const PAGE = 25;
@@ -101,7 +101,7 @@ export function TrendsReport() {
     return (
       <div className="mrep-empty">
         <h2>No trend records</h2>
-        <p>{out.path} contains no rows. Check the saved collection in data/out/live and the selected regions and sources, then run Trends again.</p>
+        <p>{out.path} contains no rows. Check the saved collection in data/out/live and the selected regions and sources, then run Trends again (it rewrites data/out/trend/).</p>
       </div>
     );
 
@@ -151,7 +151,7 @@ export function TrendsReport() {
               {shownThemes.map((t, i) => (
                 <tr key={t.theme} data-selected={theme === t.theme || undefined} onClick={() => pickTheme(t.theme)} tabIndex={0} onKeyDown={(e) => (e.key === "Enter" || e.key === " ") && (e.preventDefault(), pickTheme(t.theme))}>
                   <td className="fr-col-rank"><span className="fr-rank" data-top={i < 3 || undefined}>{i + 1}</span></td>
-                  <td><b>{sentence(t.theme)}</b></td>
+                  <td>{t.description ? <div className="fr-theme"><b>{sentence(t.theme)}</b><small>{t.description}</small></div> : <b>{sentence(t.theme)}</b>}</td>
                   <td className="fr-score">
                     <span className="fr-meter" data-level={t.records / maxRecords >= 0.6 ? "high" : t.records / maxRecords >= 0.3 ? "mid" : "low"}>
                       <span className="fr-meter__n">{num(t.records)}</span>

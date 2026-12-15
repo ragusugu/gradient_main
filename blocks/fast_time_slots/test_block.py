@@ -5,8 +5,8 @@ from pathlib import Path
 
 import pytest
 
+from blocks.fast_time_slots import workspace as fast_blocks
 from contract.block import make_context
-from fastlib import runtime as fast_blocks
 
 from .block import FastIn, FastTimeSlots, Settings
 
@@ -35,10 +35,10 @@ def test_a_run_makes_time_slots_for_the_chosen_language_in_its_own_folder(
         FastIn(workspace=str(workspace.relative_to(fast_blocks.ROOT))), ctx
     )
     assert result.output.channels == ["FC06", "FC07", "FC08", "FC09", "FC10"]
-    assert (workspace / "out/FC06_time_slots_stage4.json").exists()
+    assert (workspace / "output/stage4_slots/FC06_time_slots_stage4.json").exists()
     # the choice is written into the run's own copy, never into the shared dataset
     assert '"te"' in (workspace / "in/schedule_settings.json").read_text()
-    assert '"ta"' in (fast_blocks.DATA / "in/schedule_settings.json").read_text()
+    assert '"ta"' in (fast_blocks.DATA / "settings/schedule_settings.json").read_text()
 
 
 def test_a_workspace_outside_the_repository_folders_is_refused() -> None:

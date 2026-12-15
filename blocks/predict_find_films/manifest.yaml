@@ -1,0 +1,32 @@
+name: predict_find_films
+version: 1.0.0
+description: For an actor's birthday or death anniversary, the films of that actor a channel holds, with
+  the theme each one earned.
+use_when:
+- An event names an actor and the channel's films of that actor are wanted.
+not_for:
+- Choosing themes.
+inputs:
+- name: workspace
+  type: str
+  description: ''
+- name: source
+  type: str
+  description: ''
+- name: events
+  type: list[ChannelEvents]
+  description: ''
+outputs:
+- name: films
+  type: list[ChannelFilms]
+  description: ''
+- name: summary
+  type: str
+  description: ''
+data_needed:
+- what the blocks before it hand on
+writes: []
+needs_approval: false
+settings: {}
+use_case_types:
+- decision_intelligence

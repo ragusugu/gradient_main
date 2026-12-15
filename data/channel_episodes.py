@@ -15,7 +15,7 @@ import csv
 from collections import defaultdict
 from pathlib import Path
 
-from fastlib.channel_rules import eligible
+from blocks.fast_rights_split.channel_rules import eligible
 
 HERE = Path(__file__).parent
 DATA = HERE.parent / "data" / "out"

@@ -1,0 +1,64 @@
+name: trends_build_themes
+version: 1.0.0
+description: 'trend_themes.csv, the themes the FAST pipeline reads: each region''s best themes that are
+  rows of theme_mapping.csv, with people, sources, events and a description.'
+use_when:
+- The records are checked and the FAST pipeline needs its trend themes.
+not_for:
+- Writing the records.
+inputs:
+- name: regions
+  type: list[str]
+  description: ''
+- name: records
+  type: list[scout.themes.Record]
+  description: ''
+- name: topics
+  type: list[dict[str, str]]
+  description: ''
+- name: events
+  type: list[dict[str, str]]
+  description: ''
+outputs:
+- name: path
+  type: str
+  description: ''
+- name: rows
+  type: int
+  description: ''
+- name: unmapped
+  type: list[str]
+  description: ''
+- name: summary
+  type: str
+  description: ''
+data_needed:
+- what the blocks before it hand on
+writes: []
+needs_approval: false
+settings:
+  output_dir:
+    default: data/out/trend
+    description: The folder trend_themes.csv is written to (inside data/out/).
+    type: text
+  mapping_file:
+    default: data/out/trend/theme_mapping.csv
+    description: The hand-written list of themes the pipeline may write, with their archive genres and
+      story words.
+    type: text
+  top_themes:
+    default: 10
+    description: Themes kept for each region, the best scores first.
+    type: int
+    min: 1
+    max: 50
+  use_agent:
+    default: true
+    description: 'Let the agent write each theme''s description. Off: the saved description is kept.'
+    type: bool
+  evergreen:
+    default: true
+    description: Add the evergreen themes of theme_mapping.csv below the real ones.
+    type: bool
+use_case_types:
+- decision_intelligence

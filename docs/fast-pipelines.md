@@ -7,9 +7,9 @@ Three pipelines, each a chain of blocks (`blocks/`) described in a use case (`us
 |---|---|---|---|
 | **FAST channels** | `usecase/usecase.yaml` | `data/out/in` (a run copies it) | `runs/fast/<run>/out/`: themes, 7-day week, ads, ladder, for each channel of one language |
 | **Predict** | `usecase/predict.yaml` | a finished FAST run, or the current data | `runs/predict/<run>/predict/`: one CSV for each channel |
-| **Trends** | `usecase/trends.yaml` | the saved collection `data/out/live` | `data/out/trends.csv` |
+| **Trends** | `usecase/trends.yaml` | the saved collection `data/out/live` | `data/out/trend/trends.csv` and `trend_themes.csv` |
 
-`data/out/out/` and `data/out/predict/` hold the current results of the FAST and Predict pipelines (the Studio's "Current data").
+`data/out/output/` and `data/out/predict/` hold the current results of the FAST and Predict pipelines (the Studio's "Current data").
 
 ## FAST channels (`fast_*` blocks)
 

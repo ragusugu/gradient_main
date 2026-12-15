@@ -1,0 +1,111 @@
+day,date,weekday,start,end,start_clock,end_clock,daypart,kind,title_id,title,theme,series_id,episode_no,content_min,ad_min,breaks,break_rule,source
+0,2026-12-13,Sunday,0,209.0,Sun 13 00:00,Sun 13 03:29,late night,film,T1951,Kaadhal Raja,casteism,,,129.0,80.0,8,15/10,fallback
+0,2026-12-13,Sunday,209.0,394.0,Sun 13 03:29,Sun 13 06:34,late night,film,T0459,Mazhai Iravu 2,censor board,,,115.0,70.0,7,15/10,fallback
+0,2026-12-13,Sunday,394.0,428.0,Sun 13 06:34,Sun 13 07:08,early morning,episode,T2255,Rani Iravu 2 Ep 1,death,S049,1,28.0,6.0,1,block,fallback
+0,2026-12-13,Sunday,428.0,489.0,Sun 13 07:08,Sun 13 08:09,early morning,episode,T3344,Pookkal Kaadhal 2 Ep 2,politics,S052,2,55.0,6.0,1,block,fallback
+0,2026-12-13,Sunday,489.0,543.0,Sun 13 08:09,Sun 13 09:03,early morning,episode,T3732,Kaadhal Nilavu 2 Ep 6,death,S081,6,48.0,6.0,1,block,fallback
+0,2026-12-13,Sunday,543.0,607.0,Sun 13 09:03,Sun 13 10:07,morning,episode,T3632,Pookkal Kaadhal 2 Ep 3,politics,S052,3,58.0,6.0,1,block,fallback
+0,2026-12-13,Sunday,607.0,635.0,Sun 13 10:07,Sun 13 10:35,morning,episode,T2267,Rani Iravu 2 Ep 2,death,S049,2,25.0,3.0,1,block,fallback
+0,2026-12-13,Sunday,635.0,663.0,Sun 13 10:35,Sun 13 11:03,morning,episode,T1026,Rani Iravu 2 Ep 3,death,S049,3,25.0,3.0,1,block,fallback
+0,2026-12-13,Sunday,663.0,724.0,Sun 13 11:03,Sun 13 12:04,morning,episode,T2530,Pookkal Kaadhal 2 Ep 4,politics,S052,4,55.0,6.0,1,block,fallback
+0,2026-12-13,Sunday,724.0,763.0,Sun 13 12:04,Sun 13 12:43,afternoon,episode,T3771,Kalyanam Kadal 2 Ep 1,death,S062,1,33.0,6.0,1,block,fallback
+0,2026-12-13,Sunday,763.0,815.0,Sun 13 12:43,Sun 13 13:35,afternoon,episode,T3486,Kaadhal Nilavu 2 Ep 11,death,S081,11,46.0,6.0,1,block,fallback
+0,2026-12-13,Sunday,815.0,1020.0,Sun 13 13:35,Sun 13 17:00,afternoon,film,T0199,Kadal Mazhai,censor board,,,125.0,80.0,8,15/10,fallback
+0,2026-12-13,Sunday,1020.0,1071.0,Sun 13 17:00,Sun 13 17:51,evening,episode,T0955,Kalyanam Mazhai 2 Ep 1,casteism,S014,1,45.0,6.0,1,block,fallback
+0,2026-12-13,Sunday,1071.0,1130.0,Sun 13 17:51,Sun 13 18:50,evening,episode,T0518,Pookkal Kaadhal 2 Ep 6,politics,S052,6,53.0,6.0,1,block,fallback
+0,2026-12-13,Sunday,1130.0,1140.0,Sun 13 18:50,Sun 13 19:00,evening,pad,,,,,,0.0,10.0,0,,fallback
+0,2026-12-13,Sunday,1140.0,1280.0,Sun 13 19:00,Sun 13 21:20,prime time,film,T3636,Thangam Nilavu,death,,,90.0,50.0,5,15/10,fallback
+0,2026-12-13,Sunday,1280.0,1438.0,Sun 13 21:20,Sun 13 23:58,prime time,film,T3359,Kalyanam Vaanam 2,politics,,,98.0,60.0,6,15/10,fallback
+0,2026-12-13,Sunday,1438.0,1575.0,Sun 13 23:58,Mon 14 02:15,night,film,T2584,Nilavu Vaanam,casteism,,,87.0,50.0,5,15/10,fallback
+1,2026-12-14,Monday,1575.0,1709.0,Mon 14 02:15,Mon 14 04:29,late night,film,T2332,Nanban Mazhai,death,,,84.0,50.0,5,15/10,fallback
+1,2026-12-14,Monday,1709.0,1862.0,Mon 14 04:29,Mon 14 07:02,late night,film,T0497,Kalyanam Nanban,censor board,,,93.0,60.0,6,15/10,fallback
+1,2026-12-14,Monday,1862.0,1890.0,Mon 14 07:02,Mon 14 07:30,early morning,episode,T2922,Kadal Veeran 2 Ep 1,casteism,S067,1,22.0,6.0,1,block,fallback
+1,2026-12-14,Monday,1890.0,1951.0,Mon 14 07:30,Mon 14 08:31,early morning,episode,T0149,Pookkal Kaadhal 2 Ep 7,politics,S052,7,55.0,6.0,1,block,fallback
+1,2026-12-14,Monday,1951.0,2003.0,Mon 14 08:31,Mon 14 09:23,early morning,episode,T2014,Kalyanam Mazhai 2 Ep 2,casteism,S014,2,46.0,6.0,1,block,fallback
+1,2026-12-14,Monday,2003.0,2065.0,Mon 14 09:23,Mon 14 10:25,morning,episode,T1084,Pookkal Kaadhal 2 Ep 8,politics,S052,8,56.0,6.0,1,block,fallback
+1,2026-12-14,Monday,2065.0,2096.0,Mon 14 10:25,Mon 14 10:56,morning,episode,T0167,Vetri Nanban 2 Ep 2,casteism,S084,2,25.0,6.0,1,block,fallback
+1,2026-12-14,Monday,2096.0,2147.0,Mon 14 10:56,Mon 14 11:47,morning,episode,T3130,Kalyanam Mazhai 2 Ep 3,casteism,S014,3,45.0,6.0,1,block,fallback
+1,2026-12-14,Monday,2147.0,2184.0,Mon 14 11:47,Mon 14 12:24,morning,episode,T3282,Kalyanam Kadal 2 Ep 2,death,S062,2,31.0,6.0,1,block,fallback
+1,2026-12-14,Monday,2184.0,2246.0,Mon 14 12:24,Mon 14 13:26,afternoon,episode,T0665,Pookkal Kaadhal 2 Ep 9,politics,S052,9,56.0,6.0,1,block,fallback
+1,2026-12-14,Monday,2246.0,2427.0,Mon 14 13:26,Mon 14 16:27,afternoon,film,T0441,Kadal Amma,censor board,,,111.0,70.0,7,15/10,fallback
+1,2026-12-14,Monday,2427.0,2631.0,Mon 14 16:27,Mon 14 19:51,evening,film,T0799,Nanban Oor,death,,,124.0,80.0,8,15/10,fallback
+1,2026-12-14,Monday,2631.0,2820.0,Mon 14 19:51,Mon 14 23:00,prime time,film,T0637,Rani Thangam,casteism,,,119.0,70.0,7,15/10,fallback
+1,2026-12-14,Monday,2820.0,3025.0,Mon 14 23:00,Tue 15 02:25,night,film,T2818,Amma Nilavu 2,politics,,,125.0,80.0,8,15/10,fallback
+2,2026-12-15,Tuesday,3025.0,3258.0,Tue 15 02:25,Tue 15 06:18,late night,film,T0367,Oor Thangam,censor board,,,143.0,90.0,9,15/10,fallback
+2,2026-12-15,Tuesday,3258.0,3289.0,Tue 15 06:18,Tue 15 06:49,early morning,episode,T1490,Vetri Nanban 2 Ep 4,casteism,S084,4,25.0,6.0,1,block,fallback
+2,2026-12-15,Tuesday,3289.0,3323.0,Tue 15 06:49,Tue 15 07:23,early morning,episode,T2927,Kalyanam Kadal 2 Ep 3,death,S062,3,28.0,6.0,1,block,fallback
+2,2026-12-15,Tuesday,3323.0,3377.0,Tue 15 07:23,Tue 15 08:17,early morning,episode,T0643,Kalyanam Mazhai 2 Ep 5,casteism,S014,5,48.0,6.0,1,block,fallback
+2,2026-12-15,Tuesday,3377.0,3406.0,Tue 15 08:17,Tue 15 08:46,early morning,episode,T2374,Rani Iravu 2 Ep 4,death,S049,4,23.0,6.0,1,block,fallback
+2,2026-12-15,Tuesday,3406.0,3470.0,Tue 15 08:46,Tue 15 09:50,early morning,episode,T1898,Pookkal Kaadhal 2 Ep 10,politics,S052,10,58.0,6.0,1,block,fallback
+2,2026-12-15,Tuesday,3470.0,3504.0,Tue 15 09:50,Tue 15 10:24,morning,episode,T2843,Kalyanam Kadal 2 Ep 4,death,S062,4,28.0,6.0,1,block,fallback
+2,2026-12-15,Tuesday,3504.0,3532.0,Tue 15 10:24,Tue 15 10:52,morning,episode,T2708,Kadal Veeran 2 Ep 2,casteism,S067,2,22.0,6.0,1,block,fallback
+2,2026-12-15,Tuesday,3532.0,3563.0,Tue 15 10:52,Tue 15 11:23,morning,episode,T2125,Rani Iravu 2 Ep 5,death,S049,5,25.0,6.0,1,block,fallback
+2,2026-12-15,Tuesday,3563.0,3622.0,Tue 15 11:23,Tue 15 12:22,morning,episode,T0547,Pookkal Kaadhal 2 Ep 12,politics,S052,12,53.0,6.0,1,block,fallback
+2,2026-12-15,Tuesday,3622.0,3653.0,Tue 15 12:22,Tue 15 12:53,afternoon,episode,T2892,Kadal Veeran 2 Ep 4,casteism,S067,4,25.0,6.0,1,block,fallback
+2,2026-12-15,Tuesday,3653.0,3690.0,Tue 15 12:53,Tue 15 13:30,afternoon,episode,T0378,Kalyanam Kadal 2 Ep 5,death,S062,5,31.0,6.0,1,block,fallback
+2,2026-12-15,Tuesday,3690.0,3722.0,Tue 15 13:30,Tue 15 14:02,afternoon,episode,T2485,Vetri Nanban 2 Ep 5,casteism,S084,5,26.0,6.0,1,block,fallback
+2,2026-12-15,Tuesday,3722.0,3761.0,Tue 15 14:02,Tue 15 14:41,afternoon,episode,T1875,Kalyanam Kadal 2 Ep 6,death,S062,6,33.0,6.0,1,block,fallback
+2,2026-12-15,Tuesday,3761.0,3820.0,Tue 15 14:41,Tue 15 15:40,afternoon,episode,T2661,Pookkal Kaadhal 2 Ep 13,politics,S052,13,53.0,6.0,1,block,fallback
+2,2026-12-15,Tuesday,3820.0,3848.0,Tue 15 15:40,Tue 15 16:08,afternoon,episode,T2253,Kadal Veeran 2 Ep 6,casteism,S067,6,22.0,6.0,1,block,fallback
+2,2026-12-15,Tuesday,3848.0,3980.0,Tue 15 16:08,Tue 15 18:20,evening,film,T2187,Nanban Nilavu,casteism,,,82.0,50.0,5,15/10,fallback
+2,2026-12-15,Tuesday,3980.0,4195.0,Tue 15 18:20,Tue 15 21:55,evening,film,T1168,Rani Amma,death,,,135.0,80.0,8,15/10,fallback
+2,2026-12-15,Tuesday,4195.0,4400.0,Tue 15 21:55,Wed 16 01:20,prime time,film,T0199,Kadal Mazhai,censor board,,,125.0,80.0,8,15/10,fallback
+3,2026-12-16,Wednesday,4400.0,4551.0,Wed 16 01:20,Wed 16 03:51,late night,film,T1053,Oor Kadal 2,politics,,,91.0,60.0,6,15/10,fallback
+3,2026-12-16,Wednesday,4551.0,4779.0,Wed 16 03:51,Wed 16 07:39,late night,film,T1829,Amma Iravu,casteism,,,138.0,90.0,9,15/10,fallback
+3,2026-12-16,Wednesday,4779.0,4838.0,Wed 16 07:39,Wed 16 08:38,early morning,episode,T0234,Pookkal Kaadhal 2 Ep 14,politics,S052,14,53.0,6.0,1,block,fallback
+3,2026-12-16,Wednesday,4838.0,4991.0,Wed 16 08:38,Wed 16 11:11,early morning,film,T0497,Kalyanam Nanban,censor board,,,93.0,60.0,6,15/10,fallback
+3,2026-12-16,Wednesday,4991.0,5045.0,Wed 16 11:11,Wed 16 12:05,morning,episode,T3732,Kaadhal Nilavu 2 Ep 6,death,S081,6,48.0,6.0,1,block,fallback
+3,2026-12-16,Wednesday,5045.0,5106.0,Wed 16 12:05,Wed 16 13:06,afternoon,episode,T2376,Pookkal Kaadhal 2 Ep 15,politics,S052,15,55.0,6.0,1,block,fallback
+3,2026-12-16,Wednesday,5106.0,5158.0,Wed 16 13:06,Wed 16 13:58,afternoon,episode,T3486,Kaadhal Nilavu 2 Ep 11,death,S081,11,46.0,6.0,1,block,fallback
+3,2026-12-16,Wednesday,5158.0,5222.0,Wed 16 13:58,Wed 16 15:02,afternoon,episode,T2201,Pookkal Kaadhal 2 Ep 16,politics,S052,16,58.0,6.0,1,block,fallback
+3,2026-12-16,Wednesday,5222.0,5253.0,Wed 16 15:02,Wed 16 15:33,afternoon,episode,T2753,Rani Iravu 2 Ep 6,death,S049,6,25.0,6.0,1,block,fallback
+3,2026-12-16,Wednesday,5253.0,5287.0,Wed 16 15:33,Wed 16 16:07,afternoon,episode,T1852,Kalyanam Kadal 2 Ep 8,death,S062,8,28.0,6.0,1,block,fallback
+3,2026-12-16,Wednesday,5287.0,5492.0,Wed 16 16:07,Wed 16 19:32,evening,film,T2818,Amma Nilavu 2,politics,,,125.0,80.0,8,15/10,fallback
+3,2026-12-16,Wednesday,5492.0,5670.0,Wed 16 19:32,Wed 16 22:30,prime time,film,T0803,Nilavu Vetri,casteism,,,108.0,70.0,7,15/10,fallback
+3,2026-12-16,Wednesday,5670.0,5834.0,Wed 16 22:30,Thu 17 01:14,prime time,film,T0114,Veeran Pookkal 2,censor board,,,104.0,60.0,6,15/10,fallback
+4,2026-12-17,Thursday,5834.0,6039.0,Thu 17 01:14,Thu 17 04:39,late night,film,T3115,Vetri Oor 2,death,,,125.0,80.0,8,15/10,fallback
+4,2026-12-17,Thursday,6039.0,6221.0,Thu 17 04:39,Thu 17 07:41,late night,film,T0051,Nanban Amma,censor board,,,112.0,70.0,7,15/10,fallback
+4,2026-12-17,Thursday,6221.0,6255.0,Thu 17 07:41,Thu 17 08:15,early morning,episode,T1394,Vetri Nanban 2 Ep 7,casteism,S084,7,28.0,6.0,1,block,fallback
+4,2026-12-17,Thursday,6255.0,6316.0,Thu 17 08:15,Thu 17 09:16,early morning,episode,T2815,Pookkal Kaadhal 2 Ep 17,politics,S052,17,55.0,6.0,1,block,fallback
+4,2026-12-17,Thursday,6316.0,6367.0,Thu 17 09:16,Thu 17 10:07,morning,episode,T3020,Kalyanam Mazhai 2 Ep 6,casteism,S014,6,45.0,6.0,1,block,fallback
+4,2026-12-17,Thursday,6367.0,6398.0,Thu 17 10:07,Thu 17 10:38,morning,episode,T1240,Rani Iravu 2 Ep 7,death,S049,7,25.0,6.0,1,block,fallback
+4,2026-12-17,Thursday,6398.0,6426.0,Thu 17 10:38,Thu 17 11:06,morning,episode,T2922,Kadal Veeran 2 Ep 1,casteism,S067,1,22.0,6.0,1,block,fallback
+4,2026-12-17,Thursday,6426.0,6457.0,Thu 17 11:06,Thu 17 11:37,morning,episode,T0853,Rani Iravu 2 Ep 8,death,S049,8,25.0,6.0,1,block,fallback
+4,2026-12-17,Thursday,6457.0,6516.0,Thu 17 11:37,Thu 17 12:36,morning,episode,T3612,Pookkal Kaadhal 2 Ep 18,politics,S052,18,53.0,6.0,1,block,fallback
+4,2026-12-17,Thursday,6516.0,6550.0,Thu 17 12:36,Thu 17 13:10,afternoon,episode,T0545,Vetri Nanban 2 Ep 8,casteism,S084,8,28.0,6.0,1,block,fallback
+4,2026-12-17,Thursday,6550.0,6581.0,Thu 17 13:10,Thu 17 13:41,afternoon,episode,T3720,Rani Iravu 2 Ep 9,death,S049,9,25.0,6.0,1,block,fallback
+4,2026-12-17,Thursday,6581.0,6642.0,Thu 17 13:41,Thu 17 14:42,afternoon,episode,T2326,Pookkal Kaadhal 2 Ep 19,politics,S052,19,55.0,6.0,1,block,fallback
+4,2026-12-17,Thursday,6642.0,6670.0,Thu 17 14:42,Thu 17 15:10,afternoon,episode,T2708,Kadal Veeran 2 Ep 2,casteism,S067,2,22.0,6.0,1,block,fallback
+4,2026-12-17,Thursday,6670.0,6699.0,Thu 17 15:10,Thu 17 15:39,afternoon,episode,T1771,Rani Iravu 2 Ep 10,death,S049,10,23.0,6.0,1,block,fallback
+4,2026-12-17,Thursday,6699.0,6932.0,Thu 17 15:39,Thu 17 19:32,afternoon,film,T0019,Vetri Oor,censor board,,,143.0,90.0,9,15/10,fallback
+4,2026-12-17,Thursday,6932.0,7069.0,Thu 17 19:32,Thu 17 21:49,prime time,film,T2584,Nilavu Vaanam,casteism,,,87.0,50.0,5,15/10,fallback
+4,2026-12-17,Thursday,7069.0,7272.0,Thu 17 21:49,Fri 18 01:12,prime time,film,T0318,Mazhai Vetri,death,,,123.0,80.0,8,15/10,fallback
+5,2026-12-18,Friday,7272.0,7404.0,Fri 18 01:12,Fri 18 03:24,late night,film,T3356,Pookkal Kadal 2,politics,,,82.0,50.0,5,15/10,fallback
+5,2026-12-18,Friday,7404.0,7544.0,Fri 18 03:24,Fri 18 05:44,late night,film,T3847,Kadal Rani 2,casteism,,,90.0,50.0,5,15/10,fallback
+5,2026-12-18,Friday,7544.0,7605.0,Fri 18 05:44,Fri 18 06:45,early morning,episode,T3344,Pookkal Kaadhal 2 Ep 2,politics,S052,2,55.0,6.0,1,block,fallback
+5,2026-12-18,Friday,7605.0,7641.0,Fri 18 06:45,Fri 18 07:21,early morning,episode,T3853,Kalyanam Kadal 2 Ep 9,death,S062,9,30.0,6.0,1,block,fallback
+5,2026-12-18,Friday,7641.0,7705.0,Fri 18 07:21,Fri 18 08:25,early morning,episode,T3632,Pookkal Kaadhal 2 Ep 3,politics,S052,3,58.0,6.0,1,block,fallback
+5,2026-12-18,Friday,7705.0,7942.0,Fri 18 08:25,Fri 18 12:22,early morning,film,T2470,Thangam Iravu 2,censor board,,,147.0,90.0,9,15/10,fallback
+5,2026-12-18,Friday,7942.0,7981.0,Fri 18 12:22,Fri 18 13:01,afternoon,episode,T3771,Kalyanam Kadal 2 Ep 1,death,S062,1,33.0,6.0,1,block,fallback
+5,2026-12-18,Friday,7981.0,8033.0,Fri 18 13:01,Fri 18 13:53,afternoon,episode,T2650,Kalyanam Mazhai 2 Ep 7,casteism,S014,7,46.0,6.0,1,block,fallback
+5,2026-12-18,Friday,8033.0,8062.0,Fri 18 13:53,Fri 18 14:22,afternoon,episode,T2467,Rani Iravu 2 Ep 11,death,S049,11,23.0,6.0,1,block,fallback
+5,2026-12-18,Friday,8062.0,8123.0,Fri 18 14:22,Fri 18 15:23,afternoon,episode,T2530,Pookkal Kaadhal 2 Ep 4,politics,S052,4,55.0,6.0,1,block,fallback
+5,2026-12-18,Friday,8123.0,8177.0,Fri 18 15:23,Fri 18 16:17,afternoon,episode,T3732,Kaadhal Nilavu 2 Ep 6,death,S081,6,48.0,6.0,1,block,fallback
+5,2026-12-18,Friday,8177.0,8366.0,Fri 18 16:17,Fri 18 19:26,evening,film,T0637,Rani Thangam,casteism,,,119.0,70.0,7,15/10,fallback
+5,2026-12-18,Friday,8366.0,8581.0,Fri 18 19:26,Fri 18 23:01,prime time,film,T1506,Nanban Iravu 2,politics,,,135.0,80.0,8,15/10,fallback
+5,2026-12-18,Friday,8581.0,8771.0,Fri 18 23:01,Sat 19 02:11,night,film,T0526,Oor Vetri,death,,,120.0,70.0,7,15/10,fallback
+6,2026-12-19,Saturday,8771.0,8956.0,Sat 19 02:11,Sat 19 05:16,late night,film,T0459,Mazhai Iravu 2,censor board,,,115.0,70.0,7,15/10,fallback
+6,2026-12-19,Saturday,8956.0,8987.0,Sat 19 05:16,Sat 19 05:47,early morning,episode,T1891,Vetri Nanban 2 Ep 9,casteism,S084,9,25.0,6.0,1,block,fallback
+6,2026-12-19,Saturday,8987.0,9038.0,Sat 19 05:47,Sat 19 06:38,early morning,episode,T1775,Kalyanam Mazhai 2 Ep 8,casteism,S014,8,45.0,6.0,1,block,fallback
+6,2026-12-19,Saturday,9038.0,9072.0,Sat 19 06:38,Sat 19 07:12,early morning,episode,T2255,Rani Iravu 2 Ep 1,death,S049,1,28.0,6.0,1,block,fallback
+6,2026-12-19,Saturday,9072.0,9131.0,Sat 19 07:12,Sat 19 08:11,early morning,episode,T0518,Pookkal Kaadhal 2 Ep 6,politics,S052,6,53.0,6.0,1,block,fallback
+6,2026-12-19,Saturday,9131.0,9162.0,Sat 19 08:11,Sat 19 08:42,early morning,episode,T2267,Rani Iravu 2 Ep 2,death,S049,2,25.0,6.0,1,block,fallback
+6,2026-12-19,Saturday,9162.0,9216.0,Sat 19 08:42,Sat 19 09:36,early morning,episode,T2293,Kalyanam Mazhai 2 Ep 10,casteism,S014,10,48.0,6.0,1,block,fallback
+6,2026-12-19,Saturday,9216.0,9268.0,Sat 19 09:36,Sat 19 10:28,morning,episode,T3486,Kaadhal Nilavu 2 Ep 11,death,S081,11,46.0,6.0,1,block,fallback
+6,2026-12-19,Saturday,9268.0,9329.0,Sat 19 10:28,Sat 19 11:29,morning,episode,T0149,Pookkal Kaadhal 2 Ep 7,politics,S052,7,55.0,6.0,1,block,fallback
+6,2026-12-19,Saturday,9329.0,9482.0,Sat 19 11:29,Sat 19 14:02,morning,film,T0497,Kalyanam Nanban,censor board,,,93.0,60.0,6,15/10,fallback
+6,2026-12-19,Saturday,9482.0,9713.0,Sat 19 14:02,Sat 19 17:53,afternoon,film,T3835,Vaanam Pookkal 2,politics,,,141.0,90.0,9,15/10,fallback
+6,2026-12-19,Saturday,9713.0,9775.0,Sat 19 17:53,Sat 19 18:55,evening,episode,T1084,Pookkal Kaadhal 2 Ep 8,politics,S052,8,56.0,6.0,1,block,fallback
+6,2026-12-19,Saturday,9775.0,9780.0,Sat 19 18:55,Sat 19 19:00,evening,pad,,,,,,0.0,5.0,0,,fallback
+6,2026-12-19,Saturday,9780.0,9963.0,Sat 19 19:00,Sat 19 22:03,prime time,film,T1072,Amma Kalyanam,casteism,,,113.0,70.0,7,15/10,fallback
+6,2026-12-19,Saturday,9963.0,10080,Sat 19 22:03,Sun 20 00:00,prime time,film,T1103,Nanban Vetri 2,death,,,83.0,50.0,5,15/10,fallback

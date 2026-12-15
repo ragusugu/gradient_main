@@ -1,0 +1,34 @@
+title_id,title,year,genre,duration_min,theme,in_plan,airings,hours,avg_hours_per_airing,first_aired,last_aired,days_since,weekday_airings,weekend_airings,weekend_peak_airings,best_daypart
+T0174,Raja Nanban,2002,comedy,95,mistaken identity,yes,8,83376.5,10422.1,2026-10-27,2026-11-28,8,6,2,0,prime time
+T1193,Veeran Pookkal,1997,comedy,94,mistaken identity,yes,2,5251.6,2625.8,2026-10-31,2026-11-24,12,1,1,0,afternoon
+T1740,Mazhai Nanban 2,2006,comedy,132,mistaken identity,yes,10,143678.9,14367.9,2026-10-30,2026-12-06,0,8,2,0,prime time
+T2162,Iravu Kadal,1993,comedy,87,mistaken identity,yes,9,74921.7,8324.6,2026-10-26,2026-12-06,0,5,4,2,prime time
+T2250,Kadal Nanban,2002,comedy,114,mistaken identity,yes,24,225352.9,9389.7,2026-10-26,2026-12-06,0,15,9,3,prime time
+T2329,Nanban Rani,2005,comedy,117,mistaken identity,yes,8,30600.8,3825.1,2026-10-29,2026-12-04,2,6,2,0,evening
+T2341,Nanban Rani 2,2007,comedy,89,mistaken identity,yes,8,97534.9,12191.9,2026-10-30,2026-12-01,5,6,2,0,prime time
+T2585,Thangam Kalyanam,2008,comedy,99,mistaken identity,yes,13,118149.6,9088.4,2026-10-26,2026-12-02,4,10,3,1,prime time
+T2962,Kaadhal Thangam,2009,comedy,120,mistaken identity,yes,2,10850.5,5425.2,2026-10-31,2026-11-30,6,1,1,0,afternoon
+T2991,Mazhai Iravu,1992,comedy,88,mistaken identity,yes,31,507692.7,16377.2,2026-10-26,2026-12-06,0,22,9,0,prime time
+T3025,Kadal Iravu,1998,comedy,102,mistaken identity,yes,0,0.0,,,,,0,0,0,
+T3272,Nilavu Iravu,1998,comedy,112,mistaken identity,yes,1,4091.7,4091.7,2026-11-16,2026-11-16,20,1,0,0,evening
+T3531,Kalyanam Veeran,2008,comedy,124,mistaken identity,yes,22,67369.1,3062.2,2026-10-27,2026-12-06,0,16,6,1,prime time
+T3559,Pookkal Nanban 2,1998,comedy,97,mistaken identity,yes,19,188432.2,9917.5,2026-11-02,2026-12-04,2,14,5,1,prime time
+T3634,Kaadhal Kadal 2,2003,comedy,89,mistaken identity,yes,1,5467.9,5467.9,2026-12-04,2026-12-04,2,1,0,0,afternoon
+T3688,Amma Mazhai 2,1994,comedy,140,mistaken identity,yes,22,289950.5,13179.6,2026-10-26,2026-12-05,1,18,4,2,prime time
+T3760,Nanban Vetri,2009,comedy,85,mistaken identity,yes,4,15315.7,3828.9,2026-10-28,2026-11-21,15,3,1,0,early morning
+T3774,Vetri Vaanam 2,1999,comedy,122,mistaken identity,yes,1,8163.1,8163.1,2026-11-14,2026-11-14,22,0,1,0,evening
+T0007,Kalyanam Vetri 2,2004,comedy,136,office clerk,yes,10,79041.5,7904.1,2026-10-26,2026-12-06,0,6,4,2,prime time
+T0607,Amma Vaanam 2,1995,comedy,136,office clerk,yes,2,12257.7,6128.9,2026-10-27,2026-11-10,26,2,0,0,prime time
+T0992,Thangam Vaanam 2,2004,comedy,89,office clerk,yes,8,53768.7,6721.1,2026-11-16,2026-12-06,0,5,3,0,evening
+T2683,Raja Veeran,2000,comedy,113,office clerk,yes,1,2483.1,2483.1,2026-11-28,2026-11-28,8,0,1,0,evening
+T2918,Thangam Iravu,1993,comedy,92,office clerk,yes,8,69768.1,8721.0,2026-10-29,2026-12-06,0,5,3,1,prime time
+T3500,Vaanam Kalyanam 2,2000,comedy,100,office clerk,yes,2,8646.8,4323.4,2026-11-13,2026-11-23,13,2,0,0,morning
+T3652,Rani Kalyanam,2008,comedy,96,office clerk,yes,6,87788.5,14631.4,2026-10-30,2026-12-02,4,5,1,0,evening
+T0173,Thangam Kaadhal,2001,comedy,121,talking parrot,yes,1,2171.4,2171.4,2026-12-03,2026-12-03,3,1,0,0,morning
+T0746,Amma Kaadhal,1993,comedy,101,talking parrot,yes,22,278524.5,12660.2,2026-10-26,2026-12-05,1,16,6,2,prime time
+T0818,Kaadhal Amma 2,1995,comedy,89,talking parrot,yes,32,308090.9,9627.8,2026-10-26,2026-12-06,0,23,9,1,prime time
+T1224,Nanban Veeran 2,1995,comedy,128,talking parrot,yes,5,48429.3,9685.9,2026-10-31,2026-12-05,1,3,2,0,prime time
+T1803,Kaadhal Kadal,2001,comedy,143,talking parrot,yes,29,339715.5,11714.3,2026-10-26,2026-12-05,1,23,6,1,prime time
+T3596,Mazhai Amma 2,1999,comedy,110,talking parrot,yes,0,0.0,,,,,0,0,0,
+T0442,Vetri Vaanam,2000,comedy,146,slapstick chase,no,13,78701.5,6054.0,2026-10-27,2026-12-04,2,10,3,0,prime time
+T0977,Iravu Kadal 2,2008,comedy,129,slapstick chase,no,19,69976.7,3683.0,2026-10-28,2026-12-06,0,12,7,1,prime time

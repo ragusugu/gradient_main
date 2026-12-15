@@ -22,6 +22,9 @@ inputs:
 - name: agent_picks
   type: list[ChannelPicks]
   description: ''
+- name: films
+  type: list[ChannelFilms]
+  description: ''
 outputs:
 - name: rows
   type: list[ChannelRows]

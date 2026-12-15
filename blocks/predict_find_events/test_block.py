@@ -47,7 +47,7 @@ def test_a_run_makes_its_own_folder_and_leaves_the_source_alone() -> None:
         )
         assert (
             '"event_lookahead_weeks": 12'
-            in (ROOT / "data/out/in/schedule_settings.json").read_text()
+            in (ROOT / "data/out/settings/schedule_settings.json").read_text()
         )
     finally:
         shutil.rmtree(ROOT / run, ignore_errors=True)

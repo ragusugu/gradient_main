@@ -3,11 +3,18 @@
 from __future__ import annotations
 
 from contract.block import Block, BlockContext, BlockResult
-from fastlib.runtime import FastIn, FastOut, FastPromptIn, run_stage, settings_for  # noqa: F401
 
-GROUPS = {"scope"}
-RUN = ()
-Settings = settings_for(GROUPS, RUN)
+from . import rights_split
+from .settings import DEFAULTS, VARIABLES, Settings
+from .workspace import ROOT, FastIn, FastOut, FastPromptIn, open_workspace, pick  # noqa: F401
+
+
+def stage(src, out, channels, s, model, prompts):
+    done = rights_split.main(channels, src, out)
+    return ", ".join(
+        f"{c} {sum(r['status'] == 'cleared' for r in rows)} usable"
+        for c, rows in done.items()
+    ), [f"{c}_theme_movies_stage5.csv" for c in channels]
 
 
 class FastRightsSplit(Block[FastIn, FastOut]):
@@ -17,4 +24,23 @@ class FastRightsSplit(Block[FastIn, FastOut]):
     settings_model = Settings
 
     def run(self, inputs: FastIn, ctx: BlockContext) -> BlockResult[FastOut]:
-        return run_stage("rights", inputs, ctx, Settings.model_validate(ctx.settings))
+        s = Settings.model_validate(ctx.settings)
+        run = open_workspace(inputs, s, VARIABLES, DEFAULTS)
+        src, out = run / "in", run / "output"
+        channels = pick(None, src)
+        use_agent = bool(getattr(s, "use_agent", False))
+        model = ctx.model if use_agent else None
+        if use_agent and model is None:
+            ctx.note("no model available: the rules decide alone")
+        summary, files = stage(
+            src, out, channels, s, model, getattr(inputs, "prompts", {})
+        )
+        ctx.note(summary)
+        return ctx.result(
+            FastOut(
+                workspace=str(run.relative_to(ROOT)),
+                channels=channels,
+                summary=summary,
+                files=sorted(set(files)),
+            )
+        )

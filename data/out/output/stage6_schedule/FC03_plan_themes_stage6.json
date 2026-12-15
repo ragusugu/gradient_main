@@ -1,0 +1,42 @@
+{
+  "accepted": [
+    {
+      "theme": "mistaken identity",
+      "rank": 11,
+      "on_air_hours": 78.8,
+      "share_percent": 46.9
+    },
+    {
+      "theme": "office clerk",
+      "rank": 12,
+      "on_air_hours": 35.1,
+      "share_percent": 20.9
+    },
+    {
+      "theme": "talking parrot",
+      "rank": 14,
+      "on_air_hours": 18.7,
+      "share_percent": 11.1
+    }
+  ],
+  "skipped": [
+    {
+      "theme": "slapstick chase",
+      "rank": 16,
+      "on_air_hours": 7.4,
+      "share_percent": 4.4,
+      "reason": "4% of the week, below the 10% needed"
+    }
+  ],
+  "open_slot_percent": 10.0,
+  "rescued": [],
+  "channel": "FC03",
+  "week_hours": 168,
+  "min_share_percent": 10.0,
+  "themes_wanted": 4,
+  "break_rule": {
+    "name": "15/10",
+    "segment_minutes": 15,
+    "break_minutes": 10
+  }
+}

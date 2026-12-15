@@ -15,6 +15,8 @@ from __future__ import annotations
 import sys
 from pathlib import Path
 
+from blocks.fast_launch_request.stages import stage_path
+
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 import argparse
@@ -22,8 +24,8 @@ import csv
 from collections import defaultdict
 from pathlib import Path
 
-from fastlib.channel_rules import eligible
-from fastlib.contract_tool import ContractTool
+from blocks.fast_rights_split.channel_rules import eligible
+from blocks.fast_rights_split.contract_tool import ContractTool
 
 HERE = Path(__file__).parent
 DATA = HERE.parent / "data" / "out"
@@ -48,12 +50,12 @@ def sentence(words: list[str]) -> str:
 
 
 def main(
-    channel: str, src: Path = DATA / "in", out: Path = DATA / "out"
+    channel: str, src: Path = DATA / "in", out: Path = DATA / "output"
 ) -> list[dict[str, str]]:
     _, channels = read(src / "channel/channels.csv")
     ch = next(c for c in channels if c["channel_id"] == channel)
-    _, stage5 = read(out / f"{channel}_theme_movies_stage5.csv")
-    _, themes = read(out / "theme_filter_stage2.csv")
+    _, stage5 = read(stage_path(out, f"{channel}_theme_movies_stage5.csv"))
+    _, themes = read(stage_path(out, "theme_filter_stage2.csv"))
     info = {t["theme"]: t for t in themes}
     head_r, regional = read(src / "titles_regional.csv")
     head_t, plain = read(src / "titles.csv")

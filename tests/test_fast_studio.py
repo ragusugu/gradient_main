@@ -85,7 +85,7 @@ def test_a_run_makes_its_own_folder_with_its_own_settings_and_the_report_reads_i
     ).json()
     flow = client.get("/api/media/catalog", headers=ORIGIN).json()["workflow"]
     for step in flow["steps"]:
-        if step["block"] in (
+        if step.get("block") in (
             "fast_filter_themes",
             "fast_schedule_week",
             "fast_ad_plan",
@@ -114,7 +114,7 @@ def test_a_run_makes_its_own_folder_with_its_own_settings_and_the_report_reads_i
     assert done["state"] == "complete", done["body"].get("error")
     folder = ROOT / "runs/fast" / job
     assert '"plan_themes": 3' in (folder / "in/schedule_settings.json").read_text()
-    assert (folder / "out/FC01_schedule_stage6.csv").exists()
+    assert (folder / "output/stage6_schedule/FC01_schedule_stage6.csv").exists()
     overview = client.get(
         f"/api/media/fast/{job}/overview?language=ta", headers=ORIGIN
     ).json()
@@ -137,8 +137,11 @@ def test_the_predict_pipeline_is_a_pipeline_of_its_own_with_its_own_run_folder(
     ]
     assert [s["block"] for s in flow["steps"]] == [
         "load_prompts",
+        "predict_build_events",
+        "predict_scan_moments",
         "predict_find_events",
         "predict_read_themes",
+        "predict_find_films",
         "predict_match_rules",
         "predict_ask_agent",
         "predict_decide",
@@ -200,7 +203,7 @@ def test_the_predict_pipeline_is_a_pipeline_of_its_own_with_its_own_run_folder(
     )
 
 
-def test_the_trends_pipeline_runs_from_the_saved_collection_and_writes_only_trends_csv(
+def test_the_trends_pipeline_runs_from_the_saved_collection_and_writes_only_the_two_trend_files(
     studio,
 ) -> None:
     client, state, jobs = studio
@@ -209,14 +212,16 @@ def test_the_trends_pipeline_runs_from_the_saved_collection_and_writes_only_tren
         "workflow"
     ]
     assert (
-        len(flow["steps"]) == 10
+        len(flow["steps"]) == 11
         and flow["steps"][0]["block"] == "load_prompts"
         and flow["steps"][1]["block"] == "trends_load_topics"
     )
     for step in flow["steps"]:
-        if step["block"] == "trends_write":
+        if step.get("block") in ("trends_write", "trends_build_themes"):
             step["settings"] = {"output_dir": "data/out/_test_trends"}
-        if step["block"] in ("trends_tag_records", "trends_check_records"):
+            if step["block"] == "trends_build_themes":
+                step["settings"]["use_agent"] = False
+        if step.get("block") in ("trends_tag_records", "trends_check_records"):
             step["settings"] = {"use_agent": False}
     spec = client.post(
         "/api/media/specs",
@@ -241,8 +246,11 @@ def test_the_trends_pipeline_runs_from_the_saved_collection_and_writes_only_tren
         worker.execute(state, job)
         done = client.get(f"/api/media/runs/{job}", headers=ORIGIN).json()
         assert done["state"] == "complete", done["body"].get("error")
-        assert (out / "trends.csv").is_file() and [p.name for p in out.iterdir()] == [
-            "trends.csv"
-        ]
+        assert (out / "trends.csv").is_file() and sorted(
+            p.name for p in out.iterdir()
+        ) == [
+            "trend_themes.csv",
+            "trends.csv",
+        ]  # the two files, nothing else
     finally:
         shutil.rmtree(out, ignore_errors=True)

@@ -21,7 +21,7 @@ from scout.themes import Record, write_trends_csv  # noqa: E402
 
 class Settings(BaseModel):
     output_dir: str = Field(
-        default="data/out",
+        default="data/out/trend",
         description="The folder trends.csv is written to (inside data/out/).",
     )
     file_name: str = Field(
