@@ -1,0 +1,100 @@
+day,date,weekday,start,end,start_clock,end_clock,daypart,kind,title_id,title,theme,series_id,episode_no,content_min,ad_min,breaks,break_rule,source
+0,2026-12-13,Sunday,0,165.0,Sun 13 00:00,Sun 13 02:45,late night,film,T2141,Pookkal Raja 2,censor board,,,105.0,60.0,6,15/10,fallback
+0,2026-12-13,Sunday,165.0,298.0,Sun 13 02:45,Sun 13 04:58,late night,film,T3692,Pookkal Mazhai 2,motorcycling,,,83.0,50.0,5,15/10,fallback
+0,2026-12-13,Sunday,298.0,504.0,Sun 13 04:58,Sun 13 08:24,late night,film,T0481,Vetri Raja 2,motorcycling,,,126.0,80.0,8,15/10,fallback
+0,2026-12-13,Sunday,504.0,552.0,Sun 13 08:24,Sun 13 09:12,early morning,episode,T3273,Veeran Rani 2 Ep 1,censor board,S032,1,42.0,6.0,1,block,fallback
+0,2026-12-13,Sunday,552.0,603.0,Sun 13 09:12,Sun 13 10:03,morning,episode,T3341,Veeran Rani 2 Ep 3,censor board,S032,3,45.0,6.0,1,block,fallback
+0,2026-12-13,Sunday,603.0,651.0,Sun 13 10:03,Sun 13 10:51,morning,episode,T2457,Veeran Rani 2 Ep 4,censor board,S032,4,42.0,6.0,1,block,fallback
+0,2026-12-13,Sunday,651.0,699.0,Sun 13 10:51,Sun 13 11:39,morning,episode,T3645,Veeran Rani 2 Ep 5,censor board,S032,5,42.0,6.0,1,block,fallback
+0,2026-12-13,Sunday,699.0,730.0,Sun 13 11:39,Sun 13 12:10,morning,episode,T0734,Kaadhal Vaanam 2 Ep 1,motorcycling,S054,1,25.0,6.0,1,block,fallback
+0,2026-12-13,Sunday,730.0,779.0,Sun 13 12:10,Sun 13 12:59,afternoon,episode,T2561,Veeran Rani 2 Ep 6,censor board,S032,6,43.0,6.0,1,block,fallback
+0,2026-12-13,Sunday,779.0,805.0,Sun 13 12:59,Sun 13 13:25,afternoon,episode,T1315,Kaadhal Vaanam 2 Ep 6,motorcycling,S054,6,23.0,3.0,1,block,fallback
+0,2026-12-13,Sunday,805.0,833.0,Sun 13 13:25,Sun 13 13:53,afternoon,episode,T2795,Kaadhal Vaanam 2 Ep 10,motorcycling,S054,10,25.0,3.0,1,block,fallback
+0,2026-12-13,Sunday,833.0,884.0,Sun 13 13:53,Sun 13 14:44,afternoon,episode,T3491,Veeran Rani 2 Ep 9,censor board,S032,9,45.0,6.0,1,block,fallback
+0,2026-12-13,Sunday,884.0,1091.0,Sun 13 14:44,Sun 13 18:11,afternoon,film,T0846,Iravu Nanban,motorcycling,,,127.0,80.0,8,15/10,fallback
+0,2026-12-13,Sunday,1091.0,1137.0,Sun 13 18:11,Sun 13 18:57,evening,episode,T2444,Veeran Rani 2 Ep 12,censor board,S032,12,40.0,6.0,1,block,fallback
+0,2026-12-13,Sunday,1137.0,1140.0,Sun 13 18:57,Sun 13 19:00,evening,pad,,,,,,0.0,3.0,0,,fallback
+0,2026-12-13,Sunday,1140.0,1293.0,Sun 13 19:00,Sun 13 21:33,prime time,film,T1383,Iravu Mazhai,censor board,,,93.0,60.0,6,15/10,fallback
+0,2026-12-13,Sunday,1293.0,1481.0,Sun 13 21:33,Mon 14 00:41,prime time,film,T0023,Nilavu Mazhai,motorcycling,,,118.0,70.0,7,15/10,fallback
+1,2026-12-14,Monday,1481.0,1636.0,Mon 14 00:41,Mon 14 03:16,late night,film,T0722,Veeran Nilavu,censor board,,,95.0,60.0,6,15/10,fallback
+1,2026-12-14,Monday,1636.0,1801.0,Mon 14 03:16,Mon 14 06:01,late night,film,T2141,Pookkal Raja 2,censor board,,,105.0,60.0,6,15/10,fallback
+1,2026-12-14,Monday,1801.0,1965.0,Mon 14 06:01,Mon 14 08:45,early morning,film,T0117,Thangam Rani,motorcycling,,,104.0,60.0,6,15/10,fallback
+1,2026-12-14,Monday,1965.0,2013.0,Mon 14 08:45,Mon 14 09:33,early morning,episode,T1628,Veeran Rani 2 Ep 13,censor board,S032,13,42.0,6.0,1,block,fallback
+1,2026-12-14,Monday,2013.0,2170.0,Mon 14 09:33,Mon 14 12:10,morning,film,T0248,Kaadhal Oor 2,motorcycling,,,97.0,60.0,6,15/10,fallback
+1,2026-12-14,Monday,2170.0,2219.0,Mon 14 12:10,Mon 14 12:59,afternoon,episode,T0151,Veeran Rani 2 Ep 14,censor board,S032,14,43.0,6.0,1,block,fallback
+1,2026-12-14,Monday,2219.0,2268.0,Mon 14 12:59,Mon 14 13:48,afternoon,episode,T0323,Veeran Rani 2 Ep 15,censor board,S032,15,43.0,6.0,1,block,fallback
+1,2026-12-14,Monday,2268.0,2314.0,Mon 14 13:48,Mon 14 14:34,afternoon,episode,T1302,Veeran Rani 2 Ep 16,censor board,S032,16,40.0,6.0,1,block,fallback
+1,2026-12-14,Monday,2314.0,2345.0,Mon 14 14:34,Mon 14 15:05,afternoon,episode,T0734,Kaadhal Vaanam 2 Ep 1,motorcycling,S054,1,25.0,6.0,1,block,fallback
+1,2026-12-14,Monday,2345.0,2396.0,Mon 14 15:05,Mon 14 15:56,afternoon,episode,T3031,Veeran Rani 2 Ep 18,censor board,S032,18,45.0,6.0,1,block,fallback
+1,2026-12-14,Monday,2396.0,2425.0,Mon 14 15:56,Mon 14 16:25,afternoon,episode,T1315,Kaadhal Vaanam 2 Ep 6,motorcycling,S054,6,23.0,6.0,1,block,fallback
+1,2026-12-14,Monday,2425.0,2558.0,Mon 14 16:25,Mon 14 18:38,evening,film,T3692,Pookkal Mazhai 2,motorcycling,,,83.0,50.0,5,15/10,fallback
+1,2026-12-14,Monday,2558.0,2722.0,Mon 14 18:38,Mon 14 21:22,evening,film,T0848,Mazhai Nilavu 2,censor board,,,104.0,60.0,6,15/10,fallback
+1,2026-12-14,Monday,2722.0,2928.0,Mon 14 21:22,Tue 15 00:48,prime time,film,T0481,Vetri Raja 2,motorcycling,,,126.0,80.0,8,15/10,fallback
+2,2026-12-15,Tuesday,2928.0,3163.0,Tue 15 00:48,Tue 15 04:43,late night,film,T1055,Kaadhal Kalyanam 2,censor board,,,145.0,90.0,9,15/10,fallback
+2,2026-12-15,Tuesday,3163.0,3390.0,Tue 15 04:43,Tue 15 08:30,late night,film,T0571,Kadal Pookkal 2,motorcycling,,,137.0,90.0,9,15/10,fallback
+2,2026-12-15,Tuesday,3390.0,3439.0,Tue 15 08:30,Tue 15 09:19,early morning,episode,T2045,Veeran Rani 2 Ep 19,censor board,S032,19,43.0,6.0,1,block,fallback
+2,2026-12-15,Tuesday,3439.0,3487.0,Tue 15 09:19,Tue 15 10:07,morning,episode,T3273,Veeran Rani 2 Ep 1,censor board,S032,1,42.0,6.0,1,block,fallback
+2,2026-12-15,Tuesday,3487.0,3538.0,Tue 15 10:07,Tue 15 10:58,morning,episode,T3341,Veeran Rani 2 Ep 3,censor board,S032,3,45.0,6.0,1,block,fallback
+2,2026-12-15,Tuesday,3538.0,3569.0,Tue 15 10:58,Tue 15 11:29,morning,episode,T2795,Kaadhal Vaanam 2 Ep 10,motorcycling,S054,10,25.0,6.0,1,block,fallback
+2,2026-12-15,Tuesday,3569.0,3617.0,Tue 15 11:29,Tue 15 12:17,morning,episode,T2457,Veeran Rani 2 Ep 4,censor board,S032,4,42.0,6.0,1,block,fallback
+2,2026-12-15,Tuesday,3617.0,3781.0,Tue 15 12:17,Tue 15 15:01,afternoon,film,T0117,Thangam Rani,motorcycling,,,104.0,60.0,6,15/10,fallback
+2,2026-12-15,Tuesday,3781.0,3829.0,Tue 15 15:01,Tue 15 15:49,afternoon,episode,T3645,Veeran Rani 2 Ep 5,censor board,S032,5,42.0,6.0,1,block,fallback
+2,2026-12-15,Tuesday,3829.0,3878.0,Tue 15 15:49,Tue 15 16:38,afternoon,episode,T2561,Veeran Rani 2 Ep 6,censor board,S032,6,43.0,6.0,1,block,fallback
+2,2026-12-15,Tuesday,3878.0,4042.0,Tue 15 16:38,Tue 15 19:22,evening,film,T0354,Pookkal Raja,censor board,,,104.0,60.0,6,15/10,fallback
+2,2026-12-15,Tuesday,4042.0,4199.0,Tue 15 19:22,Tue 15 21:59,prime time,film,T0248,Kaadhal Oor 2,motorcycling,,,97.0,60.0,6,15/10,fallback
+2,2026-12-15,Tuesday,4199.0,4354.0,Tue 15 21:59,Wed 16 00:34,prime time,film,T0722,Veeran Nilavu,censor board,,,95.0,60.0,6,15/10,fallback
+3,2026-12-16,Wednesday,4354.0,4561.0,Wed 16 00:34,Wed 16 04:01,late night,film,T0846,Iravu Nanban,motorcycling,,,127.0,80.0,8,15/10,fallback
+3,2026-12-16,Wednesday,4561.0,4726.0,Wed 16 04:01,Wed 16 06:46,late night,film,T2141,Pookkal Raja 2,censor board,,,105.0,60.0,6,15/10,fallback
+3,2026-12-16,Wednesday,4726.0,4754.0,Wed 16 06:46,Wed 16 07:14,early morning,episode,T0734,Kaadhal Vaanam 2 Ep 1,motorcycling,S054,1,25.0,3.0,1,block,fallback
+3,2026-12-16,Wednesday,4754.0,4780.0,Wed 16 07:14,Wed 16 07:40,early morning,episode,T1315,Kaadhal Vaanam 2 Ep 6,motorcycling,S054,6,23.0,3.0,1,block,fallback
+3,2026-12-16,Wednesday,4780.0,4913.0,Wed 16 07:40,Wed 16 09:53,early morning,film,T3692,Pookkal Mazhai 2,motorcycling,,,83.0,50.0,5,15/10,fallback
+3,2026-12-16,Wednesday,4913.0,4964.0,Wed 16 09:53,Wed 16 10:44,morning,episode,T3491,Veeran Rani 2 Ep 9,censor board,S032,9,45.0,6.0,1,block,fallback
+3,2026-12-16,Wednesday,4964.0,5010.0,Wed 16 10:44,Wed 16 11:30,morning,episode,T2444,Veeran Rani 2 Ep 12,censor board,S032,12,40.0,6.0,1,block,fallback
+3,2026-12-16,Wednesday,5010.0,5058.0,Wed 16 11:30,Wed 16 12:18,morning,episode,T1628,Veeran Rani 2 Ep 13,censor board,S032,13,42.0,6.0,1,block,fallback
+3,2026-12-16,Wednesday,5058.0,5089.0,Wed 16 12:18,Wed 16 12:49,afternoon,episode,T2795,Kaadhal Vaanam 2 Ep 10,motorcycling,S054,10,25.0,6.0,1,block,fallback
+3,2026-12-16,Wednesday,5089.0,5138.0,Wed 16 12:49,Wed 16 13:38,afternoon,episode,T0151,Veeran Rani 2 Ep 14,censor board,S032,14,43.0,6.0,1,block,fallback
+3,2026-12-16,Wednesday,5138.0,5365.0,Wed 16 13:38,Wed 16 17:25,afternoon,film,T0571,Kadal Pookkal 2,motorcycling,,,137.0,90.0,9,15/10,fallback
+3,2026-12-16,Wednesday,5365.0,5530.0,Wed 16 17:25,Wed 16 20:10,evening,film,T1109,Pookkal Kaadhal,censor board,,,105.0,60.0,6,15/10,fallback
+3,2026-12-16,Wednesday,5530.0,5694.0,Wed 16 20:10,Wed 16 22:54,prime time,film,T0354,Pookkal Raja,censor board,,,104.0,60.0,6,15/10,fallback
+3,2026-12-16,Wednesday,5694.0,5882.0,Wed 16 22:54,Thu 17 02:02,prime time,film,T0023,Nilavu Mazhai,motorcycling,,,118.0,70.0,7,15/10,fallback
+4,2026-12-17,Thursday,5882.0,6037.0,Thu 17 02:02,Thu 17 04:37,late night,film,T0722,Veeran Nilavu,censor board,,,95.0,60.0,6,15/10,fallback
+4,2026-12-17,Thursday,6037.0,6201.0,Thu 17 04:37,Thu 17 07:21,late night,film,T0117,Thangam Rani,motorcycling,,,104.0,60.0,6,15/10,fallback
+4,2026-12-17,Thursday,6201.0,6250.0,Thu 17 07:21,Thu 17 08:10,early morning,episode,T0323,Veeran Rani 2 Ep 15,censor board,S032,15,43.0,6.0,1,block,fallback
+4,2026-12-17,Thursday,6250.0,6281.0,Thu 17 08:10,Thu 17 08:41,early morning,episode,T0734,Kaadhal Vaanam 2 Ep 1,motorcycling,S054,1,25.0,6.0,1,block,fallback
+4,2026-12-17,Thursday,6281.0,6327.0,Thu 17 08:41,Thu 17 09:27,early morning,episode,T1302,Veeran Rani 2 Ep 16,censor board,S032,16,40.0,6.0,1,block,fallback
+4,2026-12-17,Thursday,6327.0,6356.0,Thu 17 09:27,Thu 17 09:56,morning,episode,T1315,Kaadhal Vaanam 2 Ep 6,motorcycling,S054,6,23.0,6.0,1,block,fallback
+4,2026-12-17,Thursday,6356.0,6407.0,Thu 17 09:56,Thu 17 10:47,morning,episode,T3031,Veeran Rani 2 Ep 18,censor board,S032,18,45.0,6.0,1,block,fallback
+4,2026-12-17,Thursday,6407.0,6540.0,Thu 17 10:47,Thu 17 13:00,morning,film,T3692,Pookkal Mazhai 2,motorcycling,,,83.0,50.0,5,15/10,fallback
+4,2026-12-17,Thursday,6540.0,6589.0,Thu 17 13:00,Thu 17 13:49,afternoon,episode,T2045,Veeran Rani 2 Ep 19,censor board,S032,19,43.0,6.0,1,block,fallback
+4,2026-12-17,Thursday,6589.0,6637.0,Thu 17 13:49,Thu 17 14:37,afternoon,episode,T3273,Veeran Rani 2 Ep 1,censor board,S032,1,42.0,6.0,1,block,fallback
+4,2026-12-17,Thursday,6637.0,6668.0,Thu 17 14:37,Thu 17 15:08,afternoon,episode,T2795,Kaadhal Vaanam 2 Ep 10,motorcycling,S054,10,25.0,6.0,1,block,fallback
+4,2026-12-17,Thursday,6668.0,6719.0,Thu 17 15:08,Thu 17 15:59,afternoon,episode,T3341,Veeran Rani 2 Ep 3,censor board,S032,3,45.0,6.0,1,block,fallback
+4,2026-12-17,Thursday,6719.0,6926.0,Thu 17 15:59,Thu 17 19:26,afternoon,film,T0846,Iravu Nanban,motorcycling,,,127.0,80.0,8,15/10,fallback
+4,2026-12-17,Thursday,6926.0,7079.0,Thu 17 19:26,Thu 17 21:59,prime time,film,T1383,Iravu Mazhai,censor board,,,93.0,60.0,6,15/10,fallback
+4,2026-12-17,Thursday,7079.0,7244.0,Thu 17 21:59,Fri 18 00:44,prime time,film,T2141,Pookkal Raja 2,censor board,,,105.0,60.0,6,15/10,fallback
+5,2026-12-18,Friday,7244.0,7471.0,Fri 18 00:44,Fri 18 04:31,late night,film,T0571,Kadal Pookkal 2,motorcycling,,,137.0,90.0,9,15/10,fallback
+5,2026-12-18,Friday,7471.0,7636.0,Fri 18 04:31,Fri 18 07:16,late night,film,T1109,Pookkal Kaadhal,censor board,,,105.0,60.0,6,15/10,fallback
+5,2026-12-18,Friday,7636.0,7842.0,Fri 18 07:16,Fri 18 10:42,early morning,film,T0481,Vetri Raja 2,motorcycling,,,126.0,80.0,8,15/10,fallback
+5,2026-12-18,Friday,7842.0,7890.0,Fri 18 10:42,Fri 18 11:30,morning,episode,T2457,Veeran Rani 2 Ep 4,censor board,S032,4,42.0,6.0,1,block,fallback
+5,2026-12-18,Friday,7890.0,7938.0,Fri 18 11:30,Fri 18 12:18,morning,episode,T3645,Veeran Rani 2 Ep 5,censor board,S032,5,42.0,6.0,1,block,fallback
+5,2026-12-18,Friday,7938.0,7987.0,Fri 18 12:18,Fri 18 13:07,afternoon,episode,T2561,Veeran Rani 2 Ep 6,censor board,S032,6,43.0,6.0,1,block,fallback
+5,2026-12-18,Friday,7987.0,8018.0,Fri 18 13:07,Fri 18 13:38,afternoon,episode,T0734,Kaadhal Vaanam 2 Ep 1,motorcycling,S054,1,25.0,6.0,1,block,fallback
+5,2026-12-18,Friday,8018.0,8069.0,Fri 18 13:38,Fri 18 14:29,afternoon,episode,T3491,Veeran Rani 2 Ep 9,censor board,S032,9,45.0,6.0,1,block,fallback
+5,2026-12-18,Friday,8069.0,8098.0,Fri 18 14:29,Fri 18 14:58,afternoon,episode,T1315,Kaadhal Vaanam 2 Ep 6,motorcycling,S054,6,23.0,6.0,1,block,fallback
+5,2026-12-18,Friday,8098.0,8286.0,Fri 18 14:58,Fri 18 18:06,afternoon,film,T0023,Nilavu Mazhai,motorcycling,,,118.0,70.0,7,15/10,fallback
+5,2026-12-18,Friday,8286.0,8450.0,Fri 18 18:06,Fri 18 20:50,evening,film,T0848,Mazhai Nilavu 2,censor board,,,104.0,60.0,6,15/10,fallback
+5,2026-12-18,Friday,8450.0,8633.0,Fri 18 20:50,Fri 18 23:53,prime time,film,T0627,Pookkal Nilavu 2,censor board,,,113.0,70.0,7,15/10,fallback
+5,2026-12-18,Friday,8633.0,8797.0,Fri 18 23:53,Sat 19 02:37,night,film,T0117,Thangam Rani,motorcycling,,,104.0,60.0,6,15/10,fallback
+6,2026-12-19,Saturday,8797.0,8950.0,Sat 19 02:37,Sat 19 05:10,late night,film,T1383,Iravu Mazhai,censor board,,,93.0,60.0,6,15/10,fallback
+6,2026-12-19,Saturday,8950.0,8981.0,Sat 19 05:10,Sat 19 05:41,early morning,episode,T2795,Kaadhal Vaanam 2 Ep 10,motorcycling,S054,10,25.0,6.0,1,block,fallback
+6,2026-12-19,Saturday,8981.0,9208.0,Sat 19 05:41,Sat 19 09:28,early morning,film,T0571,Kadal Pookkal 2,motorcycling,,,137.0,90.0,9,15/10,fallback
+6,2026-12-19,Saturday,9208.0,9254.0,Sat 19 09:28,Sat 19 10:14,morning,episode,T2444,Veeran Rani 2 Ep 12,censor board,S032,12,40.0,6.0,1,block,fallback
+6,2026-12-19,Saturday,9254.0,9302.0,Sat 19 10:14,Sat 19 11:02,morning,episode,T1628,Veeran Rani 2 Ep 13,censor board,S032,13,42.0,6.0,1,block,fallback
+6,2026-12-19,Saturday,9302.0,9351.0,Sat 19 11:02,Sat 19 11:51,morning,episode,T0151,Veeran Rani 2 Ep 14,censor board,S032,14,43.0,6.0,1,block,fallback
+6,2026-12-19,Saturday,9351.0,9484.0,Sat 19 11:51,Sat 19 14:04,morning,film,T3692,Pookkal Mazhai 2,motorcycling,,,83.0,50.0,5,15/10,fallback
+6,2026-12-19,Saturday,9484.0,9690.0,Sat 19 14:04,Sat 19 17:30,afternoon,film,T0481,Vetri Raja 2,motorcycling,,,126.0,80.0,8,15/10,fallback
+6,2026-12-19,Saturday,9690.0,9739.0,Sat 19 17:30,Sat 19 18:19,evening,episode,T0323,Veeran Rani 2 Ep 15,censor board,S032,15,43.0,6.0,1,block,fallback
+6,2026-12-19,Saturday,9739.0,9770.0,Sat 19 18:19,Sat 19 18:50,evening,episode,T0734,Kaadhal Vaanam 2 Ep 1,motorcycling,S054,1,25.0,6.0,1,block,fallback
+6,2026-12-19,Saturday,9770.0,9780.0,Sat 19 18:50,Sat 19 19:00,evening,pad,,,,,,0.0,10.0,0,,fallback
+6,2026-12-19,Saturday,9780.0,9964.0,Sat 19 19:00,Sat 19 22:04,prime time,film,T2474,Vetri Iravu 2,censor board,,,114.0,70.0,7,15/10,fallback
+6,2026-12-19,Saturday,9964.0,10080,Sat 19 22:04,Sun 20 00:00,prime time,film,T0848,Mazhai Nilavu 2,censor board,,,104.0,60.0,6,15/10,fallback

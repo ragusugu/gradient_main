@@ -18,6 +18,7 @@ from pathlib import Path
 from fastlib.channel_rules import eligible
 from fastlib.channels import CHANNEL_HELP, pick
 from fastlib.contract_tool import ContractTool
+from fastlib.stages import stage_path
 
 HERE = Path(__file__).parent
 DATA = HERE.parent / "data" / "out"
@@ -53,18 +54,18 @@ def split_by_rights(
 
 
 def main(
-    channels: list[str], src: Path = DATA / "in", out: Path = DATA / "out"
+    channels: list[str], src: Path = DATA / "in", out: Path = DATA / "output"
 ) -> dict[str, list[dict[str, str]]]:
     info = {c["channel_id"]: c for c in read(src / "channel/channels.csv")}
     names = {t["title_id"]: t for t in read(src / "titles_regional.csv")}
-    stage3 = read(out / "theme_movies_stage3.csv")
+    stage3 = read(stage_path(out, "theme_movies_stage3.csv"))
     tool = ContractTool(src / "rights")
     written: dict[str, list[dict[str, str]]] = {}
     for cid in list(info) if channels == ["all"] else channels:
         if cid not in info:
             raise SystemExit(f"unknown channel {cid}")
         rows = split_by_rights(info[cid], stage3, names, tool)
-        with (out / f"{cid}_theme_movies_stage5.csv").open(
+        with (stage_path(out, f"{cid}_theme_movies_stage5.csv")).open(
             "w", encoding="utf-8", newline=""
         ) as f:
             w = csv.DictWriter(f, fieldnames=COLUMNS, lineterminator="\n")

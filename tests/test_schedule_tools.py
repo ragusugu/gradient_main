@@ -39,8 +39,8 @@ def test_titles_are_listed_only_for_planned_themes() -> None:
     assert films and all(f["kind"] == "film" and f["theme"] == theme for f in films)
     assert (
         "not a planned theme"
-        in TOOLS["list_titles"](ListTitles(theme="censor board"))["error"]
-    )  # skipped by the 20% rule
+        in TOOLS["list_titles"](ListTitles(theme="no such theme"))["error"]
+    )  # a theme the week does not plan
 
 
 def test_a_series_gives_its_episodes_in_order_and_the_next_one() -> None:

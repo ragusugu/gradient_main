@@ -1,0 +1,43 @@
+title_id,title,kind,series_id,episode_no,year,genre,duration_min,slot_minutes,on_air_minutes,theme,theme_score,other_themes_dropped,in_plan,rights_holder,window
+T1635,Mazhai Oor 2,film,,,2009,horror,94,106,154,death,3,0,no,Sahyadri Talkies Pvt Ltd,2025-01-03 to 2027-08-15
+T2286,Amma Oor,film,,,1999,horror,144,162,234,death,3,0,no,Malabar Visuals Pvt Ltd,2025-09-28 to 2027-11-10
+T0354,Pookkal Raja,film,,,1992,horror,104,116,164,censor board,4,0,yes,Sahyadri Talkies Pvt Ltd,2025-01-03 to 2027-08-15
+T0627,Pookkal Nilavu 2,film,,,2006,horror,113,125,183,censor board,3,0,yes,Malabar Visuals Pvt Ltd,2025-12-07 to 2027-08-29
+T0722,Veeran Nilavu,film,,,2001,horror,95,107,155,censor board,4,0,yes,Sahyadri Picture House Pvt Ltd,2026-02-18 to 2027-06-14
+T0848,Mazhai Nilavu 2,film,,,1997,horror,104,116,164,censor board,3,0,yes,Malabar Visuals Pvt Ltd,2024-11-04 to 2028-10-12
+T1055,Kaadhal Kalyanam 2,film,,,2007,horror,145,163,235,censor board,3,0,yes,Sahyadri Picture House Pvt Ltd,2024-11-17 to 2028-07-28
+T1109,Pookkal Kaadhal,film,,,1996,horror,105,117,165,censor board,3,0,yes,Malabar Frames Pvt Ltd,2025-11-07 to 2028-02-01
+T1383,Iravu Mazhai,film,,,2003,horror,93,105,153,censor board,3,0,yes,Krishna Visuals Pvt Ltd,2025-03-01 to 2027-12-31
+T2141,Pookkal Raja 2,film,,,2002,horror,105,117,165,censor board,3,0,yes,Deccan Studios Pvt Ltd,2024-07-17 to 2028-07-15
+T2474,Vetri Iravu 2,film,,,2010,horror,114,126,184,censor board,3,0,yes,Krishna Visuals Pvt Ltd,2026-03-04 to 2028-09-12
+T0023,Nilavu Mazhai,film,,,2010,sci-fi,118,130,188,motorcycling,3,0,yes,Sahyadri Picture House Pvt Ltd,2025-12-09 to 2027-08-27
+T0117,Thangam Rani,film,,,2000,sci-fi,104,116,164,motorcycling,3,0,yes,Sahyadri Picture House Pvt Ltd,2024-11-17 to 2028-07-28
+T0248,Kaadhal Oor 2,film,,,1993,sci-fi,97,109,157,motorcycling,4,0,yes,Malabar Visuals Pvt Ltd,2024-07-10 to 2028-03-28
+T0481,Vetri Raja 2,film,,,1998,sci-fi,126,144,206,motorcycling,3,0,yes,Deccan Studios Pvt Ltd,2024-07-17 to 2028-07-15
+T0571,Kadal Pookkal 2,film,,,2005,sci-fi,137,155,227,motorcycling,3,0,yes,Malabar Visuals Pvt Ltd,2024-11-04 to 2028-10-12
+T0846,Iravu Nanban,film,,,2006,sci-fi,127,145,207,motorcycling,3,0,yes,Sahyadri Picture House Pvt Ltd,2024-10-25 to 2028-02-17
+T3692,Pookkal Mazhai 2,film,,,2010,sci-fi,83,95,133,motorcycling,3,0,yes,Sahyadri Talkies Pvt Ltd,2025-07-21 to 2028-06-12
+T1512,Kadal Mazhai 2 Ep 4,episode,S022,4,2002,horror,55,61,61,death,,0,no,Sahyadri Picture House Pvt Ltd,2025-12-09 to 2027-08-27
+T2637,Kadal Mazhai 2 Ep 8,episode,S022,8,2002,horror,56,62,62,death,3,0,no,Deccan Studios Pvt Ltd,2025-01-20 to 2028-05-29
+T0942,Kadal Mazhai 2 Ep 11,episode,S022,11,2002,drama,55,61,61,death,3,1,no,Sahyadri Picture House Pvt Ltd,2025-12-09 to 2027-08-27
+T0968,Kadal Mazhai 2 Ep 14,episode,S022,14,2003,horror,53,59,59,death,,0,no,Sahyadri Picture House Pvt Ltd,2025-12-09 to 2027-08-27
+T3775,Kadal Mazhai 2 Ep 15,episode,S022,15,2003,horror,58,64,64,death,,0,no,Deccan Studios Pvt Ltd,2025-01-20 to 2028-05-29
+T0205,Kadal Mazhai 2 Ep 16,episode,S022,16,2003,horror,56,62,62,death,3,1,no,Sahyadri Picture House Pvt Ltd,2025-12-09 to 2027-08-27
+T3434,Kadal Mazhai 2 Ep 21,episode,S022,21,2003,horror,56,62,62,death,3,0,no,Deccan Studios Pvt Ltd,2025-01-20 to 2028-05-29
+T1065,Kadal Mazhai 2 Ep 22,episode,S022,22,2003,horror,53,59,59,death,3,0,no,Sahyadri Picture House Pvt Ltd,2025-12-09 to 2027-08-27
+T3273,Veeran Rani 2 Ep 1,episode,S032,1,1994,horror,42,48,48,censor board,4,0,yes,Deccan Studios Pvt Ltd,2025-08-18 to 2028-02-27
+T3341,Veeran Rani 2 Ep 3,episode,S032,3,1994,horror,45,51,51,censor board,,0,yes,Deccan Studios Pvt Ltd,2025-08-18 to 2028-02-27
+T2457,Veeran Rani 2 Ep 4,episode,S032,4,1994,horror,42,48,48,censor board,3,0,yes,Deccan Studios Pvt Ltd,2025-08-18 to 2028-02-27
+T3645,Veeran Rani 2 Ep 5,episode,S032,5,1994,horror,42,48,48,censor board,3,0,yes,Sahyadri Film Works Pvt Ltd,2024-07-06 to 2027-05-23
+T2561,Veeran Rani 2 Ep 6,episode,S032,6,1994,horror,43,49,49,censor board,4,0,yes,Deccan Studios Pvt Ltd,2025-08-18 to 2028-02-27
+T3491,Veeran Rani 2 Ep 9,episode,S032,9,1994,horror,45,51,51,censor board,,0,yes,Deccan Studios Pvt Ltd,2025-08-18 to 2028-02-27
+T2444,Veeran Rani 2 Ep 12,episode,S032,12,1994,horror,40,46,46,censor board,3,0,yes,Deccan Studios Pvt Ltd,2025-08-18 to 2028-02-27
+T1628,Veeran Rani 2 Ep 13,episode,S032,13,1995,horror,42,48,48,censor board,3,0,yes,Deccan Studios Pvt Ltd,2024-10-15 to 2027-06-29
+T0151,Veeran Rani 2 Ep 14,episode,S032,14,1995,horror,43,49,49,censor board,3,1,yes,Deccan Studios Pvt Ltd,2024-10-15 to 2027-06-29
+T0323,Veeran Rani 2 Ep 15,episode,S032,15,1995,horror,43,49,49,censor board,,0,yes,Deccan Studios Pvt Ltd,2024-10-15 to 2027-06-29
+T1302,Veeran Rani 2 Ep 16,episode,S032,16,1995,horror,40,46,46,censor board,4,0,yes,Deccan Studios Pvt Ltd,2024-10-15 to 2027-06-29
+T3031,Veeran Rani 2 Ep 18,episode,S032,18,1995,horror,45,51,51,censor board,3,1,yes,Deccan Studios Pvt Ltd,2025-08-18 to 2028-02-27
+T2045,Veeran Rani 2 Ep 19,episode,S032,19,1995,horror,43,49,49,censor board,4,0,yes,Deccan Studios Pvt Ltd,2025-08-18 to 2028-02-27
+T0734,Kaadhal Vaanam 2 Ep 1,episode,S054,1,1994,sci-fi,25,31,31,motorcycling,3,0,yes,Deccan Studios Pvt Ltd,2025-01-20 to 2028-05-29
+T1315,Kaadhal Vaanam 2 Ep 6,episode,S054,6,1994,sci-fi,23,29,29,motorcycling,3,0,yes,Krishna Visuals Pvt Ltd,2026-05-19 to 2028-02-18
+T2795,Kaadhal Vaanam 2 Ep 10,episode,S054,10,1994,sci-fi,25,31,31,motorcycling,3,0,yes,Krishna Visuals Pvt Ltd,2026-05-19 to 2028-02-18

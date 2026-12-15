@@ -32,7 +32,9 @@ from fastlib.break_plan import (
 )
 from fastlib.channels import pick
 from fastlib.film_tracker import fresh_films as tracker_fresh
+from fastlib.paths import setting_file
 from fastlib.schedule_settings import load_settings
+from fastlib.stages import stage_path
 from fastlib.week_clock import AD_PER_STARTED_HOUR, DAY, Week, clock_text
 
 HERE = Path(__file__).parent
@@ -46,15 +48,22 @@ def read(path: Path) -> list[dict[str, str]]:
 
 
 def load_week(
-    channel: str, src: Path = DATA / "in", out: Path = DATA / "out"
+    channel: str, src: Path = DATA / "in", out: Path = DATA / "output"
 ) -> tuple[Week, list[dict[str, str]]]:
     """The week of a channel and its film track record."""
-    pool = {r["title_id"]: r for r in read(out / f"{channel}_schedule_pool_stage6.csv")}
-    track = read(out / f"{channel}_film_track_record_stage6.csv")
+    pool = {
+        r["title_id"]: r
+        for r in read(stage_path(out, f"{channel}_schedule_pool_stage6.csv"))
+    }
+    track = read(stage_path(out, f"{channel}_film_track_record_stage6.csv"))
     plan = json.loads(
-        (out / f"{channel}_plan_themes_stage6.json").read_text(encoding="utf-8")
+        (stage_path(out, f"{channel}_plan_themes_stage6.json")).read_text(
+            encoding="utf-8"
+        )
     )
-    demand = json.loads((src / "time_demand.json").read_text(encoding="utf-8"))
+    demand = json.loads(
+        (setting_file(src, "time_demand.json")).read_text(encoding="utf-8")
+    )
     as_of = date.fromisoformat(
         json.loads((src / "meta.json").read_text(encoding="utf-8"))["as_of_date"]
     )
@@ -65,10 +74,10 @@ def load_week(
             {"name": p["name"], "from": p["from"], "to": p["to"]}
             for p in demand["dayparts"]
         ],
-        rules=load_rules(src / "break_rules.json"),
+        rules=load_rules(setting_file(src, "break_rules.json")),
         first_day=as_of + timedelta(days=LAUNCH_OFFSET_DAYS),
         as_of=as_of,
-        settings=load_settings(src / "schedule_settings.json"),
+        settings=load_settings(setting_file(src, "schedule_settings.json")),
         last_aired={
             r["title_id"]: date.fromisoformat(r["last_aired"])
             for r in track

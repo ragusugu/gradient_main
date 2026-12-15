@@ -27,7 +27,6 @@ def test_a_second_registration_of_the_same_data_uses_the_first_snapshot(
         first["inventory"]["channels"] == 20
         and first["meta"]["as_of_date"] == "2026-12-06"
     )
-    assert (Path(first["path"]) / "calendar/events.csv").is_file()
 
 
 def test_the_snapshot_holds_every_file_of_the_folder_and_a_change_makes_a_new_one(
@@ -41,9 +40,7 @@ def test_the_snapshot_holds_every_file_of_the_folder_and_a_change_makes_a_new_on
     try:
         shutil.copytree(ROOT / SOURCE, copy)
         before = datasets.fingerprint(copy)
-        (copy / "schedule_settings.json").write_text(
-            (copy / "schedule_settings.json").read_text() + " "
-        )
+        (copy / "meta.json").write_text((copy / "meta.json").read_text() + " ")
         assert datasets.fingerprint(copy) != before
     finally:
         shutil.rmtree(copy, ignore_errors=True)
@@ -55,8 +52,8 @@ def test_a_folder_with_a_required_file_missing_or_outside_data_is_refused(
     copy = ROOT / "data" / "_test_dataset_missing"
     try:
         shutil.copytree(ROOT / SOURCE, copy)
-        (copy / "ad_tiers.json").unlink()
-        with pytest.raises(ValueError, match="ad_tiers.json"):
+        (copy / "viewing_monthly.csv").unlink()
+        with pytest.raises(ValueError, match="viewing_monthly.csv"):
             datasets.register("data/_test_dataset_missing", tmp_path)
     finally:
         shutil.rmtree(copy, ignore_errors=True)

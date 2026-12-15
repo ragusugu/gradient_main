@@ -19,6 +19,8 @@ from typing import Any
 
 from pydantic import BaseModel, Field, create_model
 
+from fastlib.paths import setting_file
+
 
 @dataclass(frozen=True)
 class Var:
@@ -403,7 +405,7 @@ def _get(doc: Any, path: tuple[str, ...]) -> Any:
 
 
 def _read(in_dir: Path, file: str) -> dict:
-    return json.loads((in_dir / file).read_text(encoding="utf-8"))
+    return json.loads(setting_file(in_dir, file).read_text(encoding="utf-8"))
 
 
 def current(in_dir: Path) -> dict[str, Any]:

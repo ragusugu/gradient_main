@@ -29,6 +29,8 @@ from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
 from typing import Any
 
+from fastlib.paths import setting_file
+from fastlib.stages import stage_path
 from fastlib.title_status import excluded
 from usecase.run import ROOT, run_usecase
 
@@ -124,25 +126,29 @@ def check_fast(agent: bool) -> tuple[str, list[Check], dict[str, Any]]:
         agent,
     )
     folder = ROOT / FAST_RUN
-    out, src = folder / "out", folder / "in"
+    out, src = folder / "output", folder / "in"
     channels = [
         c["channel_id"]
         for c in read(src / "channel/channels.csv")
-        if c["language"] == jload(src / "schedule_settings.json")["channel_language"]
+        if c["language"]
+        == jload(setting_file(src, "schedule_settings.json"))["channel_language"]
     ]
     meta = jload(src / "meta.json")
     first_day = date.fromisoformat(meta["as_of_date"]) + timedelta(
         days=int(meta["params"]["launch_offset_days"])
     )
-    prices = {t: v["price"] for t, v in jload(src / "ad_tiers.json")["tiers"].items()}
+    prices = {
+        t: v["price"]
+        for t, v in jload(setting_file(src, "ad_tiers.json"))["tiers"].items()
+    }
     week = Check("every planned channel has a valid week")
     peak = Check("each weekend opens prime time with a film")
     resting = Check("no retired or resting title is scheduled")
     adds = Check("in every break ads + promos fill the spots")
     tiers = Check("gold + silver + bronze add up to the ads and the revenue")
     for cid in channels:
-        plan = jload(out / f"{cid}_plan_themes_stage6.json")
-        summary = jload(out / f"{cid}_schedule_summary_stage6.json")
+        plan = jload(stage_path(out, f"{cid}_plan_themes_stage6.json"))
+        summary = jload(stage_path(out, f"{cid}_schedule_summary_stage6.json"))
         if plan.get("accepted"):
             week.ok(
                 bool(summary)
@@ -152,13 +158,15 @@ def check_fast(agent: bool) -> tuple[str, list[Check], dict[str, Any]]:
             )
         for p in summary.get("weekend_peak_films", []):
             peak.ok(bool(p["title"]), f"{cid} {p['date']}: no film opens prime time")
-        skip = excluded(read(out / f"{cid}_title_status_stage6.csv"), first_day)
-        for r in read(out / f"{cid}_schedule_stage6.csv"):
+        skip = excluded(
+            read(stage_path(out, f"{cid}_title_status_stage6.csv")), first_day
+        )
+        for r in read(stage_path(out, f"{cid}_schedule_stage6.csv")):
             resting.ok(
                 r["title_id"] not in skip and r["series_id"] not in skip,
                 f"{cid} {r['start_clock']}: {r['title']} is retired or resting",
             )
-        for b in read(out / f"{cid}_ad_plan_stage7.csv"):
+        for b in read(stage_path(out, f"{cid}_ad_plan_stage7.csv")):
             where = f"{cid} {b['title']} break {b['break_no']}"
             adds.ok(int(b["ads"]) + int(b["promos"]) == int(b["spots"]), where)
             n = {t: int(b[t]) for t in prices}
@@ -188,13 +196,15 @@ def check_predict(agent: bool) -> tuple[str, list[Check], dict[str, Any]]:
     )
     folder = ROOT / PREDICT_RUN
     src = folder / "in"
-    most = int(jload(src / "schedule_settings.json")["predict_max_themes"])
+    most = int(jload(setting_file(src, "schedule_settings.json"))["predict_max_themes"])
     held = Check("every suggested theme is one the channel holds")
     count = Check("no event gets more themes than allowed")
     plan = Check("'in plan' says what the plan says")
     for f in sorted((folder / "predict").glob("*_event_themes_predict.csv")):
         cid = f.name.split("_")[0]
-        pool = read(ROOT / FAST_RUN / "out" / f"{cid}_schedule_pool_stage6.csv")
+        pool = read(
+            stage_path(ROOT / FAST_RUN / "output", f"{cid}_schedule_pool_stage6.csv")
+        )
         themes = {r["theme"] for r in pool}
         planned = {r["theme"] for r in pool if r["in_plan"] == "yes"}
         rows = read(f)

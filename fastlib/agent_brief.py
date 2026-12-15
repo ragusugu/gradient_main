@@ -18,8 +18,10 @@ from pathlib import Path
 
 from fastlib.break_plan import ad_spots, break_marks, load_rules, on_air_minutes
 from fastlib.channels import CHANNEL_HELP, pick
+from fastlib.paths import setting_file
 from fastlib.prompt_loader import fill_prompt, load_prompt
 from fastlib.schedule_settings import load_settings
+from fastlib.stages import stage_path
 
 HERE = Path(__file__).parent
 DATA = HERE.parent / "data" / "out"
@@ -66,21 +68,27 @@ def break_section(rules: dict, films: list[float]) -> list[str]:
     return lines
 
 
-def build_brief(channel: str, src: Path = DATA / "in", out: Path = DATA / "out") -> str:
+def build_brief(
+    channel: str, src: Path = DATA / "in", out: Path = DATA / "output"
+) -> str:
     ch = next(
         c for c in read(src / "channel/channels.csv") if c["channel_id"] == channel
     )
-    pool = read(out / f"{channel}_schedule_pool_stage6.csv")
-    record = read(out / f"{channel}_film_track_record_stage6.csv")
+    pool = read(stage_path(out, f"{channel}_schedule_pool_stage6.csv"))
+    record = read(stage_path(out, f"{channel}_film_track_record_stage6.csv"))
     slots = json.loads(
-        (out / f"{channel}_time_slots_stage4.json").read_text(encoding="utf-8")
+        (stage_path(out, f"{channel}_time_slots_stage4.json")).read_text(
+            encoding="utf-8"
+        )
     )
     plan = json.loads(
-        (out / f"{channel}_plan_themes_stage6.json").read_text(encoding="utf-8")
+        (stage_path(out, f"{channel}_plan_themes_stage6.json")).read_text(
+            encoding="utf-8"
+        )
     )
-    themes = {r["theme"]: r for r in read(out / "theme_filter_stage2.csv")}
-    rules = load_rules(src / "break_rules.json")
-    settings = load_settings(src / "schedule_settings.json")
+    themes = {r["theme"]: r for r in read(stage_path(out, "theme_filter_stage2.csv"))}
+    rules = load_rules(setting_file(src, "break_rules.json"))
+    settings = load_settings(setting_file(src, "schedule_settings.json"))
     recent = settings["recent_days"]
     as_of = date.fromisoformat(
         json.loads((src / "meta.json").read_text(encoding="utf-8"))["as_of_date"]
@@ -214,7 +222,7 @@ def build_brief(channel: str, src: Path = DATA / "in", out: Path = DATA / "out")
 def build_prompt(
     channel: str,
     src: Path = DATA / "in",
-    out: Path = DATA / "out",
+    out: Path = DATA / "output",
     template: str | None = None,
 ) -> str:
     """The full instructions of the day-planning agent: prompts/schedule_day_agent.md (or the template given) with this channel's brief."""
@@ -226,7 +234,7 @@ def build_prompt(
 
 def main(channel: str) -> str:
     text = build_brief(channel)
-    (DATA / "out" / f"{channel}_agent_brief_stage6.md").write_text(
+    stage_path(DATA / "output", f"{channel}_agent_brief_stage6.md").write_text(
         text, encoding="utf-8"
     )
     return text

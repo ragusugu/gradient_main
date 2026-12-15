@@ -16,12 +16,14 @@ from fastapi import Depends, FastAPI, HTTPException, Query
 from pydantic import BaseModel, ConfigDict, ValidationError
 
 from demo.media_api.datasets import ROOT
+from fastlib import calendar_themes
+from fastlib.stages import stage_path
 from usecase.run import load_block, load_usecase
 
 FAST = ROOT / "data" / "out"
 RUNS = ROOT / "runs" / "fast"
 PREDICT_RUNS = ROOT / "runs" / "predict"
-TRENDS_CSV = ROOT / "data" / "out" / "trends.csv"
+TRENDS_CSV = ROOT / "data" / "out" / "trend" / "trends.csv"
 USECASES = {"fast": ROOT / "usecase/usecase.yaml", "predict": ROOT / "usecase/predict.yaml", "trends": ROOT / "usecase/trends.yaml"}
 LANGUAGES = {"ta": "Tamil", "te": "Telugu", "ml": "Malayalam", "kn": "Kannada"}
 NAME = re.compile(r"^[a-z0-9_-]{1,60}$")
@@ -44,7 +46,7 @@ def workspace(name: str) -> Path:
     """`fast` or the name of a folder in runs/fast/. Anything else is refused, so a request cannot reach other folders."""
     if name == "fast":
         return FAST
-    if not NAME.match(name) or not (RUNS / name / "out").is_dir():
+    if not NAME.match(name) or not (RUNS / name / "output").is_dir():
         raise HTTPException(404, "Workspace not found")
     return RUNS / name
 
@@ -125,21 +127,21 @@ def register(app: FastAPI, session) -> None:
 
     @app.get("/api/media/fast/workspaces")
     def fast_workspaces(actor=Depends(session)):
-        runs = sorted(p.name for p in RUNS.glob("*") if (p / "out").is_dir() and NAME.match(p.name)) if RUNS.is_dir() else []
+        runs = sorted(p.name for p in RUNS.glob("*") if (p / "output").is_dir() and NAME.match(p.name)) if RUNS.is_dir() else []
         return [{"id": "fast", "label": "Current data"}, *({"id": r, "label": f"Run {r}"} for r in runs)]
 
     @app.get("/api/media/fast/{ws}/overview")
     def fast_overview(ws: str, language: str = Query("ta", pattern="^(ta|te|ml|kn)$"), actor=Depends(session)):
         """One card per channel of the language: its themes, whether the week is valid, ads and the ladder."""
         w = workspace(ws)
-        out = w / "out"
+        out = w / "output"
         cards = []
         for ch in channels_of(w, language):
             cid = ch["channel_id"]
-            plan = jload(out / f"{cid}_plan_themes_stage6.json")
-            week = jload(out / f"{cid}_schedule_summary_stage6.json")
-            ads = jload(out / f"{cid}_ad_summary_stage7.json")
-            status = read(out / f"{cid}_title_status_stage6.csv")
+            plan = jload(stage_path(out, f"{cid}_plan_themes_stage6.json"))
+            week = jload(stage_path(out, f"{cid}_schedule_summary_stage6.json"))
+            ads = jload(stage_path(out, f"{cid}_ad_summary_stage7.json"))
+            status = read(stage_path(out, f"{cid}_title_status_stage6.csv"))
             cards.append(
                 {
                     **ch,
@@ -169,18 +171,18 @@ def register(app: FastAPI, session) -> None:
 
         A trend theme belongs to the language of its region (IN-TN is Tamil). A calendar theme belongs to every language that has an event of its kind."""
         w = workspace(ws)
-        out = w / "out"
+        out = w / "output"
         states = {c["state"] for c in read(w / "in/channel/channels.csv") if c["language"] == language}
-        trend = {r["theme"]: r for r in read(w / "in/trend/trend_themes.csv")}
-        kinds = {e["kind"] for e in read(w / "in/calendar/events.csv") if e["language"] in ("all", language)}
-        s2 = {r["theme"]: r for r in read(out / "theme_filter_stage2.csv")}
+        trend = {r["theme"]: r for r in read(calendar_themes.TREND / "trend_themes.csv")}
+        kinds = {e["kind"] for e in read(calendar_themes.EVENTS) if e["language"] in ("all", language)}
+        s2 = {r["theme"]: r for r in read(stage_path(out, "theme_filter_stage2.csv"))}
         planned: dict[str, list[str]] = {}
         for c in channels_of(w, language):
-            plan = jload(out / f"{c['channel_id']}_plan_themes_stage6.json")
+            plan = jload(stage_path(out, f"{c['channel_id']}_plan_themes_stage6.json"))
             for a in plan["accepted"] if plan else []:
                 planned.setdefault(a["theme"], []).append(c["channel_id"])
         rows = []
-        for r in sorted(read(out / "theme_filter_stage1.csv"), key=lambda r: int(r["rank"])):
+        for r in sorted(read(stage_path(out, "theme_filter_stage1.csv")), key=lambda r: int(r["rank"])):
             t = r["theme"]
             source = r.get("source", "trends")
             if source == "trends" and trend.get(t, {}).get("region") not in states:
@@ -214,19 +216,19 @@ def register(app: FastAPI, session) -> None:
     def fast_channel(ws: str, cid: str, actor=Depends(session)):
         w = workspace(ws)
         ch = channel_of(w, cid)
-        out = w / "out"
+        out = w / "output"
         return {
             "channel": ch,
-            "plan": jload(out / f"{cid}_plan_themes_stage6.json"),
-            "week": jload(out / f"{cid}_schedule_summary_stage6.json"),
-            "slots": jload(out / f"{cid}_time_slots_stage4.json"),
-            "ads": jload(out / f"{cid}_ad_summary_stage7.json"),
+            "plan": jload(stage_path(out, f"{cid}_plan_themes_stage6.json")),
+            "week": jload(stage_path(out, f"{cid}_schedule_summary_stage6.json")),
+            "slots": jload(stage_path(out, f"{cid}_time_slots_stage4.json")),
+            "ads": jload(stage_path(out, f"{cid}_ad_summary_stage7.json")),
         }
 
     def table(ws: str, cid: str, suffix: str) -> list[dict[str, str]]:
         w = workspace(ws)
         channel_of(w, cid)
-        return read(w / "out" / f"{cid}_{suffix}")
+        return read(stage_path(w / "output", f"{cid}_{suffix}"))
 
     @app.get("/api/media/fast/{ws}/channels/{cid}/week")
     def fast_week(ws: str, cid: str, actor=Depends(session)):
@@ -243,16 +245,14 @@ def register(app: FastAPI, session) -> None:
 
     @app.get("/api/media/predict/workspaces")
     def predict_workspaces(actor=Depends(session)):
-        """The predict results there are: the current data, and each run of the predict pipeline."""
-        runs = sorted(p.name for p in PREDICT_RUNS.glob("*") if (p / "predict").is_dir() and NAME.match(p.name)) if PREDICT_RUNS.is_dir() else []
-        return [{"id": "fast", "label": "Current data"}, *({"id": r, "label": f"Run {r}"} for r in runs)]
+        """The predict results there are: each run of the predict pipeline, newest first."""
+        runs = sorted((p.name for p in PREDICT_RUNS.glob("*") if (p / "predict").is_dir() and NAME.match(p.name)), reverse=True) if PREDICT_RUNS.is_dir() else []
+        return [{"id": r, "label": r[:19]} for r in runs]
 
     @app.get("/api/media/predict/{ws}/events")
     def predict_events(ws: str, language: str = Query("ta", pattern="^(ta|te|ml|kn)$"), actor=Depends(session)):
         """For each channel of the language: the coming events and the themes suggested for them."""
-        if ws == "fast":
-            base, inputs = FAST, FAST / "in"
-        elif NAME.match(ws) and (PREDICT_RUNS / ws / "predict").is_dir():
+        if NAME.match(ws) and (PREDICT_RUNS / ws / "predict").is_dir():
             base, inputs = PREDICT_RUNS / ws, PREDICT_RUNS / ws / "in"
         else:
             raise HTTPException(404, "Workspace not found")
@@ -273,7 +273,7 @@ def register(app: FastAPI, session) -> None:
 
     @app.get("/api/media/trends/output")
     def trends_output(actor=Depends(session)):
-        """What the Trends pipeline wrote: data/out/trends.csv, counted by source, region and theme."""
+        """What the Trends pipeline wrote: data/out/trend/trends.csv, counted by source, region and theme."""
         rows = read(TRENDS_CSV)
         by_source: dict[str, int] = {}
         by_region: dict[str, int] = {}
@@ -290,7 +290,7 @@ def register(app: FastAPI, session) -> None:
         top = sorted(themes.values(), key=lambda e: (-e["records"], -e["views"], e["theme"]))
         return {
             "exists": TRENDS_CSV.is_file(),
-            "path": "data/out/trends.csv",
+            "path": "data/out/trend/trends.csv",
             "modified": datetime.fromtimestamp(TRENDS_CSV.stat().st_mtime).isoformat(timespec="minutes") if TRENDS_CSV.is_file() else None,
             "rows": len(rows),
             "by_source": by_source,

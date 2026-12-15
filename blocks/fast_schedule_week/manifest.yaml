@@ -49,7 +49,7 @@ settings:
     min: 1
     max: 8
   min_theme_share_percent:
-    default: 20
+    default: 10
     description: A theme is planned only if its titles fill this share of the week, and each planned theme
       gets at least this share.
     type: float

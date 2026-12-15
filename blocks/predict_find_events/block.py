@@ -14,8 +14,10 @@ from pathlib import Path
 from pydantic import BaseModel, ConfigDict
 
 from contract.block import Block, BlockContext, BlockResult
+from fastlib.paths import setting_file
 
 ROOT = Path(__file__).resolve().parents[2]
+from fastlib.calendar_themes import EVENTS  # noqa: E402
 from fastlib.channels import pick  # noqa: E402
 from fastlib.runtime import apply_settings, new_workspace, settings_for  # noqa: E402
 
@@ -86,7 +88,7 @@ class PredictFindEvents(Block[FindEventsInput, FindEventsOutput]):
         s = Settings.model_validate(ctx.settings)
         values = s.model_dump()
         source = (ROOT / values["source"]).resolve()
-        if not (source / "in").is_dir() or not (source / "out").is_dir():
+        if not (source / "in").is_dir() or not (source / "output").is_dir():
             raise FileNotFoundError(
                 f"{values['source']} has no in/ and out/: choose a FAST workspace"
             )
@@ -103,11 +105,13 @@ class PredictFindEvents(Block[FindEventsInput, FindEventsOutput]):
         )
         first_day = as_of + timedelta(days=LAUNCH_OFFSET_DAYS)
         weeks = int(
-            json.loads((src / "schedule_settings.json").read_text(encoding="utf-8"))[
-                "event_lookahead_weeks"
-            ]
+            json.loads(
+                (setting_file(src, "schedule_settings.json")).read_text(
+                    encoding="utf-8"
+                )
+            )["event_lookahead_weeks"]
         )
-        calendar = read(src / "calendar/events.csv")
+        calendar = read(EVENTS)
         channels = pick(None, src)
         info = {c["channel_id"]: c for c in read(src / "channel/channels.csv")}
         found = [

@@ -30,7 +30,7 @@ same shape as yours: data generator, graph, six blocks, use case, eval, decision
 | `contract/` | the block contract, model adapters, store, graph, agent loop, scoring. Read it; do not change it. |
 | `blocks/` | the blocks, one folder each: `block.py`, `manifest.yaml`, `test_block.py` |
 | `fastlib/` | the code the FAST blocks share: the stages, the run folders, the settings table. `prompts/` holds the agents' instructions; `scripts/` the block generator |
-| `data/` | `out/in` is the dummy input of the FAST pipelines (in git); `out/out`, `out/predict` their current results; `out/live` the saved trend collection. Small tools that edit the dummy data. See `data/README.md` |
+| `data/` | `out/in` is the dummy input of the FAST pipelines (in git); `out/output`, `out/predict` their current results; `out/trend` and `out/calendar` the trend files and the festival table; `out/live` the saved trend collection. Small tools that edit the dummy data. See `data/README.md` |
 | `graph/` | notes on `graph.json`; a hand-written graph lives here |
 | `usecase/` | `usecase.yaml` (FAST channels), `predict.yaml`, `trends.yaml`: one chain of blocks each; `run.py` is the runner |
 | `research/` | `eval.py`: `make eval` runs the three pipelines, checks their rules and writes `results.json` and `scorecard.md` here |
@@ -182,7 +182,7 @@ make ui                                       # http://localhost:5173, sign in w
 - Registering a dataset fingerprints file names and contents of the whole input folder; a changed setting is written into the run's own
   copy of the input and never into `data/out/in`.
 - A later block's untouched default never undoes an earlier block's choice: only a value changed from the shipped default is written.
-- A run of FAST or Predict writes into `runs/fast/<id>` or `runs/predict/<id>`; `data/out/out` and `data/out/predict` are the current data
+- A run of FAST or Predict writes into `runs/fast/<id>` or `runs/predict/<id>`; `data/out/output` and `data/out/predict` are the current data
   the report shows until a run is opened.
 - The agents' answers change from run to run. A saved run (or `keep_saved` in the settings) keeps one answer; `make eval` runs with the
   agent off so it is repeatable.

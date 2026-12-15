@@ -126,6 +126,14 @@ CUSTOM = [
         "Changing the schedule.",
     ),
     (
+        "predict_find_films",
+        set(),
+        (),
+        "For an actor's birthday or death anniversary, the films of that actor a channel holds, with the theme each one earned.",
+        "An event names an actor and the channel's films of that actor are wanted.",
+        "Choosing themes.",
+    ),
+    (
         "predict_match_rules",
         {"predict"},
         (),
@@ -160,6 +168,12 @@ CUSTOM = [
 ]
 # The Trends pipeline: blocks with their own Settings model; the manifest takes its settings from that model.
 TRENDS = [
+    (
+        "predict_build_events",
+        "The calendar of coming events, built from the festival table and the archive's actors and written as data/out/predict/events.csv. Starts the Predict pipeline.",
+        "The Predict pipeline starts and its events must be built, not typed.",
+        "Choosing themes.",
+    ),
     (
         "load_prompts",
         "Connects the agent prompts (prompts/*.md) to a pipeline: the texts go on to the blocks that ask an agent, and a run may use its own text.",
@@ -213,6 +227,12 @@ TRENDS = [
         "An agent tries to disprove each record's themes and names against its own text.",
         "Tagged records must be checked.",
         "Tagging.",
+    ),
+    (
+        "trends_build_themes",
+        "trend_themes.csv, the themes the FAST pipeline reads: each region's best themes that are rows of theme_mapping.csv, with people, sources, events and a description.",
+        "The records are checked and the FAST pipeline needs its trend themes.",
+        "Writing the records.",
     ),
     (
         "trends_write",

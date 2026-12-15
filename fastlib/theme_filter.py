@@ -11,7 +11,7 @@ no model, or the call fails, stage 2 is skipped and stage 1 decides.
 Each stage saves its own file, named with the stage as suffix, so it can be checked:
   out/theme_filter_stage1.csv  every theme with the code decision (pass or drop), category, reason and film evidence
   out/theme_filter_stage2.csv  the themes that passed stage 1 with the agent decision and the final keep or drop; it also
-                               carries each theme's archive_genres and story_words (from in/trend/theme_mapping.csv), so the
+                               carries each theme's archive_genres and story_words (from trend/theme_mapping.csv), so the
                                movie split needs this file and the titles only
 Each removal is appended to out/history.csv (theme, stage, category, how it was removed, film evidence, date), so runs can be compared later.
 
@@ -32,8 +32,10 @@ from pydantic import BaseModel
 
 from contract.model import Model, ModelError  # noqa: E402
 from fastlib import calendar_themes  # noqa: E402
+from fastlib.paths import setting_file
 from fastlib.prompt_loader import fill_prompt, load_prompt  # noqa: E402
 from fastlib.schedule_settings import load_settings  # noqa: E402
+from fastlib.stages import stage_path
 from usecase.model_adapters import make_model  # noqa: E402
 
 HERE = Path(__file__).parent
@@ -206,12 +208,12 @@ def history_rows(rows: list[dict[str, str]], when: datetime) -> list[dict[str, s
 def write_stage_files(rows: list[dict[str, str]], out: Path) -> None:
     """The stage 1 file has every theme; the stage 2 file only the themes that passed stage 1 (the agent saw only those)."""
     write_csv(
-        out / "theme_filter_stage1.csv",
+        stage_path(out, "theme_filter_stage1.csv"),
         STAGE1_COLUMNS,
         [{k: r[k] for k in STAGE1_COLUMNS} for r in rows],
     )
     write_csv(
-        out / "theme_filter_stage2.csv",
+        stage_path(out, "theme_filter_stage2.csv"),
         STAGE2_COLUMNS,
         [{k: r[k] for k in STAGE2_COLUMNS} for r in rows if r["stage1"] == "pass"],
     )
@@ -240,13 +242,14 @@ def load_env(path: Path) -> dict[str, str]:
     return env
 
 
-def sync_mapping(src: Path = DATA / "in", out: Path = DATA / "out") -> None:
-    """Copies archive_genres and story_words of in/trend/theme_mapping.csv into the saved stage 2 file, so a change of the mapping
+def sync_mapping(src: Path = DATA / "in", out: Path = DATA / "output") -> None:
+    """Copies archive_genres and story_words of trend/theme_mapping.csv into the saved stage 2 file, so a change of the mapping
     reaches stage 3 without asking the agent again."""
     mapping = {
-        r["theme"]: r for r in calendar_themes.read(src / "trend/theme_mapping.csv")
+        r["theme"]: r
+        for r in calendar_themes.read(calendar_themes.TREND / "theme_mapping.csv")
     }
-    path = out / "theme_filter_stage2.csv"
+    path = stage_path(out, "theme_filter_stage2.csv")
     rows = calendar_themes.read(path)
     for r in rows:
         m = mapping.get(r["theme"])
@@ -262,15 +265,19 @@ def run(
     rules_only: bool = False,
     only_new: bool = False,
     src: Path = DATA / "in",
-    out: Path = DATA / "out",
+    out: Path = DATA / "output",
     model: Model | None = None,
     template: str | None = None,
 ) -> list[dict[str, str]]:
-    """Stages 1 and 2: reads the in/trend/ files and the calendar themes, writes out/theme_filter_stage1.csv, out/theme_filter_stage2.csv
+    """Stages 1 and 2: reads the trend/ files and the calendar themes, writes out/theme_filter_stage1.csv, out/theme_filter_stage2.csv
     and out/history.csv. With `only_new` the saved stage files are kept and only the themes not in them yet (new calendar themes)
     go through the filter and are added, so the earlier decisions of the agent do not change."""
-    config = json.loads((src / "drop_categories.json").read_text(encoding="utf-8"))
-    with (src / "trend/trend_themes.csv").open(encoding="utf-8", newline="") as f:
+    config = json.loads(
+        (setting_file(src, "drop_categories.json")).read_text(encoding="utf-8")
+    )
+    with (calendar_themes.TREND / "trend_themes.csv").open(
+        encoding="utf-8", newline=""
+    ) as f:
         themes = [r for r in csv.DictReader(f) if r["theme"]]
     meta = json.loads((src / "meta.json").read_text(encoding="utf-8"))
     first_day = date.fromisoformat(meta["as_of_date"]) + timedelta(
@@ -279,10 +286,12 @@ def run(
     themes += calendar_themes.load(
         src,
         first_day,
-        load_settings(src / "schedule_settings.json"),
+        load_settings(setting_file(src, "schedule_settings.json")),
         1 + max((int(t["rank"]) for t in themes), default=0),
     )
-    with (src / "trend/theme_mapping.csv").open(encoding="utf-8", newline="") as f:
+    with (calendar_themes.TREND / "theme_mapping.csv").open(
+        encoding="utf-8", newline=""
+    ) as f:
         mapping = {r["theme"]: r for r in csv.DictReader(f)}
     themes = [
         {
@@ -291,15 +300,15 @@ def run(
         }
         for th in themes
     ]
-    saved1 = out / "theme_filter_stage1.csv"
-    saved2 = out / "theme_filter_stage2.csv"
+    saved1 = stage_path(out, "theme_filter_stage1.csv")
+    saved2 = stage_path(out, "theme_filter_stage2.csv")
     if only_new:
         have = {r["theme"] for r in calendar_themes.read(saved1)}
         themes = [th for th in themes if th["theme"] not in have]
         if not themes:
             print("no new themes")
             return []
-    with (src / "trend/trends.csv").open(encoding="utf-8", newline="") as f:
+    with (calendar_themes.TREND / "trends.csv").open(encoding="utf-8", newline="") as f:
         records = [r for r in csv.DictReader(f) if r["origin"] != "dummy"]
     if rules_only:
         model = None
@@ -326,7 +335,7 @@ def run(
         )
     else:
         write_stage_files(rows, out)
-    write_csv(out / "history.csv", HISTORY_COLUMNS, removed, append=True)
+    write_csv(stage_path(out, "history.csv"), HISTORY_COLUMNS, removed, append=True)
     print("model:", model.label if model else "none (stage 1 only)")
     print(
         f"kept {sum(r['final'] == 'keep' for r in rows)}, removed {len(removed)} -> out/theme_filter_stage1.csv, out/theme_filter_stage2.csv, out/history.csv"

@@ -20,6 +20,8 @@ import re
 from collections import defaultdict
 from pathlib import Path
 
+from fastlib.stages import stage_path
+
 HERE = Path(__file__).parent
 DATA = HERE.parent / "data" / "out"
 MIN_SCORE, GENRE_FIRST, GENRE_OTHER, ACTOR, DIRECTOR, WORD, MAX_WORDS = (
@@ -126,13 +128,19 @@ def split_movies(
     )
 
 
-def main(src: Path = DATA / "in", out: Path = DATA / "out") -> list[dict[str, object]]:
-    with (out / "theme_filter_stage2.csv").open(encoding="utf-8", newline="") as f:
+def main(
+    src: Path = DATA / "in", out: Path = DATA / "output"
+) -> list[dict[str, object]]:
+    with (stage_path(out, "theme_filter_stage2.csv")).open(
+        encoding="utf-8", newline=""
+    ) as f:
         kept = [r for r in csv.DictReader(f) if r["final"] == "keep"]
     with (src / "titles.csv").open(encoding="utf-8", newline="") as f:
         titles = list(csv.DictReader(f))
     rows = split_movies(kept, titles)
-    with (out / "theme_movies_stage3.csv").open("w", encoding="utf-8", newline="") as f:
+    with (stage_path(out, "theme_movies_stage3.csv")).open(
+        "w", encoding="utf-8", newline=""
+    ) as f:
         w = csv.DictWriter(f, fieldnames=COLUMNS, lineterminator="\n")
         w.writeheader()
         w.writerows(rows)

@@ -54,6 +54,13 @@ steps:
     regions: $topics.regions
     records: $tag.records
     prompts: $prompts.prompts
+- id: themes
+  block: trends_build_themes
+  inputs:
+    regions: $topics.regions
+    records: $check.records
+    topics: $topics.topics
+    events: $news.events
 - id: write
   block: trends_write
   inputs:

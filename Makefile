@@ -12,9 +12,11 @@ SAMPLE_DATA_DIR ?= $(SAMPLE)/data/out
 FAST_IN ?= data/out/in
 ARGS ?=
 
-.PHONY: help setup check format eval collect run-fast run-predict run-trends blocks media-api ui sample-data sample-eval sample-demo clean
+.PHONY: help setup check format data refresh-fast eval collect run-fast run-predict run-trends blocks media-api ui sample-data sample-eval sample-demo clean
 
 help:
+	@echo "make data SEED=42    rebuild the archive tables of data/out/in from a seed (see data/generate_in.py)"
+	@echo "make refresh-fast   rerun FAST with the agent off and refresh data/out/output (the current results)"
 	@echo "make setup         create .venv and install everything (uv)"
 	@echo "make check         format check, lint, types, tests (run before you push)"
 	@echo "make format        apply ruff formatting and safe lint fixes"
@@ -49,6 +51,12 @@ format:
 	uv run ruff format .
 	uv run ruff check --fix .
 
+data:  # rebuilds the archive tables of data/out/in from the seed (SEED=42 gives the committed ones)
+	uv run python data/generate_in.py --seed $(SEED)
+
+refresh-fast:  # the current results of data/out/output, with the agent off
+	uv run python -m scripts.refresh_fast
+
 eval:
 	uv run python -m research.eval $(ARGS)
 
@@ -56,6 +64,7 @@ run-fast:
 	uv run python -m usecase.run usecase/usecase.yaml --dry-run --data-dir $(FAST_IN)
 
 run-predict:
+	rm -rf runs/predict/run  # a run folder keeps its copy of the input, so start fresh
 	uv run python -m usecase.run usecase/predict.yaml --dry-run --data-dir $(FAST_IN)
 
 run-trends:

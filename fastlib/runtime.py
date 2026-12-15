@@ -13,11 +13,14 @@ from typing import Any
 
 from pydantic import BaseModel, ConfigDict, Field
 
+from fastlib.stages import stage_path
+
 FAST = Path(__file__).resolve().parent
 ROOT = FAST.parent
 
 from fastlib import settings_spec  # noqa: E402
 from fastlib.channels import pick  # noqa: E402
+from fastlib.paths import SETTING_FILES, SETTINGS_DIR  # noqa: E402
 
 DATA = ROOT / "data" / "out"
 RUNS = ROOT / "runs"
@@ -122,14 +125,18 @@ def _inside(path: Path, current: bool = True) -> Path:
 
 
 def new_workspace(run_dir: str, dataset_dir: str = "data/out/in") -> Path:
-    """A run folder with a copy of the dataset as its in/ and an empty out/ (an existing run folder is left as it is)."""
+    """A run folder with a copy of the dataset and of the settings as its in/ and an empty output/ (an existing run folder is left as it is)."""
     run = _inside(ROOT / run_dir, current=False)
     if not (run / "in").exists():
         source = (ROOT / dataset_dir).resolve()
         if ROOT not in source.parents:
             raise ValueError(f"{dataset_dir} is outside the repository")
         shutil.copytree(source, run / "in")
-    (run / "out").mkdir(parents=True, exist_ok=True)
+        for name in (
+            SETTING_FILES
+        ):  # the run's own copy of the settings: a change in it changes only this run
+            shutil.copy2(SETTINGS_DIR / name, run / "in" / name)
+    (run / "output").mkdir(parents=True, exist_ok=True)
     return run
 
 
@@ -156,13 +163,13 @@ def open_workspace(inputs: FastIn, s: BaseModel) -> Path:
 
 
 def week_saved(out: Path, cid: str) -> bool:
-    return (out / f"{cid}_schedule_stage6.csv").exists()
+    return (stage_path(out, f"{cid}_schedule_stage6.csv")).exists()
 
 
 def week_valid(out: Path, cid: str) -> bool:
     import json
 
-    p = out / f"{cid}_schedule_summary_stage6.json"
+    p = stage_path(out, f"{cid}_schedule_summary_stage6.json")
     if not p.exists():
         return False
     d = json.loads(p.read_text(encoding="utf-8"))
@@ -178,7 +185,7 @@ def stage_filter(src, out, channels, s, model, prompts):
     from fastlib import theme_filter
 
     rules_only = model is None
-    saved = (out / "theme_filter_stage2.csv").exists() and s.keep_saved
+    saved = (stage_path(out, "theme_filter_stage2.csv")).exists() and s.keep_saved
     theme_filter.run(
         rules_only,
         only_new=saved,
@@ -189,7 +196,11 @@ def stage_filter(src, out, channels, s, model, prompts):
     )
     if saved:
         theme_filter.sync_mapping(src, out)
-    rows = list(__import__("csv").DictReader((out / "theme_filter_stage2.csv").open()))
+    rows = list(
+        __import__("csv").DictReader(
+            (stage_path(out, "theme_filter_stage2.csv")).open()
+        )
+    )
     kept = [r["theme"] for r in rows if r["final"] == "keep"]
     return (
         f"{len(kept)} themes kept ({'agent' if model else 'rules only'}{', saved result kept' if saved else ''})",
@@ -260,7 +271,7 @@ def stage_week(src, out, channels, s, model, prompts):
 
     notes, files = [], []
     for c in channels:
-        if not (out / f"{c}_film_track_record_stage6.csv").exists():
+        if not (stage_path(out, f"{c}_film_track_record_stage6.csv")).exists():
             notes.append(f"{c} no pool, no week")
         elif week_saved(out, c) and s.keep_saved:
             notes.append(f"{c} saved week kept")
@@ -292,7 +303,7 @@ def stage_ads(src, out, channels, s, model, prompts):
     for c in channels:
         if not week_valid(out, c):
             notes.append(f"{c} no valid week, no ad plan")
-        elif (out / f"{c}_ad_plan_stage7.csv").exists() and s.keep_saved:
+        elif (stage_path(out, f"{c}_ad_plan_stage7.csv")).exists() and s.keep_saved:
             notes.append(f"{c} saved ad plan kept")
             files += [f"{c}_ad_plan_stage7.csv", f"{c}_ad_summary_stage7.json"]
         else:
@@ -318,7 +329,7 @@ STAGES = {
 def run_stage(stage: str, inputs: FastIn, ctx, s: BaseModel) -> Any:
     """Opens the workspace, runs one stage for the channels of the chosen language, records what it did."""
     run = open_workspace(inputs, s)
-    src, out = run / "in", run / "out"
+    src, out = run / "in", run / "output"
     channels = pick(None, src)
     use_agent = bool(getattr(s, "use_agent", False))
     model = ctx.model if use_agent else None

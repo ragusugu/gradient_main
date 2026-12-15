@@ -28,7 +28,9 @@ from pathlib import Path
 from statistics import mean, median
 
 from fastlib.channels import CHANNEL_HELP, pick
+from fastlib.paths import setting_file
 from fastlib.schedule_settings import load_settings
+from fastlib.stages import stage_path
 from fastlib.week_clock import daypart_of
 
 HERE = Path(__file__).parent
@@ -177,10 +179,10 @@ def reason(st: dict, s: dict) -> str:
 def title_status(
     channel: str, src: Path, as_of: date, settings: dict | None = None
 ) -> list[dict[str, str]]:
-    s = settings or load_settings(src / "schedule_settings.json")
-    slots = json.loads((src / "time_demand.json").read_text(encoding="utf-8"))[
-        "dayparts"
-    ]
+    s = settings or load_settings(setting_file(src, "schedule_settings.json"))
+    slots = json.loads(
+        (setting_file(src, "time_demand.json")).read_text(encoding="utf-8")
+    )["dayparts"]
     history = [
         h
         for h in read(src / "channel/telecast_history.csv")
@@ -222,13 +224,13 @@ def excluded(rows: list[dict[str, str]], first_day: date) -> set[str]:
 
 
 def main(
-    channel: str, src: Path = DATA / "in", out: Path = DATA / "out"
+    channel: str, src: Path = DATA / "in", out: Path = DATA / "output"
 ) -> list[dict[str, str]]:
     as_of = date.fromisoformat(
         json.loads((src / "meta.json").read_text(encoding="utf-8"))["as_of_date"]
     )
     rows = title_status(channel, src, as_of)
-    with (out / f"{channel}_title_status_stage6.csv").open(
+    with (stage_path(out, f"{channel}_title_status_stage6.csv")).open(
         "w", encoding="utf-8", newline=""
     ) as f:
         w = csv.DictWriter(f, fieldnames=COLUMNS, lineterminator="\n")

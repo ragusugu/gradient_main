@@ -1,6 +1,7 @@
 /*
- * The Predict report: the coming festivals, ceremonies and national days, and the themes each channel should lean on.
- * Read from a run of the predict pipeline (or the current data) through /api/media/predict/*.
+ * The Predict report: the coming festivals, ceremonies, national days and actor birthdays or death anniversaries, and the themes each channel should lean on.
+ * For an actor's day it also lists the actor's films the channel holds, each with the theme its description earned.
+ * Read from a run of the predict pipeline through /api/media/predict/*.
  * Same report language as the FAST report: header, figures, numbered sections, tables; PDF and CSV downloads.
  */
 import { Badge } from "@/components/ui/badge";
@@ -14,7 +15,7 @@ import { Loading } from "./Loading";
 import { DownloadMenu, ReportKpi, ReportSection, downloadCsv, printReport, useStuck } from "./reportKit";
 import { Placeholder } from "./Placeholder";
 
-type EventRow = { event_id: string; event: string; kind: string; date: string; days_ahead: string; launch_week: string; theme: string; in_plan: string; hours_held: string; source: string; why: string };
+type EventRow = { event_id: string; event: string; kind: string; date: string; days_ahead: string; launch_week: string; theme: string; in_plan: string; hours_held: string; source: string; why: string; films?: string };
 type Result = { as_of: string | null; launch_week: string[] | null; channels: { channel_id: string; name: string; genres: string; events: EventRow[]; run: boolean }[] };
 const LANGUAGES = [{ code: "ta", name: "Tamil" }, { code: "te", name: "Telugu" }, { code: "ml", name: "Malayalam" }, { code: "kn", name: "Kannada" }];
 const dateText = (iso: string | null | undefined, year = true) =>
@@ -41,8 +42,8 @@ export function PredictReport({ preferred = "" }: { preferred?: string }) {
   const workspaces = useGet<{ id: string; label: string }[]>("/predict/workspaces");
   const [picked, setPicked] = useState("");
   const [language, setLanguage] = useState("ta");
-  const ws = picked || (workspaces.data?.some((w) => w.id === preferred) ? preferred : "fast");
-  const result = useGet<Result>(`/predict/${ws}/events?language=${language}`);
+  const ws = picked || (workspaces.data?.some((w) => w.id === preferred) ? preferred : (workspaces.data?.[0]?.id ?? ""));
+  const result = useGet<Result>(ws ? `/predict/${ws}/events?language=${language}` : "/predict/workspaces");
   const langName = LANGUAGES.find((l) => l.code === language)?.name ?? language;
   const reportRef = useRef<HTMLDivElement>(null);
   const toolbarRef = useStuck<HTMLDivElement>();
@@ -52,6 +53,7 @@ export function PredictReport({ preferred = "" }: { preferred?: string }) {
   const events = useMemo(() => channels.flatMap((c) => c.events.map((e) => ({ ...e, channel_id: c.channel_id, channel: c.name }))), [channels]);
   const inPlan = events.filter((e) => e.in_plan === "yes").length;
   const hours = events.reduce((n, e) => n + (Number(e.hours_held) || 0), 0);
+  const noTheme = events.filter((e) => !e.theme).length;
   const next = [...events].filter((e) => e.date).sort((a, b) => a.date.localeCompare(b.date))[0];
   const unique = new Set(events.map((e) => e.event_id || e.event)).size;
 
@@ -64,8 +66,8 @@ export function PredictReport({ preferred = "" }: { preferred?: string }) {
               { kind: "pdf", title: "PDF report", text: "This report, ready to print or save as PDF", run: () => printReport(reportRef.current, `${langName} Predict report`) },
               { title: "Events (CSV)", text: `${events.length} event suggestions across ${ran.length} channels`, run: () =>
                 downloadCsv(`predict-${language}-events-${ws}.csv`, [
-                  ["Channel", "Channel name", "Event", "Kind", "Date", "Days ahead", "Launch week", "Theme", "In plan", "Hours held", "Source", "Why"],
-                  ...events.map((e) => [e.channel_id, e.channel, e.event, e.kind, e.date, e.days_ahead, e.launch_week, e.theme, e.in_plan, e.hours_held, e.source, e.why]),
+                  ["Channel", "Channel name", "Event", "Kind", "Date", "Days ahead", "Launch week", "Theme", "In plan", "Hours held", "Source", "Why", "Films"],
+                  ...events.map((e) => [e.channel_id, e.channel, e.event, e.kind, e.date, e.days_ahead, e.launch_week, e.theme, e.in_plan, e.hours_held, e.source, e.why, e.films ?? ""]),
                 ]) },
             ]}
           />
@@ -105,10 +107,14 @@ export function PredictReport({ preferred = "" }: { preferred?: string }) {
 
       {result.error ? (
         <Placeholder kind="error" title="The predictions couldn't load" text={result.error} />
+      ) : !workspaces.data ? (
+        <Loading kind="cards" label="Loading the events…" />
+      ) : !ws ? (
+        <Placeholder icon={ClapperboardIcon} title="No Predict run yet" text="Run the Predict pipeline (make run-predict, or Run in the Studio). Its suggestions appear here." />
       ) : !result.data ? (
         <Loading kind="cards" label="Loading the events…" />
       ) : !ran.length ? (
-        <Placeholder icon={ClapperboardIcon} title={`No ${langName} prediction yet`} text={`Run the Predict pipeline on a finished FAST run for the ${langName} channels. Its suggestions appear here.`} />
+        <Placeholder icon={ClapperboardIcon} title={`No ${langName} prediction yet`} text={`Run the Predict pipeline for the ${langName} channels. Its suggestions appear here.`} />
       ) : (
         <>
           <div className="fr-kpis">
@@ -120,6 +126,7 @@ export function PredictReport({ preferred = "" }: { preferred?: string }) {
               <span className="fr-pbar" aria-hidden><i style={{ width: `${events.length ? (100 * inPlan) / events.length : 0}%` }} /></span>
             </ReportKpi>
             <ReportKpi icon={HistoryIcon} label="Hours held" value={num(Math.round(hours))} note="Airtime kept for the events" />
+            <ReportKpi icon={ClapperboardIcon} label="No theme suggested" value={String(noTheme)} of={` of ${events.length}`} note="Nothing the channel holds fits the event" />
             <ReportKpi icon={TrendingUpIcon} label="Next event" value={next ? dateText(next.date, false) : "–"} note={next ? next.event : "None ahead"} />
           </div>
 
@@ -151,7 +158,7 @@ export function PredictReport({ preferred = "" }: { preferred?: string }) {
                                 <Badge tone={e.in_plan === "yes" ? "success" : "neutral"} dot>{e.in_plan === "yes" ? "In plan" : e.in_plan && e.in_plan !== "no" ? sentence(e.in_plan) : "Not in plan"}</Badge>
                               </td>
                               <td className="num">{e.hours_held || "–"}</td>
-                              <td className="fr-why">{sentence(e.why)}</td>
+                              <td className="fr-why">{sentence(e.why)}{e.films ? <small>{`Films: ${e.films}`}</small> : null}</td>
                             </tr>
                           ))}
                         </tbody>
@@ -162,7 +169,7 @@ export function PredictReport({ preferred = "" }: { preferred?: string }) {
               ))}
             </div>
           </ReportSection>
-          <footer className="fr-foot">{`Every figure comes from the Predict pipeline's files (${ws === "fast" ? "current data" : `run ${ws.slice(0, 8)}`}${result.data.as_of ? `, as of ${dateText(result.data.as_of)}` : ""}).`}</footer>
+          <footer className="fr-foot">{`Every figure comes from the Predict pipeline's files (run ${ws.slice(0, 19)}${result.data.as_of ? `, as of ${dateText(result.data.as_of)}` : ""}).`}</footer>
         </>
       )}
     </div>

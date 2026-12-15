@@ -891,7 +891,7 @@ export default function MediaStudio({ spec }: { spec: Spec }) {
   const output = {
     fast: { short: "A folder under runs/fast", text: "Each run of the FAST pipeline writes its schedule, ad plan and report into its own folder under runs/fast." },
     predict: { short: "A folder under runs/predict", text: "Each run of the Predict pipeline writes the coming events and the themes they suggest into its own folder under runs/predict." },
-    trends: { short: "data/out/trends.csv", text: "Each run of the Trends pipeline collects the latest records and rewrites data/out/trends.csv, which the Trends report reads." },
+    trends: { short: "data/out/trend/", text: "Each run of the Trends pipeline collects the latest records and rewrites trends.csv and trend_themes.csv in data/out/trend, which the Trends report and the FAST pipeline read." },
   }[pipeline];
   const manageView = (
     <section className="mops__card" aria-labelledby="mops-output">

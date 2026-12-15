@@ -40,7 +40,11 @@ def chain(usecase: str, settings: dict[str, dict]) -> dict:
 def test_the_blocks_run_in_order_without_a_model_and_the_run_is_its_own_folder(
     run_dir: str,
 ) -> None:
-    before = (ROOT / "data/out/out/FC01_schedule_stage6.csv").stat().st_mtime
+    before = (
+        (ROOT / "data/out/output/stage6_schedule/FC01_schedule_stage6.csv")
+        .stat()
+        .st_mtime
+    )
     first = {"run_dir": run_dir, "use_agent": False}
     out = chain(
         "usecase/usecase.yaml",
@@ -55,14 +59,18 @@ def test_the_blocks_run_in_order_without_a_model_and_the_run_is_its_own_folder(
         and "theme_filter_agent" in out["prompts"].prompts
     )
     last = out["ads"]
-    folder = ROOT / last.workspace / "out"
+    folder = ROOT / last.workspace / "output"
     assert last.workspace == run_dir
     assert last.channels == ["FC01", "FC02", "FC03", "FC04", "FC05"]
-    assert (folder / "FC01_schedule_stage6.csv").exists() and (
-        folder / "FC01_ad_plan_stage7.csv"
+    assert (folder / "stage6_schedule/FC01_schedule_stage6.csv").exists() and (
+        folder / "stage7_ads/FC01_ad_plan_stage7.csv"
     ).exists()
-    assert not (folder / "FC03_schedule_stage6.csv").exists()  # too few titles: no week
-    assert (ROOT / "data/out/out/FC01_schedule_stage6.csv").stat().st_mtime == before
+    assert (
+        folder / "stage6_schedule/FC03_schedule_stage6.csv"
+    ).exists()  # its comedy themes give it a week
+    assert (
+        ROOT / "data/out/output/stage6_schedule/FC01_schedule_stage6.csv"
+    ).stat().st_mtime == before
 
 
 def test_a_run_may_use_its_own_prompt_text_and_it_reaches_the_agent_block(
@@ -99,7 +107,7 @@ def test_a_changed_setting_reaches_its_own_run_only(run_dir: str) -> None:
     )
     assert result.output.channels == ["FC11", "FC12", "FC13", "FC14", "FC15"]
     own = (ROOT / run_dir / "in/schedule_settings.json").read_text()
-    shared = (ROOT / "data/out/in/schedule_settings.json").read_text()
+    shared = (ROOT / "data/out/settings/schedule_settings.json").read_text()
     assert '"event_lookahead_weeks": 20' in own and '"channel_language": "ml"' in own
     assert (
         '"event_lookahead_weeks": 12' in shared and '"channel_language": "ta"' in shared

@@ -1,7 +1,7 @@
-"""Calendar themes: the festivals, ceremonies and national days of in/calendar/events.csv, as themes for stage 1.
+"""Calendar themes: the festivals, ceremonies and national days of data/out/predict/events.csv, as themes for stage 1.
 
 The theme is the event's `kind` (festival, ceremony, national). One row for each kind that has an event in the look-ahead window
-(`event_lookahead_weeks` from the launch week), with the columns of in/trend/trend_themes.csv and two more:
+(`event_lookahead_weeks` from the launch week), with the columns of trend/trend_themes.csv and two more:
   source    event    an event of that kind starts within `event_near_days` of the launch week (a known, near date)
             predict  its events are all further ahead (a theme to prepare for)
             trends   (not here) the rows of trend_themes.csv
@@ -17,6 +17,13 @@ from datetime import date, timedelta
 from pathlib import Path
 
 HERE = Path(__file__).parent
+EVENTS = (
+    HERE.parent / "data/out/predict/events.csv"
+)  # built by the Predict pipeline from FESTIVALS
+FESTIVALS = HERE.parent / "data/out/calendar/festivals.csv"  # the table you edit
+TREND = (
+    HERE.parent / "data/out/trend"
+)  # theme_mapping.csv, trend_themes.csv, trends.csv
 SCORES = {"event": 70.0, "predict": 50.0}
 
 
@@ -82,7 +89,7 @@ def live_kinds(
 def load(
     src: Path, first_day: date, settings: dict, first_rank: int
 ) -> list[dict[str, str]]:
-    path = src / "calendar/events.csv"
+    path = EVENTS
     if not path.exists():
         return []
     return calendar_rows(

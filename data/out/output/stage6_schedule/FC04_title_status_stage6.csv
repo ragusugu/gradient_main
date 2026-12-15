@@ -1,0 +1,105 @@
+key,kind,title_id,series_id,title,status,strikes,paused_until,airings,judged_score,last_score,reason
+T0382,film,T0382,,Rani Kaadhal 2,paused,1,2026-12-16,3,0.32,0.34,poor (32% of expected); rests until 2026-12-16
+T2052,film,T2052,,Kalyanam Amma,retry,1,,11,0.31,0.33,rested; its next airings decide
+T3071,film,T3071,,Thangam Amma 2,retry,1,,3,0.35,0.31,rested; its next airings decide
+T3234,film,T3234,,Iravu Kaadhal 2,retry,1,,6,0.39,0.37,rested; its next airings decide
+S014,episode,,S014,S014,active,0,,1,,1.60,not judged yet
+S052,episode,,S052,S052,active,0,,6,2.80,1.29,fine (280% of expected)
+S081,episode,,S081,S081,active,0,,3,2.81,0.00,fine (281% of expected)
+T0051,film,T0051,,Nanban Amma,active,0,,3,0.52,0.68,fine (52% of expected)
+T0053,film,T0053,,Pookkal Vaanam,active,0,,6,1.29,1.46,fine (129% of expected)
+T0089,film,T0089,,Kadal Kaadhal,active,0,,2,,0.81,not judged yet
+T0114,film,T0114,,Veeran Pookkal 2,active,0,,5,1.13,1.71,fine (113% of expected)
+T0123,film,T0123,,Vetri Iravu,active,0,,2,,1.19,not judged yet
+T0144,film,T0144,,Raja Vetri 2,active,0,,13,0.92,3.04,fine (92% of expected)
+T0150,film,T0150,,Nanban Kaadhal,active,0,,12,0.47,0.32,fine (47% of expected)
+T0196,film,T0196,,Vaanam Oor,active,0,,2,,1.17,not judged yet
+T0199,film,T0199,,Kadal Mazhai,active,0,,9,0.84,0.89,fine (84% of expected)
+T0286,film,T0286,,Iravu Pookkal 2,active,0,,1,,0.75,not judged yet
+T0436,film,T0436,,Raja Oor 2,active,0,,3,0.82,0.94,fine (82% of expected)
+T0459,film,T0459,,Mazhai Iravu 2,active,0,,6,1.69,0.63,fine (169% of expected)
+T0497,film,T0497,,Kalyanam Nanban,active,0,,1,,0.84,not judged yet
+T0522,film,T0522,,Rani Vaanam 2,active,0,,1,,1.12,not judged yet
+T0555,film,T0555,,Kadal Iravu 2,active,0,,11,1.88,1.24,fine (188% of expected)
+T0582,film,T0582,,Amma Mazhai,active,0,,2,,1.09,not judged yet
+T0609,film,T0609,,Oor Mazhai,active,0,,6,1.34,1.18,fine (134% of expected)
+T0637,film,T0637,,Rani Thangam,active,0,,5,0.60,0.57,fine (60% of expected)
+T0671,film,T0671,,Veeran Amma,active,0,,5,0.71,0.67,fine (71% of expected)
+T0799,film,T0799,,Nanban Oor,active,0,,4,0.74,0.77,fine (74% of expected)
+T0803,film,T0803,,Nilavu Vetri,active,0,,21,0.48,0.54,fine (48% of expected)
+T0813,film,T0813,,Oor Raja 2,active,0,,2,,0.50,not judged yet
+T0820,film,T0820,,Kadal Oor 2,active,0,,1,,1.72,not judged yet
+T0827,film,T0827,,Kaadhal Iravu 2,active,0,,2,,0.75,not judged yet
+T0843,film,T0843,,Kadal Raja 2,active,0,,5,0.54,0.65,fine (54% of expected)
+T1046,film,T1046,,Nanban Veeran,active,0,,9,0.78,0.73,fine (78% of expected)
+T1056,film,T1056,,Kadal Amma 2,active,0,,10,1.96,1.92,fine (196% of expected)
+T1072,film,T1072,,Amma Kalyanam,active,0,,1,,1.80,not judged yet
+T1103,film,T1103,,Nanban Vetri 2,active,0,,5,0.61,0.64,fine (61% of expected)
+T1168,film,T1168,,Rani Amma,active,0,,1,,1.18,not judged yet
+T1202,film,T1202,,Veeran Thangam,active,0,,1,,0.69,not judged yet
+T1256,film,T1256,,Oor Vaanam 2,active,0,,3,0.49,0.50,fine (49% of expected)
+T1279,film,T1279,,Veeran Mazhai 2,active,0,,1,,0.64,not judged yet
+T1282,film,T1282,,Thangam Pookkal,active,0,,14,0.90,1.64,fine (90% of expected)
+T1287,film,T1287,,Rani Kadal 2,active,0,,2,,0.93,not judged yet
+T1323,film,T1323,,Veeran Vaanam 2,active,0,,9,1.41,2.04,fine (141% of expected)
+T1327,film,T1327,,Raja Kalyanam,active,0,,1,,0.47,not judged yet
+T1393,film,T1393,,Mazhai Kalyanam,active,0,,12,1.12,1.17,fine (112% of expected)
+T1460,film,T1460,,Raja Vaanam,active,0,,2,,1.17,not judged yet
+T1470,film,T1470,,Kadal Vetri,active,0,,1,,0.98,not judged yet
+T1506,film,T1506,,Nanban Iravu 2,active,0,,9,1.02,0.94,fine (102% of expected)
+T1546,film,T1546,,Vaanam Amma,active,0,,4,0.56,0.39,fine (56% of expected)
+T1652,film,T1652,,Kalyanam Thangam 2,active,0,,3,1.46,1.31,fine (146% of expected)
+T1705,film,T1705,,Thangam Nilavu 2,active,0,,9,0.70,0.98,fine (70% of expected)
+T1739,film,T1739,,Nilavu Rani 2,active,0,,2,,0.81,not judged yet
+T1746,film,T1746,,Veeran Kaadhal,active,0,,8,0.74,0.72,fine (74% of expected)
+T1766,film,T1766,,Oor Iravu,active,0,,2,,0.20,not judged yet
+T1777,film,T1777,,Kalyanam Raja,active,0,,4,0.81,0.62,fine (81% of expected)
+T1853,film,T1853,,Amma Nanban,active,0,,4,1.90,1.17,fine (190% of expected)
+T1854,film,T1854,,Vaanam Kadal 2,active,0,,4,0.94,0.86,fine (94% of expected)
+T1855,film,T1855,,Raja Mazhai 2,active,0,,7,2.21,1.95,fine (221% of expected)
+T1864,film,T1864,,Kalyanam Rani,active,0,,2,,2.05,not judged yet
+T1971,film,T1971,,Thangam Veeran,active,0,,8,1.04,0.83,fine (104% of expected)
+T1972,film,T1972,,Mazhai Rani,active,0,,11,1.60,1.57,fine (160% of expected)
+T2023,film,T2023,,Kaadhal Pookkal 2,active,0,,1,,0.42,not judged yet
+T2072,film,T2072,,Kalyanam Iravu 2,active,0,,13,3.04,2.40,fine (304% of expected)
+T2187,film,T2187,,Nanban Nilavu,active,0,,2,,0.51,not judged yet
+T2202,film,T2202,,Raja Rani 2,active,0,,7,1.67,2.23,fine (167% of expected)
+T2222,film,T2222,,Thangam Nanban 2,active,0,,5,1.55,1.85,fine (155% of expected)
+T2332,film,T2332,,Nanban Mazhai,active,0,,1,,0.82,not judged yet
+T2359,film,T2359,,Raja Vaanam 2,active,0,,5,1.13,0.93,fine (113% of expected)
+T2386,film,T2386,,Iravu Veeran 2,active,0,,1,,0.32,not judged yet
+T2462,film,T2462,,Thangam Kadal,active,0,,4,1.07,1.25,fine (107% of expected)
+T2470,film,T2470,,Thangam Iravu 2,active,0,,4,0.86,0.69,fine (86% of expected)
+T2476,film,T2476,,Iravu Vetri 2,active,0,,16,2.82,3.69,fine (282% of expected)
+T2560,film,T2560,,Veeran Mazhai,active,0,,1,,0.54,not judged yet
+T2566,film,T2566,,Oor Rani,active,0,,10,1.21,1.92,fine (121% of expected)
+T2584,film,T2584,,Nilavu Vaanam,active,0,,8,0.90,0.85,fine (90% of expected)
+T2593,film,T2593,,Kadal Thangam,active,0,,7,0.76,0.66,fine (76% of expected)
+T2606,film,T2606,,Oor Amma,active,0,,2,,1.52,not judged yet
+T2693,film,T2693,,Pookkal Kadal,active,0,,2,,0.93,not judged yet
+T2745,film,T2745,,Amma Thangam 2,active,0,,11,1.48,1.59,fine (148% of expected)
+T2900,film,T2900,,Raja Amma,active,0,,1,,1.23,not judged yet
+T2948,film,T2948,,Vaanam Nilavu,active,0,,2,,1.80,not judged yet
+T2964,film,T2964,,Oor Veeran 2,active,0,,1,,0.72,not judged yet
+T2975,film,T2975,,Rani Raja 2,active,0,,6,1.22,1.44,fine (122% of expected)
+T3018,film,T3018,,Kalyanam Kaadhal 2,active,0,,4,1.09,2.19,fine (109% of expected)
+T3038,film,T3038,,Amma Nilavu,active,0,,18,1.21,1.31,fine (121% of expected)
+T3046,film,T3046,,Mazhai Oor,active,0,,3,0.96,0.52,fine (96% of expected)
+T3048,film,T3048,,Rani Vetri,active,0,,3,1.86,1.47,fine (186% of expected)
+T3064,film,T3064,,Rani Kadal,active,0,,15,1.03,0.79,fine (103% of expected)
+T3115,film,T3115,,Vetri Oor 2,active,0,,6,1.08,1.33,fine (108% of expected)
+T3182,film,T3182,,Kalyanam Nilavu 2,active,0,,4,0.73,0.57,fine (73% of expected)
+T3213,film,T3213,,Kadal Thangam 2,active,0,,13,1.86,1.37,fine (186% of expected)
+T3266,film,T3266,,Raja Kaadhal 2,active,0,,5,0.42,0.45,fine (42% of expected)
+T3286,film,T3286,,Oor Vaanam,active,0,,2,,2.28,not judged yet
+T3356,film,T3356,,Pookkal Kadal 2,active,0,,3,0.92,0.72,fine (92% of expected)
+T3359,film,T3359,,Kalyanam Vaanam 2,active,0,,2,,0.96,not judged yet
+T3363,film,T3363,,Oor Nanban,active,0,,11,0.55,0.45,fine (55% of expected)
+T3508,film,T3508,,Raja Oor,active,0,,2,,0.78,not judged yet
+T3534,film,T3534,,Amma Raja,active,0,,5,2.09,2.41,fine (209% of expected)
+T3549,film,T3549,,Rani Nanban,active,0,,3,1.06,0.93,fine (106% of expected)
+T3667,film,T3667,,Kaadhal Vetri 2,active,0,,1,,0.67,not judged yet
+T3684,film,T3684,,Pookkal Rani,active,0,,1,,0.51,not judged yet
+T3730,film,T3730,,Amma Kadal,active,0,,1,,0.86,not judged yet
+T3835,film,T3835,,Vaanam Pookkal 2,active,0,,9,0.85,0.94,fine (85% of expected)
+T3838,film,T3838,,Mazhai Pookkal 2,active,0,,3,1.47,1.05,fine (147% of expected)

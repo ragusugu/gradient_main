@@ -11,6 +11,7 @@ from __future__ import annotations
 import csv
 from pathlib import Path
 
+from fastlib.paths import setting_file
 from fastlib.schedule_settings import load_settings
 
 HERE = Path(__file__).parent
@@ -23,7 +24,9 @@ def pick(names: list[str] | None = None, src: Path = DATA / "in") -> list[str]:
         rows = list(csv.DictReader(f))
     ids = [r["channel_id"] for r in rows]
     if not names:
-        language = load_settings(src / "schedule_settings.json")["channel_language"]
+        language = load_settings(setting_file(src, "schedule_settings.json"))[
+            "channel_language"
+        ]
         found = [r["channel_id"] for r in rows if r["language"] == language]
         if not found:
             raise KeyError(f"no channel has language {language!r} (channel_language)")

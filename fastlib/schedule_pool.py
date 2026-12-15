@@ -30,7 +30,9 @@ from pathlib import Path
 from fastlib import calendar_themes
 from fastlib.break_plan import load_rules, on_air_minutes, rule_for
 from fastlib.channels import CHANNEL_HELP, pick
+from fastlib.paths import setting_file
 from fastlib.schedule_settings import load_settings
+from fastlib.stages import stage_path
 from fastlib.title_status import LAUNCH_OFFSET_DAYS, excluded
 
 HERE = Path(__file__).parent
@@ -254,13 +256,13 @@ def rescue(
 
 
 def main(
-    channel: str, src: Path = DATA / "in", out: Path = DATA / "out"
+    channel: str, src: Path = DATA / "in", out: Path = DATA / "output"
 ) -> tuple[list[dict[str, str]], dict]:
-    stage5 = read(out / f"{channel}_theme_movies_stage5.csv")
-    stage2 = read(out / "theme_filter_stage2.csv")
+    stage5 = read(stage_path(out, f"{channel}_theme_movies_stage5.csv"))
+    stage2 = read(stage_path(out, "theme_filter_stage2.csv"))
     regional = read(src / "titles_regional.csv")
-    rule = rule_for(load_rules(src / "break_rules.json"))
-    settings = load_settings(src / "schedule_settings.json")
+    rule = rule_for(load_rules(setting_file(src, "break_rules.json")))
+    settings = load_settings(setting_file(src, "schedule_settings.json"))
     n, min_share = (
         int(settings["plan_themes"]),
         settings["min_theme_share_percent"] / 100,
@@ -273,7 +275,7 @@ def main(
         c for c in read(src / "channel/channels.csv") if c["channel_id"] == channel
     )
     live = calendar_themes.live_kinds(
-        calendar_themes.read(src / "calendar/events.csv"),
+        calendar_themes.read(calendar_themes.EVENTS),
         ch_row,
         first_day,
         first_day + timedelta(days=6),
@@ -286,7 +288,7 @@ def main(
     stage5 = [
         r for r in stage5 if r["theme"] not in calendar_kinds or r["theme"] in live
     ]
-    status = out / f"{channel}_title_status_stage6.csv"
+    status = stage_path(out, f"{channel}_title_status_stage6.csv")
     if status.exists():  # titles resting or retired for poor performance are left out
         skip = excluded(read(status), first_day)
         stage5 = [
@@ -303,7 +305,7 @@ def main(
         min_share,
         live,
     )
-    if len(plan["accepted"]) < n and (out / "history.csv").exists():
+    if len(plan["accepted"]) < n and (stage_path(out, "history.csv")).exists():
         from fastlib.channel_rules import eligible
         from fastlib.contract_tool import ContractTool
 
@@ -322,8 +324,12 @@ def main(
                         "rights_holder": v["rights_holder"],
                         "window": v["window"],
                     }
-        mapping = {m["theme"]: m for m in read(src / "trend/theme_mapping.csv")}
-        stage1 = {r["theme"]: r for r in read(out / "theme_filter_stage1.csv")}
+        mapping = {
+            m["theme"]: m for m in read(calendar_themes.TREND / "theme_mapping.csv")
+        }
+        stage1 = {
+            r["theme"]: r for r in read(stage_path(out, "theme_filter_stage1.csv"))
+        }
         candidates = {
             th: {
                 "archive_genres": m["archive_genres"],
@@ -336,7 +342,7 @@ def main(
         rows += rescue(
             plan,
             rows,
-            read(out / "history.csv"),
+            read(stage_path(out, "history.csv")),
             candidates,
             [t | {"episode_no": names[t["title_id"]]["episode_no"]} for t in catalogue],
             usable,
@@ -351,13 +357,13 @@ def main(
         "themes_wanted": n,
         "break_rule": rule,
     }
-    with (out / f"{channel}_schedule_pool_stage6.csv").open(
+    with (stage_path(out, f"{channel}_schedule_pool_stage6.csv")).open(
         "w", encoding="utf-8", newline=""
     ) as f:
         w = csv.DictWriter(f, fieldnames=COLUMNS, lineterminator="\n")
         w.writeheader()
         w.writerows(rows)
-    (out / f"{channel}_plan_themes_stage6.json").write_text(
+    (stage_path(out, f"{channel}_plan_themes_stage6.json")).write_text(
         json.dumps(plan, indent=2) + "\n", encoding="utf-8"
     )
     return rows, plan

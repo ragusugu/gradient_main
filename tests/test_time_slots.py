@@ -65,7 +65,9 @@ def test_the_json_is_written_for_a_channel_and_a_channel_with_only_films_has_no_
 ) -> None:
     src = Path(__file__).resolve().parent.parent / "data/out/in"
     docs = main(["FC15"], src, tmp_path)
-    saved = json.loads((tmp_path / "FC15_time_slots_stage4.json").read_text())
+    saved = json.loads(
+        (tmp_path / "stage4_slots/FC15_time_slots_stage4.json").read_text()
+    )
     assert (
         saved == docs["FC15"]
         and saved["episodes"]["all"]["best_slot"] is None

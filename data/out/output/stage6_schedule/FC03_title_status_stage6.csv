@@ -1,0 +1,54 @@
+key,kind,title_id,series_id,title,status,strikes,paused_until,airings,judged_score,last_score,reason
+T2001,film,T2001,,Thangam Amma,paused,1,2026-12-12,7,0.34,0.48,poor (34% of expected); rests until 2026-12-12
+T0973,film,T0973,,Pookkal Oor,retry,1,,13,0.36,0.57,rested; its next airings decide
+S036,episode,,S036,S036,active,0,,1,,2.42,not judged yet
+S040,episode,,S040,S040,active,0,,6,1.68,1.95,fine (168% of expected)
+S042,episode,,S042,S042,active,0,,10,1.79,3.52,fine (179% of expected)
+S091,episode,,S091,S091,active,0,,48,2.29,0.00,fine (229% of expected)
+S108,episode,,S108,S108,active,0,,13,3.16,1.97,fine (316% of expected)
+S134,episode,,S134,S134,active,0,,14,3.57,9.40,fine (357% of expected)
+T0007,film,T0007,,Kalyanam Vetri 2,active,0,,10,1.00,0.53,fine (100% of expected)
+T0173,film,T0173,,Thangam Kaadhal,active,0,,1,,0.49,not judged yet
+T0174,film,T0174,,Raja Nanban,active,0,,8,1.22,1.10,fine (122% of expected)
+T0442,film,T0442,,Vetri Vaanam,active,0,,13,0.92,0.67,fine (92% of expected)
+T0495,film,T0495,,Nanban Pookkal,active,0,,1,,0.95,not judged yet
+T0607,film,T0607,,Amma Vaanam 2,active,0,,2,,0.55,not judged yet
+T0743,film,T0743,,Vetri Nilavu 2,active,0,,5,0.78,0.97,fine (78% of expected)
+T0746,film,T0746,,Amma Kaadhal,active,0,,22,1.34,1.02,fine (134% of expected)
+T0818,film,T0818,,Kaadhal Amma 2,active,0,,32,1.60,1.21,fine (160% of expected)
+T0977,film,T0977,,Iravu Kadal 2,active,0,,19,0.50,0.42,fine (50% of expected)
+T0992,film,T0992,,Thangam Vaanam 2,active,0,,8,1.04,0.89,fine (104% of expected)
+T1016,film,T1016,,Raja Thangam,active,0,,26,0.82,0.78,fine (82% of expected)
+T1155,film,T1155,,Iravu Kalyanam,active,0,,27,1.68,2.26,fine (168% of expected)
+T1193,film,T1193,,Veeran Pookkal,active,0,,2,,0.87,not judged yet
+T1224,film,T1224,,Nanban Veeran 2,active,0,,5,1.35,1.48,fine (135% of expected)
+T1358,film,T1358,,Vetri Rani 2,active,0,,11,0.75,0.59,fine (75% of expected)
+T1740,film,T1740,,Mazhai Nanban 2,active,0,,10,1.47,3.12,fine (147% of expected)
+T1803,film,T1803,,Kaadhal Kadal,active,0,,29,1.24,1.44,fine (124% of expected)
+T1810,film,T1810,,Nilavu Nanban,active,0,,1,,0.76,not judged yet
+T1865,film,T1865,,Amma Rani 2,active,0,,1,,0.46,not judged yet
+T2162,film,T2162,,Iravu Kadal,active,0,,9,0.71,0.82,fine (71% of expected)
+T2250,film,T2250,,Kadal Nanban,active,0,,24,0.84,1.17,fine (84% of expected)
+T2329,film,T2329,,Nanban Rani,active,0,,8,0.64,0.23,fine (64% of expected)
+T2341,film,T2341,,Nanban Rani 2,active,0,,8,1.16,0.83,fine (116% of expected)
+T2440,film,T2440,,Thangam Rani 2,active,0,,3,0.53,0.50,fine (53% of expected)
+T2480,film,T2480,,Pookkal Thangam 2,active,0,,21,1.77,1.81,fine (177% of expected)
+T2585,film,T2585,,Thangam Kalyanam,active,0,,13,1.26,0.74,fine (126% of expected)
+T2683,film,T2683,,Raja Veeran,active,0,,1,,0.16,not judged yet
+T2748,film,T2748,,Mazhai Raja 2,active,0,,3,0.60,0.58,fine (60% of expected)
+T2763,film,T2763,,Amma Iravu 2,active,0,,2,,0.97,not judged yet
+T2918,film,T2918,,Thangam Iravu,active,0,,8,1.00,1.00,fine (100% of expected)
+T2947,film,T2947,,Iravu Rani 2,active,0,,14,1.58,1.05,fine (158% of expected)
+T2962,film,T2962,,Kaadhal Thangam,active,0,,2,,0.67,not judged yet
+T2991,film,T2991,,Mazhai Iravu,active,0,,31,2.51,2.41,fine (251% of expected)
+T3272,film,T3272,,Nilavu Iravu,active,0,,1,,0.43,not judged yet
+T3493,film,T3493,,Iravu Raja 2,active,0,,4,0.43,0.42,fine (43% of expected)
+T3500,film,T3500,,Vaanam Kalyanam 2,active,0,,2,,0.93,not judged yet
+T3531,film,T3531,,Kalyanam Veeran,active,0,,22,0.45,0.46,fine (45% of expected)
+T3559,film,T3559,,Pookkal Nanban 2,active,0,,19,0.90,1.33,fine (90% of expected)
+T3634,film,T3634,,Kaadhal Kadal 2,active,0,,1,,0.58,not judged yet
+T3652,film,T3652,,Rani Kalyanam,active,0,,6,1.92,2.14,fine (192% of expected)
+T3688,film,T3688,,Amma Mazhai 2,active,0,,22,1.12,1.74,fine (112% of expected)
+T3760,film,T3760,,Nanban Vetri,active,0,,4,0.90,0.71,fine (90% of expected)
+T3774,film,T3774,,Vetri Vaanam 2,active,0,,1,,0.53,not judged yet
+T3786,film,T3786,,Oor Nilavu,active,0,,10,1.42,1.66,fine (142% of expected)

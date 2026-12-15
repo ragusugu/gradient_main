@@ -26,7 +26,7 @@ writes:
 needs_approval: false
 settings:
   output_dir:
-    default: data/out
+    default: data/out/trend
     description: The folder trends.csv is written to (inside data/out/).
     type: text
   file_name:

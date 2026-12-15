@@ -53,7 +53,7 @@ DEFAULTS: dict[str, float | int | bool | str] = {
 }
 
 
-def load_settings(path: Path = DATA / "in/schedule_settings.json") -> dict:
+def load_settings(path: Path = DATA / "settings/schedule_settings.json") -> dict:
     found = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
     unknown = sorted(set(found) - set(DEFAULTS) - {"note"})
     if unknown:

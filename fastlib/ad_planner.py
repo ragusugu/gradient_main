@@ -26,7 +26,9 @@ from pydantic import BaseModel
 from contract.agent import Agent  # noqa: E402
 from contract.model import Model  # noqa: E402
 from fastlib.channels import CHANNEL_HELP, pick  # noqa: E402
+from fastlib.paths import setting_file
 from fastlib.prompt_loader import fill_prompt, load_prompt  # noqa: E402
+from fastlib.stages import stage_path
 from fastlib.theme_filter import load_env  # noqa: E402
 from usecase.model_adapters import make_model  # noqa: E402
 
@@ -230,13 +232,15 @@ def main(
     use_agent: bool = True,
     model: Model | None = None,
     src: Path = DATA / "in",
-    out: Path = DATA / "out",
+    out: Path = DATA / "output",
     template: str | None = None,
 ) -> dict:
-    schedule = read(out / f"{channel}_schedule_stage6.csv")
-    breaks = read(out / f"{channel}_schedule_breaks_stage6.csv")
-    demand = json.loads((src / "ad_demand.json").read_text(encoding="utf-8"))
-    tiers = json.loads((src / "ad_tiers.json").read_text(encoding="utf-8"))
+    schedule = read(stage_path(out, f"{channel}_schedule_stage6.csv"))
+    breaks = read(stage_path(out, f"{channel}_schedule_breaks_stage6.csv"))
+    demand = json.loads(
+        (setting_file(src, "ad_demand.json")).read_text(encoding="utf-8")
+    )
+    tiers = json.loads((setting_file(src, "ad_tiers.json")).read_text(encoding="utf-8"))
     if use_agent and model is None:
         model = make_model(load_env(HERE.parent / ".env"))
     model = model if use_agent else None
@@ -250,7 +254,7 @@ def main(
         else ""
     )
     rows = plan(schedule, breaks, demand, tiers, model, prompt)
-    with (out / f"{channel}_ad_plan_stage7.csv").open(
+    with (stage_path(out, f"{channel}_ad_plan_stage7.csv")).open(
         "w", encoding="utf-8", newline=""
     ) as f:
         w = csv.DictWriter(f, fieldnames=COLUMNS, lineterminator="\n")
@@ -277,7 +281,7 @@ def main(
         "mix_by_agent": sum(r["mix_source"] == "agent" for r in rows),
         "model_cost_usd": round(sum(c.cost_usd for c in model.calls), 4) if model else 0.0,
     }  # fmt: skip
-    (out / f"{channel}_ad_summary_stage7.json").write_text(
+    (stage_path(out, f"{channel}_ad_summary_stage7.json")).write_text(
         json.dumps(doc, indent=2) + "\n", encoding="utf-8"
     )
     return doc

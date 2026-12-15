@@ -1,0 +1,361 @@
+title_id,title,break_no,film_minute,start,end,start_clock,minutes,ad_spots,daypart
+T1862,Mazhai Veeran,1,15,15.0,25.0,Sun 13 00:15,10.0,20,late night
+T1862,Mazhai Veeran,2,30,40.0,50.0,Sun 13 00:40,10.0,20,late night
+T1862,Mazhai Veeran,3,45,65.0,75.0,Sun 13 01:05,10.0,20,late night
+T1862,Mazhai Veeran,4,60,90.0,100.0,Sun 13 01:30,10.0,20,late night
+T1862,Mazhai Veeran,5,75,115.0,125.0,Sun 13 01:55,10.0,20,late night
+T1862,Mazhai Veeran,6,90,140.0,150.0,Sun 13 02:20,10.0,20,late night
+T1862,Mazhai Veeran,7,105,165.0,175.0,Sun 13 02:45,10.0,20,late night
+T1862,Mazhai Veeran,8,120,190.0,200.0,Sun 13 03:10,10.0,20,late night
+T1862,Mazhai Veeran,9,135,215.0,225.0,Sun 13 03:35,10.0,20,late night
+T2606,Oor Amma,1,15,244.0,254.0,Sun 13 04:04,10.0,20,late night
+T2606,Oor Amma,2,30,269.0,279.0,Sun 13 04:29,10.0,20,late night
+T2606,Oor Amma,3,45,294.0,304.0,Sun 13 04:54,10.0,20,late night
+T2606,Oor Amma,4,60,319.0,329.0,Sun 13 05:19,10.0,20,early morning
+T2606,Oor Amma,5,75,344.0,354.0,Sun 13 05:44,10.0,20,early morning
+T2606,Oor Amma,6,90,369.0,379.0,Sun 13 06:09,10.0,20,early morning
+T2606,Oor Amma,7,105,394.0,404.0,Sun 13 06:34,10.0,20,early morning
+T2606,Oor Amma,8,120,419.0,429.0,Sun 13 06:59,10.0,20,early morning
+T0441,Kadal Amma,1,15,449.0,459.0,Sun 13 07:29,10.0,20,early morning
+T0441,Kadal Amma,2,30,474.0,484.0,Sun 13 07:54,10.0,20,early morning
+T0441,Kadal Amma,3,45,499.0,509.0,Sun 13 08:19,10.0,20,early morning
+T0441,Kadal Amma,4,60,524.0,534.0,Sun 13 08:44,10.0,20,early morning
+T0441,Kadal Amma,5,75,549.0,559.0,Sun 13 09:09,10.0,20,morning
+T0441,Kadal Amma,6,90,574.0,584.0,Sun 13 09:34,10.0,20,morning
+T0441,Kadal Amma,7,105,599.0,609.0,Sun 13 09:59,10.0,20,morning
+T2255,Rani Iravu 2 Ep 1,1,28.0,28.0,31.0,Sun 13 00:28,3.0,6,late night
+T2267,Rani Iravu 2 Ep 2,1,25.0,25.0,28.0,Sun 13 00:25,3.0,6,late night
+T3771,Kalyanam Kadal 2 Ep 1,1,33.0,33.0,39.0,Sun 13 00:33,6.0,12,late night
+T3732,Kaadhal Nilavu 2 Ep 6,1,48.0,48.0,54.0,Sun 13 00:48,6.0,12,late night
+T3282,Kalyanam Kadal 2 Ep 2,1,31.0,31.0,37.0,Sun 13 00:31,6.0,12,late night
+T0459,Mazhai Iravu 2,1,15,819.0,829.0,Sun 13 13:39,10.0,20,afternoon
+T0459,Mazhai Iravu 2,2,30,844.0,854.0,Sun 13 14:04,10.0,20,afternoon
+T0459,Mazhai Iravu 2,3,45,869.0,879.0,Sun 13 14:29,10.0,20,afternoon
+T0459,Mazhai Iravu 2,4,60,894.0,904.0,Sun 13 14:54,10.0,20,afternoon
+T0459,Mazhai Iravu 2,5,75,919.0,929.0,Sun 13 15:19,10.0,20,afternoon
+T0459,Mazhai Iravu 2,6,90,944.0,954.0,Sun 13 15:44,10.0,20,afternoon
+T0459,Mazhai Iravu 2,7,105,969.0,979.0,Sun 13 16:09,10.0,20,evening
+T0497,Kalyanam Nanban,1,15,1004.0,1014.0,Sun 13 16:44,10.0,20,evening
+T0497,Kalyanam Nanban,2,30,1029.0,1039.0,Sun 13 17:09,10.0,20,evening
+T0497,Kalyanam Nanban,3,45,1054.0,1064.0,Sun 13 17:34,10.0,20,evening
+T0497,Kalyanam Nanban,4,60,1079.0,1089.0,Sun 13 17:59,10.0,20,evening
+T0497,Kalyanam Nanban,5,75,1104.0,1114.0,Sun 13 18:24,10.0,20,evening
+T0497,Kalyanam Nanban,6,90,1129.0,1139.0,Sun 13 18:49,10.0,20,evening
+T3636,Thangam Nilavu,1,15,1157.0,1167.0,Sun 13 19:17,10.0,20,prime time
+T3636,Thangam Nilavu,2,30,1182.0,1192.0,Sun 13 19:42,10.0,20,prime time
+T3636,Thangam Nilavu,3,45,1207.0,1217.0,Sun 13 20:07,10.0,20,prime time
+T3636,Thangam Nilavu,4,60,1232.0,1242.0,Sun 13 20:32,10.0,20,prime time
+T3636,Thangam Nilavu,5,75,1257.0,1267.0,Sun 13 20:57,10.0,20,prime time
+T1072,Amma Kalyanam,1,15,1297.0,1307.0,Sun 13 21:37,10.0,20,prime time
+T1072,Amma Kalyanam,2,30,1322.0,1332.0,Sun 13 22:02,10.0,20,prime time
+T1072,Amma Kalyanam,3,45,1347.0,1357.0,Sun 13 22:27,10.0,20,prime time
+T1072,Amma Kalyanam,4,60,1372.0,1382.0,Sun 13 22:52,10.0,20,prime time
+T1072,Amma Kalyanam,5,75,1397.0,1407.0,Sun 13 23:17,10.0,20,night
+T1072,Amma Kalyanam,6,90,1422.0,1432.0,Sun 13 23:42,10.0,20,night
+T1072,Amma Kalyanam,7,105,1447.0,1457.0,Mon 14 00:07,10.0,20,late night
+T1488,Vaanam Oor 2,1,15,1480.0,1490.0,Mon 14 00:40,10.0,20,late night
+T1488,Vaanam Oor 2,2,30,1505.0,1515.0,Mon 14 01:05,10.0,20,late night
+T1488,Vaanam Oor 2,3,45,1530.0,1540.0,Mon 14 01:30,10.0,20,late night
+T1488,Vaanam Oor 2,4,60,1555.0,1565.0,Mon 14 01:55,10.0,20,late night
+T1488,Vaanam Oor 2,5,75,1580.0,1590.0,Mon 14 02:20,10.0,20,late night
+T1488,Vaanam Oor 2,6,90,1605.0,1615.0,Mon 14 02:45,10.0,20,late night
+T0210,Raja Nanban 2,1,15,1643.0,1653.0,Mon 14 03:23,10.0,20,late night
+T0210,Raja Nanban 2,2,30,1668.0,1678.0,Mon 14 03:48,10.0,20,late night
+T0210,Raja Nanban 2,3,45,1693.0,1703.0,Mon 14 04:13,10.0,20,late night
+T0210,Raja Nanban 2,4,60,1718.0,1728.0,Mon 14 04:38,10.0,20,late night
+T0210,Raja Nanban 2,5,75,1743.0,1753.0,Mon 14 05:03,10.0,20,early morning
+T0210,Raja Nanban 2,6,90,1768.0,1778.0,Mon 14 05:28,10.0,20,early morning
+T0210,Raja Nanban 2,7,105,1793.0,1803.0,Mon 14 05:53,10.0,20,early morning
+T0210,Raja Nanban 2,8,120,1818.0,1828.0,Mon 14 06:18,10.0,20,early morning
+T0167,Vetri Nanban 2 Ep 2,1,25.0,25.0,31.0,Sun 13 00:25,6.0,12,late night
+T3259,Vaanam Kalyanam 3 Ep 6,1,48.0,48.0,54.0,Sun 13 00:48,6.0,12,late night
+T1490,Vetri Nanban 2 Ep 4,1,25.0,25.0,31.0,Sun 13 00:25,6.0,12,late night
+T1330,Vaanam Kadal 3 Ep 6,1,22.0,22.0,28.0,Sun 13 00:22,6.0,12,late night
+T0955,Kalyanam Mazhai 2 Ep 1,1,45.0,45.0,51.0,Sun 13 00:45,6.0,12,late night
+T0642,Vetri Kaadhal 2 Ep 11,1,48.0,48.0,54.0,Sun 13 00:48,6.0,12,late night
+T2485,Vetri Nanban 2 Ep 5,1,26.0,26.0,32.0,Sun 13 00:26,6.0,12,late night
+T2470,Thangam Iravu 2,1,15,2137.0,2147.0,Mon 14 11:37,10.0,20,morning
+T2470,Thangam Iravu 2,2,30,2162.0,2172.0,Mon 14 12:02,10.0,20,afternoon
+T2470,Thangam Iravu 2,3,45,2187.0,2197.0,Mon 14 12:27,10.0,20,afternoon
+T2470,Thangam Iravu 2,4,60,2212.0,2222.0,Mon 14 12:52,10.0,20,afternoon
+T2470,Thangam Iravu 2,5,75,2237.0,2247.0,Mon 14 13:17,10.0,20,afternoon
+T2470,Thangam Iravu 2,6,90,2262.0,2272.0,Mon 14 13:42,10.0,20,afternoon
+T2470,Thangam Iravu 2,7,105,2287.0,2297.0,Mon 14 14:07,10.0,20,afternoon
+T2470,Thangam Iravu 2,8,120,2312.0,2322.0,Mon 14 14:32,10.0,20,afternoon
+T2470,Thangam Iravu 2,9,135,2337.0,2347.0,Mon 14 14:57,10.0,20,afternoon
+T2279,Pookkal Oor 2 Ep 4,1,33.0,33.0,39.0,Sun 13 00:33,6.0,12,late night
+T2922,Kadal Veeran 2 Ep 1,1,22.0,22.0,28.0,Sun 13 00:22,6.0,12,late night
+T1677,Amma Pookkal,1,15,2441.0,2451.0,Mon 14 16:41,10.0,20,evening
+T1677,Amma Pookkal,2,30,2466.0,2476.0,Mon 14 17:06,10.0,20,evening
+T1677,Amma Pookkal,3,45,2491.0,2501.0,Mon 14 17:31,10.0,20,evening
+T1677,Amma Pookkal,4,60,2516.0,2526.0,Mon 14 17:56,10.0,20,evening
+T1677,Amma Pookkal,5,75,2541.0,2551.0,Mon 14 18:21,10.0,20,evening
+T1677,Amma Pookkal,6,90,2566.0,2576.0,Mon 14 18:46,10.0,20,evening
+T1677,Amma Pookkal,7,105,2591.0,2601.0,Mon 14 19:11,10.0,20,prime time
+T1677,Amma Pookkal,8,120,2616.0,2626.0,Mon 14 19:36,10.0,20,prime time
+T1677,Amma Pookkal,9,135,2641.0,2651.0,Mon 14 20:01,10.0,20,prime time
+T2187,Nanban Nilavu,1,15,2676.0,2686.0,Mon 14 20:36,10.0,20,prime time
+T2187,Nanban Nilavu,2,30,2701.0,2711.0,Mon 14 21:01,10.0,20,prime time
+T2187,Nanban Nilavu,3,45,2726.0,2736.0,Mon 14 21:26,10.0,20,prime time
+T2187,Nanban Nilavu,4,60,2751.0,2761.0,Mon 14 21:51,10.0,20,prime time
+T2187,Nanban Nilavu,5,75,2776.0,2786.0,Mon 14 22:16,10.0,20,prime time
+T2617,Kaadhal Mazhai,1,15,2808.0,2818.0,Mon 14 22:48,10.0,20,prime time
+T2617,Kaadhal Mazhai,2,30,2833.0,2843.0,Mon 14 23:13,10.0,20,night
+T2617,Kaadhal Mazhai,3,45,2858.0,2868.0,Mon 14 23:38,10.0,20,night
+T2617,Kaadhal Mazhai,4,60,2883.0,2893.0,Tue 15 00:03,10.0,20,late night
+T2617,Kaadhal Mazhai,5,75,2908.0,2918.0,Tue 15 00:28,10.0,20,late night
+T2617,Kaadhal Mazhai,6,90,2933.0,2943.0,Tue 15 00:53,10.0,20,late night
+T2617,Kaadhal Mazhai,7,105,2958.0,2968.0,Tue 15 01:18,10.0,20,late night
+T2617,Kaadhal Mazhai,8,120,2983.0,2993.0,Tue 15 01:43,10.0,20,late night
+T3549,Rani Nanban,1,15,3011.0,3021.0,Tue 15 02:11,10.0,20,late night
+T3549,Rani Nanban,2,30,3036.0,3046.0,Tue 15 02:36,10.0,20,late night
+T3549,Rani Nanban,3,45,3061.0,3071.0,Tue 15 03:01,10.0,20,late night
+T3549,Rani Nanban,4,60,3086.0,3096.0,Tue 15 03:26,10.0,20,late night
+T3549,Rani Nanban,5,75,3111.0,3121.0,Tue 15 03:51,10.0,20,late night
+T3549,Rani Nanban,6,90,3136.0,3146.0,Tue 15 04:16,10.0,20,late night
+T0199,Kadal Mazhai,1,15,3172.0,3182.0,Tue 15 04:52,10.0,20,late night
+T0199,Kadal Mazhai,2,30,3197.0,3207.0,Tue 15 05:17,10.0,20,early morning
+T0199,Kadal Mazhai,3,45,3222.0,3232.0,Tue 15 05:42,10.0,20,early morning
+T0199,Kadal Mazhai,4,60,3247.0,3257.0,Tue 15 06:07,10.0,20,early morning
+T0199,Kadal Mazhai,5,75,3272.0,3282.0,Tue 15 06:32,10.0,20,early morning
+T0199,Kadal Mazhai,6,90,3297.0,3307.0,Tue 15 06:57,10.0,20,early morning
+T0199,Kadal Mazhai,7,105,3322.0,3332.0,Tue 15 07:22,10.0,20,early morning
+T0199,Kadal Mazhai,8,120,3347.0,3357.0,Tue 15 07:47,10.0,20,early morning
+T1488,Vaanam Oor 2,1,15,3377.0,3387.0,Tue 15 08:17,10.0,20,early morning
+T1488,Vaanam Oor 2,2,30,3402.0,3412.0,Tue 15 08:42,10.0,20,early morning
+T1488,Vaanam Oor 2,3,45,3427.0,3437.0,Tue 15 09:07,10.0,20,morning
+T1488,Vaanam Oor 2,4,60,3452.0,3462.0,Tue 15 09:32,10.0,20,morning
+T1488,Vaanam Oor 2,5,75,3477.0,3487.0,Tue 15 09:57,10.0,20,morning
+T1488,Vaanam Oor 2,6,90,3502.0,3512.0,Tue 15 10:22,10.0,20,morning
+T2927,Kalyanam Kadal 2 Ep 3,1,28.0,28.0,34.0,Sun 13 00:28,6.0,12,late night
+T1026,Rani Iravu 2 Ep 3,1,25.0,25.0,31.0,Sun 13 00:25,6.0,12,late night
+T3486,Kaadhal Nilavu 2 Ep 11,1,46.0,46.0,52.0,Sun 13 00:46,6.0,12,late night
+T1394,Vetri Nanban 2 Ep 7,1,28.0,28.0,31.0,Sun 13 00:28,3.0,6,late night
+T0545,Vetri Nanban 2 Ep 8,1,28.0,28.0,31.0,Sun 13 00:28,3.0,6,late night
+T3732,Kaadhal Nilavu 2 Ep 6,1,48.0,48.0,54.0,Sun 13 00:48,6.0,12,late night
+T1891,Vetri Nanban 2 Ep 9,1,25.0,25.0,31.0,Sun 13 00:25,6.0,12,late night
+T1330,Vaanam Kadal 3 Ep 6,1,22.0,22.0,28.0,Sun 13 00:22,6.0,12,late night
+T2708,Kadal Veeran 2 Ep 2,1,22.0,22.0,28.0,Sun 13 00:22,6.0,12,late night
+T2491,Kalyanam Oor,1,15,3860.0,3870.0,Tue 15 16:20,10.0,20,evening
+T2491,Kalyanam Oor,2,30,3885.0,3895.0,Tue 15 16:45,10.0,20,evening
+T2491,Kalyanam Oor,3,45,3910.0,3920.0,Tue 15 17:10,10.0,20,evening
+T2491,Kalyanam Oor,4,60,3935.0,3945.0,Tue 15 17:35,10.0,20,evening
+T2491,Kalyanam Oor,5,75,3960.0,3970.0,Tue 15 18:00,10.0,20,evening
+T2491,Kalyanam Oor,6,90,3985.0,3995.0,Tue 15 18:25,10.0,20,evening
+T2491,Kalyanam Oor,7,105,4010.0,4020.0,Tue 15 18:50,10.0,20,evening
+T1862,Mazhai Veeran,1,15,4047.0,4057.0,Tue 15 19:27,10.0,20,prime time
+T1862,Mazhai Veeran,2,30,4072.0,4082.0,Tue 15 19:52,10.0,20,prime time
+T1862,Mazhai Veeran,3,45,4097.0,4107.0,Tue 15 20:17,10.0,20,prime time
+T1862,Mazhai Veeran,4,60,4122.0,4132.0,Tue 15 20:42,10.0,20,prime time
+T1862,Mazhai Veeran,5,75,4147.0,4157.0,Tue 15 21:07,10.0,20,prime time
+T1862,Mazhai Veeran,6,90,4172.0,4182.0,Tue 15 21:32,10.0,20,prime time
+T1862,Mazhai Veeran,7,105,4197.0,4207.0,Tue 15 21:57,10.0,20,prime time
+T1862,Mazhai Veeran,8,120,4222.0,4232.0,Tue 15 22:22,10.0,20,prime time
+T1862,Mazhai Veeran,9,135,4247.0,4257.0,Tue 15 22:47,10.0,20,prime time
+T0497,Kalyanam Nanban,1,15,4276.0,4286.0,Tue 15 23:16,10.0,20,night
+T0497,Kalyanam Nanban,2,30,4301.0,4311.0,Tue 15 23:41,10.0,20,night
+T0497,Kalyanam Nanban,3,45,4326.0,4336.0,Wed 16 00:06,10.0,20,late night
+T0497,Kalyanam Nanban,4,60,4351.0,4361.0,Wed 16 00:31,10.0,20,late night
+T0497,Kalyanam Nanban,5,75,4376.0,4386.0,Wed 16 00:56,10.0,20,late night
+T0497,Kalyanam Nanban,6,90,4401.0,4411.0,Wed 16 01:21,10.0,20,late night
+T0637,Rani Thangam,1,15,4429.0,4439.0,Wed 16 01:49,10.0,20,late night
+T0637,Rani Thangam,2,30,4454.0,4464.0,Wed 16 02:14,10.0,20,late night
+T0637,Rani Thangam,3,45,4479.0,4489.0,Wed 16 02:39,10.0,20,late night
+T0637,Rani Thangam,4,60,4504.0,4514.0,Wed 16 03:04,10.0,20,late night
+T0637,Rani Thangam,5,75,4529.0,4539.0,Wed 16 03:29,10.0,20,late night
+T0637,Rani Thangam,6,90,4554.0,4564.0,Wed 16 03:54,10.0,20,late night
+T0637,Rani Thangam,7,105,4579.0,4589.0,Wed 16 04:19,10.0,20,late night
+T2470,Thangam Iravu 2,1,15,4618.0,4628.0,Wed 16 04:58,10.0,20,late night
+T2470,Thangam Iravu 2,2,30,4643.0,4653.0,Wed 16 05:23,10.0,20,early morning
+T2470,Thangam Iravu 2,3,45,4668.0,4678.0,Wed 16 05:48,10.0,20,early morning
+T2470,Thangam Iravu 2,4,60,4693.0,4703.0,Wed 16 06:13,10.0,20,early morning
+T2470,Thangam Iravu 2,5,75,4718.0,4728.0,Wed 16 06:38,10.0,20,early morning
+T2470,Thangam Iravu 2,6,90,4743.0,4753.0,Wed 16 07:03,10.0,20,early morning
+T2470,Thangam Iravu 2,7,105,4768.0,4778.0,Wed 16 07:28,10.0,20,early morning
+T2470,Thangam Iravu 2,8,120,4793.0,4803.0,Wed 16 07:53,10.0,20,early morning
+T2470,Thangam Iravu 2,9,135,4818.0,4828.0,Wed 16 08:18,10.0,20,early morning
+T2374,Rani Iravu 2 Ep 4,1,23.0,23.0,29.0,Sun 13 00:23,6.0,12,late night
+T0167,Vetri Nanban 2 Ep 2,1,25.0,25.0,31.0,Sun 13 00:25,6.0,12,late night
+T2125,Rani Iravu 2 Ep 5,1,25.0,25.0,31.0,Sun 13 00:25,6.0,12,late night
+T2279,Pookkal Oor 2 Ep 4,1,33.0,33.0,39.0,Sun 13 00:33,6.0,12,late night
+T2892,Kadal Veeran 2 Ep 4,1,25.0,25.0,31.0,Sun 13 00:25,6.0,12,late night
+T2843,Kalyanam Kadal 2 Ep 4,1,28.0,28.0,34.0,Sun 13 00:28,6.0,12,late night
+T2014,Kalyanam Mazhai 2 Ep 2,1,46.0,46.0,52.0,Sun 13 00:46,6.0,12,late night
+T0642,Vetri Kaadhal 2 Ep 11,1,48.0,48.0,54.0,Sun 13 00:48,6.0,12,late night
+T0378,Kalyanam Kadal 2 Ep 5,1,31.0,31.0,37.0,Sun 13 00:31,6.0,12,late night
+T1875,Kalyanam Kadal 2 Ep 6,1,33.0,33.0,39.0,Sun 13 00:33,6.0,12,late night
+T3130,Kalyanam Mazhai 2 Ep 3,1,45.0,45.0,51.0,Sun 13 00:45,6.0,12,late night
+T1330,Vaanam Kadal 3 Ep 6,1,22.0,22.0,28.0,Sun 13 00:22,6.0,12,late night
+T1853,Amma Nanban,1,15,5311.0,5321.0,Wed 16 16:31,10.0,20,evening
+T1853,Amma Nanban,2,30,5336.0,5346.0,Wed 16 16:56,10.0,20,evening
+T1853,Amma Nanban,3,45,5361.0,5371.0,Wed 16 17:21,10.0,20,evening
+T1853,Amma Nanban,4,60,5386.0,5396.0,Wed 16 17:46,10.0,20,evening
+T1853,Amma Nanban,5,75,5411.0,5421.0,Wed 16 18:11,10.0,20,evening
+T1853,Amma Nanban,6,90,5436.0,5446.0,Wed 16 18:36,10.0,20,evening
+T1853,Amma Nanban,7,105,5461.0,5471.0,Wed 16 19:01,10.0,20,prime time
+T1853,Amma Nanban,8,120,5486.0,5496.0,Wed 16 19:26,10.0,20,prime time
+T1488,Vaanam Oor 2,1,15,5526.0,5536.0,Wed 16 20:06,10.0,20,prime time
+T1488,Vaanam Oor 2,2,30,5551.0,5561.0,Wed 16 20:31,10.0,20,prime time
+T1488,Vaanam Oor 2,3,45,5576.0,5586.0,Wed 16 20:56,10.0,20,prime time
+T1488,Vaanam Oor 2,4,60,5601.0,5611.0,Wed 16 21:21,10.0,20,prime time
+T1488,Vaanam Oor 2,5,75,5626.0,5636.0,Wed 16 21:46,10.0,20,prime time
+T1488,Vaanam Oor 2,6,90,5651.0,5661.0,Wed 16 22:11,10.0,20,prime time
+T1206,Kalyanam Veeran 2,1,15,5689.0,5699.0,Wed 16 22:49,10.0,20,prime time
+T1206,Kalyanam Veeran 2,2,30,5714.0,5724.0,Wed 16 23:14,10.0,20,night
+T1206,Kalyanam Veeran 2,3,45,5739.0,5749.0,Wed 16 23:39,10.0,20,night
+T1206,Kalyanam Veeran 2,4,60,5764.0,5774.0,Thu 17 00:04,10.0,20,late night
+T1206,Kalyanam Veeran 2,5,75,5789.0,5799.0,Thu 17 00:29,10.0,20,late night
+T1206,Kalyanam Veeran 2,6,90,5814.0,5824.0,Thu 17 00:54,10.0,20,late night
+T1206,Kalyanam Veeran 2,7,105,5839.0,5849.0,Thu 17 01:19,10.0,20,late night
+T0019,Vetri Oor,1,15,5875.0,5885.0,Thu 17 01:55,10.0,20,late night
+T0019,Vetri Oor,2,30,5900.0,5910.0,Thu 17 02:20,10.0,20,late night
+T0019,Vetri Oor,3,45,5925.0,5935.0,Thu 17 02:45,10.0,20,late night
+T0019,Vetri Oor,4,60,5950.0,5960.0,Thu 17 03:10,10.0,20,late night
+T0019,Vetri Oor,5,75,5975.0,5985.0,Thu 17 03:35,10.0,20,late night
+T0019,Vetri Oor,6,90,6000.0,6010.0,Thu 17 04:00,10.0,20,late night
+T0019,Vetri Oor,7,105,6025.0,6035.0,Thu 17 04:25,10.0,20,late night
+T0019,Vetri Oor,8,120,6050.0,6060.0,Thu 17 04:50,10.0,20,late night
+T0019,Vetri Oor,9,135,6075.0,6085.0,Thu 17 05:15,10.0,20,early morning
+T3259,Vaanam Kalyanam 3 Ep 6,1,48.0,48.0,54.0,Sun 13 00:48,6.0,12,late night
+T2253,Kadal Veeran 2 Ep 6,1,22.0,22.0,28.0,Sun 13 00:22,6.0,12,late night
+T2753,Rani Iravu 2 Ep 6,1,25.0,25.0,31.0,Sun 13 00:25,6.0,12,late night
+T3474,Veeran Oor,1,15,6221.0,6231.0,Thu 17 07:41,10.0,20,early morning
+T3474,Veeran Oor,2,30,6246.0,6256.0,Thu 17 08:06,10.0,20,early morning
+T3474,Veeran Oor,3,45,6271.0,6281.0,Thu 17 08:31,10.0,20,early morning
+T3474,Veeran Oor,4,60,6296.0,6306.0,Thu 17 08:56,10.0,20,early morning
+T3474,Veeran Oor,5,75,6321.0,6331.0,Thu 17 09:21,10.0,20,morning
+T3474,Veeran Oor,6,90,6346.0,6356.0,Thu 17 09:46,10.0,20,morning
+T3474,Veeran Oor,7,105,6371.0,6381.0,Thu 17 10:11,10.0,20,morning
+T2922,Kadal Veeran 2 Ep 1,1,22.0,22.0,28.0,Sun 13 00:22,6.0,12,late night
+T1240,Rani Iravu 2 Ep 7,1,25.0,25.0,31.0,Sun 13 00:25,6.0,12,late night
+T2708,Kadal Veeran 2 Ep 2,1,22.0,22.0,28.0,Sun 13 00:22,6.0,12,late night
+T3486,Kaadhal Nilavu 2 Ep 11,1,46.0,46.0,52.0,Sun 13 00:46,6.0,12,late night
+T2470,Thangam Iravu 2,1,15,6543.0,6553.0,Thu 17 13:03,10.0,20,afternoon
+T2470,Thangam Iravu 2,2,30,6568.0,6578.0,Thu 17 13:28,10.0,20,afternoon
+T2470,Thangam Iravu 2,3,45,6593.0,6603.0,Thu 17 13:53,10.0,20,afternoon
+T2470,Thangam Iravu 2,4,60,6618.0,6628.0,Thu 17 14:18,10.0,20,afternoon
+T2470,Thangam Iravu 2,5,75,6643.0,6653.0,Thu 17 14:43,10.0,20,afternoon
+T2470,Thangam Iravu 2,6,90,6668.0,6678.0,Thu 17 15:08,10.0,20,afternoon
+T2470,Thangam Iravu 2,7,105,6693.0,6703.0,Thu 17 15:33,10.0,20,afternoon
+T2470,Thangam Iravu 2,8,120,6718.0,6728.0,Thu 17 15:58,10.0,20,afternoon
+T2470,Thangam Iravu 2,9,135,6743.0,6753.0,Thu 17 16:23,10.0,20,evening
+T1829,Amma Iravu,1,15,6780.0,6790.0,Thu 17 17:00,10.0,20,evening
+T1829,Amma Iravu,2,30,6805.0,6815.0,Thu 17 17:25,10.0,20,evening
+T1829,Amma Iravu,3,45,6830.0,6840.0,Thu 17 17:50,10.0,20,evening
+T1829,Amma Iravu,4,60,6855.0,6865.0,Thu 17 18:15,10.0,20,evening
+T1829,Amma Iravu,5,75,6880.0,6890.0,Thu 17 18:40,10.0,20,evening
+T1829,Amma Iravu,6,90,6905.0,6915.0,Thu 17 19:05,10.0,20,prime time
+T1829,Amma Iravu,7,105,6930.0,6940.0,Thu 17 19:30,10.0,20,prime time
+T1829,Amma Iravu,8,120,6955.0,6965.0,Thu 17 19:55,10.0,20,prime time
+T1829,Amma Iravu,9,135,6980.0,6990.0,Thu 17 20:20,10.0,20,prime time
+T0210,Raja Nanban 2,1,15,7008.0,7018.0,Thu 17 20:48,10.0,20,prime time
+T0210,Raja Nanban 2,2,30,7033.0,7043.0,Thu 17 21:13,10.0,20,prime time
+T0210,Raja Nanban 2,3,45,7058.0,7068.0,Thu 17 21:38,10.0,20,prime time
+T0210,Raja Nanban 2,4,60,7083.0,7093.0,Thu 17 22:03,10.0,20,prime time
+T0210,Raja Nanban 2,5,75,7108.0,7118.0,Thu 17 22:28,10.0,20,prime time
+T0210,Raja Nanban 2,6,90,7133.0,7143.0,Thu 17 22:53,10.0,20,prime time
+T0210,Raja Nanban 2,7,105,7158.0,7168.0,Thu 17 23:18,10.0,20,night
+T0210,Raja Nanban 2,8,120,7183.0,7193.0,Thu 17 23:43,10.0,20,night
+T1025,Kalyanam Oor 2,1,15,7221.0,7231.0,Fri 18 00:21,10.0,20,late night
+T1025,Kalyanam Oor 2,2,30,7246.0,7256.0,Fri 18 00:46,10.0,20,late night
+T1025,Kalyanam Oor 2,3,45,7271.0,7281.0,Fri 18 01:11,10.0,20,late night
+T1025,Kalyanam Oor 2,4,60,7296.0,7306.0,Fri 18 01:36,10.0,20,late night
+T1025,Kalyanam Oor 2,5,75,7321.0,7331.0,Fri 18 02:01,10.0,20,late night
+T1025,Kalyanam Oor 2,6,90,7346.0,7356.0,Fri 18 02:26,10.0,20,late night
+T1025,Kalyanam Oor 2,7,105,7371.0,7381.0,Fri 18 02:51,10.0,20,late night
+T1025,Kalyanam Oor 2,8,120,7396.0,7406.0,Fri 18 03:16,10.0,20,late night
+T0441,Kadal Amma,1,15,7423.0,7433.0,Fri 18 03:43,10.0,20,late night
+T0441,Kadal Amma,2,30,7448.0,7458.0,Fri 18 04:08,10.0,20,late night
+T0441,Kadal Amma,3,45,7473.0,7483.0,Fri 18 04:33,10.0,20,late night
+T0441,Kadal Amma,4,60,7498.0,7508.0,Fri 18 04:58,10.0,20,late night
+T0441,Kadal Amma,5,75,7523.0,7533.0,Fri 18 05:23,10.0,20,early morning
+T0441,Kadal Amma,6,90,7548.0,7558.0,Fri 18 05:48,10.0,20,early morning
+T0441,Kadal Amma,7,105,7573.0,7583.0,Fri 18 06:13,10.0,20,early morning
+T0643,Kalyanam Mazhai 2 Ep 5,1,48.0,48.0,54.0,Sun 13 00:48,6.0,12,late night
+T1852,Kalyanam Kadal 2 Ep 8,1,28.0,28.0,34.0,Sun 13 00:28,6.0,12,late night
+T1490,Vetri Nanban 2 Ep 4,1,25.0,25.0,31.0,Sun 13 00:25,6.0,12,late night
+T0853,Rani Iravu 2 Ep 8,1,25.0,25.0,31.0,Sun 13 00:25,6.0,12,late night
+T2892,Kadal Veeran 2 Ep 4,1,25.0,25.0,31.0,Sun 13 00:25,6.0,12,late night
+T3853,Kalyanam Kadal 2 Ep 9,1,30.0,30.0,36.0,Sun 13 00:30,6.0,12,late night
+T2279,Pookkal Oor 2 Ep 4,1,33.0,33.0,39.0,Sun 13 00:33,6.0,12,late night
+T2253,Kadal Veeran 2 Ep 6,1,22.0,22.0,28.0,Sun 13 00:22,6.0,12,late night
+T3771,Kalyanam Kadal 2 Ep 1,1,33.0,33.0,39.0,Sun 13 00:33,6.0,12,late night
+T3259,Vaanam Kalyanam 3 Ep 6,1,48.0,48.0,54.0,Sun 13 00:48,6.0,12,late night
+T2485,Vetri Nanban 2 Ep 5,1,26.0,26.0,32.0,Sun 13 00:26,6.0,12,late night
+T3282,Kalyanam Kadal 2 Ep 2,1,31.0,31.0,37.0,Sun 13 00:31,6.0,12,late night
+T0497,Kalyanam Nanban,1,15,8050.0,8060.0,Fri 18 14:10,10.0,20,afternoon
+T0497,Kalyanam Nanban,2,30,8075.0,8085.0,Fri 18 14:35,10.0,20,afternoon
+T0497,Kalyanam Nanban,3,45,8100.0,8110.0,Fri 18 15:00,10.0,20,afternoon
+T0497,Kalyanam Nanban,4,60,8125.0,8135.0,Fri 18 15:25,10.0,20,afternoon
+T0497,Kalyanam Nanban,5,75,8150.0,8160.0,Fri 18 15:50,10.0,20,afternoon
+T0497,Kalyanam Nanban,6,90,8175.0,8185.0,Fri 18 16:15,10.0,20,evening
+T1951,Kaadhal Raja,1,15,8203.0,8213.0,Fri 18 16:43,10.0,20,evening
+T1951,Kaadhal Raja,2,30,8228.0,8238.0,Fri 18 17:08,10.0,20,evening
+T1951,Kaadhal Raja,3,45,8253.0,8263.0,Fri 18 17:33,10.0,20,evening
+T1951,Kaadhal Raja,4,60,8278.0,8288.0,Fri 18 17:58,10.0,20,evening
+T1951,Kaadhal Raja,5,75,8303.0,8313.0,Fri 18 18:23,10.0,20,evening
+T1951,Kaadhal Raja,6,90,8328.0,8338.0,Fri 18 18:48,10.0,20,evening
+T1951,Kaadhal Raja,7,105,8353.0,8363.0,Fri 18 19:13,10.0,20,prime time
+T1951,Kaadhal Raja,8,120,8378.0,8388.0,Fri 18 19:38,10.0,20,prime time
+T1488,Vaanam Oor 2,1,15,8412.0,8422.0,Fri 18 20:12,10.0,20,prime time
+T1488,Vaanam Oor 2,2,30,8437.0,8447.0,Fri 18 20:37,10.0,20,prime time
+T1488,Vaanam Oor 2,3,45,8462.0,8472.0,Fri 18 21:02,10.0,20,prime time
+T1488,Vaanam Oor 2,4,60,8487.0,8497.0,Fri 18 21:27,10.0,20,prime time
+T1488,Vaanam Oor 2,5,75,8512.0,8522.0,Fri 18 21:52,10.0,20,prime time
+T1488,Vaanam Oor 2,6,90,8537.0,8547.0,Fri 18 22:17,10.0,20,prime time
+T1677,Amma Pookkal,1,15,8575.0,8585.0,Fri 18 22:55,10.0,20,prime time
+T1677,Amma Pookkal,2,30,8600.0,8610.0,Fri 18 23:20,10.0,20,night
+T1677,Amma Pookkal,3,45,8625.0,8635.0,Fri 18 23:45,10.0,20,night
+T1677,Amma Pookkal,4,60,8650.0,8660.0,Sat 19 00:10,10.0,20,late night
+T1677,Amma Pookkal,5,75,8675.0,8685.0,Sat 19 00:35,10.0,20,late night
+T1677,Amma Pookkal,6,90,8700.0,8710.0,Sat 19 01:00,10.0,20,late night
+T1677,Amma Pookkal,7,105,8725.0,8735.0,Sat 19 01:25,10.0,20,late night
+T1677,Amma Pookkal,8,120,8750.0,8760.0,Sat 19 01:50,10.0,20,late night
+T1677,Amma Pookkal,9,135,8775.0,8785.0,Sat 19 02:15,10.0,20,late night
+T0199,Kadal Mazhai,1,15,8810.0,8820.0,Sat 19 02:50,10.0,20,late night
+T0199,Kadal Mazhai,2,30,8835.0,8845.0,Sat 19 03:15,10.0,20,late night
+T0199,Kadal Mazhai,3,45,8860.0,8870.0,Sat 19 03:40,10.0,20,late night
+T0199,Kadal Mazhai,4,60,8885.0,8895.0,Sat 19 04:05,10.0,20,late night
+T0199,Kadal Mazhai,5,75,8910.0,8920.0,Sat 19 04:30,10.0,20,late night
+T0199,Kadal Mazhai,6,90,8935.0,8945.0,Sat 19 04:55,10.0,20,late night
+T0199,Kadal Mazhai,7,105,8960.0,8970.0,Sat 19 05:20,10.0,20,early morning
+T0199,Kadal Mazhai,8,120,8985.0,8995.0,Sat 19 05:45,10.0,20,early morning
+T1330,Vaanam Kadal 3 Ep 6,1,22.0,22.0,28.0,Sun 13 00:22,6.0,12,late night
+T0642,Vetri Kaadhal 2 Ep 11,1,48.0,48.0,54.0,Sun 13 00:48,6.0,12,late night
+T3020,Kalyanam Mazhai 2 Ep 6,1,45.0,45.0,51.0,Sun 13 00:45,6.0,12,late night
+T1025,Kalyanam Oor 2,1,15,9148.0,9158.0,Sat 19 08:28,10.0,20,early morning
+T1025,Kalyanam Oor 2,2,30,9173.0,9183.0,Sat 19 08:53,10.0,20,early morning
+T1025,Kalyanam Oor 2,3,45,9198.0,9208.0,Sat 19 09:18,10.0,20,morning
+T1025,Kalyanam Oor 2,4,60,9223.0,9233.0,Sat 19 09:43,10.0,20,morning
+T1025,Kalyanam Oor 2,5,75,9248.0,9258.0,Sat 19 10:08,10.0,20,morning
+T1025,Kalyanam Oor 2,6,90,9273.0,9283.0,Sat 19 10:33,10.0,20,morning
+T1025,Kalyanam Oor 2,7,105,9298.0,9308.0,Sat 19 10:58,10.0,20,morning
+T1025,Kalyanam Oor 2,8,120,9323.0,9333.0,Sat 19 11:23,10.0,20,morning
+T3720,Rani Iravu 2 Ep 9,1,25.0,25.0,31.0,Sun 13 00:25,6.0,12,late night
+T2650,Kalyanam Mazhai 2 Ep 7,1,46.0,46.0,52.0,Sun 13 00:46,6.0,12,late night
+T3732,Kaadhal Nilavu 2 Ep 6,1,48.0,48.0,54.0,Sun 13 00:48,6.0,12,late night
+T1775,Kalyanam Mazhai 2 Ep 8,1,45.0,45.0,51.0,Sun 13 00:45,6.0,12,late night
+T1652,Kalyanam Thangam 2,1,15,9538.0,9548.0,Sat 19 14:58,10.0,20,afternoon
+T1652,Kalyanam Thangam 2,2,30,9563.0,9573.0,Sat 19 15:23,10.0,20,afternoon
+T1652,Kalyanam Thangam 2,3,45,9588.0,9598.0,Sat 19 15:48,10.0,20,afternoon
+T1652,Kalyanam Thangam 2,4,60,9613.0,9623.0,Sat 19 16:13,10.0,20,evening
+T1652,Kalyanam Thangam 2,5,75,9638.0,9648.0,Sat 19 16:38,10.0,20,evening
+T1652,Kalyanam Thangam 2,6,90,9663.0,9673.0,Sat 19 17:03,10.0,20,evening
+T1652,Kalyanam Thangam 2,7,105,9688.0,9698.0,Sat 19 17:28,10.0,20,evening
+T1652,Kalyanam Thangam 2,8,120,9713.0,9723.0,Sat 19 17:53,10.0,20,evening
+T2293,Kalyanam Mazhai 2 Ep 10,1,48.0,48.0,54.0,Sun 13 00:48,6.0,12,late night
+T2513,Mazhai Nanban,1,15,9795.0,9805.0,Sat 19 19:15,10.0,20,prime time
+T2513,Mazhai Nanban,2,30,9820.0,9830.0,Sat 19 19:40,10.0,20,prime time
+T2513,Mazhai Nanban,3,45,9845.0,9855.0,Sat 19 20:05,10.0,20,prime time
+T2513,Mazhai Nanban,4,60,9870.0,9880.0,Sat 19 20:30,10.0,20,prime time
+T2513,Mazhai Nanban,5,75,9895.0,9905.0,Sat 19 20:55,10.0,20,prime time
+T2513,Mazhai Nanban,6,90,9920.0,9930.0,Sat 19 21:20,10.0,20,prime time
+T2513,Mazhai Nanban,7,105,9945.0,9955.0,Sat 19 21:45,10.0,20,prime time
+T2513,Mazhai Nanban,8,120,9970.0,9980.0,Sat 19 22:10,10.0,20,prime time
+T2513,Mazhai Nanban,9,135,9995.0,10005.0,Sat 19 22:35,10.0,20,prime time
+T0497,Kalyanam Nanban,1,15,10029.0,10039.0,Sat 19 23:09,10.0,20,night
+T0497,Kalyanam Nanban,2,30,10054.0,10064.0,Sat 19 23:34,10.0,20,night
+T0497,Kalyanam Nanban,3,45,10079.0,10089.0,Sat 19 23:59,10.0,20,night
+T0497,Kalyanam Nanban,4,60,10104.0,10114.0,Sun 20 00:24,10.0,20,late night
+T0497,Kalyanam Nanban,5,75,10129.0,10139.0,Sun 20 00:49,10.0,20,late night
+T0497,Kalyanam Nanban,6,90,10154.0,10164.0,Sun 20 01:14,10.0,20,late night

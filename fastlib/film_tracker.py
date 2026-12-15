@@ -24,6 +24,8 @@ from datetime import date, datetime
 from pathlib import Path
 
 from fastlib.channels import CHANNEL_HELP, pick
+from fastlib.paths import setting_file
+from fastlib.stages import stage_path
 from fastlib.time_slots import span, split_by_slot
 
 HERE = Path(__file__).parent
@@ -98,19 +100,21 @@ def fresh_films(
 
 
 def main(
-    channel: str, src: Path = DATA / "in", out: Path = DATA / "out"
+    channel: str, src: Path = DATA / "in", out: Path = DATA / "output"
 ) -> list[dict[str, str]]:
     as_of = date.fromisoformat(
         json.loads((src / "meta.json").read_text(encoding="utf-8"))["as_of_date"]
     )
-    demand = json.loads((src / "time_demand.json").read_text(encoding="utf-8"))
+    demand = json.loads(
+        (setting_file(src, "time_demand.json")).read_text(encoding="utf-8")
+    )
     slots = [
         {"name": p["name"], "from": p["from"], "to": p["to"]}
         for p in demand["dayparts"]
     ]
     films = {
         r["title_id"]: r
-        for r in read(out / f"{channel}_schedule_pool_stage6.csv")
+        for r in read(stage_path(out, f"{channel}_schedule_pool_stage6.csv"))
         if r["kind"] == "film"
     }
     history = [
@@ -119,7 +123,7 @@ def main(
         if h["channel_id"] == channel
     ]
     rows = track_record(films, history, slots, as_of)
-    with (out / f"{channel}_film_track_record_stage6.csv").open(
+    with (stage_path(out, f"{channel}_film_track_record_stage6.csv")).open(
         "w", encoding="utf-8", newline=""
     ) as f:
         w = csv.DictWriter(f, fieldnames=COLUMNS, lineterminator="\n")

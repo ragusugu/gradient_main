@@ -22,6 +22,7 @@ COLUMNS = [
     "hours_held",
     "source",
     "why",
+    "films",
 ]
 
 
@@ -38,6 +39,7 @@ class Row(BaseModel):
     hours_held: str
     source: str
     why: str
+    films: str = ""
 
 
 class ChannelRows(BaseModel):

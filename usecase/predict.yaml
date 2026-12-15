@@ -9,14 +9,24 @@ outbox: outbox
 steps:
 - id: prompts
   block: load_prompts
+- id: build
+  block: predict_build_events
 - id: events
   block: predict_find_events
+  settings:
+    run_dir: runs/predict/run
 - id: themes
   block: predict_read_themes
   inputs:
     workspace: $events.workspace
     source: $events.source
     channels: $events.channels
+- id: films
+  block: predict_find_films
+  inputs:
+    workspace: $events.workspace
+    source: $events.source
+    events: $events.events
 - id: rules
   block: predict_match_rules
   inputs:
@@ -36,6 +46,7 @@ steps:
     themes: $themes.themes
     rule_picks: $rules.rule_picks
     agent_picks: $agent.agent_picks
+    films: $films.films
 - id: write
   block: predict_write
   inputs:

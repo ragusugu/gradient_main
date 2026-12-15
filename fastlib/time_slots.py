@@ -20,6 +20,8 @@ from datetime import datetime, timedelta
 from pathlib import Path
 
 from fastlib.channels import CHANNEL_HELP, pick
+from fastlib.paths import setting_file
+from fastlib.stages import stage_path
 
 HERE = Path(__file__).parent
 DATA = HERE.parent / "data" / "out"
@@ -109,10 +111,12 @@ def analyse(history: list[dict[str, str]], slots: list[dict]) -> dict[str, dict]
 
 
 def main(
-    channels: list[str], src: Path = DATA / "in", out: Path = DATA / "out"
+    channels: list[str], src: Path = DATA / "in", out: Path = DATA / "output"
 ) -> dict[str, dict]:
     """Writes one JSON file per channel and returns what it wrote, by channel id."""
-    demand = json.loads((src / "time_demand.json").read_text(encoding="utf-8"))
+    demand = json.loads(
+        (setting_file(src, "time_demand.json")).read_text(encoding="utf-8")
+    )
     slots = [
         {"name": p["name"], "from": p["from"], "to": p["to"]}
         for p in demand["dayparts"]
@@ -133,7 +137,7 @@ def main(
             "period": {"from": days[0], "to": days[-1], "days": len(days)}, "slots": slots,
             "notes": "Viewing hours are simulated, with a dummy time-of-day demand (in/time_demand.json) common to every channel.",
         } | analyse(history[cid], slots)  # fmt: skip
-        (out / f"{cid}_time_slots_stage4.json").write_text(
+        (stage_path(out, f"{cid}_time_slots_stage4.json")).write_text(
             json.dumps(doc, indent=2) + "\n", encoding="utf-8"
         )
         written[cid] = doc

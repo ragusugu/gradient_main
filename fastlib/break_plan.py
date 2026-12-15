@@ -19,7 +19,7 @@ HERE = Path(__file__).parent
 DATA = HERE.parent / "data" / "out"
 
 
-def load_rules(path: Path = DATA / "in/break_rules.json") -> dict:
+def load_rules(path: Path = DATA / "settings/break_rules.json") -> dict:
     return json.loads(path.read_text(encoding="utf-8"))
 
 

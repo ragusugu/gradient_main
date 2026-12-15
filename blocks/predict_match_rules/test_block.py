@@ -55,3 +55,27 @@ def test_an_event_nothing_fits_gets_no_theme_and_a_longer_minimum_word_drops_mat
         == []
     )
     assert run({"predict_min_word_length": 8}).rule_picks[0].picks[0].themes == []
+
+
+def test_an_actor_birthday_takes_the_birthday_theme_and_a_channel_without_it_gets_none() -> (
+    None
+):
+    event = {
+        **EVENT,
+        "name": "A B birthday",
+        "kind": "ceremony",
+        "suggested_note": "film tribute",
+    }
+    held = {**THEMES[0], "theme": "birthday"}
+    for themes, want in (([held], ["birthday"]), (THEMES, [])):
+        inputs = MatchRulesInput(
+            events=[{"channel_id": "FC01", "events": [event]}],
+            themes=[{"channel_id": "FC01", "themes": themes}],
+        )
+        pick = (
+            PredictMatchRules()
+            .run(inputs, make_context(settings={}))
+            .output.rule_picks[0]
+            .picks[0]
+        )
+        assert pick.themes == want and pick.why.startswith("actor birthday")

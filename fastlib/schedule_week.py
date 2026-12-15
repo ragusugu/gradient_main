@@ -31,6 +31,7 @@ from fastlib.agent_brief import build_prompt  # noqa: E402
 from fastlib.break_plan import ad_spots  # noqa: E402
 from fastlib.channels import CHANNEL_HELP, pick
 from fastlib.schedule_tools import load_week, make_tools  # noqa: E402
+from fastlib.stages import stage_path
 from fastlib.theme_filter import load_env  # noqa: E402
 from fastlib.week_clock import DAY, Week, clock_text, daypart_of, layout  # noqa: E402
 from usecase.model_adapters import make_model  # noqa: E402
@@ -417,7 +418,7 @@ def main(
     use_agent: bool = True,
     model: Model | None = None,
     src: Path = DATA / "in",
-    out: Path = DATA / "out",
+    out: Path = DATA / "output",
     template: str | None = None,
 ) -> dict:
     week, track = load_week(channel, src, out)
@@ -431,12 +432,12 @@ def main(
         (f"{channel}_schedule_stage6.csv", SCHEDULE_COLUMNS, rows),
         (f"{channel}_schedule_breaks_stage6.csv", BREAK_COLUMNS, breaks),
     ):
-        with (out / name).open("w", encoding="utf-8", newline="") as f:
+        with stage_path(out, name).open("w", encoding="utf-8", newline="") as f:
             w = csv.DictWriter(f, fieldnames=columns, lineterminator="\n")
             w.writeheader()
             w.writerows(data)
     doc = summary(week, log, model)
-    (out / f"{channel}_schedule_summary_stage6.json").write_text(
+    (stage_path(out, f"{channel}_schedule_summary_stage6.json")).write_text(
         json.dumps(doc, indent=2) + "\n", encoding="utf-8"
     )
     return doc

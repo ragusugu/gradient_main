@@ -34,7 +34,8 @@ def test_the_theme_filter_sends_the_prompt_file_to_the_model() -> None:
 
     config = json.loads(
         (
-            Path(__file__).resolve().parent.parent / "data/out/in/drop_categories.json"
+            Path(__file__).resolve().parent.parent
+            / "data/out/settings/drop_categories.json"
         ).read_text()
     )
     model = FakeModel(

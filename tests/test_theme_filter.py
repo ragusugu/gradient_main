@@ -10,7 +10,8 @@ from fastlib.theme_filter import HISTORY_COLUMNS, filter_themes, history_rows, w
 
 CONFIG = json.loads(
     (
-        Path(__file__).resolve().parent.parent / "data/out/in/drop_categories.json"
+        Path(__file__).resolve().parent.parent
+        / "data/out/settings/drop_categories.json"
     ).read_text()
 )
 

@@ -1,0 +1,71 @@
+{
+  "breaks": 303,
+  "spots": 6060,
+  "ads": 3594,
+  "promos": 2466,
+  "tiers": {
+    "gold": 1208,
+    "silver": 1118,
+    "bronze": 1268
+  },
+  "revenue_usd_dummy": 690440,
+  "by_daypart": {
+    "late night": {
+      "ads": 645,
+      "gold": 85,
+      "silver": 205,
+      "bronze": 355,
+      "revenue": 97900
+    },
+    "early morning": {
+      "ads": 335,
+      "gold": 39,
+      "silver": 103,
+      "bronze": 193,
+      "revenue": 49540
+    },
+    "morning": {
+      "ads": 220,
+      "gold": 21,
+      "silver": 68,
+      "bronze": 131,
+      "revenue": 31640
+    },
+    "afternoon": {
+      "ads": 395,
+      "gold": 33,
+      "silver": 124,
+      "bronze": 238,
+      "revenue": 56020
+    },
+    "evening": {
+      "ads": 615,
+      "gold": 355,
+      "silver": 189,
+      "bronze": 71,
+      "revenue": 147620
+    },
+    "prime time": {
+      "ads": 1107,
+      "gold": 646,
+      "silver": 342,
+      "bronze": 119,
+      "revenue": 267260
+    },
+    "night": {
+      "ads": 277,
+      "gold": 29,
+      "silver": 87,
+      "bronze": 161,
+      "revenue": 40460
+    }
+  },
+  "ads_by_theme": {
+    "mistaken identity": 904,
+    "office clerk": 1118,
+    "talking parrot": 1572
+  },
+  "breaks_by_agent": 0,
+  "mix_by_agent": 0,
+  "model_cost_usd": 0.0
+}

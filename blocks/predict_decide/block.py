@@ -74,12 +74,32 @@ class Row(BaseModel):
     hours_held: str
     source: str
     why: str
+    films: str = ""
 
 
 class ChannelRows(BaseModel):
     model_config = ConfigDict(extra="forbid")
     channel_id: str
     rows: list[Row]
+
+
+class Film(BaseModel):
+    title_id: str
+    title: str
+    year: str
+    theme: str
+
+
+class EventFilms(BaseModel):
+    event_id: str
+    actor: str
+    what: str
+    films: list[Film]
+
+
+class ChannelFilms(BaseModel):
+    channel_id: str
+    events: list[EventFilms]
 
 
 class DecideInput(BaseModel):
@@ -89,6 +109,7 @@ class DecideInput(BaseModel):
     themes: list[ChannelThemes]
     rule_picks: list[ChannelPicks]
     agent_picks: list[ChannelPicks]
+    films: list[ChannelFilms] = []
 
 
 class DecideOutput(BaseModel):
@@ -112,6 +133,16 @@ class PredictDecide(Block[DecideInput, DecideOutput]):
         agent = {
             c.channel_id: {p.event_id: p for p in c.picks} for c in inputs.agent_picks
         }
+        films = {
+            c.channel_id: {
+                e.event_id: "; ".join(
+                    f"{f.title} ({f.year}, {f.theme})" for f in e.films[:6]
+                )
+                + (f"; and {len(e.films) - 6} more" if len(e.films) > 6 else "")
+                for e in c.events
+            }
+            for c in inputs.films
+        }
         result, by = [], {"agent": 0, "rule": 0, "none": 0}
         for ch in inputs.events:
             rows = []
@@ -120,8 +151,14 @@ class PredictDecide(Block[DecideInput, DecideOutput]):
                     agent.get(ch.channel_id, {}).get(e.event_id),
                     rules.get(ch.channel_id, {}).get(e.event_id),
                 )
+                # an actor's birthday or death anniversary is settled by its rule: the agent does not know the archive's films
+                actor = r is not None and r.why.startswith("actor")
                 chosen, source = (
-                    (a, "agent")
+                    (r, "rule")
+                    if actor and r and r.themes
+                    else (None, "none")
+                    if actor
+                    else (a, "agent")
                     if a and a.themes
                     else (r, "rule")
                     if r and r.themes
@@ -137,7 +174,8 @@ class PredictDecide(Block[DecideInput, DecideOutput]):
                         Row(
                             event_id=e.event_id, event=e.name, kind=e.kind, date=e.date, days_ahead=str((d - first).days),
                             launch_week=str((d - first).days // 7 + 1), theme=t, in_plan=("yes" if h and h.planned else "no") if t else "",
-                            hours_held=f"{h.hours:.1f}" if h else "", source=source, why=chosen.why if chosen else "no theme fits",
+                            hours_held=f"{h.hours:.1f}" if h else "", source=source, why=chosen.why if chosen else r.why if actor and r else "no theme fits",
+                            films=films.get(ch.channel_id, {}).get(e.event_id, ""),
                         )
                     )  # fmt: skip
             result.append(ChannelRows(channel_id=ch.channel_id, rows=rows))

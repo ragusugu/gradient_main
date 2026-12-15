@@ -13,8 +13,10 @@ from pathlib import Path
 from pydantic import BaseModel, ConfigDict
 
 from contract.block import Block, BlockContext, BlockResult
+from fastlib.stages import stage_path
 
 ROOT = Path(__file__).resolve().parents[2]
+from fastlib.calendar_themes import TREND  # noqa: E402
 
 
 class Held(BaseModel):
@@ -59,17 +61,17 @@ class PredictReadThemes(Block[ReadThemesInput, ReadThemesOutput]):
     def run(
         self, inputs: ReadThemesInput, ctx: BlockContext
     ) -> BlockResult[ReadThemesOutput]:
-        out = ROOT / inputs.source / "out"
-        src = ROOT / inputs.workspace / "in"
+        out = ROOT / inputs.source / "output"
         described = {
-            r["theme"]: r["description"] for r in read(out / "theme_filter_stage2.csv")
+            r["theme"]: r["description"]
+            for r in read(stage_path(out, "theme_filter_stage2.csv"))
         }
         words = {
-            r["theme"]: r["story_words"] for r in read(src / "trend/theme_mapping.csv")
+            r["theme"]: r["story_words"] for r in read(TREND / "theme_mapping.csv")
         }
         result = []
         for cid in inputs.channels:
-            pool = read(out / f"{cid}_schedule_pool_stage6.csv")
+            pool = read(stage_path(out, f"{cid}_schedule_pool_stage6.csv"))
             hours: dict[str, float] = defaultdict(float)
             for r in pool:
                 hours[r["theme"]] += float(r["on_air_minutes"]) / 60

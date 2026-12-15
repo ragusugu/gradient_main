@@ -1,0 +1,265 @@
+date,title_id,title,kind,theme,daypart,break_no,start_clock,spots,ads,promos,gold,silver,bronze,revenue,source,mix_source
+2026-12-13,T1951,Kaadhal Raja,film,casteism,late night,1,Sun 13 00:15,20,7,13,1,2,4,1060,rule,plan
+2026-12-13,T1951,Kaadhal Raja,film,casteism,late night,2,Sun 13 00:40,20,6,14,1,2,3,960,rule,plan
+2026-12-13,T1951,Kaadhal Raja,film,casteism,late night,3,Sun 13 01:05,20,6,14,1,2,3,960,rule,plan
+2026-12-13,T1951,Kaadhal Raja,film,casteism,late night,4,Sun 13 01:30,20,6,14,1,2,3,960,rule,plan
+2026-12-13,T1951,Kaadhal Raja,film,casteism,late night,5,Sun 13 01:55,20,6,14,1,2,3,960,rule,plan
+2026-12-13,T1951,Kaadhal Raja,film,casteism,late night,6,Sun 13 02:20,20,6,14,1,2,3,960,rule,plan
+2026-12-13,T1951,Kaadhal Raja,film,casteism,late night,7,Sun 13 02:45,20,6,14,1,2,3,960,rule,plan
+2026-12-13,T1951,Kaadhal Raja,film,casteism,late night,8,Sun 13 03:10,20,3,17,0,1,2,380,rule,plan
+2026-12-13,T0459,Mazhai Iravu 2,film,censor board,late night,1,Sun 13 03:44,20,7,13,1,2,4,1060,rule,plan
+2026-12-13,T0459,Mazhai Iravu 2,film,censor board,late night,2,Sun 13 04:09,20,6,14,1,2,3,960,rule,plan
+2026-12-13,T0459,Mazhai Iravu 2,film,censor board,late night,3,Sun 13 04:34,20,6,14,1,2,3,960,rule,plan
+2026-12-13,T0459,Mazhai Iravu 2,film,censor board,late night,4,Sun 13 04:59,20,6,14,1,2,3,960,rule,plan
+2026-12-13,T0459,Mazhai Iravu 2,film,censor board,early morning,5,Sun 13 05:24,20,6,14,1,2,3,960,rule,plan
+2026-12-13,T0459,Mazhai Iravu 2,film,censor board,early morning,6,Sun 13 05:49,20,6,14,1,2,3,960,rule,plan
+2026-12-13,T0459,Mazhai Iravu 2,film,censor board,early morning,7,Sun 13 06:14,20,3,17,0,1,2,380,rule,plan
+2026-12-13,T0199,Kadal Mazhai,film,censor board,afternoon,1,Sun 13 13:50,20,14,6,1,4,9,1920,rule,plan
+2026-12-13,T0199,Kadal Mazhai,film,censor board,afternoon,2,Sun 13 14:15,20,13,7,1,4,8,1820,rule,plan
+2026-12-13,T0199,Kadal Mazhai,film,censor board,afternoon,3,Sun 13 14:40,20,13,7,1,4,8,1820,rule,plan
+2026-12-13,T0199,Kadal Mazhai,film,censor board,afternoon,4,Sun 13 15:05,20,13,7,1,4,8,1820,rule,plan
+2026-12-13,T0199,Kadal Mazhai,film,censor board,afternoon,5,Sun 13 15:30,20,13,7,1,4,8,1820,rule,plan
+2026-12-13,T0199,Kadal Mazhai,film,censor board,afternoon,6,Sun 13 15:55,20,13,7,1,4,8,1820,rule,plan
+2026-12-13,T0199,Kadal Mazhai,film,censor board,evening,7,Sun 13 16:20,20,13,7,8,4,1,3220,rule,plan
+2026-12-13,T0199,Kadal Mazhai,film,censor board,evening,8,Sun 13 16:45,20,6,14,3,2,1,1360,rule,plan
+2026-12-13,T3636,Thangam Nilavu,film,death,prime time,1,Sun 13 19:15,20,20,0,12,6,2,4880,rule,plan
+2026-12-13,T3636,Thangam Nilavu,film,death,prime time,2,Sun 13 19:40,20,19,1,11,6,2,4580,rule,plan
+2026-12-13,T3636,Thangam Nilavu,film,death,prime time,3,Sun 13 20:05,20,19,1,11,6,2,4580,rule,plan
+2026-12-13,T3636,Thangam Nilavu,film,death,prime time,4,Sun 13 20:30,20,19,1,11,6,2,4580,rule,plan
+2026-12-13,T3636,Thangam Nilavu,film,death,prime time,5,Sun 13 20:55,20,10,10,6,3,1,2440,rule,plan
+2026-12-13,T3359,Kalyanam Vaanam 2,film,politics,prime time,1,Sun 13 21:35,20,20,0,12,6,2,4880,rule,plan
+2026-12-13,T3359,Kalyanam Vaanam 2,film,politics,prime time,2,Sun 13 22:00,20,19,1,11,6,2,4580,rule,plan
+2026-12-13,T3359,Kalyanam Vaanam 2,film,politics,prime time,3,Sun 13 22:25,20,19,1,11,6,2,4580,rule,plan
+2026-12-13,T3359,Kalyanam Vaanam 2,film,politics,prime time,4,Sun 13 22:50,20,19,1,11,6,2,4580,rule,plan
+2026-12-13,T3359,Kalyanam Vaanam 2,film,politics,night,5,Sun 13 23:15,20,19,1,2,6,11,2780,rule,plan
+2026-12-13,T3359,Kalyanam Vaanam 2,film,politics,night,6,Sun 13 23:40,20,10,10,1,3,6,1440,rule,plan
+2026-12-13,T2584,Nilavu Vaanam,film,casteism,late night,1,Mon 14 00:13,20,13,7,1,4,8,1820,rule,plan
+2026-12-13,T2584,Nilavu Vaanam,film,casteism,late night,2,Mon 14 00:38,20,12,8,1,4,7,1720,rule,plan
+2026-12-13,T2584,Nilavu Vaanam,film,casteism,late night,3,Mon 14 01:03,20,12,8,1,4,7,1720,rule,plan
+2026-12-13,T2584,Nilavu Vaanam,film,casteism,late night,4,Mon 14 01:28,20,12,8,1,4,7,1720,rule,plan
+2026-12-13,T2584,Nilavu Vaanam,film,casteism,late night,5,Mon 14 01:53,20,6,14,1,2,3,960,rule,plan
+2026-12-14,T2332,Nanban Mazhai,film,death,late night,1,Mon 14 02:30,20,7,13,1,2,4,1060,rule,plan
+2026-12-14,T2332,Nanban Mazhai,film,death,late night,2,Mon 14 02:55,20,6,14,1,2,3,960,rule,plan
+2026-12-14,T2332,Nanban Mazhai,film,death,late night,3,Mon 14 03:20,20,6,14,1,2,3,960,rule,plan
+2026-12-14,T2332,Nanban Mazhai,film,death,late night,4,Mon 14 03:45,20,6,14,1,2,3,960,rule,plan
+2026-12-14,T2332,Nanban Mazhai,film,death,late night,5,Mon 14 04:10,20,3,17,0,1,2,380,rule,plan
+2026-12-14,T0497,Kalyanam Nanban,film,censor board,late night,1,Mon 14 04:44,20,7,13,1,2,4,1060,rule,plan
+2026-12-14,T0497,Kalyanam Nanban,film,censor board,early morning,2,Mon 14 05:09,20,6,14,1,2,3,960,rule,plan
+2026-12-14,T0497,Kalyanam Nanban,film,censor board,early morning,3,Mon 14 05:34,20,6,14,1,2,3,960,rule,plan
+2026-12-14,T0497,Kalyanam Nanban,film,censor board,early morning,4,Mon 14 05:59,20,6,14,1,2,3,960,rule,plan
+2026-12-14,T0497,Kalyanam Nanban,film,censor board,early morning,5,Mon 14 06:24,20,6,14,1,2,3,960,rule,plan
+2026-12-14,T0497,Kalyanam Nanban,film,censor board,early morning,6,Mon 14 06:49,20,3,17,0,1,2,380,rule,plan
+2026-12-14,T0441,Kadal Amma,film,censor board,afternoon,1,Mon 14 13:41,20,14,6,1,4,9,1920,rule,plan
+2026-12-14,T0441,Kadal Amma,film,censor board,afternoon,2,Mon 14 14:06,20,13,7,1,4,8,1820,rule,plan
+2026-12-14,T0441,Kadal Amma,film,censor board,afternoon,3,Mon 14 14:31,20,13,7,1,4,8,1820,rule,plan
+2026-12-14,T0441,Kadal Amma,film,censor board,afternoon,4,Mon 14 14:56,20,13,7,1,4,8,1820,rule,plan
+2026-12-14,T0441,Kadal Amma,film,censor board,afternoon,5,Mon 14 15:21,20,13,7,1,4,8,1820,rule,plan
+2026-12-14,T0441,Kadal Amma,film,censor board,afternoon,6,Mon 14 15:46,20,13,7,1,4,8,1820,rule,plan
+2026-12-14,T0441,Kadal Amma,film,censor board,evening,7,Mon 14 16:11,20,6,14,3,2,1,1360,rule,plan
+2026-12-14,T0799,Nanban Oor,film,death,evening,1,Mon 14 16:42,20,17,3,10,5,2,4100,rule,plan
+2026-12-14,T0799,Nanban Oor,film,death,evening,2,Mon 14 17:07,20,16,4,9,5,2,3800,rule,plan
+2026-12-14,T0799,Nanban Oor,film,death,evening,3,Mon 14 17:32,20,16,4,9,5,2,3800,rule,plan
+2026-12-14,T0799,Nanban Oor,film,death,evening,4,Mon 14 17:57,20,16,4,9,5,2,3800,rule,plan
+2026-12-14,T0799,Nanban Oor,film,death,evening,5,Mon 14 18:22,20,16,4,9,5,2,3800,rule,plan
+2026-12-14,T0799,Nanban Oor,film,death,evening,6,Mon 14 18:47,20,16,4,9,5,2,3800,rule,plan
+2026-12-14,T0799,Nanban Oor,film,death,prime time,7,Mon 14 19:12,20,16,4,9,5,2,3800,rule,plan
+2026-12-14,T0799,Nanban Oor,film,death,prime time,8,Mon 14 19:37,20,8,12,5,2,1,1960,rule,plan
+2026-12-14,T0637,Rani Thangam,film,casteism,prime time,1,Mon 14 20:06,20,20,0,12,6,2,4880,rule,plan
+2026-12-14,T0637,Rani Thangam,film,casteism,prime time,2,Mon 14 20:31,20,19,1,11,6,2,4580,rule,plan
+2026-12-14,T0637,Rani Thangam,film,casteism,prime time,3,Mon 14 20:56,20,19,1,11,6,2,4580,rule,plan
+2026-12-14,T0637,Rani Thangam,film,casteism,prime time,4,Mon 14 21:21,20,19,1,11,6,2,4580,rule,plan
+2026-12-14,T0637,Rani Thangam,film,casteism,prime time,5,Mon 14 21:46,20,19,1,11,6,2,4580,rule,plan
+2026-12-14,T0637,Rani Thangam,film,casteism,prime time,6,Mon 14 22:11,20,19,1,11,6,2,4580,rule,plan
+2026-12-14,T0637,Rani Thangam,film,casteism,prime time,7,Mon 14 22:36,20,10,10,6,3,1,2440,rule,plan
+2026-12-14,T2818,Amma Nilavu 2,film,politics,night,1,Mon 14 23:15,20,13,7,1,4,8,1820,rule,plan
+2026-12-14,T2818,Amma Nilavu 2,film,politics,night,2,Mon 14 23:40,20,12,8,1,4,7,1720,rule,plan
+2026-12-14,T2818,Amma Nilavu 2,film,politics,late night,3,Tue 15 00:05,20,12,8,1,4,7,1720,rule,plan
+2026-12-14,T2818,Amma Nilavu 2,film,politics,late night,4,Tue 15 00:30,20,12,8,1,4,7,1720,rule,plan
+2026-12-14,T2818,Amma Nilavu 2,film,politics,late night,5,Tue 15 00:55,20,12,8,1,4,7,1720,rule,plan
+2026-12-14,T2818,Amma Nilavu 2,film,politics,late night,6,Tue 15 01:20,20,12,8,1,4,7,1720,rule,plan
+2026-12-14,T2818,Amma Nilavu 2,film,politics,late night,7,Tue 15 01:45,20,12,8,1,4,7,1720,rule,plan
+2026-12-14,T2818,Amma Nilavu 2,film,politics,late night,8,Tue 15 02:10,20,6,14,1,2,3,960,rule,plan
+2026-12-15,T0367,Oor Thangam,film,censor board,late night,1,Tue 15 02:40,20,7,13,1,2,4,1060,rule,plan
+2026-12-15,T0367,Oor Thangam,film,censor board,late night,2,Tue 15 03:05,20,6,14,1,2,3,960,rule,plan
+2026-12-15,T0367,Oor Thangam,film,censor board,late night,3,Tue 15 03:30,20,6,14,1,2,3,960,rule,plan
+2026-12-15,T0367,Oor Thangam,film,censor board,late night,4,Tue 15 03:55,20,6,14,1,2,3,960,rule,plan
+2026-12-15,T0367,Oor Thangam,film,censor board,late night,5,Tue 15 04:20,20,6,14,1,2,3,960,rule,plan
+2026-12-15,T0367,Oor Thangam,film,censor board,late night,6,Tue 15 04:45,20,6,14,1,2,3,960,rule,plan
+2026-12-15,T0367,Oor Thangam,film,censor board,early morning,7,Tue 15 05:10,20,6,14,1,2,3,960,rule,plan
+2026-12-15,T0367,Oor Thangam,film,censor board,early morning,8,Tue 15 05:35,20,6,14,1,2,3,960,rule,plan
+2026-12-15,T0367,Oor Thangam,film,censor board,early morning,9,Tue 15 06:00,20,3,17,0,1,2,380,rule,plan
+2026-12-15,T2187,Nanban Nilavu,film,casteism,evening,1,Tue 15 16:23,20,17,3,10,5,2,4100,rule,plan
+2026-12-15,T2187,Nanban Nilavu,film,casteism,evening,2,Tue 15 16:48,20,16,4,9,5,2,3800,rule,plan
+2026-12-15,T2187,Nanban Nilavu,film,casteism,evening,3,Tue 15 17:13,20,16,4,9,5,2,3800,rule,plan
+2026-12-15,T2187,Nanban Nilavu,film,casteism,evening,4,Tue 15 17:38,20,16,4,9,5,2,3800,rule,plan
+2026-12-15,T2187,Nanban Nilavu,film,casteism,evening,5,Tue 15 18:03,20,8,12,5,2,1,1960,rule,plan
+2026-12-15,T1168,Rani Amma,film,death,evening,1,Tue 15 18:35,20,17,3,10,5,2,4100,rule,plan
+2026-12-15,T1168,Rani Amma,film,death,prime time,2,Tue 15 19:00,20,16,4,9,5,2,3800,rule,plan
+2026-12-15,T1168,Rani Amma,film,death,prime time,3,Tue 15 19:25,20,16,4,9,5,2,3800,rule,plan
+2026-12-15,T1168,Rani Amma,film,death,prime time,4,Tue 15 19:50,20,16,4,9,5,2,3800,rule,plan
+2026-12-15,T1168,Rani Amma,film,death,prime time,5,Tue 15 20:15,20,16,4,9,5,2,3800,rule,plan
+2026-12-15,T1168,Rani Amma,film,death,prime time,6,Tue 15 20:40,20,16,4,9,5,2,3800,rule,plan
+2026-12-15,T1168,Rani Amma,film,death,prime time,7,Tue 15 21:05,20,16,4,9,5,2,3800,rule,plan
+2026-12-15,T1168,Rani Amma,film,death,prime time,8,Tue 15 21:30,20,8,12,5,2,1,1960,rule,plan
+2026-12-15,T0199,Kadal Mazhai,film,censor board,prime time,1,Tue 15 22:10,20,20,0,12,6,2,4880,rule,plan
+2026-12-15,T0199,Kadal Mazhai,film,censor board,prime time,2,Tue 15 22:35,20,19,1,11,6,2,4580,rule,plan
+2026-12-15,T0199,Kadal Mazhai,film,censor board,night,3,Tue 15 23:00,20,19,1,2,6,11,2780,rule,plan
+2026-12-15,T0199,Kadal Mazhai,film,censor board,night,4,Tue 15 23:25,20,19,1,2,6,11,2780,rule,plan
+2026-12-15,T0199,Kadal Mazhai,film,censor board,night,5,Tue 15 23:50,20,19,1,2,6,11,2780,rule,plan
+2026-12-15,T0199,Kadal Mazhai,film,censor board,late night,6,Wed 16 00:15,20,19,1,2,6,11,2780,rule,plan
+2026-12-15,T0199,Kadal Mazhai,film,censor board,late night,7,Wed 16 00:40,20,19,1,2,6,11,2780,rule,plan
+2026-12-15,T0199,Kadal Mazhai,film,censor board,late night,8,Wed 16 01:05,20,10,10,1,3,6,1440,rule,plan
+2026-12-16,T1053,Oor Kadal 2,film,politics,late night,1,Wed 16 01:35,20,7,13,1,2,4,1060,rule,plan
+2026-12-16,T1053,Oor Kadal 2,film,politics,late night,2,Wed 16 02:00,20,6,14,1,2,3,960,rule,plan
+2026-12-16,T1053,Oor Kadal 2,film,politics,late night,3,Wed 16 02:25,20,6,14,1,2,3,960,rule,plan
+2026-12-16,T1053,Oor Kadal 2,film,politics,late night,4,Wed 16 02:50,20,6,14,1,2,3,960,rule,plan
+2026-12-16,T1053,Oor Kadal 2,film,politics,late night,5,Wed 16 03:15,20,6,14,1,2,3,960,rule,plan
+2026-12-16,T1053,Oor Kadal 2,film,politics,late night,6,Wed 16 03:40,20,3,17,0,1,2,380,rule,plan
+2026-12-16,T1829,Amma Iravu,film,casteism,late night,1,Wed 16 04:06,20,7,13,1,2,4,1060,rule,plan
+2026-12-16,T1829,Amma Iravu,film,casteism,late night,2,Wed 16 04:31,20,6,14,1,2,3,960,rule,plan
+2026-12-16,T1829,Amma Iravu,film,casteism,late night,3,Wed 16 04:56,20,6,14,1,2,3,960,rule,plan
+2026-12-16,T1829,Amma Iravu,film,casteism,early morning,4,Wed 16 05:21,20,6,14,1,2,3,960,rule,plan
+2026-12-16,T1829,Amma Iravu,film,casteism,early morning,5,Wed 16 05:46,20,6,14,1,2,3,960,rule,plan
+2026-12-16,T1829,Amma Iravu,film,casteism,early morning,6,Wed 16 06:11,20,6,14,1,2,3,960,rule,plan
+2026-12-16,T1829,Amma Iravu,film,casteism,early morning,7,Wed 16 06:36,20,6,14,1,2,3,960,rule,plan
+2026-12-16,T1829,Amma Iravu,film,casteism,early morning,8,Wed 16 07:01,20,6,14,1,2,3,960,rule,plan
+2026-12-16,T1829,Amma Iravu,film,casteism,early morning,9,Wed 16 07:26,20,3,17,0,1,2,380,rule,plan
+2026-12-16,T0497,Kalyanam Nanban,film,censor board,early morning,1,Wed 16 08:53,20,11,9,1,3,7,1540,rule,plan
+2026-12-16,T0497,Kalyanam Nanban,film,censor board,morning,2,Wed 16 09:18,20,10,10,1,3,6,1440,rule,plan
+2026-12-16,T0497,Kalyanam Nanban,film,censor board,morning,3,Wed 16 09:43,20,10,10,1,3,6,1440,rule,plan
+2026-12-16,T0497,Kalyanam Nanban,film,censor board,morning,4,Wed 16 10:08,20,10,10,1,3,6,1440,rule,plan
+2026-12-16,T0497,Kalyanam Nanban,film,censor board,morning,5,Wed 16 10:33,20,10,10,1,3,6,1440,rule,plan
+2026-12-16,T0497,Kalyanam Nanban,film,censor board,morning,6,Wed 16 10:58,20,5,15,1,1,3,780,rule,plan
+2026-12-16,T2818,Amma Nilavu 2,film,politics,evening,1,Wed 16 16:22,20,17,3,10,5,2,4100,rule,plan
+2026-12-16,T2818,Amma Nilavu 2,film,politics,evening,2,Wed 16 16:47,20,16,4,9,5,2,3800,rule,plan
+2026-12-16,T2818,Amma Nilavu 2,film,politics,evening,3,Wed 16 17:12,20,16,4,9,5,2,3800,rule,plan
+2026-12-16,T2818,Amma Nilavu 2,film,politics,evening,4,Wed 16 17:37,20,16,4,9,5,2,3800,rule,plan
+2026-12-16,T2818,Amma Nilavu 2,film,politics,evening,5,Wed 16 18:02,20,16,4,9,5,2,3800,rule,plan
+2026-12-16,T2818,Amma Nilavu 2,film,politics,evening,6,Wed 16 18:27,20,16,4,9,5,2,3800,rule,plan
+2026-12-16,T2818,Amma Nilavu 2,film,politics,evening,7,Wed 16 18:52,20,16,4,9,5,2,3800,rule,plan
+2026-12-16,T2818,Amma Nilavu 2,film,politics,prime time,8,Wed 16 19:17,20,8,12,5,2,1,1960,rule,plan
+2026-12-16,T0803,Nilavu Vetri,film,casteism,prime time,1,Wed 16 19:47,20,20,0,12,6,2,4880,rule,plan
+2026-12-16,T0803,Nilavu Vetri,film,casteism,prime time,2,Wed 16 20:12,20,19,1,11,6,2,4580,rule,plan
+2026-12-16,T0803,Nilavu Vetri,film,casteism,prime time,3,Wed 16 20:37,20,19,1,11,6,2,4580,rule,plan
+2026-12-16,T0803,Nilavu Vetri,film,casteism,prime time,4,Wed 16 21:02,20,19,1,11,6,2,4580,rule,plan
+2026-12-16,T0803,Nilavu Vetri,film,casteism,prime time,5,Wed 16 21:27,20,19,1,11,6,2,4580,rule,plan
+2026-12-16,T0803,Nilavu Vetri,film,casteism,prime time,6,Wed 16 21:52,20,19,1,11,6,2,4580,rule,plan
+2026-12-16,T0803,Nilavu Vetri,film,casteism,prime time,7,Wed 16 22:17,20,10,10,6,3,1,2440,rule,plan
+2026-12-16,T0114,Veeran Pookkal 2,film,censor board,prime time,1,Wed 16 22:45,20,20,0,12,6,2,4880,rule,plan
+2026-12-16,T0114,Veeran Pookkal 2,film,censor board,night,2,Wed 16 23:10,20,19,1,2,6,11,2780,rule,plan
+2026-12-16,T0114,Veeran Pookkal 2,film,censor board,night,3,Wed 16 23:35,20,19,1,2,6,11,2780,rule,plan
+2026-12-16,T0114,Veeran Pookkal 2,film,censor board,late night,4,Thu 17 00:00,20,19,1,2,6,11,2780,rule,plan
+2026-12-16,T0114,Veeran Pookkal 2,film,censor board,late night,5,Thu 17 00:25,20,19,1,2,6,11,2780,rule,plan
+2026-12-16,T0114,Veeran Pookkal 2,film,censor board,late night,6,Thu 17 00:50,20,10,10,1,3,6,1440,rule,plan
+2026-12-17,T3115,Vetri Oor 2,film,death,late night,1,Thu 17 01:29,20,7,13,1,2,4,1060,rule,plan
+2026-12-17,T3115,Vetri Oor 2,film,death,late night,2,Thu 17 01:54,20,6,14,1,2,3,960,rule,plan
+2026-12-17,T3115,Vetri Oor 2,film,death,late night,3,Thu 17 02:19,20,6,14,1,2,3,960,rule,plan
+2026-12-17,T3115,Vetri Oor 2,film,death,late night,4,Thu 17 02:44,20,6,14,1,2,3,960,rule,plan
+2026-12-17,T3115,Vetri Oor 2,film,death,late night,5,Thu 17 03:09,20,6,14,1,2,3,960,rule,plan
+2026-12-17,T3115,Vetri Oor 2,film,death,late night,6,Thu 17 03:34,20,6,14,1,2,3,960,rule,plan
+2026-12-17,T3115,Vetri Oor 2,film,death,late night,7,Thu 17 03:59,20,6,14,1,2,3,960,rule,plan
+2026-12-17,T3115,Vetri Oor 2,film,death,late night,8,Thu 17 04:24,20,3,17,0,1,2,380,rule,plan
+2026-12-17,T0051,Nanban Amma,film,censor board,late night,1,Thu 17 04:54,20,7,13,1,2,4,1060,rule,plan
+2026-12-17,T0051,Nanban Amma,film,censor board,early morning,2,Thu 17 05:19,20,6,14,1,2,3,960,rule,plan
+2026-12-17,T0051,Nanban Amma,film,censor board,early morning,3,Thu 17 05:44,20,6,14,1,2,3,960,rule,plan
+2026-12-17,T0051,Nanban Amma,film,censor board,early morning,4,Thu 17 06:09,20,6,14,1,2,3,960,rule,plan
+2026-12-17,T0051,Nanban Amma,film,censor board,early morning,5,Thu 17 06:34,20,6,14,1,2,3,960,rule,plan
+2026-12-17,T0051,Nanban Amma,film,censor board,early morning,6,Thu 17 06:59,20,6,14,1,2,3,960,rule,plan
+2026-12-17,T0051,Nanban Amma,film,censor board,early morning,7,Thu 17 07:24,20,3,17,0,1,2,380,rule,plan
+2026-12-17,T0019,Vetri Oor,film,censor board,afternoon,1,Thu 17 15:54,20,14,6,1,4,9,1920,rule,plan
+2026-12-17,T0019,Vetri Oor,film,censor board,evening,2,Thu 17 16:19,20,13,7,8,4,1,3220,rule,plan
+2026-12-17,T0019,Vetri Oor,film,censor board,evening,3,Thu 17 16:44,20,13,7,8,4,1,3220,rule,plan
+2026-12-17,T0019,Vetri Oor,film,censor board,evening,4,Thu 17 17:09,20,13,7,8,4,1,3220,rule,plan
+2026-12-17,T0019,Vetri Oor,film,censor board,evening,5,Thu 17 17:34,20,13,7,8,4,1,3220,rule,plan
+2026-12-17,T0019,Vetri Oor,film,censor board,evening,6,Thu 17 17:59,20,13,7,8,4,1,3220,rule,plan
+2026-12-17,T0019,Vetri Oor,film,censor board,evening,7,Thu 17 18:24,20,13,7,8,4,1,3220,rule,plan
+2026-12-17,T0019,Vetri Oor,film,censor board,evening,8,Thu 17 18:49,20,13,7,8,4,1,3220,rule,plan
+2026-12-17,T0019,Vetri Oor,film,censor board,prime time,9,Thu 17 19:14,20,6,14,3,2,1,1360,rule,plan
+2026-12-17,T2584,Nilavu Vaanam,film,casteism,prime time,1,Thu 17 19:47,20,20,0,12,6,2,4880,rule,plan
+2026-12-17,T2584,Nilavu Vaanam,film,casteism,prime time,2,Thu 17 20:12,20,19,1,11,6,2,4580,rule,plan
+2026-12-17,T2584,Nilavu Vaanam,film,casteism,prime time,3,Thu 17 20:37,20,19,1,11,6,2,4580,rule,plan
+2026-12-17,T2584,Nilavu Vaanam,film,casteism,prime time,4,Thu 17 21:02,20,19,1,11,6,2,4580,rule,plan
+2026-12-17,T2584,Nilavu Vaanam,film,casteism,prime time,5,Thu 17 21:27,20,10,10,6,3,1,2440,rule,plan
+2026-12-17,T0318,Mazhai Vetri,film,death,prime time,1,Thu 17 22:04,20,20,0,12,6,2,4880,rule,plan
+2026-12-17,T0318,Mazhai Vetri,film,death,prime time,2,Thu 17 22:29,20,19,1,11,6,2,4580,rule,plan
+2026-12-17,T0318,Mazhai Vetri,film,death,prime time,3,Thu 17 22:54,20,19,1,11,6,2,4580,rule,plan
+2026-12-17,T0318,Mazhai Vetri,film,death,night,4,Thu 17 23:19,20,19,1,2,6,11,2780,rule,plan
+2026-12-17,T0318,Mazhai Vetri,film,death,night,5,Thu 17 23:44,20,19,1,2,6,11,2780,rule,plan
+2026-12-17,T0318,Mazhai Vetri,film,death,late night,6,Fri 18 00:09,20,19,1,2,6,11,2780,rule,plan
+2026-12-17,T0318,Mazhai Vetri,film,death,late night,7,Fri 18 00:34,20,19,1,2,6,11,2780,rule,plan
+2026-12-17,T0318,Mazhai Vetri,film,death,late night,8,Fri 18 00:59,20,10,10,1,3,6,1440,rule,plan
+2026-12-18,T3356,Pookkal Kadal 2,film,politics,late night,1,Fri 18 01:27,20,7,13,1,2,4,1060,rule,plan
+2026-12-18,T3356,Pookkal Kadal 2,film,politics,late night,2,Fri 18 01:52,20,6,14,1,2,3,960,rule,plan
+2026-12-18,T3356,Pookkal Kadal 2,film,politics,late night,3,Fri 18 02:17,20,6,14,1,2,3,960,rule,plan
+2026-12-18,T3356,Pookkal Kadal 2,film,politics,late night,4,Fri 18 02:42,20,6,14,1,2,3,960,rule,plan
+2026-12-18,T3356,Pookkal Kadal 2,film,politics,late night,5,Fri 18 03:07,20,3,17,0,1,2,380,rule,plan
+2026-12-18,T3847,Kadal Rani 2,film,casteism,late night,1,Fri 18 03:39,20,7,13,1,2,4,1060,rule,plan
+2026-12-18,T3847,Kadal Rani 2,film,casteism,late night,2,Fri 18 04:04,20,6,14,1,2,3,960,rule,plan
+2026-12-18,T3847,Kadal Rani 2,film,casteism,late night,3,Fri 18 04:29,20,6,14,1,2,3,960,rule,plan
+2026-12-18,T3847,Kadal Rani 2,film,casteism,late night,4,Fri 18 04:54,20,6,14,1,2,3,960,rule,plan
+2026-12-18,T3847,Kadal Rani 2,film,casteism,early morning,5,Fri 18 05:19,20,3,17,0,1,2,380,rule,plan
+2026-12-18,T2470,Thangam Iravu 2,film,censor board,early morning,1,Fri 18 08:40,20,11,9,1,3,7,1540,rule,plan
+2026-12-18,T2470,Thangam Iravu 2,film,censor board,morning,2,Fri 18 09:05,20,10,10,1,3,6,1440,rule,plan
+2026-12-18,T2470,Thangam Iravu 2,film,censor board,morning,3,Fri 18 09:30,20,10,10,1,3,6,1440,rule,plan
+2026-12-18,T2470,Thangam Iravu 2,film,censor board,morning,4,Fri 18 09:55,20,10,10,1,3,6,1440,rule,plan
+2026-12-18,T2470,Thangam Iravu 2,film,censor board,morning,5,Fri 18 10:20,20,10,10,1,3,6,1440,rule,plan
+2026-12-18,T2470,Thangam Iravu 2,film,censor board,morning,6,Fri 18 10:45,20,10,10,1,3,6,1440,rule,plan
+2026-12-18,T2470,Thangam Iravu 2,film,censor board,morning,7,Fri 18 11:10,20,10,10,1,3,6,1440,rule,plan
+2026-12-18,T2470,Thangam Iravu 2,film,censor board,morning,8,Fri 18 11:35,20,10,10,1,3,6,1440,rule,plan
+2026-12-18,T2470,Thangam Iravu 2,film,censor board,afternoon,9,Fri 18 12:00,20,5,15,1,1,3,780,rule,plan
+2026-12-18,T0637,Rani Thangam,film,casteism,evening,1,Fri 18 16:32,20,17,3,10,5,2,4100,rule,plan
+2026-12-18,T0637,Rani Thangam,film,casteism,evening,2,Fri 18 16:57,20,16,4,9,5,2,3800,rule,plan
+2026-12-18,T0637,Rani Thangam,film,casteism,evening,3,Fri 18 17:22,20,16,4,9,5,2,3800,rule,plan
+2026-12-18,T0637,Rani Thangam,film,casteism,evening,4,Fri 18 17:47,20,16,4,9,5,2,3800,rule,plan
+2026-12-18,T0637,Rani Thangam,film,casteism,evening,5,Fri 18 18:12,20,16,4,9,5,2,3800,rule,plan
+2026-12-18,T0637,Rani Thangam,film,casteism,evening,6,Fri 18 18:37,20,16,4,9,5,2,3800,rule,plan
+2026-12-18,T0637,Rani Thangam,film,casteism,prime time,7,Fri 18 19:02,20,8,12,5,2,1,1960,rule,plan
+2026-12-18,T1506,Nanban Iravu 2,film,politics,prime time,1,Fri 18 19:41,20,20,0,12,6,2,4880,rule,plan
+2026-12-18,T1506,Nanban Iravu 2,film,politics,prime time,2,Fri 18 20:06,20,19,1,11,6,2,4580,rule,plan
+2026-12-18,T1506,Nanban Iravu 2,film,politics,prime time,3,Fri 18 20:31,20,19,1,11,6,2,4580,rule,plan
+2026-12-18,T1506,Nanban Iravu 2,film,politics,prime time,4,Fri 18 20:56,20,19,1,11,6,2,4580,rule,plan
+2026-12-18,T1506,Nanban Iravu 2,film,politics,prime time,5,Fri 18 21:21,20,19,1,11,6,2,4580,rule,plan
+2026-12-18,T1506,Nanban Iravu 2,film,politics,prime time,6,Fri 18 21:46,20,19,1,11,6,2,4580,rule,plan
+2026-12-18,T1506,Nanban Iravu 2,film,politics,prime time,7,Fri 18 22:11,20,19,1,11,6,2,4580,rule,plan
+2026-12-18,T1506,Nanban Iravu 2,film,politics,prime time,8,Fri 18 22:36,20,10,10,6,3,1,2440,rule,plan
+2026-12-18,T0526,Oor Vetri,film,death,night,1,Fri 18 23:16,20,13,7,1,4,8,1820,rule,plan
+2026-12-18,T0526,Oor Vetri,film,death,night,2,Fri 18 23:41,20,12,8,1,4,7,1720,rule,plan
+2026-12-18,T0526,Oor Vetri,film,death,late night,3,Sat 19 00:06,20,12,8,1,4,7,1720,rule,plan
+2026-12-18,T0526,Oor Vetri,film,death,late night,4,Sat 19 00:31,20,12,8,1,4,7,1720,rule,plan
+2026-12-18,T0526,Oor Vetri,film,death,late night,5,Sat 19 00:56,20,12,8,1,4,7,1720,rule,plan
+2026-12-18,T0526,Oor Vetri,film,death,late night,6,Sat 19 01:21,20,12,8,1,4,7,1720,rule,plan
+2026-12-18,T0526,Oor Vetri,film,death,late night,7,Sat 19 01:46,20,6,14,1,2,3,960,rule,plan
+2026-12-19,T0459,Mazhai Iravu 2,film,censor board,late night,1,Sat 19 02:26,20,7,13,1,2,4,1060,rule,plan
+2026-12-19,T0459,Mazhai Iravu 2,film,censor board,late night,2,Sat 19 02:51,20,6,14,1,2,3,960,rule,plan
+2026-12-19,T0459,Mazhai Iravu 2,film,censor board,late night,3,Sat 19 03:16,20,6,14,1,2,3,960,rule,plan
+2026-12-19,T0459,Mazhai Iravu 2,film,censor board,late night,4,Sat 19 03:41,20,6,14,1,2,3,960,rule,plan
+2026-12-19,T0459,Mazhai Iravu 2,film,censor board,late night,5,Sat 19 04:06,20,6,14,1,2,3,960,rule,plan
+2026-12-19,T0459,Mazhai Iravu 2,film,censor board,late night,6,Sat 19 04:31,20,6,14,1,2,3,960,rule,plan
+2026-12-19,T0459,Mazhai Iravu 2,film,censor board,late night,7,Sat 19 04:56,20,3,17,0,1,2,380,rule,plan
+2026-12-19,T0497,Kalyanam Nanban,film,censor board,morning,1,Sat 19 11:44,20,13,7,1,4,8,1820,rule,plan
+2026-12-19,T0497,Kalyanam Nanban,film,censor board,afternoon,2,Sat 19 12:09,20,12,8,1,4,7,1720,rule,plan
+2026-12-19,T0497,Kalyanam Nanban,film,censor board,afternoon,3,Sat 19 12:34,20,12,8,1,4,7,1720,rule,plan
+2026-12-19,T0497,Kalyanam Nanban,film,censor board,afternoon,4,Sat 19 12:59,20,12,8,1,4,7,1720,rule,plan
+2026-12-19,T0497,Kalyanam Nanban,film,censor board,afternoon,5,Sat 19 13:24,20,12,8,1,4,7,1720,rule,plan
+2026-12-19,T0497,Kalyanam Nanban,film,censor board,afternoon,6,Sat 19 13:49,20,6,14,1,2,3,960,rule,plan
+2026-12-19,T3835,Vaanam Pookkal 2,film,politics,afternoon,1,Sat 19 14:17,20,14,6,1,4,9,1920,rule,plan
+2026-12-19,T3835,Vaanam Pookkal 2,film,politics,afternoon,2,Sat 19 14:42,20,13,7,1,4,8,1820,rule,plan
+2026-12-19,T3835,Vaanam Pookkal 2,film,politics,afternoon,3,Sat 19 15:07,20,13,7,1,4,8,1820,rule,plan
+2026-12-19,T3835,Vaanam Pookkal 2,film,politics,afternoon,4,Sat 19 15:32,20,13,7,1,4,8,1820,rule,plan
+2026-12-19,T3835,Vaanam Pookkal 2,film,politics,afternoon,5,Sat 19 15:57,20,13,7,1,4,8,1820,rule,plan
+2026-12-19,T3835,Vaanam Pookkal 2,film,politics,evening,6,Sat 19 16:22,20,13,7,8,4,1,3220,rule,plan
+2026-12-19,T3835,Vaanam Pookkal 2,film,politics,evening,7,Sat 19 16:47,20,13,7,8,4,1,3220,rule,plan
+2026-12-19,T3835,Vaanam Pookkal 2,film,politics,evening,8,Sat 19 17:12,20,13,7,8,4,1,3220,rule,plan
+2026-12-19,T3835,Vaanam Pookkal 2,film,politics,evening,9,Sat 19 17:37,20,6,14,3,2,1,1360,rule,plan
+2026-12-19,T1072,Amma Kalyanam,film,casteism,prime time,1,Sat 19 19:15,20,20,0,12,6,2,4880,rule,plan
+2026-12-19,T1072,Amma Kalyanam,film,casteism,prime time,2,Sat 19 19:40,20,19,1,11,6,2,4580,rule,plan
+2026-12-19,T1072,Amma Kalyanam,film,casteism,prime time,3,Sat 19 20:05,20,19,1,11,6,2,4580,rule,plan
+2026-12-19,T1072,Amma Kalyanam,film,casteism,prime time,4,Sat 19 20:30,20,19,1,11,6,2,4580,rule,plan
+2026-12-19,T1072,Amma Kalyanam,film,casteism,prime time,5,Sat 19 20:55,20,19,1,11,6,2,4580,rule,plan
+2026-12-19,T1072,Amma Kalyanam,film,casteism,prime time,6,Sat 19 21:20,20,19,1,11,6,2,4580,rule,plan
+2026-12-19,T1072,Amma Kalyanam,film,casteism,prime time,7,Sat 19 21:45,20,10,10,6,3,1,2440,rule,plan
+2026-12-19,T1103,Nanban Vetri 2,film,death,prime time,1,Sat 19 22:18,20,20,0,12,6,2,4880,rule,plan
+2026-12-19,T1103,Nanban Vetri 2,film,death,prime time,2,Sat 19 22:43,20,19,1,11,6,2,4580,rule,plan
+2026-12-19,T1103,Nanban Vetri 2,film,death,night,3,Sat 19 23:08,20,19,1,2,6,11,2780,rule,plan
+2026-12-19,T1103,Nanban Vetri 2,film,death,night,4,Sat 19 23:33,20,19,1,2,6,11,2780,rule,plan
+2026-12-19,T1103,Nanban Vetri 2,film,death,night,5,Sat 19 23:58,20,10,10,1,3,6,1440,rule,plan

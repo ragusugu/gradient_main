@@ -28,6 +28,8 @@ from datetime import date, datetime, timedelta
 from pathlib import Path
 
 from fastlib.channel_rules import eligible
+from fastlib.paths import setting_file
+from fastlib.stages import stage_path
 
 HERE = Path(__file__).parent
 DATA = HERE.parent / "data" / "out"
@@ -182,7 +184,7 @@ def best(history: list[dict[str, object]], pick) -> tuple[str, float]:
 
 
 def main(
-    src: Path = DATA / "in", out: Path = DATA / "out"
+    src: Path = DATA / "in", out: Path = DATA / "output"
 ) -> list[tuple[str, str, tuple[str, float], tuple[str, float], str]]:
     as_of = date.fromisoformat(
         json.loads((src / "meta.json").read_text(encoding="utf-8"))["as_of_date"]
@@ -205,11 +207,11 @@ def main(
     }
     theme_of = {
         r["title_id"]: r["theme"]
-        for r in read(out / "theme_movies_stage3.csv")
+        for r in read(stage_path(out, "theme_movies_stage3.csv"))
         if r["best_theme"] == "yes"
     }
 
-    demand_file = src / "time_demand.json"
+    demand_file = setting_file(src, "time_demand.json")
     demand = (
         json.loads(demand_file.read_text(encoding="utf-8"))
         if demand_file.exists()

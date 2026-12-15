@@ -5,6 +5,7 @@ from pathlib import Path
 
 from data.enrich_titles import sentence  # noqa: E402
 from data.rewrite_rights import main, restyle, short_themes  # noqa: E402
+from fastlib.stages import stage_path  # noqa: E402
 
 
 def _write(path: Path, rows: list[dict[str, str]]) -> None:
@@ -34,7 +35,7 @@ def test_short_themes_are_those_with_fewer_than_24_cleared_hours() -> None:
 def test_only_date_cases_are_rewritten_and_everything_changes_together(
     tmp_path: Path,
 ) -> None:
-    src, out = tmp_path / "rights", tmp_path / "out"
+    src, out = tmp_path / "rights", tmp_path / "output"
     (src / "contracts").mkdir(parents=True)
     out.mkdir()
     for cid in ("C1", "C2"):
@@ -82,7 +83,7 @@ def test_only_date_cases_are_rewritten_and_everything_changes_together(
         }
         for c in ("C1", "C2")
     ]
-    _write(out / "FC1_theme_movies_stage5.csv", stage5)
+    _write(stage_path(out, "FC1_theme_movies_stage5.csv"), stage5)
     log = main("FC1", src, out)
     decisions = {
         r["title_id"]: r for r in csv.DictReader((src / "rights_decisions.csv").open())

@@ -15,6 +15,8 @@ from fastlib.runtime import settings_for  # noqa: E402
 
 MatchRulesSettings = settings_for({"predict"})
 
+# an actor's birthday or death anniversary is about the theme of that name, when the channel holds it
+ACTOR_THEME = {"birthday": "birthday", "death anniversary": "death"}
 STOP = {"and", "the", "for", "new", "start"}
 
 
@@ -97,6 +99,22 @@ class PredictMatchRules(Block[MatchRulesInput, MatchRulesOutput]):
         for ch in inputs.events:
             picks = []
             for e in ch.events:
+                what = next((w for w in ACTOR_THEME if e.name.endswith(f" {w}")), "")
+                if what:
+                    theme = ACTOR_THEME[what]
+                    has = theme in {h.theme for h in held.get(ch.channel_id, [])}
+                    total += 1
+                    matched += has
+                    picks.append(
+                        Pick(
+                            event_id=e.event_id,
+                            themes=[theme] if has else [],
+                            why=f"actor {what}: the {theme} theme"
+                            if has
+                            else f"actor {what}: the channel holds no {theme} theme",
+                        )
+                    )
+                    continue
                 ev = words(
                     f"{e.name} {e.kind} {e.suggested_note}", s.predict_min_word_length
                 )
