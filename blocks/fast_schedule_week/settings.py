@@ -191,6 +191,11 @@ class Settings(BaseModel):
         description="Let the agent decide. Off: the rules decide alone and no model is called.",
         json_schema_extra={"group": "run", "kind": "bool"},
     )
+    only_unclear: bool = Field(
+        default=False,
+        description="Ask the agent only about a day the rules cannot build validly. Off: the agent plans every day.",
+        json_schema_extra={"group": "run", "kind": "bool"},
+    )
     keep_saved: bool = Field(
         default=True,
         description="Keep a result already in the run's out folder instead of asking the agent again (it keeps a plan the same from run to run).",

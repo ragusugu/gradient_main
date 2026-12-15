@@ -300,13 +300,22 @@ def agent_day(
 
 
 def plan_week(
-    week: Week, track: list[dict[str, str]], model: Model | None, prompt: str = ""
+    week: Week,
+    track: list[dict[str, str]],
+    model: Model | None,
+    prompt: str = "",
+    only_unclear: bool = False,
 ) -> list[dict]:
-    """Plans all days in order and commits each. Returns what happened for each day."""
+    """Plans all days in order and commits each. Returns what happened for each day.
+    With only_unclear the rules build the day first and the agent is asked only when that day fails the checks."""
     log = []
     for day in range(week.days):
         source, attempts, errors, items = "fallback", 0, [], None
-        if model is not None:
+        if only_unclear and model is not None:
+            draft, ruled = fallback_day(week, day, seed=day)
+            if ruled["ok"]:
+                items = draft
+        if model is not None and items is None:
             items, attempts, errors = agent_day(model, week, track, prompt, day)
             if items is not None:
                 source = "agent"
@@ -423,13 +432,14 @@ def main(
     src: Path = DATA / "in",
     out: Path = DATA / "output",
     template: str | None = None,
+    only_unclear: bool = False,
 ) -> dict:
     week, track = load_week(channel, src, out)
     if use_agent and model is None:
         model = make_model(load_env(HERE.parent / ".env"))
     model = model if use_agent else None
     prompt = build_prompt(channel, src, out, template) if model is not None else ""
-    log = plan_week(week, track, model, prompt)
+    log = plan_week(week, track, model, prompt, only_unclear)
     rows, breaks = schedule_rows(week)
     for name, columns, data in (
         (f"{channel}_schedule_stage6.csv", SCHEDULE_COLUMNS, rows),

@@ -202,6 +202,12 @@ settings:
     description: 'Let the agent decide. Off: the rules decide alone and no model is called.'
     type: bool
     group: run
+  only_unclear:
+    default: false
+    description: 'Ask the agent only about a day the rules cannot build validly. Off: the agent plans
+      every day.'
+    type: bool
+    group: run
   keep_saved:
     default: true
     description: Keep a result already in the run's out folder instead of asking the agent again (it keeps

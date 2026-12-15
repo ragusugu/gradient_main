@@ -215,6 +215,8 @@ Two caps apply: `MODEL_BUDGET_USD` (money, per run, default 2.00) and `max_model
 | `trends_check_records` (check) | `use_agent` | checks the top themes | the themes are not checked |
 | `trends_build_themes` (themes) | `use_agent` | the description of each theme | the saved description |
 
+`only_unclear` (off by default) asks the agent only about cases the rules could not settle: `predict_ask_agent` skips events the word match placed (in `usecase/predict.yaml` it is on; the log says "asked about X of Y events"), and `fast_schedule_week` asks only about a day the rule-based builder cannot make valid. `fast_ad_plan` is not limited this way: the rules already give a checked mix for every film, and the agent only adjusts it.
+
 ## How the system improves from run to run
 
 - **Titles are judged by their airings.** `fast_title_status` compares what a title's airings drew with what was expected. A title that drew less than `poor_share` of it over `poor_min_airings` airings is rested for `pause_weeks`; after `strikes_to_retire` poor results it is retired. Next week's plan starts from that status, so poor titles leave the schedule.
