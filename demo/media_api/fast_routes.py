@@ -16,6 +16,7 @@ from fastapi import Depends, FastAPI, HTTPException, Query
 from pydantic import BaseModel, ConfigDict, Field, ValidationError
 
 from blocks.fast_launch_request import launch
+from demo.media_api import mailer
 from demo.media_api.datasets import ROOT
 from blocks.fast_filter_themes import calendar_themes
 from blocks.fast_launch_request.stages import stage_path
@@ -247,6 +248,11 @@ def register(app: FastAPI, session) -> None:
     def fast_ads(ws: str, cid: str, actor=Depends(session)):
         return table(ws, cid, "ad_plan_stage7.csv")
 
+    @app.get("/api/media/fast/{ws}/channels/{cid}/rights")
+    def fast_rights(ws: str, cid: str, actor=Depends(session)):
+        """Stage 5: every title the channel can carry, one row per theme, with its rights status and the contract behind it."""
+        return table(ws, cid, "theme_movies_stage5.csv")
+
     @app.get("/api/media/fast/{ws}/channels/{cid}/ladder")
     def fast_ladder(ws: str, cid: str, actor=Depends(session)):
         return table(ws, cid, "title_status_stage6.csv")
@@ -269,6 +275,7 @@ def register(app: FastAPI, session) -> None:
             "workspace": ws,
             "language": language,
             "can_approve": actor.get("role") == "programming_head",
+            "notify": mailer.recipients(),
             "channels": [launch_row(w, ws, c) for c in channels_of(w, language)],
         }
 
@@ -285,8 +292,10 @@ def register(app: FastAPI, session) -> None:
         refused = {c: launch.package(w, c)["reasons"] for c in body.channels if not launch.package(w, c)["ready"]}
         if refused:
             raise HTTPException(409, "Not approved, a check failed: " + "; ".join(f"{c}: {' / '.join(r)}" for c, r in refused.items()))
-        files = [launch.approve(w, ws, c, actor["email"], outbox=launch.OUTBOX).name for c in body.channels]
-        return {"approved": body.channels, "files": files}
+        paths = [launch.approve(w, ws, c, actor["email"], outbox=launch.OUTBOX) for c in body.channels]
+        # The launch files are written first; the email reports how it went and never undoes an approval
+        mail = mailer.notify_launch([launch.package(w, c) for c in body.channels], paths, actor["email"], ws, launch.OUTBOX)
+        return {"approved": body.channels, "files": [p.name for p in paths], "mail": mail}
 
     @app.get("/api/media/predict/workspaces")
     def predict_workspaces(actor=Depends(session)):

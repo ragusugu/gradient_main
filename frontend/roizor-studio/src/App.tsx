@@ -27,7 +27,7 @@ export default function App() {
     !session && path !== "/login" && path !== "/components"
       ? "/login"
       : session && path === "/login"
-        ? "/"
+        ? linkedMedia ? "/" : "/new"
         : session && path === "/" && !spec && !linkedMedia
           ? "/new"
           : null;
