@@ -90,7 +90,7 @@ MEDIA_PORT ?= 8010
 media-api:
 	set -a; . config/media-local.env.example; set +a; \
 	MEDIA_ENABLE_MODEL=$(if $(filter 1,$(MEDIA_MODEL)),1,0) \
-	uv run --group demo python -m demo.media_api.server --port $(MEDIA_PORT)
+	uv run --group demo --group assistant python -m demo.media_api.server --port $(MEDIA_PORT)
 
 ui:
 	cd frontend/roizor-studio && npm install && SPOC_MEDIA_API=http://127.0.0.1:$(MEDIA_PORT) npm run dev

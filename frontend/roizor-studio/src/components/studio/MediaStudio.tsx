@@ -232,9 +232,9 @@ export default function MediaStudio({ spec }: { spec: Spec }) {
   const [events, setEvents] = useState<MediaEvent[]>([]);
   const proposals: MediaObject[] = [];
   const [evidence, setEvidence] = useState<any>(null);
-  // In a pipeline the Assistant is open from the start, beside the canvas; the left menu starts collapsed
-  // (MediaStudioFrame) to make room for it
-  const [assistantOpen, setAssistantOpen] = useState(true);
+  // The Assistant starts closed and opens only when the person asks for it (the Assistant button);
+  // the left menu still starts collapsed in a pipeline (MediaStudioFrame)
+  const [assistantOpen, setAssistantOpen] = useState(false);
   const [mode, setMode] = useState<Mode>("design");
   const [section, setSection] = useState("blocks");
   const [runOpen, setRunOpen] = useState(false);
@@ -243,6 +243,8 @@ export default function MediaStudio({ spec }: { spec: Spec }) {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
+  // Run polling problems are kept apart from action errors: a missed poll is retried, and only a run of misses is shown
+  const [pollTrouble, setPollTrouble] = useState(false);
   const flow = useFlow({ nodes: [], edges: [] });
   const signatureOf = (graph: Graph) => JSON.stringify({
     nodes: graph.nodes.map((n) => [n.id, n.type, !!n.off]).sort(),
@@ -424,8 +426,10 @@ export default function MediaStudio({ spec }: { spec: Spec }) {
     }
     let closed = false,
       cursor = 0,
-      polling = false;
+      polling = false,
+      misses = 0;
     setEvents([]);
+    setPollTrouble(false);
     localStorage.setItem("media-active-run", activeId);
     const update = async () => {
       if (polling) return;
@@ -436,6 +440,8 @@ export default function MediaStudio({ spec }: { spec: Spec }) {
           mediaApi<MediaEvent[]>(`/runs/${activeId}/events?after=${cursor}`),
         ]);
         if (closed) return;
+        misses = 0;
+        setPollTrouble(false);
         setActive(job);
         if (delta.length) {
           cursor = delta.at(-1)!.seq;
@@ -447,7 +453,12 @@ export default function MediaStudio({ spec }: { spec: Spec }) {
         if (!closed && e instanceof MediaApiError && e.status === 404) {
           localStorage.removeItem("media-active-run");
           setActiveId("");
-        } else if (!closed) setError((e as Error).message);
+        } else if (!closed && e instanceof MediaApiError && e.status === 401) {
+          setActor(null);
+        } else if (!closed && ++misses >= 3) {
+          // The service restarted or the network blinked: keep polling, say so quietly, clear it on the next answer
+          setPollTrouble(true);
+        }
       } finally {
         polling = false;
       }
@@ -457,6 +468,7 @@ export default function MediaStudio({ spec }: { spec: Spec }) {
     return () => {
       closed = true;
       window.clearInterval(timer);
+      setPollTrouble(false);
     };
   }, [actor?.email, activeId]);
   const checkGraph = () => {
@@ -1023,18 +1035,9 @@ export default function MediaStudio({ spec }: { spec: Spec }) {
             </>
           }
         />
-        <div className="media-status-line">
-          {error && (
-            <div className="media-message media-error" role="alert">
-              {error}
-            </div>
-          )}
-          {wrongPipeline && <p role="alert">This draft has a different workflow. The owner must save the {pipelineTitle} draft before validating or running it.</p>}
-          {notice && !error && (
-            <div className="media-message" role="status">
-              {notice}
-            </div>
-          )}
+        {/* No message bar above the pipeline: errors and progress notes are read out to screen readers only */}
+        <div className="sr-only" aria-live="polite">
+          {error || (wrongPipeline ? `This draft has a different workflow. The owner must save the ${pipelineTitle} draft before validating or running it.` : "") || (pollTrouble ? "Reconnecting to the run." : "") || notice}
         </div>
         <div className="studio__frame">
           {!actor ? (

@@ -88,6 +88,8 @@
 
   /* Cards on the canvas: a soft drop shadow in light */
   --card-tray: #f0f0f0;
+  --modal-scrim: rgba(23, 16, 36, 0.48);  /* behind a modal dialog */
+  --modal-shadow: 0 24px 64px rgba(23, 16, 36, 0.28), 0 2px 8px rgba(23, 16, 36, 0.12);
   --details-bg: #f3f2f5;          /* a soft gray for chips, small wells and hovers on white panels */
   /* Category colours for charts in answers, in order: violet, tangerine, teal, magenta, ochre, indigo, slate, rust.
      Each is at least 3:1 on its panel in both themes; neighbours differ in hue and lightness, so they stay apart
@@ -217,6 +219,8 @@
 
   /* Cards: a 1px border instead of a shadow */
   --card-tray: #241e30;
+  --modal-scrim: rgba(6, 3, 12, 0.66);
+  --modal-shadow: 0 24px 64px rgba(0, 0, 0, 0.55), 0 2px 8px rgba(0, 0, 0, 0.4);
   --details-bg: #1b1624;          /* chips, small wells and hovers, a step below the panel */
   --chart-1: #a98bff; --chart-2: #ff9a52; --chart-3: #4cc7cf; --chart-4: #e57cc8;
   --chart-5: #e2b84a; --chart-6: #8a7dff; --chart-7: #a3acbf; --chart-8: #f08a6c;
