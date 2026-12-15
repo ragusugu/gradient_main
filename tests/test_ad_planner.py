@@ -1,7 +1,7 @@
 import json
 
+from blocks.fast_ad_plan import ad_planner  # noqa: E402
 from contract.model import FakeModel  # noqa: E402
-from fastlib import ad_planner  # noqa: E402
 
 DEMAND = {
     "fill_rate": {"prime time": 0.9},

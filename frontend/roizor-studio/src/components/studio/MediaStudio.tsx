@@ -39,6 +39,7 @@ import {
   type MediaObject,
 } from "@/lib/mediaApi";
 import type { Graph } from "@/lib/flow";
+import { linkFields, linkProblem } from "@/lib/wiring";
 import type { FlowKpi } from "@/lib/intake";
 import type { RunState } from "./StepNode";
 import "@/styles/media.css";
@@ -80,7 +81,7 @@ export const predictStarter = (): Spec => ({
   subjectsPicked: true,
   mediaFlowConfirmed: true,
   values: {
-    goal: "Look ahead for festivals, ceremonies and national days, and suggest which themes each channel should lean on.",
+    goal: "Look ahead for festivals, ceremonies, national days and actors' birthdays and death anniversaries, and suggest which themes each channel should lean on.",
     decision: "Per channel and event: the themes that fit, and whether the channel plans them.",
     kpis: ["Trend uplift"],
   },
@@ -99,7 +100,7 @@ export const trendsStarter = (): Spec => ({
   subjectsPicked: true,
   mediaFlowConfirmed: true,
   values: {
-    goal: "Build trends.csv: one record for each thing the regions searched, watched or read, from the news, Google searches, YouTube and Google's trending lists, each with a theme.",
+    goal: "Build trends.csv and trend_themes.csv: one record for each thing the regions searched, watched or read, from the news, Google searches, YouTube and Google's trending lists, each with a theme, and the best themes of each region.",
     kpis: ["Trend uplift"],
     recipients: ["Programming team"],
     channel: "Dashboard only",
@@ -147,7 +148,8 @@ function graphOf(
     used[col] = index + 1;
     const type = `media-${id}`;
     const descriptor = catalog.blocks.find((b) => b.step_id === id);
-    const title = (s.block as string).replace(/^(fast|predict|trends)_/, "").replaceAll("_", " ");
+    // an approval step has no block: it is named for who answers it
+    const title = s.type === "approval" ? "programming head approval" : (s.block as string).replace(/^(fast|predict|trends)_/, "").replaceAll("_", " ");
     const description =
       descriptor?.manifest?.description ??
       descriptor?.description ??
@@ -890,8 +892,8 @@ export default function MediaStudio({ spec }: { spec: Spec }) {
   // None of the three pipelines has an approval step: a run writes only into its own folder.
   const output = {
     fast: { short: "A folder under runs/fast", text: "Each run of the FAST pipeline writes its schedule, ad plan and report into its own folder under runs/fast." },
-    predict: { short: "A folder under runs/predict", text: "Each run of the Predict pipeline writes the coming events and the themes they suggest into its own folder under runs/predict." },
-    trends: { short: "data/out/trend/", text: "Each run of the Trends pipeline collects the latest records and rewrites trends.csv and trend_themes.csv in data/out/trend, which the Trends report and the FAST pipeline read." },
+    predict: { short: "A folder under runs/predict", text: "Each run of the Predict pipeline writes the themes the coming events suggest into its own folder under runs/predict, and rebuilds data/out/predict/events.csv." },
+    trends: { short: "data/out/trend/", text: "Each run of the Trends pipeline reads the saved collection and rewrites trends.csv and trend_themes.csv in data/out/trend, which the Trends report and the FAST pipeline read." },
   }[pipeline];
   const manageView = (
     <section className="mops__card" aria-labelledby="mops-output">
@@ -1086,6 +1088,8 @@ export default function MediaStudio({ spec }: { spec: Spec }) {
                 <>
                   <Canvas
                     flow={flow}
+                    linkRule={(from, to) => (catalog ? linkProblem(catalog, from, to) : null)}
+                    linkFields={(from, to) => (catalog ? linkFields(catalog, from, to) : [])}
                     run={stateMap}
                     runMs={runMs}
                     checks={

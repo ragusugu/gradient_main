@@ -14,15 +14,18 @@ from pathlib import Path
 from pydantic import BaseModel, ConfigDict
 
 from contract.block import Block, BlockContext, BlockResult
-from fastlib.paths import setting_file
+
+from .channels import pick
+from .paths import setting_file
+from .settings import DEFAULTS, VARIABLES, Settings
+from .workspace import apply_settings, new_workspace
 
 ROOT = Path(__file__).resolve().parents[2]
-from fastlib.calendar_themes import EVENTS  # noqa: E402
-from fastlib.channels import pick  # noqa: E402
-from fastlib.runtime import apply_settings, new_workspace, settings_for  # noqa: E402
+EVENTS = (
+    ROOT / "data/out/predict/events.csv"
+)  # built by predict_build_events from calendar/festivals.csv
 
 LAUNCH_OFFSET_DAYS = 7  # the launch week starts this many days after as_of_date
-Settings = settings_for({"scope", "events"}, ("source", "run_dir"))
 
 
 class Event(BaseModel):
@@ -98,7 +101,7 @@ class PredictFindEvents(Block[FindEventsInput, FindEventsOutput]):
             )
         # the run's own copy of the input, with this run's settings written into it; the source stays as it is
         run = new_workspace(values["run_dir"], f"{values['source']}/in")
-        apply_settings(run, values)
+        apply_settings(run, values, VARIABLES, DEFAULTS)
         src = run / "in"
         as_of = date.fromisoformat(
             json.loads((src / "meta.json").read_text(encoding="utf-8"))["as_of_date"]

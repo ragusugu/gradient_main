@@ -5,8 +5,8 @@ from pathlib import Path
 
 import pytest
 
+from blocks.fast_time_slots import workspace as fast_blocks
 from contract.block import make_context
-from fastlib import runtime as fast_blocks
 
 from .block import FastIn, FastTimeSlots, Settings
 

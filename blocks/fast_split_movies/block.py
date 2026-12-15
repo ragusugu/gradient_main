@@ -3,11 +3,15 @@
 from __future__ import annotations
 
 from contract.block import Block, BlockContext, BlockResult
-from fastlib.runtime import FastIn, FastOut, FastPromptIn, run_stage, settings_for  # noqa: F401
 
-GROUPS = {"scope"}
-RUN = ()
-Settings = settings_for(GROUPS, RUN)
+from . import split_movies
+from .settings import DEFAULTS, VARIABLES, Settings
+from .workspace import ROOT, FastIn, FastOut, FastPromptIn, open_workspace, pick  # noqa: F401
+
+
+def stage(src, out, channels, s, model, prompts):
+    rows = split_movies.main(src, out)
+    return f"{len(rows)} theme-title rows", ["theme_movies_stage3.csv"]
 
 
 class FastSplitMovies(Block[FastIn, FastOut]):
@@ -17,4 +21,23 @@ class FastSplitMovies(Block[FastIn, FastOut]):
     settings_model = Settings
 
     def run(self, inputs: FastIn, ctx: BlockContext) -> BlockResult[FastOut]:
-        return run_stage("split", inputs, ctx, Settings.model_validate(ctx.settings))
+        s = Settings.model_validate(ctx.settings)
+        run = open_workspace(inputs, s, VARIABLES, DEFAULTS)
+        src, out = run / "in", run / "output"
+        channels = pick(None, src)
+        use_agent = bool(getattr(s, "use_agent", False))
+        model = ctx.model if use_agent else None
+        if use_agent and model is None:
+            ctx.note("no model available: the rules decide alone")
+        summary, files = stage(
+            src, out, channels, s, model, getattr(inputs, "prompts", {})
+        )
+        ctx.note(summary)
+        return ctx.result(
+            FastOut(
+                workspace=str(run.relative_to(ROOT)),
+                channels=channels,
+                summary=summary,
+                files=sorted(set(files)),
+            )
+        )

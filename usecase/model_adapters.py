@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import os
 from collections.abc import Mapping
+from dataclasses import dataclass, field
 from typing import Any
 
 from contract.model import (
@@ -12,6 +13,7 @@ from contract.model import (
     PRICES_PER_MTOK,
     UNKNOWN_PRICE_PER_MTOK,
     Budget,
+    BudgetExceeded,
     Message,
     Model,
     ModelError,
@@ -128,3 +130,32 @@ def make_model(env: Mapping[str, str] | None = None) -> Model | None:
     )
     model.price_note = note
     return model
+
+
+@dataclass
+class StepBudget(Budget):
+    """The run's budget plus a cap on the model calls one step may make (a step past it falls back to its rules)."""
+
+    start: int = 0
+    max_calls: int = 10**9
+    calls: list[Any] = field(
+        default_factory=list, repr=False
+    )  # the model's own list of calls
+
+    def begin_step(self, max_calls: int) -> None:
+        self.start, self.max_calls = len(self.calls), max_calls
+
+    def check(self) -> None:
+        if len(self.calls) - self.start >= self.max_calls:
+            raise BudgetExceeded(
+                f"call cap reached: {self.max_calls} model calls for this step"
+            )
+        super().check()
+
+
+def cap_calls(model: Model) -> None:
+    """Swap the model's budget for one that also counts calls per step; the spending so far carries over."""
+    old = model.budget
+    model.budget = StepBudget(
+        cap_usd=old.cap_usd, spent_usd=old.spent_usd, calls=model.calls
+    )

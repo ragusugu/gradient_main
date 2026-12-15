@@ -9,14 +9,34 @@ from __future__ import annotations
 
 import json
 
-from pydantic import BaseModel, ConfigDict
+from pydantic import BaseModel, ConfigDict, Field
 
 from contract.agent import Agent
 from contract.block import Block, BlockContext, BlockResult
-from fastlib.prompt_loader import load_prompt  # noqa: E402
-from fastlib.runtime import settings_for  # noqa: E402
 
-Settings = settings_for({"predict"}, ("use_agent",))
+from .prompt_loader import load_prompt
+
+
+class Settings(BaseModel):
+    predict_max_themes: int = Field(
+        default=2,
+        ge=1,
+        le=3,
+        description="The most themes suggested for one event.",
+        json_schema_extra={"group": "predict"},
+    )
+    predict_min_word_length: int = Field(
+        default=3,
+        ge=2,
+        le=8,
+        description="The shortest word the keyword match uses between an event and a theme.",
+        json_schema_extra={"group": "predict", "unit": "letters"},
+    )
+    use_agent: bool = Field(
+        default=True,
+        description="Let the agent decide. Off: the rules decide alone and no model is called.",
+        json_schema_extra={"group": "run"},
+    )
 
 
 class Event(BaseModel):

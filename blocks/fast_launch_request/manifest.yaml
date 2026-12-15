@@ -1,0 +1,39 @@
+name: fast_launch_request
+version: 1.0.0
+description: The launch JSON of every channel that passed its checks (a valid week, a film opening each
+  weekend, revenue above cost), written to the outbox once the launch is approved.
+use_when:
+- The week and the ads of the channels are final and the programming head must approve the launch.
+not_for:
+- Changing the schedule or the ads.
+inputs:
+- name: workspace
+  type: str
+  description: ''
+- name: channels
+  type: list[str]
+  description: ''
+outputs:
+- name: workspace
+  type: str
+  description: ''
+- name: ready
+  type: list[str]
+  description: ''
+- name: held_back
+  type: dict[str, list[str]]
+  description: ''
+- name: files
+  type: list[str]
+  description: ''
+- name: summary
+  type: str
+  description: ''
+data_needed:
+- the stage 6 and 7 files of the workspace
+writes:
+- outbox/launch_<workspace>_<channel>_<first day>.json
+needs_approval: true
+settings: {}
+use_case_types:
+- decision_intelligence

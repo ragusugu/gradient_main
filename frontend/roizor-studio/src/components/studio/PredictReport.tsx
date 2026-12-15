@@ -158,7 +158,7 @@ export function PredictReport({ preferred = "" }: { preferred?: string }) {
                                 <Badge tone={e.in_plan === "yes" ? "success" : "neutral"} dot>{e.in_plan === "yes" ? "In plan" : e.in_plan && e.in_plan !== "no" ? sentence(e.in_plan) : "Not in plan"}</Badge>
                               </td>
                               <td className="num">{e.hours_held || "–"}</td>
-                              <td className="fr-why">{sentence(e.why)}{e.films ? <small>{`Films: ${e.films}`}</small> : null}</td>
+                              <td className="fr-why">{sentence(e.why)}{e.films ? <span className="fr-chips" aria-label="Films of the actor">{e.films.split("; ").map((f) => <span key={f}>{f}</span>)}</span> : null}</td>
                             </tr>
                           ))}
                         </tbody>

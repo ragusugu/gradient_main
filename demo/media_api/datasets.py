@@ -54,7 +54,7 @@ def code_fingerprint() -> str:
     files = [ROOT / "usecase/tools.py", ROOT / "usecase/usecase.yaml", ROOT / "usecase/run.py"]
     files += sorted((ROOT / "blocks").glob("*/block.py")) + sorted((ROOT / "blocks").glob("*/manifest.yaml"))
     files += [ROOT / "usecase/predict.yaml", ROOT / "usecase/trends.yaml"]
-    files += sorted((ROOT / "fastlib").glob("*.py")) + sorted((ROOT / "prompts").glob("*.md")) + [ROOT / "fastlib/defaults.json"]
+    files += sorted((ROOT / "blocks").glob("*/*.py")) + sorted((ROOT / "prompts").glob("*.md"))
     files += sorted((ROOT / "contract").glob("*.py")) + sorted((ROOT / "demo/media_api").glob("*.py")) + [ROOT / "uv.lock"]
     for file in files:
         digest.update(file.relative_to(ROOT).as_posix().encode())

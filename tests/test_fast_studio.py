@@ -85,7 +85,7 @@ def test_a_run_makes_its_own_folder_with_its_own_settings_and_the_report_reads_i
     ).json()
     flow = client.get("/api/media/catalog", headers=ORIGIN).json()["workflow"]
     for step in flow["steps"]:
-        if step["block"] in (
+        if step.get("block") in (
             "fast_filter_themes",
             "fast_schedule_week",
             "fast_ad_plan",
@@ -138,6 +138,7 @@ def test_the_predict_pipeline_is_a_pipeline_of_its_own_with_its_own_run_folder(
     assert [s["block"] for s in flow["steps"]] == [
         "load_prompts",
         "predict_build_events",
+        "predict_scan_moments",
         "predict_find_events",
         "predict_read_themes",
         "predict_find_films",
@@ -216,11 +217,11 @@ def test_the_trends_pipeline_runs_from_the_saved_collection_and_writes_only_the_
         and flow["steps"][1]["block"] == "trends_load_topics"
     )
     for step in flow["steps"]:
-        if step["block"] in ("trends_write", "trends_build_themes"):
+        if step.get("block") in ("trends_write", "trends_build_themes"):
             step["settings"] = {"output_dir": "data/out/_test_trends"}
             if step["block"] == "trends_build_themes":
                 step["settings"]["use_agent"] = False
-        if step["block"] in ("trends_tag_records", "trends_check_records"):
+        if step.get("block") in ("trends_tag_records", "trends_check_records"):
             step["settings"] = {"use_agent": False}
     spec = client.post(
         "/api/media/specs",

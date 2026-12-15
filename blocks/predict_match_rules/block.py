@@ -8,12 +8,27 @@ from __future__ import annotations
 
 import re
 
-from pydantic import BaseModel, ConfigDict
+from pydantic import BaseModel, ConfigDict, Field
 
 from contract.block import Block, BlockContext, BlockResult
-from fastlib.runtime import settings_for  # noqa: E402
 
-MatchRulesSettings = settings_for({"predict"})
+
+class MatchRulesSettings(BaseModel):
+    predict_max_themes: int = Field(
+        default=2,
+        ge=1,
+        le=3,
+        description="The most themes suggested for one event.",
+        json_schema_extra={"group": "predict"},
+    )
+    predict_min_word_length: int = Field(
+        default=3,
+        ge=2,
+        le=8,
+        description="The shortest word the keyword match uses between an event and a theme.",
+        json_schema_extra={"group": "predict", "unit": "letters"},
+    )
+
 
 # an actor's birthday or death anniversary is about the theme of that name, when the channel holds it
 ACTOR_THEME = {"birthday": "birthday", "death anniversary": "death"}

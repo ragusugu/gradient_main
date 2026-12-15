@@ -15,7 +15,7 @@ from __future__ import annotations
 import sys
 from pathlib import Path
 
-from fastlib.stages import stage_path
+from blocks.fast_launch_request.stages import stage_path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
@@ -24,8 +24,8 @@ import csv
 from collections import defaultdict
 from pathlib import Path
 
-from fastlib.channel_rules import eligible
-from fastlib.contract_tool import ContractTool
+from blocks.fast_rights_split.channel_rules import eligible
+from blocks.fast_rights_split.contract_tool import ContractTool
 
 HERE = Path(__file__).parent
 DATA = HERE.parent / "data" / "out"

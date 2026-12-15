@@ -20,7 +20,7 @@ from collections import defaultdict
 from datetime import date
 from pathlib import Path
 
-from fastlib.stages import stage_path
+from blocks.fast_launch_request.stages import stage_path
 
 HERE = Path(__file__).parent
 DATA = HERE.parent / "data" / "out"

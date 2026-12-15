@@ -14,8 +14,9 @@ from pydantic import BaseModel, ConfigDict
 
 from contract.block import Block, BlockContext, BlockResult
 
+from .stages import stage_path
+
 ROOT = Path(__file__).resolve().parents[2]
-from fastlib.stages import stage_path  # noqa: E402
 
 ACTOR_EVENT = re.compile(r"^(?P<actor>.+) (?P<what>birthday|death anniversary)$")
 

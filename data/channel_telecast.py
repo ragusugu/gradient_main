@@ -27,9 +27,9 @@ from collections import defaultdict
 from datetime import date, datetime, timedelta
 from pathlib import Path
 
-from fastlib.channel_rules import eligible
-from fastlib.paths import setting_file
-from fastlib.stages import stage_path
+from blocks.fast_filter_themes.paths import setting_file
+from blocks.fast_launch_request.stages import stage_path
+from blocks.fast_rights_split.channel_rules import eligible
 
 HERE = Path(__file__).parent
 DATA = HERE.parent / "data" / "out"

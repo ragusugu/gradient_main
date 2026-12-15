@@ -1,6 +1,6 @@
 """break_plan: breaks fall at exact film minutes, the on-air time follows, and nothing is tied to one rule."""
 
-from fastlib.break_plan import (
+from blocks.fast_schedule_pool.break_plan import (
     ad_spots,
     break_for_target,
     break_marks,

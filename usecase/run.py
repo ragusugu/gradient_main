@@ -72,7 +72,7 @@ from contract.record import (  # noqa: E402
 )
 from contract.scoring import ResultRecord, Results, write_results  # noqa: E402
 from contract.store import Outbox, Store  # noqa: E402
-from usecase.model_adapters import make_model  # noqa: E402
+from usecase.model_adapters import StepBudget, cap_calls, make_model  # noqa: E402
 from usecase.tools import RuntimeGraph, build_toolbox  # noqa: E402
 
 ApproveMode = Literal["auto", "ask"]
@@ -112,6 +112,8 @@ class UseCase(BaseModel):
     results: dict[str, str] = Field(default_factory=dict)
     # Tools for blocks that set uses_runtime_tools (usecase.tools.runtime_tools): web_get, list_feeds, ...
     tools: list[str] = Field(default_factory=list)
+    # The most model calls one step may make; a step past it falls back to its rules. The run's money cap (MODEL_BUDGET_USD) still applies.
+    max_model_calls_per_step: int = Field(default=100, ge=0)
 
 
 @dataclass
@@ -176,6 +178,16 @@ def _resolve(value: Any, outputs: dict[str, BaseModel]) -> Any:
     if field_name not in dumped:
         raise KeyError(f"{value}: step {step_id!r} has no output field {field_name!r}")
     return dumped[field_name]
+
+
+def _describe(value: Any) -> str:
+    """A short description of an argument's value for the log: scalars as they are, lists and dicts by size."""
+    if isinstance(value, list):
+        return f"list of {len(value)}"
+    if isinstance(value, dict):
+        return f"{len(value)} keys"
+    text = repr(value)
+    return text if len(text) <= 60 else text[:57] + "..."
 
 
 def _merge_settings(
@@ -294,7 +306,11 @@ def run_usecase(
             "blocks that use a model fall back to their offline method."
         )
     else:
-        log(f"Model: {model.label}, budget ${model.budget.cap_usd:.2f}")
+        cap_calls(model)
+        log(
+            f"Model: {model.label}, budget ${model.budget.cap_usd:.2f}, "
+            f"at most {usecase.max_model_calls_per_step} calls for each step"
+        )
         if model.price_note:
             log(f"  note: {model.price_note}")
 
@@ -451,6 +467,19 @@ def run_usecase(
                 block_name=manifest.name,
                 block_version=manifest.version,
             )
+            # every argument the block gets is recorded: where each input comes from, and the settings it runs with
+            for key, value in step.inputs.items():
+                ctx.note(f"input {key} = {value if isinstance(value, str) and value.startswith('$') else 'literal'}: {_describe(getattr(inputs, key, None))}")  # fmt: skip
+            if settings:
+                ctx.note(
+                    "settings "
+                    + ", ".join(
+                        f"{k}={_describe(v)}" for k, v in sorted(settings.items())
+                    )
+                )
+            step_budget = model.budget if model is not None else None
+            if isinstance(step_budget, StepBudget):
+                step_budget.begin_step(usecase.max_model_calls_per_step)
             block_result = loaded_block.block.run(inputs, ctx)
             output = block_result.output
             if not isinstance(output, loaded_block.block.output_model):

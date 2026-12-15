@@ -5,8 +5,13 @@ import json
 from datetime import datetime
 from pathlib import Path
 
+from blocks.fast_filter_themes.theme_filter import (  # noqa: E402
+    HISTORY_COLUMNS,
+    filter_themes,
+    history_rows,
+    write_csv,
+)
 from contract.model import FakeModel  # noqa: E402
-from fastlib.theme_filter import HISTORY_COLUMNS, filter_themes, history_rows, write_csv  # noqa: E402
 
 CONFIG = json.loads(
     (

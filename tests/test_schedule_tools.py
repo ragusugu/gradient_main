@@ -1,7 +1,7 @@
 """schedule_tools: the agent's tools over a channel's real files (FC01)."""
 
-from fastlib.break_plan import on_air_minutes  # noqa: E402
-from fastlib.schedule_tools import (
+from blocks.fast_schedule_pool.break_plan import on_air_minutes  # noqa: E402
+from blocks.fast_schedule_week.schedule_tools import (
     BreakPlan,
     CheckDay,
     FillGap,

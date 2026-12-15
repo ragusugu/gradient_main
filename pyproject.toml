@@ -70,10 +70,10 @@ explicit_package_bases = true
 mypy_path = "."
 plugins = ["pydantic.mypy"]
 
-# The FAST pipelines' shared code (fastlib/), the Studio API (demo/) and the scripts are not type-checked, like data/ and research/:
+# The FAST pipelines' code (blocks/), the Studio API (demo/) and the scripts are not type-checked, like data/ and research/:
 # their own errors are ignored, and a block or test that calls them may call untyped functions.
 [[tool.mypy.overrides]]
-module = ["fastlib.*", "demo.*", "scripts.*", "data.*"]
+module = ["blocks.*", "demo.*", "scripts.*", "data.*"]
 ignore_errors = true
 
 [[tool.mypy.overrides]]

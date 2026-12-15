@@ -3,7 +3,7 @@
 import json
 from pathlib import Path
 
-from fastlib.time_slots import analyse, main, span, split_by_slot  # noqa: E402
+from blocks.fast_time_slots.time_slots import analyse, main, span, split_by_slot  # noqa: E402
 
 SLOTS = [{"name": "night", "from": 0, "to": 12}, {"name": "day", "from": 12, "to": 24}]
 

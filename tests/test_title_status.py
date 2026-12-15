@@ -1,6 +1,6 @@
 from datetime import date, timedelta
 
-from fastlib import title_status as ts  # noqa: E402
+from blocks.fast_title_status import title_status as ts  # noqa: E402
 
 S = {"poor_share": 0.4, "poor_min_airings": 3, "pause_weeks": 3, "strikes_to_retire": 2}
 D0 = date(2026, 10, 1)

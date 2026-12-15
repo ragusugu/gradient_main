@@ -22,6 +22,10 @@ def chain(usecase: str, settings: dict[str, dict]) -> dict:
     """Runs the blocks of a use case in order, each fed from the outputs before it, as the runner does. Returns the outputs by step id."""
     outputs: dict = {}
     for step in load_usecase(ROOT / usecase).steps:
+        if (
+            step.type == "approval"
+        ):  # a person answers it; the blocks around it run as they are
+            continue
         block = load_block(ROOT / "blocks", step.block).block
         wanted = {
             key: outputs[value[1:].partition(".")[0]].model_dump()[

@@ -3,9 +3,9 @@
 import csv
 from pathlib import Path
 
+from blocks.fast_launch_request.stages import stage_path  # noqa: E402
 from data.enrich_titles import sentence  # noqa: E402
 from data.rewrite_rights import main, restyle, short_themes  # noqa: E402
-from fastlib.stages import stage_path  # noqa: E402
 
 
 def _write(path: Path, rows: list[dict[str, str]]) -> None:

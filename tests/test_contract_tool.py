@@ -3,9 +3,9 @@
 import csv
 from pathlib import Path
 
-from fastlib.channel_rules import eligible  # noqa: E402
-from fastlib.contract_tool import ContractTool  # noqa: E402
-from fastlib.rights_split import split_by_rights  # noqa: E402
+from blocks.fast_rights_split.channel_rules import eligible  # noqa: E402
+from blocks.fast_rights_split.contract_tool import ContractTool  # noqa: E402
+from blocks.fast_rights_split.rights_split import split_by_rights  # noqa: E402
 
 CHANNEL = {
     "channel_id": "FC1",

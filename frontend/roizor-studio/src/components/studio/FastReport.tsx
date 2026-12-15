@@ -8,6 +8,7 @@
  * 4 Channels       one comparable row per channel; picking one opens its detail
  * 5 Channel        tabs: Themes (the 20% rule), Week (7 days on a 24-hour axis), Ads (by daypart), Ladder
  * 6 Trends         the themes the pipeline started from and what the filters decided
+ * 7 Launch approval every channel with its price and checks, and the programming head's Approve (writes the launch JSON)
  *
  * Every figure comes from the files of the chosen workspace; nothing is estimated here.
  */
@@ -21,6 +22,7 @@ import { mediaApi } from "@/lib/mediaApi";
 import { Icon } from "./Icon";
 import { Loading } from "./Loading";
 import { DownloadMenu, PRINT_PREP, downloadCsv, printReport, useStuck } from "./reportKit";
+import { LaunchApproval } from "./LaunchApproval";
 import { Placeholder } from "./Placeholder";
 
 // Theme colours: bright violet, tangerine, royal iris, lavender (then peach, slate, taupe). Clear, slightly bright
@@ -63,6 +65,7 @@ type Theme = {
   region: string;
   score: number | null;
   people: string;
+  origin?: string;
   latest_event_date: string;
   windows: string;
   description: string;
@@ -239,7 +242,7 @@ export function FastReport({ preferred = "" }: { preferred?: string }) {
   const verdict = !channels.length ? "" : blocking.length
     ? `${totals.valid} of ${channels.length} channels are ready for the launch week. ${blocking.map((c) => c.channel_id).join(" and ")} ${blocking.length === 1 ? "needs" : "need"} a fix before going live.`
     : `All ${channels.length} channels have a valid week and are ready to go live.`;
-  const wsOptions = (workspaces.data ?? []).map((w) => ({ value: w.id, label: w.id === "fast" ? "Current data" : `Run ${w.id.slice(0, 8)}`, description: w.id === "fast" ? "The pipeline's latest out folder" : "A saved test run" }));
+  const wsOptions = (workspaces.data ?? []).map((w) => ({ value: w.id, label: w.id === "fast" ? "Current data" : `Run ${w.id.slice(0, 8)}`, description: w.id === "fast" ? "The latest results in data/out/output (make refresh-fast updates them)" : "A saved test run" }));
 
   return (
     <div className="fr" ref={reportRef}>
@@ -438,6 +441,10 @@ export function FastReport({ preferred = "" }: { preferred?: string }) {
               )}
             </Section>
           </div>
+          <Section id="fr-launch" title="Launch approval" lead="Every channel with its price and checks. The programming head approves a channel to write its launch file to the outbox.">
+            <LaunchApproval ws={WS} language={language} />
+          </Section>
+
           <footer className="fr-foot">
             {`Every figure comes from the FAST pipeline's files (${WS === "fast" ? "current data" : `run ${WS.slice(0, 8)}`}${overview?.as_of ? `, as of ${dateText(overview.as_of)}` : ""}). Nothing here is estimated; ad prices and fill rates are dummy values.`}
           </footer>
@@ -491,7 +498,7 @@ function Trends({ rows, filter }: { rows: Theme[]; filter: "all" | "planned" | "
                       )}
                     </div>
                   </td>
-                  <td><Badge tone={t.source === "trends" ? "purple" : "neutral"}>{cap(t.source)}</Badge></td>
+                  <td><Badge tone={t.source === "trends" && t.origin !== "archive" ? "purple" : "neutral"}>{t.origin === "archive" ? "Archive" : cap(t.source)}</Badge></td>
                   <td className="fr-score">
                     {t.score !== null ? (
                       <span className="fr-meter" data-level={level}>

@@ -4,7 +4,7 @@ from pathlib import Path
 
 import pytest
 
-from fastlib.prompt_loader import PROMPTS, load_prompt  # noqa: E402
+from blocks.predict_ask_agent.prompt_loader import PROMPTS, load_prompt  # noqa: E402
 
 
 def test_every_agent_has_its_own_prompt_file() -> None:
@@ -29,8 +29,8 @@ def test_placeholders_are_filled_and_a_missing_value_is_an_error() -> None:
 def test_the_theme_filter_sends_the_prompt_file_to_the_model() -> None:
     import json
 
+    from blocks.fast_filter_themes.theme_filter import filter_themes
     from contract.model import FakeModel
-    from fastlib.theme_filter import filter_themes
 
     config = json.loads(
         (

@@ -1,16 +1,23 @@
 name: fast_predict
 statement: 7
-description: A pipeline of its own. Looks ahead for festivals, ceremonies and national days and suggests which themes each channel should lean
-  on. It reads a finished FAST workspace (the source setting; data/out is the current data) and writes its suggestions into its own run folder.
+description: A pipeline of its own. Builds the coming events (festivals, ceremonies, national days, actors' birthdays and death anniversaries) and
+  suggests which themes each channel should lean on. It reads the FAST results (the source setting; data/out is the current data), rebuilds
+  data/out/predict/events.csv and writes its suggestions into its own run folder.
 blocks_dir: blocks
 data_dir: data/out/in
 graph: null
 outbox: outbox
+# The most model calls one step may make; a step past it falls back to its rules (MODEL_BUDGET_USD caps the money).
+max_model_calls_per_step: 100
 steps:
 - id: prompts
   block: load_prompts
 - id: build
   block: predict_build_events
+- id: scan
+  block: predict_scan_moments
+  settings:
+    use_model: true
 - id: events
   block: predict_find_events
   settings:

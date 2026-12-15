@@ -13,10 +13,11 @@ from pathlib import Path
 from pydantic import BaseModel, ConfigDict
 
 from contract.block import Block, BlockContext, BlockResult
-from fastlib.stages import stage_path
+
+from .stages import stage_path
 
 ROOT = Path(__file__).resolve().parents[2]
-from fastlib.calendar_themes import TREND  # noqa: E402
+TREND = ROOT / "data/out/trend"  # theme_mapping.csv: the themes' story words
 
 
 class Held(BaseModel):

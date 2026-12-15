@@ -2,7 +2,11 @@
 
 from datetime import date
 
-from fastlib.film_tracker import film_record, fresh_films, track_record  # noqa: E402
+from blocks.fast_schedule_pool.film_tracker import (  # noqa: E402
+    film_record,
+    fresh_films,
+    track_record,
+)
 
 SLOTS = [
     {"name": "day", "from": 0, "to": 19},

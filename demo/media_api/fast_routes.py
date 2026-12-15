@@ -13,11 +13,12 @@ from pathlib import Path
 from typing import Any
 
 from fastapi import Depends, FastAPI, HTTPException, Query
-from pydantic import BaseModel, ConfigDict, ValidationError
+from pydantic import BaseModel, ConfigDict, Field, ValidationError
 
+from blocks.fast_launch_request import launch
 from demo.media_api.datasets import ROOT
-from fastlib import calendar_themes
-from fastlib.stages import stage_path
+from blocks.fast_filter_themes import calendar_themes
+from blocks.fast_launch_request.stages import stage_path
 from usecase.run import load_block, load_usecase
 
 FAST = ROOT / "data" / "out"
@@ -27,6 +28,11 @@ TRENDS_CSV = ROOT / "data" / "out" / "trend" / "trends.csv"
 USECASES = {"fast": ROOT / "usecase/usecase.yaml", "predict": ROOT / "usecase/predict.yaml", "trends": ROOT / "usecase/trends.yaml"}
 LANGUAGES = {"ta": "Tamil", "te": "Telugu", "ml": "Malayalam", "kn": "Kannada"}
 NAME = re.compile(r"^[a-z0-9_-]{1,60}$")
+
+
+class LaunchApproval(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    channels: list[str] = Field(min_length=1, max_length=50)
 
 
 class SettingsCheck(BaseModel):
@@ -71,6 +77,8 @@ def workflow(name: str) -> dict:
     flow = load_usecase(USECASES[name])
     steps = []
     for s in flow.steps:
+        if not s.block:  # an approval step has no block and no settings
+            continue
         loaded = load_block(ROOT / "blocks", s.block)
         given = s.settings or {}
         steps.append(
@@ -243,6 +251,43 @@ def register(app: FastAPI, session) -> None:
     def fast_ladder(ws: str, cid: str, actor=Depends(session)):
         return table(ws, cid, "title_status_stage6.csv")
 
+    def launch_row(ws: Path, ws_id: str, channel: dict[str, str]) -> dict:
+        pkg = launch.package(ws, channel["channel_id"])
+        keep = ("channel_id", "name", "language", "state", "ready", "reasons", "checks", "themes", "revenue_usd", "cost_usd", "profit_usd")
+        row = {k: pkg.get(k) for k in keep}
+        row["ads"] = {k: pkg["ads"][k] for k in ("breaks", "ads", "promos")} if "ads" in pkg else None
+        row["titles"] = len({a["title_id"] for a in pkg.get("schedule", [])})
+        row["first_day"] = pkg.get("launch_week", {}).get("first_day")
+        row["approval"] = launch.approval_of(ws_id, pkg, launch.digest(ws, channel["channel_id"]), outbox=launch.OUTBOX)
+        return row
+
+    @app.get("/api/media/fast/{ws}/launch")
+    def fast_launch(ws: str, language: str = Query("ta", pattern="^(ta|te|ml|kn)$"), actor=Depends(session)):
+        """Every channel of the language with its week, price, checks and approval, for the programming head to approve."""
+        w = workspace(ws)
+        return {
+            "workspace": ws,
+            "language": language,
+            "can_approve": actor.get("role") == "programming_head",
+            "channels": [launch_row(w, ws, c) for c in channels_of(w, language)],
+        }
+
+    @app.post("/api/media/fast/{ws}/launch/approve")
+    def fast_launch_approve(ws: str, body: LaunchApproval, actor=Depends(session)):
+        """Approve channels: each one that passed every check gets its launch JSON in the outbox. All or none."""
+        if actor.get("role") != "programming_head":
+            raise HTTPException(403, "Only the programming head can approve a launch")
+        w = workspace(ws)
+        known = {c["channel_id"] for c in read(w / "in/channel/channels.csv")}
+        unknown = [c for c in body.channels if c not in known]
+        if unknown:
+            raise HTTPException(404, f"Unknown channel: {', '.join(unknown)}")
+        refused = {c: launch.package(w, c)["reasons"] for c in body.channels if not launch.package(w, c)["ready"]}
+        if refused:
+            raise HTTPException(409, "Not approved, a check failed: " + "; ".join(f"{c}: {' / '.join(r)}" for c, r in refused.items()))
+        files = [launch.approve(w, ws, c, actor["email"], outbox=launch.OUTBOX).name for c in body.channels]
+        return {"approved": body.channels, "files": files}
+
     @app.get("/api/media/predict/workspaces")
     def predict_workspaces(actor=Depends(session)):
         """The predict results there are: each run of the predict pipeline, newest first."""
@@ -288,6 +333,7 @@ def register(app: FastAPI, session) -> None:
                 e["sources"].add(r["source"])
                 e["latest"] = max(e["latest"], r["date"])
         top = sorted(themes.values(), key=lambda e: (-e["records"], -e["views"], e["theme"]))
+        ranked = {r["theme"]: r for r in read(calendar_themes.TREND / "trend_themes.csv")} if (calendar_themes.TREND / "trend_themes.csv").is_file() else {}
         return {
             "exists": TRENDS_CSV.is_file(),
             "path": "data/out/trend/trends.csv",
@@ -295,7 +341,10 @@ def register(app: FastAPI, session) -> None:
             "rows": len(rows),
             "by_source": by_source,
             "by_region": by_region,
-            "themes": [{**e, "sources": sorted(e["sources"])} for e in top],
+            "themes": [
+                {**e, "sources": sorted(e["sources"]), "description": ranked.get(e["theme"], {}).get("description", ""), "score": float(ranked[e["theme"]]["score"]) if e["theme"] in ranked and ranked[e["theme"]].get("score") else None}
+                for e in top
+            ],
         }
 
     @app.get("/api/media/trends/records")
