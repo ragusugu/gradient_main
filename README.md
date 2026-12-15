@@ -28,10 +28,10 @@ same shape as yours: data generator, graph, six blocks, use case, eval, decision
 | Folder | What goes there |
 |---|---|
 | `contract/` | the block contract, model adapters, store, graph, agent loop, scoring. Read it; do not change it. |
-| `blocks/` | the blocks, one folder each: `block.py`, `manifest.yaml`, `test_block.py` |
-| `blocks/` | each block holds its own code, settings and tests; only `usecase/*.yaml` connects them. `prompts/` holds the agents' instructions; `scripts/` the build and check tools. |
+| `blocks/` | the 29 blocks, one folder each: `block.py`, `settings.py`, `manifest.yaml` and tests, plus the small modules the block uses (listed in `docs/micro_blocks.md`). Each block holds its own code and settings; only `usecase/*.yaml` connects them. `prompts/` holds the agents' instructions; `scripts/` the build and check tools. |
 | `data/` | `out/in` is the dummy input of the FAST pipelines (in git); `out/output`, `out/predict` their current results; `out/trend` and `out/calendar` the trend files and the festival table; `out/live` the saved trend collection. Small tools that edit the dummy data. See `data/README.md` |
-| `graph/` | notes on `graph.json`; a hand-written graph lives here |
+| `graph/` | `graph.json`, the knowledge graph of the archive that `make graph` builds from `data/out/in` (5,238 things, 29,826 links). The pipelines do not read it; notes in `README.md` |
+| `docs/submission/` | the submission documentation: `Team_Prism_Submission_Documentation.pdf`, its HTML source and the screenshots |
 | `usecase/` | `usecase.yaml` (FAST channels), `predict.yaml`, `trends.yaml`: one chain of blocks each; `run.py` is the runner |
 | `research/` | `eval.py`: `make eval` runs the three pipelines, checks their rules and writes `results.json` and `scorecard.md` here |
 | `demo/` | anything for the demo: UIs, notebooks, agent frameworks. Never plugged in. |
