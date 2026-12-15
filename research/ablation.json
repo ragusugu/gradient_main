@@ -1,0 +1,33 @@
+[
+  {
+    "title": "Weekly schedule: one channel (FC05), a complete agent run",
+    "variants": [
+      {
+        "label": "rules only (agent off)",
+        "status": "ok",
+        "seconds": 0.0,
+        "model_calls": 0,
+        "tokens": 0,
+        "channels": 1,
+        "weeks_valid": 1,
+        "weekends_open_with_a_film": 2,
+        "weekends": 2,
+        "days_by_agent": 0,
+        "days_by_rules": 7
+      },
+      {
+        "label": "agent asked for every day, no call cap",
+        "status": "ok",
+        "seconds": 580.1,
+        "model_calls": 117,
+        "tokens": 917332,
+        "channels": 1,
+        "weeks_valid": 0,
+        "weekends_open_with_a_film": 1,
+        "weekends": 2,
+        "days_by_agent": 6,
+        "days_by_rules": 1
+      }
+    ]
+  }
+]

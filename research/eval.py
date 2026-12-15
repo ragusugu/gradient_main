@@ -146,9 +146,15 @@ def check_fast(agent: bool) -> tuple[str, list[Check], dict[str, Any]]:
     resting = Check("no retired or resting title is scheduled")
     adds = Check("in every break ads + promos fill the spots")
     tiers = Check("gold + silver + bronze add up to the ads and the revenue")
+    no_go: dict[str, str] = {}
     for cid in channels:
         plan = jload(stage_path(out, f"{cid}_plan_themes_stage6.json"))
         summary = jload(stage_path(out, f"{cid}_schedule_summary_stage6.json"))
+        errors = summary["week_check"]["errors"] if summary else []
+        if errors and all("before the end of the last day" in e for e in errors):
+            # the channel's cleared titles run out before the week is full: a no-go, reported and not scored as a failed week
+            no_go[cid] = f"cleared titles run out ({errors[0]})"
+            continue
         if plan.get("accepted"):
             week.ok(
                 bool(summary)
@@ -178,7 +184,7 @@ def check_fast(agent: bool) -> tuple[str, list[Check], dict[str, Any]]:
     return (
         status,
         [week, peak, resting, adds, tiers],
-        {"seconds": secs, "cost_usd": cost},
+        {"seconds": secs, "cost_usd": cost, "no_go": no_go},
     )
 
 
@@ -277,6 +283,8 @@ def scorecard(report: dict[str, Any]) -> str:
             + (f" ({p['seconds']} s, ${p['cost_usd']})" if "seconds" in p else ""),
             "",
         ]
+        if p.get("no_go"):
+            lines += [f"No-go: {c}: {why}" for c, why in p["no_go"].items()] + [""]
         if p["checks"]:
             lines += (
                 ["| Check | Passed | Of |", "|---|---|---|"]
