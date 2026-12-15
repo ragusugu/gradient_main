@@ -1,0 +1,10 @@
+[Service]
+# Persistence moves to PostgreSQL. The provider is set explicitly so a missing
+# credential fails closed instead of silently falling back to SQLite. The URL itself is
+# fetched at start by ExecStartPre and never written into a unit file.
+Environment=MEDIA_DATABASE_PROVIDER=postgresql
+Environment=GRADIENT_KEY_VAULT=@KEY_VAULT@
+RuntimeDirectory=gradient-main
+RuntimeDirectoryMode=0700
+ExecStartPre=/usr/bin/python3 /usr/local/bin/gradient-main-keyvault-env
+EnvironmentFile=-/run/gradient-main/provider.env
