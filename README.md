@@ -214,3 +214,10 @@ Two caps apply: `MODEL_BUDGET_USD` (money, per run, default 2.00) and `max_model
 | `trends_tag_records` (tag) | `use_agent` | themes, English title, film and names of records with no saved answer | saved answers only |
 | `trends_check_records` (check) | `use_agent` | checks the top themes | the themes are not checked |
 | `trends_build_themes` (themes) | `use_agent` | the description of each theme | the saved description |
+
+## How the system improves from run to run
+
+- **Titles are judged by their airings.** `fast_title_status` compares what a title's airings drew with what was expected. A title that drew less than `poor_share` of it over `poor_min_airings` airings is rested for `pause_weeks`; after `strikes_to_retire` poor results it is retired. Next week's plan starts from that status, so poor titles leave the schedule.
+- **Removed themes are remembered.** `fast_filter_themes` appends every theme it removes, with the evidence and the date, to `history.csv`, so a run can be compared with the one before.
+- **Trends keep their answers.** `trends_tag_records` saves the model's answer for each record (`theme_cache.json`). A rerun asks the model only about new records, so the tags stay stable and each run costs less. Answers with no English title for a non-Latin title are asked again.
+- **Predict keeps its reviewed list.** `predict_scan_moments` saves the model's moments in `moments_model.csv` and reuses them until `refresh`, so a person can correct them and the correction stays.

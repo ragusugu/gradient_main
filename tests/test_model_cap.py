@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 import shutil
+from collections.abc import Iterator
+from typing import Any
 
 import pytest
 
@@ -33,7 +35,7 @@ def test_a_step_stops_at_its_call_cap_and_the_next_step_starts_fresh() -> None:
 
 
 @pytest.fixture
-def keep_data():
+def keep_data() -> Iterator[None]:
     saved = EVENTS.read_text(encoding="utf-8")
     trend = {p.name: p.read_bytes() for p in TREND.iterdir()}
     yield
@@ -75,7 +77,7 @@ def keep_data():
     ],
 )
 def test_a_model_that_always_fails_leaves_the_rules_to_finish_the_run(
-    usecase: str, overrides: dict, keep_data: None
+    usecase: str, overrides: dict[str, dict[str, Any]], keep_data: None
 ) -> None:
     if usecase == "trends.yaml" and not (ROOT / "data/out/live").is_dir():
         pytest.skip("needs the saved collection in data/out/live")
