@@ -6,7 +6,7 @@
  * 2 Summary        channels with a valid week, themes kept, ads, revenue, titles resting
  * 3 Needs action   each open issue with the one action that addresses it
  * 4 Channels       one comparable row per channel; picking one opens its detail
- * 5 Channel        tabs: Themes (the 20% rule), Week (7 days on a 24-hour axis), Ads (by daypart), Ladder
+ * 5 Channel        tabs: Themes (the 20% rule), Rights (stage 5), Week (7 days on a 24-hour axis), Ads (by daypart), Ladder
  * 6 Trends         the themes the pipeline started from and what the filters decided
  * 7 Launch approval every channel with its price and checks, and the programming head's Approve (writes the launch JSON)
  *
@@ -17,7 +17,7 @@ import { Badge, type BadgeTone } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Select } from "@/components/ui/select";
 import { displayTitle } from "@/lib/blockInfo";
-import { AlertIcon, ArrowRightIcon, CalendarClockIcon, CalendarIcon, ChevronDownIcon, ChevronLeftIcon, ChevronRightIcon, CircleCheckIcon, ClapperboardIcon, HistoryIcon, ListFilterIcon, MegaphoneIcon, TrendingUpIcon, WalletIcon, type IconData } from "@/lib/icons";
+import { AlertIcon, ArrowRightIcon, CalendarClockIcon, CalendarIcon, ChevronDownIcon, ChevronLeftIcon, ChevronRightIcon, CircleCheckIcon, ClapperboardIcon, HistoryIcon, ListFilterIcon, MegaphoneIcon, ShieldCheckIcon, TrendingUpIcon, WalletIcon, type IconData } from "@/lib/icons";
 import { mediaApi } from "@/lib/mediaApi";
 import { Icon } from "./Icon";
 import { Loading } from "./Loading";
@@ -84,7 +84,8 @@ type Detail = {
   ads: { by_daypart: Record<string, { ads: number; gold: number; silver: number; bronze: number; revenue: number }>; tiers: Record<string, number>; ads: number; promos: number; revenue_usd_dummy: number } | null;
 };
 type LadderRow = { key: string; title: string; kind: string; status: string; strikes: string; paused_until: string; airings: string; judged_score: string; reason: string };
-type DetailTab = "themes" | "week" | "ads" | "ladder";
+type RightsRow = { title_id: string; title: string; kind: string; year: string; theme: string; status: string; reason: string; contract_ids: string; rights_holder: string; window: string; clause_refs: string; clause_text: string };
+type DetailTab = "themes" | "rights" | "week" | "ads" | "ladder";
 
 const STATUS_TONE: Record<string, BadgeTone> = { retired: "danger", paused: "warning", retry: "neutral", active: "neutral" };
 const DAYPARTS = ["late night", "early morning", "morning", "afternoon", "evening", "prime time", "night"];
@@ -769,6 +770,8 @@ function ChannelDetail({ id, card, WS, tab, onTab, siblings, onGo }: { id: strin
   const week = useGet<{ airings: Airing[]; breaks?: Airing[] }>(`/fast/${WS}/channels/${id}/week`);
   const adPlan = useGet<Airing[]>(`/fast/${WS}/channels/${id}/ads`);
   const ladder = useGet<LadderRow[]>(`/fast/${WS}/channels/${id}/ladder`);
+  const rights = useGet<RightsRow[]>(`/fast/${WS}/channels/${id}/rights`);
+  const rightsTitles = useMemo(() => byTitle(rights.data ?? []), [rights.data]);
   const d = detail.data;
   const themes = useMemo(() => (d?.plan?.accepted ?? []).map((a) => a.theme), [d]);
   const colour = (t: string) => PALETTE[Math.max(0, themes.indexOf(t)) % PALETTE.length];
@@ -791,6 +794,7 @@ function ChannelDetail({ id, card, WS, tab, onTab, siblings, onGo }: { id: strin
 
   const tabs: { id: DetailTab; label: string; count?: number; off?: boolean }[] = [
     { id: "themes", label: "Themes", count: d.plan?.accepted.length },
+    { id: "rights", label: "Rights", count: rights.data ? rightsTitles.filter((t) => t.status !== "cleared").length : undefined, off: !!rights.data && !rightsTitles.length },
     { id: "week", label: "Week", off: !d.week },
     { id: "ads", label: "Ads", off: !d.ads },
     { id: "ladder", label: "Ladder", count: ladder.data ? resting.length : undefined },
@@ -853,6 +857,12 @@ function ChannelDetail({ id, card, WS, tab, onTab, siblings, onGo }: { id: strin
             minShare={minShare}
             colour={colour}
           />
+        </section>
+        <section id={`fr-b-${id}-rights`} className="fr-block" aria-label="Rights">
+          <BlockHead title="Rights" count={rights.data ? rightsTitles.length : null} lead="Every title this channel can carry for its themes, checked against the contracts. Only cleared titles go on to the week." />
+          {rights.error ? <Placeholder kind="error" size="sm" title="The rights couldn't load" text={rights.error} /> : !rights.data ? <Loading kind="table" label="Loading the rights…" /> : !rightsTitles.length ? (
+            <Placeholder icon={ShieldCheckIcon} size="sm" title="No rights checked yet" text="The rights step hasn't run for this channel, or none of its titles fit the planned themes." />
+          ) : <RightsBlock titles={rightsTitles} channel={id} />}
         </section>
         <section id={`fr-b-${id}-week`} className="fr-block" aria-label="Week">
           <BlockHead title="Week" lead={`Each row is one day, from midnight to midnight. Each block is one film or episode, coloured by its theme; point at a block for its time and ad breaks.${sameSource ? (sameSource === "agent" ? " Every day was planned by the agent." : " Every day was planned by the rules; the agent is off.") : ""}`} />
@@ -978,5 +988,95 @@ function ChannelDetail({ id, card, WS, tab, onTab, siblings, onGo }: { id: strin
         </section>
       </div>
     </section>
+  );
+}
+
+// Rights (stage 5): a title appears once for each theme it matches, with the same verdict; the report shows it once.
+type RightsTitle = Omit<RightsRow, "theme"> & { themes: string[] };
+const RIGHTS_ORDER = ["cleared", "unclear", "not_cleared"];
+const RIGHTS_TONE: Record<string, BadgeTone> = { cleared: "success", unclear: "warning", not_cleared: "danger" };
+const rightsLabel = (s: string) => (s === "not_cleared" ? "Not cleared" : cap(s.replace(/_/g, " ")));
+const rank = (s: string) => { const i = RIGHTS_ORDER.indexOf(s); return i < 0 ? 1.5 : i; };
+/** "2024-11-04 to 2028-10-12" → "4 Nov 2024 – 12 Oct 2028" */
+const windowText = (w: string) => w.replace(/\d{4}-\d{2}-\d{2}/g, (m) => dateText(m)).replace(/\s+to\s+/g, " – ");
+const RIGHTS_PAGE = 10;
+
+function byTitle(rows: RightsRow[]): RightsTitle[] {
+  const out = new Map<string, RightsTitle>();
+  for (const { theme, ...r } of rows) {
+    const t = out.get(r.title_id);
+    if (t) { if (!t.themes.includes(theme)) t.themes.push(theme); }
+    else out.set(r.title_id, { ...r, themes: [theme] });
+  }
+  return [...out.values()].sort((a, b) => rank(a.status) - rank(b.status) || a.title.localeCompare(b.title));
+}
+
+function RightsBlock({ titles, channel }: { titles: RightsTitle[]; channel: string }) {
+  const [filter, setFilter] = useState<"blocked" | "cleared" | "all">("all");
+  const [all, setAll] = useState(false);
+  const counts = useMemo(() => {
+    const c: Record<string, number> = {};
+    for (const t of titles) c[t.status] = (c[t.status] ?? 0) + 1;
+    return c;
+  }, [titles]);
+  const statuses = Object.keys(counts).sort((a, b) => rank(a) - rank(b));
+  const blocked = titles.length - (counts.cleared ?? 0);
+  const shown = titles.filter((t) => (filter === "all" ? true : filter === "cleared" ? t.status === "cleared" : t.status !== "cleared"));
+  const rows = all ? shown : shown.slice(0, RIGHTS_PAGE);
+  const pick = (f: typeof filter) => { setFilter(f); setAll(false); };
+
+  return (
+    <div className="fr-rights">
+      <div className="fr-rights__top">
+        <div className="fr-ladder__sum">
+          {statuses.map((k) => (
+            <span key={k}><Badge tone={RIGHTS_TONE[k] ?? "neutral"} dot>{rightsLabel(k)}</Badge><b>{num(counts[k])}</b></span>
+          ))}
+        </div>
+        <div className="fr-filter" role="radiogroup" aria-label={`Show ${channel} titles`}>
+          {([["all", "All", titles.length], ["cleared", "Cleared", counts.cleared ?? 0], ["blocked", "Not usable", blocked]] as const).map(([k, label, n]) => (
+            <button key={k} type="button" role="radio" aria-checked={filter === k} className="fr-filter__opt" onClick={() => pick(k)}>
+              {label}<small>{n}</small>
+            </button>
+          ))}
+        </div>
+      </div>
+      <span className="fr-rights__bar" role="img" aria-label={statuses.map((k) => `${rightsLabel(k)} ${pct(counts[k], titles.length)}%`).join(", ")}>
+        {statuses.map((k) => <i key={k} data-status={k} style={{ flexGrow: counts[k] }} title={`${rightsLabel(k)}: ${num(counts[k])} titles (${pct(counts[k], titles.length)}%)`} />)}
+      </span>
+      {!shown.length ? (
+        filter === "blocked"
+          ? <Placeholder kind="done" size="sm" title="Every title is cleared" text="All the titles this channel can carry have a FAST grant for the launch week." />
+          : <Placeholder kind="search" size="sm" title="No title here" text="No title matches this filter. Pick another one above." action={<Button size="sm" variant="secondary" onClick={() => pick("all")}>Show all titles</Button>} />
+      ) : (
+        <>
+          <div className="fr-table-wrap">
+            <table className="fr-table fr-table--rights">
+              <thead><tr><th>Title</th><th>Status</th><th>Why</th><th>Rights holder</th><th>Window</th><th>Contract</th></tr></thead>
+              <tbody>
+                {rows.map((t) => (
+                  <tr key={t.title_id}>
+                    <td>
+                      <b>{t.title}</b>
+                      <small className="fr-rights__meta">{[t.year, t.kind !== "film" ? "Series" : "", t.themes.map(cap).join(", ")].filter(Boolean).join(" · ")}</small>
+                    </td>
+                    <td><Badge tone={RIGHTS_TONE[t.status] ?? "neutral"} dot>{rightsLabel(t.status)}</Badge></td>
+                    <td className="fr-why">{t.reason ? t.reason.charAt(0).toUpperCase() + t.reason.slice(1) : "–"}</td>
+                    <td>{t.rights_holder || "–"}</td>
+                    <td className="fr-rights__window">{t.window ? windowText(t.window) : "–"}</td>
+                    <td>{t.contract_ids ? <span className="fr-rights__ref" title={t.clause_text || undefined}>{t.clause_refs || t.contract_ids}</span> : "–"}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          {shown.length > RIGHTS_PAGE && (
+            <Button className="fr-trends-more" variant="ghost" size="sm" icon={<Icon icon={ChevronDownIcon} className={all ? "fr-flip" : undefined} />} onClick={() => setAll((v) => !v)}>
+              {all ? "Show fewer" : `Show all ${num(shown.length)}`}
+            </Button>
+          )}
+        </>
+      )}
+    </div>
   );
 }

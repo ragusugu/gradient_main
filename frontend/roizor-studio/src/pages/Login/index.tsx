@@ -29,7 +29,8 @@ export default function LoginPage() {
     // A short beat, as a real sign-in would take
     window.setTimeout(() => {
       signIn(email);
-      navigate("/", { replace: true });
+      // Land on the dashboard; a shared pipeline link waiting for sign-in still opens that pipeline
+      navigate(localStorage.getItem("media-share-pending") ? "/" : "/new", { replace: true });
     }, 600);
   };
 
