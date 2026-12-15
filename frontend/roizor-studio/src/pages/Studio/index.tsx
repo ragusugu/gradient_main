@@ -32,6 +32,7 @@ import { areaOf, kindOf, type Template } from "@/data/taxonomy";
 import { useTestRuns } from "@/lib/useTestRuns";
 import { ScopedAssistantPanel } from "@/components/studio/ScopedAssistantPanel";
 import { draftPreview } from "@/lib/useRagAssistant";
+import { reportOf } from "@/lib/report";
 import { flowEngine } from "@/components/studio/AssistantPanel";
 import { SegmentedControl } from "@/components/ui/segmented-control";
 
@@ -224,6 +225,7 @@ function Studio({ spec }: { spec: Spec }) {
         selected: onCanvas ? selectedNode : null, page: mode, live,
         blockers: blockersOf(flow.graph, useCase.owner, spec).map((b) => b.text.replace(/^Spec: /, "the spec: ")),
         writes: scope.kind.changesSystem, kpis: kpisOf(spec).map((k) => ({ id: k.id, title: k.name })),
+        report: reportOf(spec, flow.graph, "week"),
       })}
       selection={{
         business_area_id: spec.area ?? "product",

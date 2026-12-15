@@ -21,6 +21,7 @@ import { mediaApi } from "@/lib/mediaApi";
 import { Icon } from "./Icon";
 import { Loading } from "./Loading";
 import { DownloadMenu, PRINT_PREP, downloadCsv, printReport, useStuck } from "./reportKit";
+import { Placeholder } from "./Placeholder";
 
 // Theme colours: bright violet, tangerine, royal iris, lavender (then peach, slate, taupe). Clear, slightly bright
 // tones that sit with the purple brand; no blue, pink, green, red or yellow (status keeps those). Dark and light
@@ -293,12 +294,8 @@ export function FastReport({ preferred = "" }: { preferred?: string }) {
         )}
       </div>
 
-      {errors[language] ? <p role="alert">{errors[language]}</p> : !hasData(language) && overview ? (
-        <div className="fr-empty">
-          <Icon icon={ClapperboardIcon} size={22} />
-          <h2>No {langName} data yet</h2>
-          <p>The FAST pipeline hasn't been run for {langName}. When it is, its channels, weeks and trends appear here.</p>
-        </div>
+      {errors[language] ? <Placeholder kind="error" title={`The ${langName} report couldn't load`} text={errors[language]} /> : !hasData(language) && overview ? (
+        <Placeholder icon={ClapperboardIcon} title={`No ${langName} data yet`} text={`The FAST pipeline hasn't been run for ${langName}. When it is, its channels, weeks and trends appear here.`} />
       ) : (
         <>
 
@@ -331,7 +328,7 @@ export function FastReport({ preferred = "" }: { preferred?: string }) {
             return (
               <Section id="fr-actions" title="Needs attention" lead={lead}>
                 {!issues.length ? (
-                  <p className="fr-allgood"><Icon icon={CircleCheckIcon} size={16} />Every channel has a valid week. Nothing needs attention.</p>
+                  <Placeholder kind="done" size="sm" title="Nothing needs attention" text="Every channel has a valid week." />
                 ) : (
                   <div className="fr-attn">
                     {fix.length > 0 && (
@@ -436,7 +433,7 @@ export function FastReport({ preferred = "" }: { preferred?: string }) {
                 </div>
               }
             >
-              {themes.error ? <p className="muted">{themes.error}</p> : !themes.data ? <Loading kind="table" label="Loading the trends…" /> : (
+              {themes.error ? <Placeholder kind="error" size="sm" title="The trends couldn't load" text={themes.error} /> : !themes.data ? <Loading kind="table" label="Loading the trends…" /> : (
                 <Trends rows={all} filter={trendFilter} />
               )}
             </Section>
@@ -464,7 +461,7 @@ function Trends({ rows, filter }: { rows: Theme[]; filter: "all" | "planned" | "
   const shown = rows.filter((t) => filter === "all" || (filter === "dropped" ? t.final !== "keep" : t.final === "keep" && (filter === "planned" ? t.planned_on.length > 0 : t.planned_on.length === 0)));
   const max = Math.max(1, ...rows.map((t) => t.score ?? 0));
   const list = more ? shown : shown.slice(0, 10);
-  if (!shown.length) return <p className="muted">No trends here.</p>;
+  if (!shown.length) return <Placeholder kind="search" size="sm" title="No trends here" text="No trend matches this filter. Pick another one above." />;
   return (
     <>
       <div className="fr-table-wrap">
@@ -561,7 +558,7 @@ function ThemeDonut({ accepted, skipped, scheduled, open, minShare, colour }: {
   const R = 70, W = 24, C = 2 * Math.PI * R;
   let at = 0;
   const hotRow = slices.find((r) => r.key === hot);
-  if (!rows.length) return <p className="fr-empty-line">No theme reaches the {minShare}% of the week it needs, so none is planned.</p>;
+  if (!rows.length) return <Placeholder icon={ListFilterIcon} size="sm" title="No theme planned" text={`No theme reaches the ${minShare}% of the week it needs, so none is planned.`} />;
   return (
     <div className="fr-donut">
       <div className="fr-donut__chart">
@@ -665,7 +662,7 @@ function WeekChart({ days, meta, peaks, peakFilms, themes, colour, sameSource, l
         </div>
         <span />
 
-        {error ? <p className="muted">{error}</p> : loading ? <Loading kind="timeline" label="Loading the week…" /> : days.map((day) => {
+        {error ? <Placeholder kind="error" size="sm" title="The week couldn't load" text={error} /> : loading ? <Loading kind="timeline" label="Loading the week…" /> : days.map((day) => {
           const m = meta.find((x) => x.date === day.date);
           let aired = 0;
           const titles = new Set<string>();
@@ -782,7 +779,7 @@ function ChannelDetail({ id, card, WS, tab, onTab, siblings, onGo }: { id: strin
   const daysMeta = d?.week?.days ?? [];
   const sameSource = daysMeta.length && daysMeta.every((x) => x.ok && x.source === daysMeta[0].source) ? (daysMeta[0].source === "agent" ? "agent" : "rules") : null;
 
-  if (detail.error) return <p className="muted">{detail.error}</p>;
+  if (detail.error) return <Placeholder kind="error" title="The channel couldn't load" text={detail.error} />;
   if (!d) return <Loading kind="cards" label="Loading the channel…" />;
 
   const tabs: { id: DetailTab; label: string; count?: number; off?: boolean }[] = [
@@ -866,7 +863,7 @@ function ChannelDetail({ id, card, WS, tab, onTab, siblings, onGo }: { id: strin
             loading={!week.data}
             error={week.error}
           />
-          ) : <p className="fr-empty-line">No week is planned: no theme reaches the share of the week it needs.</p>}
+          ) : <Placeholder icon={CalendarIcon} size="sm" title="No week planned" text="No theme reaches the share of the week it needs." />}
         </section>
         <section id={`fr-b-${id}-ads`} className="fr-block" aria-label="Ads">
           <BlockHead title="Ads" count={d.ads ? num(d.ads.ads) : null} lead="Ads by daypart and price tier: gold sells highest, bronze lowest. The highest count in each tier is highlighted; prices and fill rates are dummy values." />
@@ -939,7 +936,7 @@ function ChannelDetail({ id, card, WS, tab, onTab, siblings, onGo }: { id: strin
               })()}
             </div>
           </div>
-          ) : <p className="fr-empty-line">{card?.week ? "No ads: the week isn't valid, so no breaks are planned." : "No ads: there is no week to place them in."}</p>}
+          ) : <Placeholder icon={MegaphoneIcon} size="sm" title="No ads planned" text={card?.week ? "The week isn't valid, so no breaks are planned." : "There is no week to place them in."} />}
         </section>
         <section id={`fr-b-${id}-ladder`} className="fr-block" aria-label="Ladder">
           <BlockHead title="Ladder" count={ladder.data ? resting.length : null} lead="A title that performs poorly rests, gets another try, and is retired if it is still poor. Titles not active are listed below." />
@@ -951,7 +948,7 @@ function ChannelDetail({ id, card, WS, tab, onTab, siblings, onGo }: { id: strin
                 ))}
               </div>
             )}
-            {ladder.error ? <p className="muted">{ladder.error}</p> : !ladder.data ? <Loading kind="table" label="Loading the ladder…" /> : !resting.length ? <p className="fr-allgood"><Icon icon={CircleCheckIcon} size={16} />Every title is active.</p> : (
+            {ladder.error ? <Placeholder kind="error" size="sm" title="The ladder couldn't load" text={ladder.error} /> : !ladder.data ? <Loading kind="table" label="Loading the ladder…" /> : !resting.length ? <Placeholder kind="done" size="sm" title="Every title is active" text="None is paused, retried or retired." /> : (
               <div className="fr-table-wrap">
                 <table className="fr-table">
                   <thead><tr><th>Title</th><th>Status</th><th className="num">Strikes</th><th className="num">Airings</th><th className="num">Score</th><th>Why</th></tr></thead>

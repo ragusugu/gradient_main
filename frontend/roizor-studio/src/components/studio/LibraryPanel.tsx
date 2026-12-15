@@ -35,6 +35,7 @@ import { PanelSection } from "./PropertiesPanel";
 import { KindTile } from "./StepNode";
 import { FieldHead, SpecField } from "./SpecFields";
 import { displayTitle } from "@/lib/blockInfo";
+import { Placeholder } from "./Placeholder";
 
 /**
  * One block in the library: a bordered row (affectUI's secondary Button) with the block's icon, its name and a
@@ -352,7 +353,7 @@ export function BlockPicker({ onPick }: { onPick: (type: string) => void }) {
           {groups.map((g) => (
             <PaletteSection key={g.id} group={g} onAdd={onPick} compact />
           ))}
-          {!groups.length && <p className="muted small panel__empty">No blocks match “{query}”.</p>}
+          {!groups.length && <Placeholder kind="search" size="sm" title={`No blocks match “${query}”`} text="Try another word, or clear the search to see every block." action={<Button size="sm" variant="secondary" onClick={() => setQuery("")}>Clear search</Button>} />}
         </div>
       </ScrollArea>
     </div>
@@ -640,7 +641,7 @@ export function LibraryPanel({ flow, onAdd, useCase, onUseCase, validated, secti
                 {groups.map((g) => (
                   <PaletteSection key={g.id} group={g} onAdd={onAdd} onInspect={setInspected} inspected={inspected} open={!!q} />
                 ))}
-                {!groups.length && <p className="muted small panel__empty">No blocks match “{query}”.</p>}
+                {!groups.length && <Placeholder kind="search" size="sm" title={`No blocks match “${query}”`} text="Try another word, or clear the search to see every block." action={<Button size="sm" variant="secondary" onClick={() => setQuery("")}>Clear search</Button>} />}
                 {!scope.kind.changesSystem && !q && (
                   <section className="palette-group" aria-label="Write">
                     <h3 className="eyebrow palette-group__title">Write</h3>
