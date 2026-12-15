@@ -1,0 +1,46 @@
+name: predict_build_events
+version: 1.0.0
+description: The calendar of coming events, built from the festival table and the archive's actors and
+  written as data/out/predict/events.csv. Starts the Predict pipeline.
+use_when:
+- The Predict pipeline starts and its events must be built, not typed.
+not_for:
+- Choosing themes.
+inputs: []
+outputs:
+- name: path
+  type: str
+  description: ''
+- name: rows
+  type: int
+  description: ''
+- name: summary
+  type: str
+  description: ''
+data_needed:
+- what the blocks before it hand on
+writes: []
+needs_approval: false
+settings:
+  data_dir:
+    default: data/out
+    description: 'The data folder: it holds in/ (read) and predict/ (events.csv is written).'
+    type: text
+  weeks_ahead:
+    default: 52
+    description: How many weeks after the launch week events are built for.
+    type: int
+    min: 1
+    max: 104
+  actors:
+    default: 24
+    description: How many of the most frequent actors get a birthday or a death anniversary.
+    type: int
+    min: 0
+    max: 200
+  seed:
+    default: 42
+    description: The same seed gives the same actor days.
+    type: int
+use_case_types:
+- decision_intelligence
