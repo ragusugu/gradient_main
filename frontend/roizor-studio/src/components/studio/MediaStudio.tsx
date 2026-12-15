@@ -19,7 +19,7 @@ import { PanelSection, PropertiesPanel } from "./PropertiesPanel";
 import { MediaStudioFrame } from "./MediaStudioFrame";
 import type { Template } from "@/data/taxonomy";
 import { Button } from "@/components/ui/button";
-import { ArrowRightIcon, CircleCheckIcon, CircleXIcon, ClockIcon, DatabaseIcon, RefreshCwIcon, ShieldCheckIcon } from "@/lib/icons";
+import { ArrowRightIcon, CircleCheckIcon, CircleXIcon, ClockIcon, DatabaseIcon, ListChecksIcon, PlayIcon, RefreshCwIcon, ShieldCheckIcon } from "@/lib/icons";
 import { blockTypes } from "@/data/studio-mock";
 import { ScopeContext, scopeOf } from "@/lib/intake";
 import { useFlow } from "@/lib/useFlow";
@@ -28,6 +28,7 @@ import { useSession } from "@/lib/session";
 import { contextVersion } from "@/lib/useRagAssistant";
 import type { AssistantSelection } from "@/lib/assistantApi";
 import type { AssistantEngine } from "./AssistantPanel";
+import { mediaChartAnswer, mediaChartWanted } from "@/lib/mediaCharts";
 import { ScopedAssistantPanel } from "@/components/studio/ScopedAssistantPanel";
 import { draftPreview } from "@/lib/useRagAssistant";
 import {
@@ -41,6 +42,7 @@ import type { Graph } from "@/lib/flow";
 import type { FlowKpi } from "@/lib/intake";
 import type { RunState } from "./StepNode";
 import "@/styles/media.css";
+import { Placeholder } from "./Placeholder";
 export const mediaStarter = (): Spec => ({
   kind: "decision",
   area: "media",
@@ -228,7 +230,9 @@ export default function MediaStudio({ spec }: { spec: Spec }) {
   const [events, setEvents] = useState<MediaEvent[]>([]);
   const proposals: MediaObject[] = [];
   const [evidence, setEvidence] = useState<any>(null);
-  const [assistantOpen, setAssistantOpen] = useState(false);
+  // In a pipeline the Assistant is open from the start, beside the canvas; the left menu starts collapsed
+  // (MediaStudioFrame) to make room for it
+  const [assistantOpen, setAssistantOpen] = useState(true);
   const [mode, setMode] = useState<Mode>("design");
   const [section, setSection] = useState("blocks");
   const [runOpen, setRunOpen] = useState(false);
@@ -571,6 +575,7 @@ export default function MediaStudio({ spec }: { spec: Spec }) {
     intro:
       "Explore the Media template and the selected step. This local guide explains the current screen; runtime contract review is recorded separately in actual runs.",
     starters: [
+      "Show ad revenue by channel",
       "Explain this flow",
       "How does approval work?",
       "Where is the dataset?",
@@ -584,7 +589,14 @@ export default function MediaStudio({ spec }: { spec: Spec }) {
     placeholder: "Ask about the Media flow",
     appliedNote: "",
     stepTitle: (id) => flow.graph.nodes.find((n) => n.id === id)?.title,
-    answer: (q) => ({
+    answer: (q) => {
+      // A question about the pipeline's figures is answered from its output, with a chart; otherwise the guide
+      const want = mediaChartWanted(q);
+      return want ? mediaChartAnswer(q, want).then((r) => r ?? help(q), () => help(q)) : help(q);
+    },
+  };
+  function help(q: string) {
+    return {
       intent: "Media template help",
       text: /approv|launch|write/i.test(q)
         ? "A different programming head approves the exact completed run proposal. Only a current approved proposal can write a local package. Review the proposal in Manage."
@@ -601,9 +613,9 @@ export default function MediaStudio({ spec }: { spec: Spec }) {
       steps: selected ? [selected.id] : [],
       actions: [],
       checks: [],
-      followUps: ["Where is the dataset?", "How does approval work?"],
-    }),
-  };
+      followUps: ["Where is the dataset?", "How does approval work?", "Ad revenue by channel"],
+    };
+  }
   const assistantRun = mode === "report" || mode === "runs" ? active : currentExecution ? active : null;
   const assistantSelection: AssistantSelection = {
     business_area_id: "media", screen: mode === "design" && section === "data" ? "data" : mode,
@@ -760,11 +772,11 @@ export default function MediaStudio({ spec }: { spec: Spec }) {
             );
           })}
         </ol>
-        {!jobs.length && !busy && <p className="muted small">No runs yet. Press Test run on the canvas to start one.</p>}
+        {!jobs.length && !busy && <Placeholder icon={PlayIcon} size="sm" title="No runs yet" text="Press Test run on the canvas to start one." />}
       </aside>
       <section className="surface media-run-detail">
         {!active ? (
-          <p className="muted">Choose a run on the left to see its steps.</p>
+          <Placeholder icon={ListChecksIcon} title="No run selected" text="Choose a run on the left to see its steps." />
         ) : (
           <>
             <div className="media-run-head">

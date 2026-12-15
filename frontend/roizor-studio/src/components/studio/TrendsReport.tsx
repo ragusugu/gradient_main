@@ -11,6 +11,7 @@ import { mediaApi } from "@/lib/mediaApi";
 import { Icon } from "./Icon";
 import { Loading } from "./Loading";
 import { DownloadMenu, PRINT_PREP, ReportKpi, ReportSection, downloadCsv, printReport } from "./reportKit";
+import { Placeholder } from "./Placeholder";
 
 type Output = {
   exists: boolean;
@@ -84,16 +85,12 @@ export function TrendsReport() {
     ]);
   };
 
-  if (error) return <div className="fr"><div className="fr-empty"><h2>The Trends report is unavailable</h2><p>{error}</p></div></div>;
+  if (error) return <div className="fr"><Placeholder kind="error" title="The Trends report couldn't load" text={error} /></div>;
   if (!out) return <Loading kind="report" label="Loading the Trends report…" />;
   if (!out.exists)
     return (
       <div className="fr">
-        <div className="fr-empty">
-          <Icon icon={FileTextIcon} size={22} />
-          <h2>No trends.csv yet</h2>
-          <p>Run the Trends pipeline: it writes {out.path}. The report appears here.</p>
-        </div>
+        <Placeholder icon={FileTextIcon} title="No trends yet" text={<>Run the Trends pipeline: it writes <code>{out.path}</code>, and the report appears here.</>} />
       </div>
     );
 
@@ -187,7 +184,8 @@ export function TrendsReport() {
           {page && <span className="fr-recbar__n">{num(page.total)} {page.total === 1 ? "record" : "records"}</span>}
         </div>
         {!page ? <Loading kind="table" label="Loading the records…" /> : !page.items.length ? (
-          <p className="fr-empty-line">No record matches these filters.</p>
+          <Placeholder kind="search" size="sm" title="No record matches these filters" text="Change the search or remove a filter to see more."
+            action={(q || source || theme) ? <Button size="sm" variant="secondary" onClick={() => { setQ(""); setSource(""); setTheme(""); }}>Clear filters</Button> : undefined} />
         ) : (
           <>
             <div className="fr-table-wrap">
