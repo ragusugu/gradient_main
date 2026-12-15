@@ -47,6 +47,7 @@ same shape as yours: data generator, graph, six blocks, use case, eval, decision
 | `make eval` | runs the three pipelines on the dummy data, checks their rules, writes `research/results.json` and `scorecard.md` (`ARGS=--agent` lets the agent decide) | before every push that changes a pipeline |
 | `make demo` | checks `data/out/in` is the seed-42 data, runs the three pipelines and `make eval` with the agent off, runs `make check-blocks`, then starts the API and the Studio. It puts `data/out/trend` and `data/out/predict` back as they were. The Assistant chat still needs Postgres over the VPN | to show the whole product |
 | `make eval` (no-go) | a channel whose cleared titles run out before the week is full is listed as "No-go" in the scorecard and not counted as a failed week (seen on some seeds for the niche FC05) | |
+| `make graph` | builds the knowledge graph of the archive (titles, series, contracts, rights holders, states, languages, genres, actors, channels) into `graph/graph.json`. The pipelines do not read it. The micro blocks of each block are listed in `docs/micro_blocks.md` | to show the graph |
 | `make ablate` | runs each technique with and without it (the week's agent, `only_unclear`, the tag check, the saved answers, evergreen themes) on throwaway folders and writes `research/ablation.md`. `ARGS=--offline` skips the rows that ask the model. About 15 minutes with a model | for the research question |
 | `make blocks` | writes the manifests and defaults of the blocks again after a change in a block's `settings.py` | after such a change |
 
