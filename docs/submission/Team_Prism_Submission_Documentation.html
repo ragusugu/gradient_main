@@ -1,0 +1,288 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Team Prism: Submission Documentation (Statement 7, Media)</title>
+<style>
+body{font-family:Helvetica,Arial,sans-serif;font-size:10.5pt;line-height:1.4;color:#1a1a1a;margin:0}
+h1{font-size:20pt;margin:0 0 4px} h2{font-size:14pt;border-bottom:2px solid #1f4e79;padding-bottom:3px;margin-top:22px;color:#1f4e79}
+h3{font-size:11.5pt;margin:14px 0 4px} table{border-collapse:collapse;width:100%;margin:6px 0 10px;font-size:9.5pt}
+th,td{border:1px solid #bbb;padding:4px 6px;vertical-align:top;text-align:left} th{background:#e8eef5}
+code,pre{font-family:Menlo,Consolas,monospace;font-size:9pt;background:#f3f3f3} pre{padding:6px 8px;white-space:pre-wrap}
+.kicker{color:#555;font-size:9pt;letter-spacing:.06em} .note{border-left:4px solid #c27a00;background:#fff6e5;padding:6px 10px;margin:8px 0}
+h2{page-break-after:avoid} tr{page-break-inside:avoid}
+</style></head><body>
+<div class="kicker">GRADIENT · PROBLEM STATEMENT 7 OF 7 · TEAM PRISM</div>
+<h1>Media and Entertainment: Launch a themed channel from the archive</h1>
+<p>Submission documentation: solution overview and step-by-step guide to run it in a cloud environment</p>
+<table><tr><th>Solution</th><td>Autonomous FAST and Pop-up Channel Agent</td></tr>
+<tr><th>Users</th><td>Programming head, rights and legal team, ad sales</td></tr>
+<tr><th>Mode</th><td>Dry run only. A person approves; nothing is published. An approval email goes out only if <code>SMTP_HOST</code> is set.</td></tr>
+<tr><th>Team</th><td>Shagul, Kiruba, Harish, Prashanth, Suganeshwaran, Harsini, Mayakkannan, Subhas Chandra Bose, SathyaPrakash</td></tr>
+<tr><th>Submission repository</th><td>https://bitbucket.org/saturam/revive8/src/main/</td></tr>
+<tr><th>Working repository (GitHub)</th><td>https://github.com/sathyaprakash-del/spoc, branches <code>main</code> and <code>media-plan-audit-dev</code> (the same code)</td></tr>
+<tr><th>Front-end / Back-end / Simulator</th><td>Front-end: Roizor Studio (<code>frontend/roizor-studio</code>). Back-end: Media API (<code>demo/media_api</code>) and the runner (<code>usecase/run.py</code>) with the blocks. Simulator: the dry-run runner (nothing is published; launches are written to <code>outbox/</code> only) together with the seeded data generator (<code>make data SEED=n</code>).</td></tr></table>
+<h3>Contents</h3>
+<p>1 Overview · 2 The building blocks · 3 Architecture · 4 How AI decisions are checked · 5 Approval and safe launch · 6 Data used · 7 How to run it in the cloud · 8 What you see when it runs · 9 Extra features · 10 Project folders · 11 Mapping to the problem statement · 12 Agent limits · 13 How the system improves from run to run · 14 Each technique with and without it · 15 Knowledge graph · 16 Macro blocks and micro blocks · 17 Known limits</p>
+
+<h2>1. Overview</h2>
+<p><b>The problem.</b> Media companies own large archives that earn nothing. Launching a themed free streaming (FAST) channel takes weeks of manual rights checks, tagging and scheduling, so the trend has often passed before the channel goes live.</p>
+<p><b>Our solution.</b> A set of small steps ("blocks") that find a theme, check which titles may be shown, build a 7-day schedule and plan the ad spots. A person approves the plan on the website.</p>
+<p><b>What it does:</b> spots a theme from trends and events, checks rights per territory, builds the channel schedule, plans ads, shows the plan for approval and writes the approved launch request as a JSON file.</p>
+<p><b>What it does not do:</b> it never publishes anything (the launch is a dry run saved to an outbox), and it uses only made-up data. The approval can also send an email, but only when <code>SMTP_HOST</code> is set; without it the email is saved next to the launch files and not sent.</p>
+<p><b>Safe by design.</b> An AI model makes a decision only where fixed rules cannot. Code checks every answer, and if the model fails or is switched off, the rules decide, so a run always finishes.</p>
+
+<h2>2. The building blocks</h2>
+<p>The solution is made of 29 blocks. Each does one job and holds its own code, settings and tests. A block never imports another block or a shared library, and it does not use the network. Only the use case files (<code>usecase/*.yaml</code>) connect blocks, and <code>make check-blocks</code> checks the connections: every input is passed from an earlier step, with the same type, and every setting is valid.</p>
+<h3>FAST channels pipeline (themes, rights, schedule, ads, launch request)</h3>
+<table><tr><th>Block</th><th>What it does</th></tr>
+<tr><td>fast_filter_themes</td><td>Keeps trend and calendar themes (festival, ceremony, national day); a code filter drops unsuitable ones, then an agent reviews the rest. Removed themes are written to history.csv.</td></tr>
+<tr><td>fast_split_movies</td><td>Matches titles to the kept themes by genre, story words and people.</td></tr>
+<tr><td>fast_time_slots</td><td>Finds when films and episodes are watched most on each channel.</td></tr>
+<tr><td>fast_rights_split</td><td>Splits titles by channel and applies the rights decision of each title (cleared, not_cleared or unclear, with the clause references and the clause text), then checks that the channel's language and state are covered; only cleared titles pass. The decision of each title is read from <code>rights_decisions.csv</code> in the data, so this step does not read the contract text itself.</td></tr>
+<tr><td>fast_title_status</td><td>Title ladder: pauses a poor title, retries it, retires it if still poor.</td></tr>
+<tr><td>fast_schedule_pool</td><td>Builds each channel's pool of usable titles; a theme must fill at least 10% of the week (a setting).</td></tr>
+<tr><td>fast_schedule_week</td><td>Agent plans the 7 days; code checks every rule (no gaps, no repeat within 24 hours, episodes in order); a rule-based builder is the fallback.</td></tr>
+<tr><td>fast_ad_plan</td><td>Plans gold, silver and bronze ad spots and promos for each break.</td></tr>
+<tr><td>fast_launch_request</td><td>The approval step: the launch request of a channel waits for the programming head, and an approval writes <code>outbox/launch_&lt;run&gt;_&lt;channel&gt;_&lt;first day&gt;.json</code>.</td></tr></table>
+<h3>Predict pipeline (themes for coming events)</h3>
+<table><tr><th>Block</th><th>What it does</th></tr>
+<tr><td>predict_build_events</td><td>Builds the calendar of coming events from the festival table and the archive's actors (birthdays and death anniversaries) and writes <code>data/out/predict/events.csv</code>.</td></tr>
+<tr><td>predict_scan_moments</td><td>Optional (off by default). Asks the model once for moments the festival table misses (big sports, elections, school holidays) and adds them to the events, marked "(model)". The model's list is saved in <code>moments_model.csv</code> and reused until <code>refresh</code>, so a person can correct it.</td></tr>
+<tr><td>predict_find_events</td><td>Lists coming festivals, ceremonies and national days for each channel.</td></tr>
+<tr><td>predict_read_themes</td><td>Reads the themes each channel holds, with hours, and which it plans.</td></tr>
+<tr><td>predict_find_films</td><td>Finds archive films that fit an event.</td></tr>
+<tr><td>predict_match_rules</td><td>Rule-based match of events to themes by shared words.</td></tr>
+<tr><td>predict_ask_agent</td><td>Agent says which themes fit each event; code checks every answer.</td></tr>
+<tr><td>predict_decide</td><td>Final suggestion: the agent's checked answer, else the rule match.</td></tr>
+<tr><td>predict_write</td><td>Writes one CSV per channel and the run figures.</td></tr></table>
+<h3>Trends pipeline and shared block</h3>
+<table><tr><th>Block</th><th>What it does</th></tr>
+<tr><td>trends_load_topics / _news / _searches / _videos / _trending</td><td>Five loaders for the saved collection: topics, news, Google searches, YouTube videos, trending lists.</td></tr>
+<tr><td>trends_build_records</td><td>One record for each thing searched, watched or read.</td></tr>
+<tr><td>trends_tag_records</td><td>A model tags each record with a theme, an English title, film and names. Saved answers are reused, so a rerun asks the model only about new records.</td></tr>
+<tr><td>trends_check_records</td><td>A second agent tries to disprove each tag.</td></tr>
+<tr><td>trends_build_themes</td><td>Ranks the themes of the records and writes <code>trend_themes.csv</code> (the themes the FAST pipeline reads).</td></tr>
+<tr><td>trends_write</td><td>Writes <code>trends.csv</code>.</td></tr>
+<tr><td>load_prompts</td><td>Hands the agent instruction files in <code>prompts/</code> to a pipeline (used by all three).</td></tr></table>
+
+<h2>3. Architecture</h2>
+<table><tr><th>Part</th><th>Role</th></tr>
+<tr><td>Studio screen (frontend) and Media API</td><td>Sets up, starts and shows runs, and records approvals. Never changes a block. The flow view shows each pipeline as a chain of blocks; the arrows name the fields they carry, and a dragged connection is green where the rule allows it and red where it does not.</td></tr>
+<tr><td>Runner (<code>usecase/run.py</code>)</td><td>Runs the blocks of a pipeline in order and passes each block's output to the next. Dry run by default. Records every argument each step gets (<code>make args</code>) and caps the model calls of each step.</td></tr>
+<tr><td>FAST channels (<code>usecase/usecase.yaml</code>)</td><td>input <code>data/out/in</code> → choose themes → split movies → time slots → rights → title status → schedule pool and week → ad plan → launch approval → <code>runs/fast/&lt;run&gt;</code></td></tr>
+<tr><td>Predict (<code>usecase/predict.yaml</code>)</td><td>input a FAST run → build events → (scan moments) → find events → read themes → find films → match by rules → agent suggests (checked) → decide → write → <code>runs/predict/&lt;run&gt;</code></td></tr>
+<tr><td>Trends (<code>usecase/trends.yaml</code>)</td><td>input <code>data/out/live</code> → load 5 sources → build records → agent tags → second agent checks → build themes → write → <code>data/out/trend</code></td></tr>
+<tr><td>Data store, model adapters, run record</td><td>Blocks use the store, the model and the outbox only through <code>ctx</code>. Model adapters: AWS Bedrock, Azure and others, with prompts in <code>prompts/*.md</code>. Every run writes <code>runs/*.json</code> and a line in <code>runs/spend.csv</code>.</td></tr></table>
+<p><b>Why three pipelines?</b> Each answers a different question and can be run on its own: FAST channels builds the schedule, Predict suggests themes for coming events and Trends finds what people are watching. One runner runs all three.</p>
+
+<h2>4. How AI decisions are checked</h2>
+<table><tr><th>Decision</th><th>Agent</th><th>Check and fallback</th></tr>
+<tr><td>Theme filter</td><td>Reviews themes left by a code filter</td><td>Code filter removes unsuitable themes first; rules take over on failure</td></tr>
+<tr><td>Day planner</td><td>Plans the 7 days</td><td>Code checks every rule (no gaps, no title repeat within 24 hours, episodes in order); a rule-based builder takes over</td></tr>
+<tr><td>Ad planner</td><td>Spots per break</td><td>Code checks tiers add up to the ads and revenue; the rule-based mix is the fallback</td></tr>
+<tr><td>Event matcher (Predict)</td><td>Matches events to themes</td><td>Word-matching rule as fallback</td></tr>
+<tr><td>Extra moments (Predict)</td><td>Lists moments the festival table misses (off by default)</td><td>Only dates inside the window and not already listed are kept; the saved list is reviewable; without it the events are unchanged</td></tr>
+<tr><td>Trend tagger and checker</td><td>Tags a record; a second agent tries to disprove the tag</td><td>Checked before a tag is kept; saved answers are reused</td></tr></table>
+<p>The agents' instructions are plain text files in <code>prompts/</code>. A model timeout or error reaches the block as <code>ModelError</code> and is handled by falling back to rules. A test (<code>tests/test_model_cap.py</code>) runs all three pipelines with a model that always fails and checks that each run finishes.</p>
+
+<h2>5. Approval and safe launch</h2>
+<p><b>Launch approval.</b> The FAST report has a "Launch approval" section at the bottom. It lists every channel with its price (monthly cost ÷ days of that month × 7 for the launch week) and an Approve option. Only a user with the programming head role (the emails in <code>MEDIA_PROGRAMMING_HEAD_EMAILS</code>) can approve. An approval writes one JSON file, <code>outbox/launch_&lt;run&gt;_&lt;channel&gt;_&lt;first day&gt;.json</code>, and nothing else. If <code>SMTP_HOST</code> is set, an email also goes to <code>LAUNCH_MAIL_TO</code>; without it the email is only saved next to the launch files.</p>
+<table><tr><th>Command</th><th>Approval behaviour</th></tr>
+<tr><td>make run-fast / run-predict / run-trends</td><td>Dry run: printed and recorded as "pending approval", nothing written</td></tr>
+<tr><td>make eval</td><td>Unattended dry run, never waits for input, no outbox writes</td></tr>
+<tr><td>--no-dry-run --approve ask</td><td>Asks on the terminal; "no" stops the run</td></tr>
+<tr><td>--no-dry-run --approve auto</td><td>Approves without asking; the record says so</td></tr></table>
+<p>Files a block would send out go through <code>ctx.outbox</code>; in a dry run they are recorded as planned, not written. Every run writes <code>runs/&lt;timestamp&gt;.json</code> and a line in <code>runs/spend.csv</code>.</p>
+
+<h2>6. Data used</h2>
+<p>All data is made up. <code>data/out/in</code> (in git) holds channels, titles, rights and contracts, telecast history, ad demand, trend files and the festival calendar for 20 channels across four languages (Tamil, Telugu, Malayalam, Kannada). The FAST pipeline plans the channels of one language (Tamil, FC01 to FC05, by default). Settings that a person may change are in <code>data/out/settings/</code>. The data is realistic in form: titles in Hindi, Tamil, Telugu, Malayalam and Kannada with native-script names, casts, states, durations and synopses, and contracts with named rights holders (for example Sahyadri Talkies Pvt Ltd), territories, windows and amendments. There are no street addresses. <code>data/out/live</code> is the saved live trend collection; it is generated by <code>make collect</code> and is not in git. See <code>data/README.md</code>.</p>
+<h3>Generating fresh data</h3>
+<table><tr><th>Command</th><th>What it does</th></tr>
+<tr><td><code>make data SEED=n</code></td><td>Rebuilds the archive tables of <code>data/out/in</code> from the seed (titles, regional titles, viewing hours, contracts and rights). SEED=42 gives the committed files.</td></tr>
+<tr><td><code>uv run python data/generate_in.py --out DIR --check</code></td><td>Builds somewhere else and says how it differs from <code>data/out/in</code>.</td></tr></table>
+<p><b>Answer key:</b> <code>data/out/in/rights/rights_decisions.csv</code> holds the label of every title (cleared, not_cleared or unclear, with the clauses). The generator produces it with the contracts. <b>Self-checks:</b> <code>--check</code> above, <code>make check-blocks</code> (the connection rules) and <code>make eval</code> (the rules of each pipeline's results).</p>
+
+<h2>7. How to run it in the cloud</h2>
+<p>The whole solution runs offline with no API key: every command in steps 4 to 7 works on a plain VM. A model key is needed only for the optional agent mode (step 5).</p>
+<h3>7.1 Cloud and machine size</h3>
+<p>Any cloud with a Linux or Windows VM works. The steps below use Ubuntu 22.04 or newer on AWS EC2 or Azure Virtual Machines. Minimum: 2 vCPU, 8 GB memory, 10 GB disk (AWS t3.large, Azure Standard_D2s_v5). Ports: 22 (SSH) inbound; 5173 and 8010 only if you open the Studio screen directly instead of using an SSH tunnel.</p>
+<h3>7.2 Prerequisites</h3>
+<p>Python 3.11 or newer (uv installs it if missing); uv, make, git (any recent); Node.js 20.19 or newer (Studio screen only).</p>
+<h3>7.3 Step 1: create the VM and connect</h3>
+<table><tr><th>Step</th><th>AWS</th><th>Azure</th></tr>
+<tr><td>1. Create</td><td>EC2 → Launch instance → Ubuntu Server 22.04 → t3.large</td><td>Virtual machines → Create → Ubuntu Server 22.04 LTS → Standard_D2s_v5</td></tr>
+<tr><td>2. Access</td><td>Choose or create a key pair; allow SSH (22) from your IP</td><td>Choose SSH public key; allow SSH (22)</td></tr>
+<tr><td>3. Connect</td><td><code>ssh -i your-key.pem ubuntu@&lt;public-ip&gt;</code></td><td><code>ssh azureuser@&lt;public-ip&gt;</code></td></tr></table>
+<h3>7.4 Step 2: install the tools</h3>
+<pre>sudo apt-get update &amp;&amp; sudo apt-get install -y make git curl
+curl -LsSf https://astral.sh/uv/install.sh | sh
+source $HOME/.local/bin/env
+# Node.js 20+, only for the Studio screen:
+curl -fsSL https://deb.nodesource.com/setup_20.x | sudo -E bash -
+sudo apt-get install -y nodejs</pre>
+<h3>7.5 Step 3: get the code and data</h3>
+<pre>git clone https://github.com/sathyaprakash-del/spoc.git
+cd spoc
+ls data/out/in        # the made-up input; must be present</pre>
+<p>The input data (<code>data/out/in</code>) comes with the repository, so there is nothing else to download.</p>
+<h3>7.6 Step 4: install</h3>
+<pre>make setup            # creates .venv and installs everything (uv sync --all-extras)</pre>
+<h3>7.7 Step 5: configuration (optional, for agent mode)</h3>
+<p>Skip this step for the offline run. To let agents decide, create <code>.env</code> in the project folder (plain KEY=value, no quotes). Never commit it or put keys in this document.</p>
+<table><tr><th>Variable</th><th>Required?</th><th>Meaning</th></tr>
+<tr><td>MODEL_PROVIDER</td><td>For agents</td><td>bedrock, azure, foundry, anthropic or openai. Empty means offline.</td></tr>
+<tr><td>AWS_REGION with AWS_ACCESS_KEY_ID and AWS_SECRET_ACCESS_KEY (or AWS_SHARED_CREDENTIALS_FILE)</td><td>If Bedrock</td><td>The account needs bedrock:InvokeModel. On EC2 an instance role also works.</td></tr>
+<tr><td>AZURE_OPENAI_ENDPOINT, AZURE_OPENAI_API_KEY</td><td>If Azure</td><td>Model id defaults to the deployment name.</td></tr>
+<tr><td>MODEL_ID</td><td>No</td><td>Override the default model id</td></tr>
+<tr><td>MODEL_BUDGET_USD</td><td>No</td><td>Cap for one run (default 2.00)</td></tr>
+<tr><td>MODEL_TIMEOUT_S</td><td>No</td><td>Per request, default 60, with one retry</td></tr>
+<tr><td>MODEL_PRICE_PER_MTOK</td><td>No</td><td>input,output USD per million tokens for the cost count</td></tr></table>
+<p>Example config files are in <code>config/</code>. If you run a command directly with <code>uv run</code> instead of <code>make</code>, add <code>--env-file .env</code> so your settings are used. The <code>Makefile</code> reads <code>.env</code> itself.</p>
+<h3>7.8 Step 6: run the pipelines</h3>
+<pre>make demo            # one command: data check, the three pipelines, the checks, then the website
+make run-fast        # FAST channels, dry run (a few seconds offline)
+make run-predict     # Predict pipeline
+make run-trends      # Trends (needs data/out/live; skipped if absent, see troubleshooting)
+make eval            # runs the pipelines and checks their rules
+make eval ARGS=--agent   # optional: agents decide (uses a model, costs money)
+make args            # every argument each step passes to its block (no run)
+make check-blocks    # the connection rules of the blocks</pre>
+<p><code>make demo</code> checks that <code>data/out/in</code> is the seed-42 data, runs the three pipelines and <code>make eval</code> with the agent off, runs <code>make check-blocks</code>, then starts the API (port 8010) and the Studio (port 5173). It puts <code>data/out/trend</code> and <code>data/out/predict</code> back as they were. To run one pipeline without make: <code>uv run python -m usecase.run usecase/usecase.yaml</code> (use predict.yaml or trends.yaml for the others).</p>
+<h3>7.9 Step 7: the Studio screen (optional)</h3>
+<pre>set -a; . ./.env; set +a      # only if you use agents
+MEDIA_PORT=8010 make media-api &amp;       # backend on port 8010
+make ui                                  # screen on port 5173</pre>
+<p>Open http://localhost:5173 and sign in with any email. To approve a launch, sign in with a programming head email (see section 5). On a cloud VM, reach the screen from your own computer through an SSH tunnel: <code>ssh -L 5173:localhost:5173 -L 8010:localhost:8010 &lt;user&gt;@&lt;public-ip&gt;</code>, then browse to http://localhost:5173. Alternatively open ports 5173 and 8010 to your IP only.</p>
+<h3>7.10 Verify it worked</h3>
+<table><tr><th>Command</th><th>Expected result</th></tr>
+<tr><td>make run-fast</td><td>A report on screen; plan files in <code>runs/fast/&lt;run&gt;/output/</code></td></tr>
+<tr><td>make run-predict</td><td>One CSV per channel in <code>runs/predict/&lt;run&gt;/predict/</code></td></tr>
+<tr><td>make eval</td><td>Writes <code>research/results.json</code> and <code>research/scorecard.md</code>. In our last local run: fast 5 of 5 checks pass in full (5 of 5 weeks valid, 10 of 10 weekends open with a film), predict 3 of 3, trends 3 of 3 (trends is skipped where <code>data/out/live</code> is absent).</td></tr>
+<tr><td>make check-blocks</td><td>"29 blocks, 3 use cases: every rule holds"</td></tr>
+<tr><td>make check</td><td>Format, lint, types and tests. Slow: allow 10+ minutes. Tests never call a real model.</td></tr></table>
+<h3>7.11 Troubleshooting</h3>
+<table><tr><th>Problem</th><th>Fix</th></tr>
+<tr><td>make or uv not found</td><td>Install it (step 2), then <code>source $HOME/.local/bin/env</code></td></tr>
+<tr><td>Trends skipped</td><td>Expected: <code>data/out/live</code> is not in the repository and needs <code>make collect</code> with MCP keys. Trends is an extra; the FAST and Predict pipelines do not need it.</td></tr>
+<tr><td>Studio not reachable from your computer</td><td>Use the SSH tunnel in step 7</td></tr>
+<tr><td>Model errors (403 or 404) or slow agent run</td><td>Check the keys and model id in <code>.env</code>, or unset MODEL_PROVIDER to run offline</td></tr></table>
+<h3>7.12 Cleanup</h3>
+<p>Offline runs cost only VM time. Agent runs add model cost, logged in <code>runs/spend.csv</code> and capped by MODEL_BUDGET_USD. When done, delete the VM (AWS: Terminate instance; Azure: delete the resource group) and any keys you created.</p>
+<h3>7.13 Deployment files</h3>
+<p>None are needed. The pipelines and the Studio screen run directly on the VM. The <code>infra/</code> folder is only for the optional Assistant chat and can be ignored.</p>
+
+<h2>8. What you see when it runs</h2>
+<p>Run <code>make run-fast</code> and open the plan in <code>runs/fast/&lt;run&gt;/output/</code>, or open the Studio screen to see setup, run and report pages with saved runs. <code>make eval</code> writes <code>research/scorecard.md</code> with every check and failure. Contract tests check all blocks (typed, manifest matches code, no network or forbidden imports).</p>
+<figure style="margin:10px 0;page-break-inside:avoid"><img src="img/fast_flow.png" style="width:100%;border:1px solid #ccc"><figcaption style="font-size:9pt;color:#444">Figure 1. The FAST channels flow in the Studio. Each arrow carries the field named on it.</figcaption></figure><figure style="margin:10px 0;page-break-inside:avoid"><img src="img/trends_flow.png" style="width:100%;border:1px solid #ccc"><figcaption style="font-size:9pt;color:#444">Figure 2. The Trends flow: the arrows name the fields they carry (records, source_dir, regions, snapshots).</figcaption></figure><figure style="margin:10px 0;page-break-inside:avoid"><img src="img/fast_report.png" style="width:100%;border:1px solid #ccc"><figcaption style="font-size:9pt;color:#444">Figure 3. The FAST channel report for the five Tamil channels: all five have a valid week.</figcaption></figure><figure style="margin:10px 0;page-break-inside:avoid"><img src="img/fast_launch_approval.png" style="width:100%;border:1px solid #ccc"><figcaption style="font-size:9pt;color:#444">Figure 4. The Launch approval section at the bottom of the FAST report: one row per channel with its themes, ads, revenue and cost, and an Approve button for the programming head.</figcaption></figure><figure style="margin:10px 0;page-break-inside:avoid"><img src="img/predict_report.png" style="width:100%;border:1px solid #ccc"><figcaption style="font-size:9pt;color:#444">Figure 5. The Predict report: coming events for the Tamil channels, with the themes suggested for each.</figcaption></figure><figure style="margin:10px 0;page-break-inside:avoid"><img src="img/trends_report.png" style="width:100%;border:1px solid #ccc"><figcaption style="font-size:9pt;color:#444">Figure 6. The Trends report: 182 records, with themes ranked by number of records.</figcaption></figure><p>The checks of <code>make eval</code> are listed in section 7.10 and in <code>research/scorecard.md</code>.</p>
+
+<h2>9. Extra features</h2>
+<p>These go beyond the six stages in the problem statement.</p>
+<table><tr><th>Feature</th><th>What it adds</th></tr>
+<tr><td>Predict pipeline</td><td>Looks ahead at festivals, ceremonies, national days and actors' birthdays and death anniversaries, and suggests which themes each channel should lean on. The agent's answer is checked; a word-matching rule is the fallback.</td></tr>
+<tr><td>Trends pipeline</td><td>Builds <code>trends.csv</code> and <code>trend_themes.csv</code> from a saved collection of Wikimedia, Google Trends, News and YouTube data. A second agent tries to disprove each tag. It needs <code>data/out/live</code>, so it is an extra and is skipped where that folder is absent.</td></tr>
+<tr><td>Ad tiers</td><td>Every break is planned as gold, silver and bronze spots plus promos; checks confirm they add up to the ads and revenue.</td></tr>
+<tr><td>Language-aware channels</td><td>20 channels with a language and state each (Tamil, Telugu, Malayalam, Kannada), so rights are checked against the channel's own territory.</td></tr>
+<tr><td>Flow view rules</td><td>In the Studio, arrows name the fields they carry, and a dragged connection is green or red by the same rule that <code>make check-blocks</code> uses.</td></tr>
+<tr><td>Assistant</td><td>A chat over saved data and runs, with citations. It needs a Postgres database (<code>ASSISTANT_DATABASE_URL</code>) that is not part of this repository's run steps, so it is not part of the judged run. The pipelines and the Studio do not use any database.</td></tr></table>
+
+<h2>10. Project folders</h2>
+<table><tr><th>Folder</th><th>Content</th></tr>
+<tr><td>contract/</td><td>Block contract, model adapters, store, graph, agent loop (not changed by us)</td></tr>
+<tr><td>blocks/</td><td>The 29 blocks, one folder each: code, settings, manifest and tests. No shared library.</td></tr>
+<tr><td>usecase/</td><td>usecase.yaml, predict.yaml, trends.yaml and the runner run.py</td></tr>
+<tr><td>prompts/</td><td>Agent instructions</td></tr>
+<tr><td>data/</td><td>Made-up input (<code>out/in</code>), settings (<code>out/settings</code>), results (<code>out/output</code>) and data tools</td></tr>
+<tr><td>research/</td><td>eval.py, results and scorecard</td></tr>
+<tr><td>scripts/</td><td>demo.sh, check_blocks.py, make_blocks.py, show_args.py</td></tr>
+<tr><td>frontend/roizor-studio, demo/</td><td>Studio screen, Media API, Assistant (never part of a block)</td></tr>
+<tr><td>docs/</td><td>fast-pipelines.md and references</td></tr></table>
+
+<h2>11. Mapping to the problem statement</h2>
+<table><tr><th>#</th><th>Stage in the statement</th><th>Where it is in our solution</th><th>Status</th></tr>
+<tr><td>1</td><td>Load the archive, viewing and ad demand</td><td>Archive, viewing hours and ad demand tables in <code>data/out/in</code>; <code>fast_time_slots</code>, <code>fast_split_movies</code>, <code>fast_ad_plan</code></td><td>Partly: our own table layout, no raw, clean and KPI layers</td></tr>
+<tr><td>2</td><td>Spot a channel opportunity</td><td>Trends pipeline, <code>fast_filter_themes</code>, Predict pipeline (events and themes)</td><td>Covered</td></tr>
+<tr><td>3</td><td>Clear the rights</td><td><code>fast_rights_split</code> applies the decisions in <code>rights_decisions.csv</code> with the clauses cited, plus language and state checks</td><td>Partly: the step does not decide from the contract text, so its agreement with the key is not an independent measure</td></tr>
+<tr><td>4</td><td>Build the channel and its 7-day schedule</td><td><code>fast_schedule_pool</code>, <code>fast_schedule_week</code>, <code>fast_title_status</code></td><td>Covered</td></tr>
+<tr><td>5</td><td>Forecast the economics (go or no-go)</td><td><code>fast_ad_plan</code> plans ad revenue per break</td><td>Partly: no go or no-go with the statement's fixed formula</td></tr>
+<tr><td>6</td><td>Approve and launch (dry run)</td><td><code>fast_launch_request</code>, Launch approval in the report, JSON in <code>outbox/</code></td><td>Covered</td></tr></table>
+
+<h2>12. Agent limits</h2>
+<p>No block needs a model. Two caps apply to every run: <code>MODEL_BUDGET_USD</code> (money, default 2.00) and <code>max_model_calls_per_step</code> (model calls, set at the top of each <code>usecase/*.yaml</code>, default 100). A step that reaches either cap falls back to its rules.</p>
+<table><tr><th>Block (step)</th><th>Switch</th><th>What the agent decides</th><th>Without it</th></tr>
+<tr><td>fast_filter_themes (filter)</td><td>use_agent</td><td>which themes a channel keeps</td><td>the theme rules</td></tr>
+<tr><td>fast_schedule_week (week)</td><td>use_agent</td><td>the week's plan where the rules leave a choice</td><td>the rule-based plan</td></tr>
+<tr><td>fast_ad_plan (ads)</td><td>use_agent</td><td>the ad mix of each film</td><td>the rule-based mix</td></tr>
+<tr><td>predict_scan_moments (scan)</td><td>use_model (off)</td><td>moments the festival table misses (at most 10 added)</td><td>events as built</td></tr>
+<tr><td>predict_ask_agent (agent)</td><td>use_agent</td><td>the theme for each event</td><td>the rule match</td></tr>
+<tr><td>trends_tag_records (tag)</td><td>use_agent</td><td>themes, English title, film and names of new records</td><td>saved answers only</td></tr>
+<tr><td>trends_check_records (check)</td><td>use_agent</td><td>checks the top themes</td><td>the themes are not checked</td></tr>
+<tr><td>trends_build_themes (themes)</td><td>use_agent</td><td>the description of each theme</td><td>the saved description</td></tr></table>
+
+<h2>13. How the system improves from run to run</h2>
+<p><b>Titles are judged by their airings.</b> <code>fast_title_status</code> compares what a title's airings drew with what was expected. A title that drew less than <code>poor_share</code> of it over <code>poor_min_airings</code> airings is rested for <code>pause_weeks</code>; after <code>strikes_to_retire</code> poor results it is retired. The next plan starts from that status.</p>
+<p><b>Removed themes are remembered.</b> <code>fast_filter_themes</code> appends every removed theme, with the evidence and the date, to <code>history.csv</code>, so runs can be compared.</p>
+<p><b>Trends keep their answers.</b> <code>trends_tag_records</code> saves the model's answer for each record, so a rerun asks only about new records and the tags stay stable.</p>
+<p><b>Predict keeps its reviewed list.</b> <code>predict_scan_moments</code> saves the model's moments and reuses them until <code>refresh</code>, so a correction by a person stays.</p>
+
+<h2>14. Each technique with and without it</h2>
+<p>Written by <code>make ablate</code> (<code>research/ablate.py</code>, full table in <code>research/ablation.md</code>). Dry runs on the committed data; the rows that ask the model are one run on one seed, so read them as indicative.</p>
+<table><tr><th>Technique</th><th>With it</th><th>Without it</th><th>What it shows</th></tr>
+<tr><td>Agent plans the week (one channel, FC05, no call cap)</td><td>117 model calls, about 917,000 tokens, 580 s; the week is not valid (6 days by the agent, 1 by the rules, 1 of 2 weekends opens with a film)</td><td>Rules only: valid week, 2 of 2 weekends, 0.0 s, 0 calls</td><td>On this data the agent is slower, costs far more and does worse than the rules. The rules are the default decision; the agent is optional.</td></tr>
+<tr><td>Agent plans the week (all 5 channels, capped at 100 calls)</td><td>5 of 5 weeks valid, 10 of 10 weekends, 666 s, about 998,000 tokens, cap reached (6 of 35 days by the agent)</td><td>5 of 5, 10 of 10, 0.8 s</td><td>Same as above. The cap stopped the run, which is what it is for.</td></tr>
+<tr><td>Rules first, agent only for a day they cannot build (<code>only_unclear</code>)</td><td>5 of 5, 10 of 10, 0 model calls</td><td>The agent asked about every day (above)</td><td>The same valid result with no model cost.</td></tr>
+<tr><td>Every planned theme on every day</td><td>No difference</td><td>No difference</td><td>Tested on seeds 42, 7, 99 and 3: identical results on and off with the rule-based builder. We do not claim it as a gain.</td></tr>
+<tr><td>Predict: agent asked about every event</td><td>14 of 35 events get an agent theme (21 of 39 rows have a theme in all)</td><td>Rules only: 7 of 35</td><td>The agent places many more events than the word match.</td></tr>
+<tr><td>Predict: agent asked only about events the rules did not place (<code>only_unclear</code>)</td><td>Asked about 28 of 35 events; 19 of 35 rows have a theme</td><td>Asked about 35 of 35; 21 of 39</td><td>Saves 7 questions, finds 2 fewer themes.</td></tr>
+<tr><td>Trends: second-agent check of the tags</td><td>47 tags verified, 3 corrected; 9 calls</td><td>None checked; 4 calls</td><td>The check changes 3 tags and costs about 11,000 more tokens.</td></tr>
+<tr><td>Trends: saved answers for the tags</td><td>4 calls, 5,558 tokens</td><td>15 calls, 28,075 tokens</td><td>Reusing saved answers cuts the model cost by about 80%.</td></tr>
+<tr><td>Trends: evergreen archive themes</td><td>17 themes (7 from the archive)</td><td>10 themes (0)</td><td>This is what gives the comedy channel its themes.</td></tr></table>
+<p>Rights accuracy is not measured. <code>fast_rights_split</code> applies the decisions in <code>rights_decisions.csv</code>, which is also the generator's answer key, so comparing the two would only compare a file with itself.</p>
+
+<h2>15. Knowledge graph</h2>
+<p><code>make graph</code> (<code>scripts/make_graph.py</code>) builds the knowledge graph of the archive from the tables in <code>data/out/in</code> and writes <code>graph/graph.json</code> in the starter's graph format (it loads with <code>contract/graph.py</code>). On the committed data it has 5,238 things and 29,826 links.</p>
+<table><tr><th>Things (nodes)</th><th>Links (edges)</th></tr>
+<tr><td>title (3,860), series (141), contract (368), rights holder (24), state (10), language (5), genre (12), actor (798, credited on 3 or more titles), channel (20)</td><td>a title is in a series, has a genre and a language, was made in a state, credits an actor and is covered by a contract; a contract is held by a rights holder and covers states; a channel is in a state and a language and carries genres</td></tr></table>
+<p>A title also carries the rights decision of the data (cleared, not_cleared or unclear) as a property, so a path such as channel, genre, title, state can be followed with the starter's <code>neighbors</code>, <code>find</code> and <code>path</code> tools. The pipelines do not read the graph (every use case sets <code>graph: null</code>), so building it changes no result.</p>
+
+<h2>16. Macro blocks and micro blocks</h2>
+<p>The 29 macro blocks are listed in section 2. A macro block is one folder under <code>blocks/</code>: one job in a pipeline, with its own contract (<code>block.py</code>), settings, manifest and tests. Its micro blocks are the small modules inside the folder that each do one step of that job. Blocks not listed below (the Predict and Trends blocks and <code>load_prompts</code>) are a single module. The same table is in <code>docs/micro_blocks.md</code>.</p>
+<table><tr><th>Macro block</th><th>Micro block (module)</th><th>What it does</th></tr>
+<tr><td>fast_ad_plan</td><td><code>ad_planner.py</code></td><td>Stage 7: how many ad spots of each break (films and episodes) carry ads, and how many carry promos.</td></tr>
+<tr><td></td><td><code>prompt_loader.py</code></td><td>Loads an agent prompt from prompts/&lt;name&gt;.md and fills its {{placeholders}}.</td></tr>
+<tr><td>fast_filter_themes</td><td><code>calendar_themes.py</code></td><td>Calendar themes: the festivals, ceremonies and national days of data/out/predict/events.csv, as themes for stage 1.</td></tr>
+<tr><td></td><td><code>prompt_loader.py</code></td><td>Loads an agent prompt from prompts/&lt;name&gt;.md and fills its {{placeholders}}.</td></tr>
+<tr><td></td><td><code>theme_filter.py</code></td><td>Removes trend themes that have nothing to do with movies and episodes, in two stages, and records how and when.</td></tr>
+<tr><td>fast_launch_request</td><td><code>launch.py</code></td><td>The launch package of a FAST channel: what the programming head approves, and the JSON file an approval writes.</td></tr>
+<tr><td>fast_rights_split</td><td><code>channel_rules.py</code></td><td>Which archive titles a channel can carry: the title is in the channel&#x27;s language and state and in one of its genres.</td></tr>
+<tr><td></td><td><code>contract_tool.py</code></td><td>Contract tool: looks up what the contracts say about a title and decides whether a channel may carry it.</td></tr>
+<tr><td></td><td><code>rights_split.py</code></td><td>Stage 5: splits the movie list of stage 3 by channel and by rights, for the channels asked for (FC01 by default).</td></tr>
+<tr><td>fast_schedule_pool</td><td><code>break_plan.py</code></td><td>Break calculator: where the breaks fall inside a film, how long the film is on air, and how many ad spots a break holds.</td></tr>
+<tr><td></td><td><code>calendar_themes.py</code></td><td>Calendar themes: the festivals, ceremonies and national days of data/out/predict/events.csv, as themes for stage 1.</td></tr>
+<tr><td></td><td><code>channel_rules.py</code></td><td>Which archive titles a channel can carry: the title is in the channel&#x27;s language and state and in one of its genres.</td></tr>
+<tr><td></td><td><code>contract_tool.py</code></td><td>Contract tool: looks up what the contracts say about a title and decides whether a channel may carry it.</td></tr>
+<tr><td></td><td><code>film_tracker.py</code></td><td>Film track record: what each film of a channel has done on air, for the agent that plans the week.</td></tr>
+<tr><td></td><td><code>schedule_pool.py</code></td><td>The pool of titles a channel may schedule, each with ONE theme of its own, and the themes the week is planned on.</td></tr>
+<tr><td></td><td><code>split_movies.py</code></td><td>Splits the archive titles (movies and episodes) among the themes that passed the filter, and saves the split.</td></tr>
+<tr><td></td><td><code>time_slots.py</code></td><td>Stage 4: which time slot of the day has the most viewing hours for movies and for episodes, channel by channel, as JSON.</td></tr>
+<tr><td></td><td><code>title_status.py</code></td><td>Title status: pause a title that performs poorly, try it again later, retire it if it is still poor.</td></tr>
+<tr><td></td><td><code>week_clock.py</code></td><td>The clock of a channel&#x27;s week: lays a day&#x27;s ordered titles on the clock and checks every rule. Pure code, any channel.</td></tr>
+<tr><td>fast_schedule_week</td><td><code>agent_brief.py</code></td><td>The brief the scheduling agent reads: what the files in out/ mean, the week, the themes and the rules.</td></tr>
+<tr><td></td><td><code>break_plan.py</code></td><td>Break calculator: where the breaks fall inside a film, how long the film is on air, and how many ad spots a break holds.</td></tr>
+<tr><td></td><td><code>film_tracker.py</code></td><td>Film track record: what each film of a channel has done on air, for the agent that plans the week.</td></tr>
+<tr><td></td><td><code>prompt_loader.py</code></td><td>Loads an agent prompt from prompts/&lt;name&gt;.md and fills its {{placeholders}}.</td></tr>
+<tr><td></td><td><code>schedule_tools.py</code></td><td>The tools of the scheduling agent, for any channel: look titles up, see a film&#x27;s record and breaks, fill a gap, check a draft day.</td></tr>
+<tr><td></td><td><code>schedule_week.py</code></td><td>Stage 6: plans the channel&#x27;s week, day by day, and writes it.</td></tr>
+<tr><td></td><td><code>time_slots.py</code></td><td>Stage 4: which time slot of the day has the most viewing hours for movies and for episodes, channel by channel, as JSON.</td></tr>
+<tr><td></td><td><code>week_clock.py</code></td><td>The clock of a channel&#x27;s week: lays a day&#x27;s ordered titles on the clock and checks every rule. Pure code, any channel.</td></tr>
+<tr><td>fast_split_movies</td><td><code>split_movies.py</code></td><td>Splits the archive titles (movies and episodes) among the themes that passed the filter, and saves the split.</td></tr>
+<tr><td>fast_time_slots</td><td><code>time_slots.py</code></td><td>Stage 4: which time slot of the day has the most viewing hours for movies and for episodes, channel by channel, as JSON.</td></tr>
+<tr><td>fast_title_status</td><td><code>break_plan.py</code></td><td>Break calculator: where the breaks fall inside a film, how long the film is on air, and how many ad spots a break holds.</td></tr>
+<tr><td></td><td><code>title_status.py</code></td><td>Title status: pause a title that performs poorly, try it again later, retire it if it is still poor.</td></tr>
+<tr><td></td><td><code>week_clock.py</code></td><td>The clock of a channel&#x27;s week: lays a day&#x27;s ordered titles on the clock and checks every rule. Pure code, any channel.</td></tr>
+<tr><td>predict_ask_agent</td><td><code>prompt_loader.py</code></td><td>Loads an agent prompt from prompts/&lt;name&gt;.md and fills its {{placeholders}}.</td></tr>
+</table>
+
+<h2>17. Known limits</h2>
+<table><tr><th>Limit</th><th>Detail</th></tr>
+<tr><td>FC05 on other seeds</td><td>On the committed data (seed 42) and on seeds 7 and 3 the five FAST checks pass. FC05 is the niche horror and sci-fi channel. On seed 99 only about 37 titles are cleared for it (the other channels have 177 to 453), so its themes cover only about 52 of 168 hours and the week ends early. <code>make eval</code> now reports such a channel as a no-go ("cleared titles run out") and does not count it as a failed week, the same decision the statement asks for when rights block a theme. The generator does not yet guarantee a minimum cleared pool for each channel.</td></tr>
+<tr><td>Statement 7 layout</td><td>Our tables and <code>research/results.json</code> follow our own layout, not the statement's binding file and column names. Stage 5 has no go or no-go with the fixed formula.</td></tr>
+<tr><td>Not done</td><td>The hand-labelled set of rights pairs and the disagreement rate, a run on the other team's data, and an independent measure of rights accuracy (the step applies decisions that come with the data).</td></tr>
+<tr><td>Trends</td><td>Needs the saved collection in <code>data/out/live</code> (not in git).</td></tr></table>
+</body></html>

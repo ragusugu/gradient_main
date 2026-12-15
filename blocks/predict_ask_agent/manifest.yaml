@@ -15,6 +15,9 @@ inputs:
 - name: prompts
   type: dict[str, str]
   description: ''
+- name: rule_picks
+  type: list[ChannelPicks]
+  description: ''
 outputs:
 - name: agent_picks
   type: list[ChannelPicks]
@@ -45,6 +48,12 @@ settings:
   use_agent:
     default: true
     description: 'Let the agent decide. Off: the rules decide alone and no model is called.'
+    type: bool
+    group: run
+  only_unclear:
+    default: false
+    description: 'Ask the agent only about events the rules could not place (no theme fits). Off: every
+      event is asked.'
     type: bool
     group: run
 use_case_types:

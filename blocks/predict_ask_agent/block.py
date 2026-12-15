@@ -37,6 +37,11 @@ class Settings(BaseModel):
         description="Let the agent decide. Off: the rules decide alone and no model is called.",
         json_schema_extra={"group": "run"},
     )
+    only_unclear: bool = Field(
+        default=False,
+        description="Ask the agent only about events the rules could not place (no theme fits). Off: every event is asked.",
+        json_schema_extra={"group": "run"},
+    )
 
 
 class Event(BaseModel):
@@ -89,6 +94,9 @@ class AskAgentInput(BaseModel):
     events: list[ChannelEvents]
     themes: list[ChannelThemes]
     prompts: dict[str, str] = {}
+    rule_picks: list[
+        ChannelPicks
+    ] = []  # what the rules decided; with only_unclear, events they placed are not asked
 
 
 class AskAgentOutput(BaseModel):
@@ -130,17 +138,29 @@ class PredictAskAgent(Block[AskAgentInput, AskAgentOutput]):
             "event_theme_agent"
         )
         held = {c.channel_id: {h.theme: h for h in c.themes} for c in inputs.themes}
-        result, accepted, total = [], 0, 0
+        placed = {  # events the rules gave a theme
+            (c.channel_id, p.event_id)
+            for c in inputs.rule_picks
+            for p in c.picks
+            if p.themes
+        }
+        result, accepted, total, every = [], 0, 0, 0
         for ch in inputs.events:
             themes = held.get(ch.channel_id, {})
-            if not ch.events or not themes:
+            every += len(ch.events)
+            asked = [
+                e
+                for e in ch.events
+                if not (s.only_unclear and (ch.channel_id, e.event_id) in placed)
+            ]
+            if not asked or not themes:
                 result.append(ChannelPicks(channel_id=ch.channel_id, picks=[]))
                 continue
             events = [
                 e.model_dump(
                     include={"event_id", "name", "kind", "date", "suggested_note"}
                 )
-                for e in ch.events
+                for e in asked
             ]
             offered = [
                 {"theme": t, "description": h.description, "hours": round(h.hours, 1)}
@@ -157,7 +177,7 @@ class PredictAskAgent(Block[AskAgentInput, AskAgentOutput]):
             run = agent.run(
                 f"Events:\n{json.dumps(events)}\nThemes:\n{json.dumps(offered)}"
             )
-            ids = {e.event_id for e in ch.events}
+            ids = {e.event_id for e in asked}
             picks = []
             for a in run.answer.events if run.answer else []:
                 if (
@@ -167,9 +187,12 @@ class PredictAskAgent(Block[AskAgentInput, AskAgentOutput]):
                     and all(t in themes for t in a.themes)
                 ):
                     picks.append(Pick(event_id=a.event_id, themes=a.themes, why=a.why))
-            total += len(ch.events)
+            total += len(asked)
             accepted += len(picks)
             result.append(ChannelPicks(channel_id=ch.channel_id, picks=picks))
-        summary = f"{accepted} of {total} events answered by the agent and accepted by the checks"
+        summary = (
+            f"the agent was asked about {total} of {every} events; "
+            f"{accepted} answers were accepted by the checks"
+        )
         ctx.note(summary)
         return ctx.result(AskAgentOutput(agent_picks=result, summary=summary))

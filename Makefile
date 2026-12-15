@@ -12,13 +12,15 @@ SAMPLE_DATA_DIR ?= $(SAMPLE)/data/out
 FAST_IN ?= data/out/in
 ARGS ?=
 
-.PHONY: help setup check format data refresh-fast args check-blocks eval collect run-fast run-predict run-trends blocks media-api ui sample-data sample-eval sample-demo demo clean
+.PHONY: help setup check format data refresh-fast args check-blocks eval collect run-fast run-predict run-trends blocks media-api ui sample-data sample-eval sample-demo demo ablate graph clean
 
 help:
 	@echo "make data SEED=42    rebuild the archive tables of data/out/in from a seed (see data/generate_in.py)"
 	@echo "make refresh-fast   rerun FAST with the agent off and refresh data/out/output (the current results)"
 	@echo "make args          every argument each step passes to its block (no run)"
 	@echo "make check-blocks  the connection rule: inputs wired, settings valid, no shared library"
+	@echo "make graph        the knowledge graph of the archive -> graph/graph.json"
+	@echo "make ablate       each technique with and without it -> research/ablation.md (ARGS=--offline: no model)"
 	@echo "make demo         data check, the three pipelines, the checks, then the website (leaves the data as it was)"
 	@echo "make setup         create .venv and install everything (uv)"
 	@echo "make check         format check, lint, types, tests (run before you push)"
@@ -59,6 +61,12 @@ data:  # rebuilds the archive tables of data/out/in from the seed (SEED=42 gives
 
 demo:
 	@sh scripts/demo.sh
+
+graph:  # the knowledge graph of the archive -> graph/graph.json (the pipelines do not read it)
+	uv run python -m scripts.make_graph
+
+ablate:  # each technique with and without it -> research/ablation.md (ARGS=--offline skips the rows that ask the model)
+	uv run python -m research.ablate $(ARGS)
 
 refresh-fast:  # the current results of data/out/output, with the agent off
 	uv run python -m scripts.refresh_fast

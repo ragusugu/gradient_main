@@ -33,6 +33,7 @@ def stage(src, out, channels, s, model, prompts):
                 src=src,
                 out=out,
                 template=prompts.get("schedule_day_agent"),
+                only_unclear=bool(getattr(s, "only_unclear", False)),
             )
             notes.append(
                 f"{c} week {'valid' if doc['all_days_ok'] and doc['week_check']['ok'] else 'NOT valid'}, {doc['days_by_agent']} days by agent"

@@ -28,10 +28,10 @@ same shape as yours: data generator, graph, six blocks, use case, eval, decision
 | Folder | What goes there |
 |---|---|
 | `contract/` | the block contract, model adapters, store, graph, agent loop, scoring. Read it; do not change it. |
-| `blocks/` | the blocks, one folder each: `block.py`, `manifest.yaml`, `test_block.py` |
-| `blocks/` | each block holds its own code, settings and tests; only `usecase/*.yaml` connects them. `prompts/` holds the agents' instructions; `scripts/` the build and check tools. |
+| `blocks/` | the 29 blocks, one folder each: `block.py`, `settings.py`, `manifest.yaml` and tests, plus the small modules the block uses (listed in `docs/micro_blocks.md`). Each block holds its own code and settings; only `usecase/*.yaml` connects them. `prompts/` holds the agents' instructions; `scripts/` the build and check tools. |
 | `data/` | `out/in` is the dummy input of the FAST pipelines (in git); `out/output`, `out/predict` their current results; `out/trend` and `out/calendar` the trend files and the festival table; `out/live` the saved trend collection. Small tools that edit the dummy data. See `data/README.md` |
-| `graph/` | notes on `graph.json`; a hand-written graph lives here |
+| `graph/` | `graph.json`, the knowledge graph of the archive that `make graph` builds from `data/out/in` (5,238 things, 29,826 links). The pipelines do not read it; notes in `README.md` |
+| `docs/submission/` | the submission documentation: `Team_Prism_Submission_Documentation.pdf`, its HTML source and the screenshots |
 | `usecase/` | `usecase.yaml` (FAST channels), `predict.yaml`, `trends.yaml`: one chain of blocks each; `run.py` is the runner |
 | `research/` | `eval.py`: `make eval` runs the three pipelines, checks their rules and writes `results.json` and `scorecard.md` here |
 | `demo/` | anything for the demo: UIs, notebooks, agent frameworks. Never plugged in. |
@@ -46,6 +46,9 @@ same shape as yours: data generator, graph, six blocks, use case, eval, decision
 | `make run-fast`, `run-predict`, `run-trends`, `make collect` | the three pipelines from the command line; `collect` is the live MCP collection into `data/out/live` | when you change a block |
 | `make eval` | runs the three pipelines on the dummy data, checks their rules, writes `research/results.json` and `scorecard.md` (`ARGS=--agent` lets the agent decide) | before every push that changes a pipeline |
 | `make demo` | checks `data/out/in` is the seed-42 data, runs the three pipelines and `make eval` with the agent off, runs `make check-blocks`, then starts the API and the Studio. It puts `data/out/trend` and `data/out/predict` back as they were. The Assistant chat still needs Postgres over the VPN | to show the whole product |
+| `make eval` (no-go) | a channel whose cleared titles run out before the week is full is listed as "No-go" in the scorecard and not counted as a failed week (seen on some seeds for the niche FC05) | |
+| `make graph` | builds the knowledge graph of the archive (titles, series, contracts, rights holders, states, languages, genres, actors, channels) into `graph/graph.json`. The pipelines do not read it. The micro blocks of each block are listed in `docs/micro_blocks.md` | to show the graph |
+| `make ablate` | runs each technique with and without it (the week's agent, `only_unclear`, the tag check, the saved answers, evergreen themes) on throwaway folders and writes `research/ablation.md`. `ARGS=--offline` skips the rows that ask the model. About 15 minutes with a model | for the research question |
 | `make blocks` | writes the manifests and defaults of the blocks again after a change in a block's `settings.py` | after such a change |
 
 `make sample-data`, `sample-eval`, `sample-demo` do the same for the sample and work
@@ -214,6 +217,8 @@ Two caps apply: `MODEL_BUDGET_USD` (money, per run, default 2.00) and `max_model
 | `trends_tag_records` (tag) | `use_agent` | themes, English title, film and names of records with no saved answer | saved answers only |
 | `trends_check_records` (check) | `use_agent` | checks the top themes | the themes are not checked |
 | `trends_build_themes` (themes) | `use_agent` | the description of each theme | the saved description |
+
+`only_unclear` (off by default) asks the agent only about cases the rules could not settle: `predict_ask_agent` skips events the word match placed (in `usecase/predict.yaml` it is on; the log says "asked about X of Y events"), and `fast_schedule_week` asks only about a day the rule-based builder cannot make valid. `fast_ad_plan` is not limited this way: the rules already give a checked mix for every film, and the agent only adjusts it.
 
 ## How the system improves from run to run
 

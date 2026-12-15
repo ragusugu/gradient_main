@@ -41,9 +41,12 @@ steps:
     themes: $themes.themes
 - id: agent
   block: predict_ask_agent
+  settings:
+    only_unclear: true
   inputs:
     events: $events.events
     themes: $themes.themes
+    rule_picks: $rules.rule_picks
     prompts: $prompts.prompts
 - id: decide
   block: predict_decide
